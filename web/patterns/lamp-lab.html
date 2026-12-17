@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060f18">
+<title>Prime Atlas · Lamp reader</title>
+<style>
+:root{
+ color-scheme:dark;--sky:#060f18;--rail:#0d1721;--lift:#14232f;--well:#09131d;--line:#243543;--brim:#344857;
+ --ink:#ecf1f4;--soft:#afbeca;--dim:#91a4b4;--a:#80e1cd;--aw:#b8f9e7;--b:#ffc184;--red:#ff9b9b;--blue:#9eb9fb;
+ --mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+ --serif:Georgia,'Times New Roman',serif
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:15px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 clamp(31px,3.1vw,48px)/1.09 var(--serif);letter-spacing:-.045em}
+h2{font-size:25px;letter-spacing:-.025em}
+p{color:var(--soft);line-height:1.56}
+p strong{color:var(--ink);font-weight:600}
+small,summary{font:13px/1.5 var(--sans);color:var(--soft)}
+code,.num,.eyebrow,.code{font-family:var(--mono)}
+code{color:var(--aw)}
+.eyebrow{color:var(--dim);font-size:11px;letter-spacing:.115em;text-transform:uppercase}
+a{color:var(--a);text-underline-offset:3px}
+a:hover{color:var(--aw)}
+button,select,input,summary{font:inherit;color:inherit;min-width:0}
+button,select,input:not([type=range]){border-radius:7px;border:1px solid var(--brim);background:var(--lift);padding:9px 13px;font-size:14px;line-height:1.25}
+button,select,summary,input[type=range]{cursor:pointer;touch-action:manipulation}
+button{font-size:13px;font-weight:550;transition:background-color .12s ease}
+button:not(:disabled):hover,select:hover{background-color:#1d3242;border-color:#547083;color:white}
+button:disabled{opacity:.48;cursor:default}
+button.solid{background:var(--a);color:#08221e;border-color:var(--a);font-weight:650}
+button.solid:hover:not(:disabled){background:var(--aw);color:#071b17}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--aw);outline-offset:3px}
+input[type=range]{accent-color:var(--a);flex:auto;min-width:32px}
+input:not([type=range]),select{background:var(--well);font-size:14px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+header{background:var(--rail);border-bottom:1px solid var(--line)}
+.header{max-width:1270px;margin:auto;padding:14px clamp(16px,3vw,40px);gap:15px}
+#brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font:23px/1 var(--serif)}
+#brand svg{width:31px;color:var(--a)}
+#brand small{display:block;color:var(--a);font:10px/1.2 var(--mono);letter-spacing:.19em;text-transform:uppercase;padding:6px 0 0 1px}
+.return{font-size:13px;font-weight:500;color:var(--soft);text-decoration:none;border:1px solid var(--brim);border-radius:7px;padding:8px 13px}
+main{max-width:1270px;margin:auto;padding:clamp(18px,2.5vw,34px) clamp(16px,3vw,40px) 35px}
+.lead{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:21px}
+.lead h1{margin-bottom:7px}
+.lead p{max-width:69ch}
+.select-wrap{display:grid;gap:5px;min-width:206px}
+.select-wrap .row{flex-wrap:nowrap}
+.select-wrap select{flex:auto}
+#entry{margin:0 0 14px;justify-content:flex-end}
+#entry input{width:min(360px,100%)}
+#warning{font-size:13px;color:var(--red);text-align:right;margin-bottom:12px}
+#bar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}
+.tabs{display:flex;align-items:center;padding:3px;gap:3px;border:1px solid var(--line);background:var(--well);border-radius:9px}
+.tabs button{white-space:nowrap;color:var(--soft);border-color:transparent;background:transparent;padding:8px 15px;border-radius:6px}
+.tabs button[aria-pressed=true]{background:#203941;color:var(--aw)}
+.tabs.compact{display:inline-flex}
+.tabs.compact button{font-size:12px;padding:5px 9px}
+#goal{font-size:13px;color:var(--soft)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,1fr);grid-template-areas:"map explain" "map axes";gap:14px;align-items:stretch}
+.box{min-width:0;background:#0d1924;border:1px solid var(--line);border-radius:13px;padding:clamp(15px,1.65vw,22px)}
+#chart{grid-area:map;display:flex;flex-flow:column}
+#explain{grid-area:explain}
+#coordinates{grid-area:axes}
+#board{display:grid;grid-template-columns:39px repeat(11,minmax(0,1fr)) 39px;grid-template-rows:repeat(19,minmax(17px,1fr));gap:2px 4px;flex:1;background:var(--well);padding:9px 5px;border-radius:8px;border:1px solid var(--line);margin:12px 0 10px}
+#board .marker{justify-self:center;align-self:center;color:var(--dim);font:11px/1 var(--mono)}
+#board .marker.highlight{color:var(--ink)}
+#board .pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0e1c28;border-radius:3px;align-items:stretch}
+button.lamp{display:grid;place-items:center;position:relative;border-radius:3px;border:0;background:transparent;padding:0;min-width:0;min-height:17px}
+button.lamp:hover,button.lamp:focus-visible{background:#234457;z-index:1}
+button.lamp:focus-visible{outline-offset:1px}
+.lamp.pick{background:#314459;box-shadow:inset 0 0 0 1px #d9e7f5}
+.lamp.hot{box-shadow:inset 0 0 0 1px var(--blue);background:#162940}
+.lamp::after,.key i{box-sizing:border-box;content:"";display:block;width:10px;height:10px;border-radius:100%;border:1px solid transparent;background:#334454}
+.lamp.empty::after,.key i.empty{width:5px;height:5px;background:#344755}
+.lamp.lit::after,.key i.lit{border-color:var(--a);background:var(--a)}
+.lamp.dark::after,.key i.dark{border-color:var(--b);background:var(--b);border-radius:2px}
+.lamp.known::after,.key i.known{background:transparent}
+.lamp.eclipse::after{background:var(--blue);border-radius:0;transform:rotate(45deg);width:8px;height:8px}
+.keys{font-size:12px;color:var(--soft);justify-content:space-between;gap:7px}
+.key{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.key i{width:9px;height:9px;box-sizing:border-box}
+.board-title,.axis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#readout{color:var(--aw);font:13px/1.3 var(--mono)}
+.transport{border-bottom:1px solid var(--line);padding-bottom:12px;margin-top:12px}
+#timeline{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+#timeline output{width:68px;text-align:right;color:var(--soft);font:12px var(--mono)}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.actions button{flex:auto;white-space:nowrap}
+#probeActions .typed{flex:1 1 185px;display:flex;min-width:176px;gap:6px}
+.typed input{min-width:86px;width:94px;flex:1}
+.typed button{flex:initial}
+#customTip{margin-top:9px;color:var(--soft);font-size:13px}
+#answerGrid{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+#answerGrid button{flex:auto;white-space:nowrap}
+button.lamp:disabled{opacity:1;cursor:default}
+#answerGrid button.good{color:var(--aw);border-color:var(--a);background:#163632;opacity:1}
+#answerGrid button.miss{color:var(--b);border-color:var(--b);background:#302c25;opacity:1}
+#feedback{margin-top:12px;font-size:14px;color:var(--aw)}
+#score{font:13px var(--mono);color:var(--aw)}
+.stats{display:flex;margin:0 0 15px;align-items:flex-start;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.stats>div{flex:1;min-width:0}
+.stats>div+div{border-left:1px solid var(--line);padding-left:15px}
+.stats strong{display:block;white-space:nowrap;font:400 clamp(21px,2.2vw,29px)/1.05 var(--mono)}
+.stats small{display:block;font-size:12px;margin-top:5px;color:var(--dim)}
+#used{color:var(--a)}
+#inferred{color:var(--blue)}
+#known{color:var(--b)}
+#event{font:400 clamp(21px,2.3vw,30px)/1.15 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
+#event .num{font-size:.92em;letter-spacing:-.03em}
+#kind{font:11px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px;color:var(--blue)}
+#kind.positive{color:var(--a)}
+#kind.negative{color:var(--b)}
+#story{margin-top:8px;font-size:14px;min-height:63px}
+#result{background:#122d2f;color:var(--aw);border-radius:7px;padding:10px 12px;margin-top:11px;font-size:13px;overflow-wrap:anywhere}
+#axisPanel{display:grid;margin-top:8px}
+.track{display:grid;grid-template-columns:25px 1fr 28px;gap:7px;align-items:center;padding:3px 4px;background:transparent;border:1px solid transparent;line-height:1.1;text-align:left;color:var(--soft);font:12px var(--mono)}
+.track .dots{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.track i{height:10px;min-width:0;background:#293b48;border-radius:1px;display:block}
+.track i.alive{background:#89a7c2}
+.track i.fixed{background:var(--b)}
+.track i.contact{background:var(--a);outline:1px solid #cdf8ee}
+.track i.removed{background:#1e514f;outline:1px solid var(--a)}
+.track b{font-weight:500;text-align:right}
+.track.found b,.track.found>span:first-child{color:var(--b)}
+.track[aria-pressed=true]{background:#172a37;border-color:#32495b}
+#axisStory{margin:9px 0 0;font-size:13px;line-height:1.5;min-height:40px;overflow-wrap:anywhere}
+#question{color:var(--blue)}
+.info{margin-top:17px;padding:14px 2px;border-top:1px solid var(--line);font-size:14px}
+.info summary{font-weight:550;color:var(--a);font-size:14px}
+.info .help{display:grid;grid-template-columns:1fr 1fr;gap:15px 34px;padding:14px 0}
+.help h3{font-size:15px;font-weight:550;margin-bottom:4px}
+.help p{font-size:14px}
+footer{font-size:12px;color:var(--dim);padding:3px 2px}
+@media(max-width:990px){
+ .layout{grid-template-columns:minmax(0,1fr) 326px;gap:12px}
+ #board{grid-template-columns:31px repeat(11,minmax(0,1fr)) 31px;column-gap:2px}
+ .lamp::after{width:8px;height:8px}
+ .lead{gap:14px}.lead p{max-width:54ch}
+}
+@media(max-width:820px){
+ .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"explain" "map" "axes";gap:12px}
+ .stats{padding-bottom:10px;margin-bottom:10px}
+ #story{min-height:0}
+ .lead{margin-bottom:13px}
+ .select-wrap{grid-template-columns:auto 1fr;align-items:center;gap:12px}
+ #bar{margin-bottom:12px}
+ #board{grid-template-rows:repeat(19,minmax(19px,1fr))}
+ #goal{display:none}
+ .track{padding:6px 4px}
+ #axisStory{min-height:0}
+}
+@media(max-width:540px){
+ .header{padding:12px 15px}
+ #brand{font-size:19px}#brand small{font-size:9px}#brand svg{width:25px}
+ .return{font-size:12px;padding:8px}
+ .box{padding:12px}
+ .lead p{font-size:14px}
+ .select-wrap{width:100%}
+ .tabs button{flex:1;padding:8px}
+ .tabs:not(.compact){width:100%}
+ #board{grid-template-columns:25px repeat(11,minmax(0,1fr)) 25px;gap:2px 3px;padding:7px 2px}
+ #board .marker{font-size:10px}
+ .lamp::after{width:7px;height:7px}
+ #board .pair{gap:0}
+ .keys{justify-content:flex-start;gap:6px 12px}
+ .key{font-size:11px}
+ .stats small{font-size:11px}
+ button{padding:9px 10px}
+ #answerGrid button{font-size:12px}
+ #event{font-size:23px}
+ .info .help{grid-template-columns:1fr}
+ .board-title h2{font-size:23px}
+ #timeline{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="header row spread">
+  <a id="brand" href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror" aria-label="Prime Atlas coordinates">
+    <svg aria-hidden="true" viewBox="0 0 38 42" fill="none"><path d="M19 2 2 11v20l17 9 17-9V11L19 2Zm0 38V21m17-10-17 10L2 11m5-2 17 9v19m-12-31 17 9v19M2 25l17 9 17-9M2 18l17 9 17-9" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="19" cy="21" r="3" fill="#ffbd79"/></svg>
+    <span>Prime Atlas<small>Lamp reader</small></span>
+  </a>
+  <a class="return" href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Back to Coordinates ↗</a>
+</div></header>
+<main>
+  <div class="lead">
+    <div>
+      <h1>Find the hidden address</h1>
+      <p>Each lamp tests a shift of one hidden number. A <strong>lit circle</strong> passes every prime through 31. A <strong>dark square</strong> has at least one divisor in that list.</p>
+    </div>
+    <label class="select-wrap"><span class="eyebrow">Hidden address</span>
+      <select id="example">
+        <option value="0">Mirror prime A</option>
+        <option value="1">Mirror prime B</option>
+        <option value="2">A longer search</option>
+        <option value="3">Last lamp at −512</option>
+        <option value="4">Random wheel address</option>
+        <option value="5">Enter an integer…</option>
+      </select>
+    </label>
+  </div>
+  <form class="row" id="entry" hidden>
+    <label for="integer">Integer</label><input type="text" id="integer" inputmode="numeric" autocomplete="off" placeholder="Try 2027">
+    <button class="solid" type="submit">Load address</button>
+  </form>
+  <div id="warning" role="alert" hidden></div>
+  <div id="bar">
+    <nav class="tabs" id="modes" aria-label="Choose how to explore">
+      <button data-mode="watch" aria-pressed="true">Replay</button>
+      <button data-mode="lab" aria-pressed="false">Probe freely</button>
+      <button data-mode="quiz" aria-pressed="false">Practice</button>
+    </nav>
+    <div class="row">
+      <span id="goal"></span>
+      <button id="new" hidden>New draw</button>
+      <button id="reveal">Show answer</button>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="box" id="chart" aria-labelledby="lamp-title">
+      <div class="board-title"><h2 id="lamp-title">418 lamps</h2><span id="readout"></span></div>
+      <small id="map-text">Each pair shows − on the left and + on the right. Rows run from top to bottom.</small>
+      <div class="transport" id="watch">
+        <div id="timeline"><span class="eyebrow">Step</span><input aria-label="Replay position" id="range" type="range" min="0" max="418" step="1"><output for="range" id="position"></output></div>
+        <div class="actions">
+          <button id="restart">Start over</button>
+          <button id="back" aria-label="Previous lamp">−1</button>
+          <button class="solid" id="play">Play</button>
+          <button id="next" aria-label="Next lamp">+1</button>
+          <button id="probe">Next reading</button>
+          <button id="split">Last pair</button>
+          <button id="finish">Finish</button>
+        </div>
+      </div>
+      <div class="transport" id="lab" hidden>
+        <div class="actions" id="probeActions">
+          <form id="manual" class="typed">
+            <input id="offset" type="number" min="-418" max="418" step="2" value="-2" required aria-label="Choose an even offset">
+            <button type="submit" id="ask" class="solid">Probe</button>
+          </form>
+          <button id="hint">Suggest</button><button id="undo">Undo</button>
+          <button id="solve">Finish</button><button id="reset">Reset</button>
+        </div>
+        <p id="customTip"></p>
+      </div>
+      <div class="transport" id="quiz" hidden>
+        <div class="row spread"><span id="question"></span><span id="score"></span></div>
+        <div id="answerGrid">
+          <button data-choice="0">Infer dark</button><button data-choice="1">Infer lit</button><button data-choice="2">Ask for a reading</button>
+        </div>
+        <div class="row spread"><p id="feedback" role="status"></p><button class="solid" id="quizNext" hidden>Next</button></div>
+      </div>
+      <div id="board" role="group" aria-labelledby="lamp-title" aria-describedby="map-text"></div>
+      <div class="row keys" aria-label="Lamp key">
+        <span class="key"><i class="lit"></i>Read lit</span>
+        <span class="key"><i class="dark"></i>Read dark</span>
+        <span class="key"><i class="lit known"></i>Inferred lit</span>
+        <span class="key"><i class="dark known"></i>Inferred dark</span>
+        <span class="key"><i class="empty"></i>Unseen</span>
+      </div>
+    </section>
+    <section class="box" id="explain" aria-label="Step explanation">
+      <div class="stats">
+        <div><strong id="used">0</strong><small>Readings</small></div>
+        <div><strong id="inferred">0</strong><small>Inferred</small></div>
+        <div><strong id="known">0 / 10</strong><small>Axes fixed</small></div>
+      </div>
+      <div aria-live="polite" aria-atomic="true" id="message">
+        <div id="kind"></div>
+        <h2 id="event"></h2>
+        <p id="story"></p>
+        <div id="result" hidden></div>
+      </div>
+    </section>
+    <section class="box" id="coordinates" aria-labelledby="digits-title">
+      <div class="axis-head">
+        <h2 id="digits-title">Possible shifts</h2>
+        <span class="eyebrow">Options</span>
+      </div>
+      <small>Each row lists shifts 1 to <em>p</em> − 1. Pick a prime for details.</small>
+      <div id="axisPanel"></div>
+      <div class="row keys">
+        <span class="key"><i style="background:#89a7c2;border-radius:1px"></i>Possible</span>
+        <span class="key"><i style="background:#293b48;border-radius:1px"></i>Ruled out</span>
+        <span class="key"><i class="dark"></i>Fixed</span>
+        <span class="key"><i class="lit"></i>This step</span>
+      </div>
+      <p id="axisStory"></p>
+    </section>
+  </div>
+  <details class="info"><summary>How can one lamp reveal another?</summary>
+    <div class="help">
+      <div><h3>One repeating shift per prime</h3><p>For a hidden number <em>n</em>, a prime <em>p</em> divides <em>n</em> + <em>h</em> when <em>h</em> has remainder −<em>n</em> modulo <em>p</em>. This blocking shift repeats every <em>p</em> steps. A lit lamp eliminates a possible shift on every axis it tests.</p></div>
+      <div><h3>Why only even steps?</h3><p>The hidden number shares no prime factor with the wheel <code>31# = 200,560,490,130</code>. It is odd, so every odd step is automatically dark. The center is always lit. Neither gives new information.</p></div>
+      <div><h3>Reading or inference?</h3><p>One fixed divisor forces darkness. If all possible divisors are ruled out, the lamp must be lit. Revisit older dark readings whenever possibilities shrink. A single remaining explanation fixes its whole row. Replay also checks how many dark lamps could share another divisor.</p></div>
+      <div><h3>What is recovered?</h3><p>Every chosen shift gives the negative of one remainder. The Chinese remainder theorem combines those remainders into one address between 0 and the wheel size. The original integer may be larger. Surviving the wheel alone cannot certify primality.</p></div>
+      <div><h3>Why the extra lamp?</h3><p>Exactly 6,060 pairs of wheel addresses share their 418 inner answers. A last reading, at most 512 away, settles any such tie. Try both mirror primes and jump to their last step.</p></div>
+      <div><h3>What is guaranteed?</h3><p>Replay uses at most 128 readings within 512 steps for every address. A fixed list in that radius needs 456 for the same guarantee. Probe freely lets you choose a different order, so the replay bound need not apply there.</p></div>
+    </div>
+  </details>
+  <footer>Number theory · 31# wheel · Computed locally from integer remainders</footer>
+  <noscript>This offline reader requires JavaScript.</noscript>
+</main>
+<script>
+"use strict";
+// Exact decoder for centered two-sided observations at the 31# wheel.
+// CommonJS: const mirror = require("./mirror.js")();
+// Browser:  const mirror = createMirror31();
+function createMirror31(){
+  const W=200560490130, bottom=W/31, ps=[3,5,7,11,13,17,19,23,29,31];
+  const fixedMagnitudes=[420,424,426,432,440,442,444,450,454,456,460,462,466,
+    468,470,474,476,478,480,482,484,488,490,492,498,500,502,504,508,510,512];
+  const inner=Object.freeze(Array.from({length:209},(_,j)=>[-2*(j+1),2*(j+1)]).flat());
+  const outer=Object.freeze(fixedMagnitudes.flatMap(h=>[-h,h]));
+  const fixed=Object.freeze(inner.concat(outer));
+  const primeOuter=Object.freeze([-508,-500,-498,-492,-490,-480,-478,-474,-472,-466,-456,-448,-442,-432,-430,-426,-424,-420,420,426,432,442,444,448,450,460,462,466,468,486,490,492]);
+  const primeFixed=Object.freeze(inner.concat(primeOuter));
+  const basis=ps.map(p=>{const m=W/p;let t=m;while(t%p!==1)t+=m;return t;});
+  const light=(n,h)=>Number((n+h)%2!==0&&ps.every(p=>(n+h)%p!==0));
+  function prime(n){
+    if(!Number.isSafeInteger(n)||n<2)return false;
+    if(n%2===0||n%3===0)return n===2||n===3;
+    for(let f=5;f*f<=n;f+=6) if(n%f===0||n%(f+2)===0)return false;
+    return true;
+  }
+  function residue(n,primesOnly=false){
+    if(typeof n==="number"&&!Number.isSafeInteger(n))throw TypeError("Use exact integers.");
+    const b=BigInt(n),w=BigInt(W),x=Number(((b%w)+w)%w);
+    if(!light(x,0))throw RangeError("Expected a unit of the 31# wheel.");
+    if(primesOnly&&(x<bottom||b!==BigInt(x)||!prime(x)))throw RangeError("Expected a prime in [29#,31#).");
+    return x;
+  }
+  const observe=(n,offsets)=>offsets.map(h=>light(n,h)).join("");
+  function validate(bits,len){
+    if(typeof bits!=="string"||bits.length!==len||!/^[01]+$/.test(bits))throw RangeError("Unexpected bit string.");
+  }
+  function candidates(bits,primesOnly=false){
+    validate(bits,inner.length);
+    const choices=[];
+    for(const p of ps){
+      const allowed=new Uint8Array(p).fill(1);
+      allowed[0]=0;
+      for(let j=0;j<bits.length;j++)if(bits[j]==="1")allowed[(inner[j]%p+p)%p]=0;
+      const a=[];
+      for(let i=1;i<p;i++)if(allowed[i])a.push(i);
+      if(!a.length||(p<=19&&a.length!==1))return [];
+      choices.push(a);
+    }
+    const all=[];
+    function search(i,y){
+      if(i<ps.length){for(const t of choices[i])search(i+1,y+t*basis[i]);return;}
+      const n=(W-y%W)%W;
+      if(!light(n,0))return;
+      for(let j=0;j<inner.length;j++) if(light(n,inner[j])!==Number(bits[j]))return;
+      if(!primesOnly||(n>=bottom&&prime(n)))all.push(n);
+    }
+    search(0,W/2);
+    if(all.length>2)throw Error("The finite ambiguity bound failed.");
+    return all.sort((x,y)=>x-y);
+  }
+  function directions(a,b,r=418){
+    const left=[],right=[];
+    for(let h=r+2;h<=1500&&(!left.length||!right.length);h+=2){
+      if(!left.length&&light(a,-h)!==light(b,-h))left.push(-h);
+      if(!right.length&&light(a,h)!==light(b,h))right.push(h);
+    }
+    return {left:left[0],right:right[0]};
+  }
+  function decode(bits,primesOnly=false){
+    if(typeof bits!=="string"||![418,419,480].includes(bits.length)&&!(primesOnly&&bits.length===450))throw RangeError("Supply the 418 observations, or a completed reading.");
+    validate(bits,bits.length);
+    const choices=candidates(bits.slice(0,418),primesOnly);
+    let req=null,c=choices.slice();
+    if(choices.length===2){
+      const {left,right}=directions(...choices);
+      req=Math.abs(left)<=right?left:right;
+      if(!req||Math.abs(req)>(primesOnly?508:512))throw Error("The radius bound failed.");
+    }
+    if(bits.length===419)c=req===null?[]:c.filter(n=>light(n,req)===Number(bits[418]));
+    if(bits.length===450)c=c.filter(n=>observe(n,primeOuter)===bits.slice(418));
+    if(bits.length===480)c=c.filter(n=>observe(n,outer)===bits.slice(418));
+    return {bits,used:bits.length,choices,candidates:c,complete:c.length===1,
+      next:c.length===2?req:null,residue:c.length===1?c[0]:null};
+  }
+  function read(oracle,primesOnly=false,preset=false){
+    function ask(h){
+      const b=oracle(h);
+      if(b!==0&&b!==1)throw TypeError("The oracle must supply 0 or 1.");
+      return b;
+    }
+    const bits=(preset?(primesOnly?primeFixed:fixed):inner).map(ask).join("");
+    const first=decode(bits,primesOnly);
+    if(!preset&&first.next!==null){
+      const offset=first.next;
+      return {...decode(bits+ask(offset),primesOnly),offset};
+    }
+    return {...first,offset:null};
+  }
+  function scan(n,primesOnly=false,preset=false){
+    const x=residue(n,primesOnly);
+    return read(h=>light(x,h),primesOnly,preset);
+  }
+  const examples=Object.freeze({
+    primes:Object.freeze([16095497357,29034883817]),
+    units:Object.freeze([14494210981,76737121711])
+  });
+  function compare(key="primes"){
+    if(!Object.hasOwn(examples,key))throw RangeError("Choose primes or units.");
+    const [a,b]=examples[key],{left,right}=directions(a,b);
+    const reach=Math.min(-left,right),trace=[],targets=[];
+    for(let h=-reach+2;h<reach;h+=2){
+      if(light(a,h)!==light(b,h))throw Error("Unexpected earlier separation.");
+      trace.push({h,bit:light(a,h)});
+    }
+    for(const n of [a,b]){
+      let next=2,prior=2;
+      while(!prime(n+next))next+=2;
+      while(!prime(n-prior))prior+=2;
+      targets.push({n,letters:ps.map(p=>n%p),prime:prime(n),next,prior,atLeft:light(n,left),atRight:light(n,right)});
+    }
+    return {left,right,reach,targets,trace,lit:trace.reduce((s,t)=>s+t.bit,0)};
+  }
+  return {W,bottom,axes:ps.slice(),inner,outer,fixed,primeOuter,primeFixed,candidates,decode,read,scan,examples,compare};
+}
+if(typeof module!=="undefined"&&module.exports)module.exports=createMirror31;
+</script>
+<script>
+"use strict";
+// Read 31# units by inferring the ordinary centered scan from a shorter subsequence.
+// In a browser load mirror.js first, then use createGuardReader31().
+function createGuardReader31(){
+  const base=typeof module!=="undefined"&&module.exports
+    ?require("./mirror.js")():createMirror31();
+  const {axes,inner,W}=base;
+  const residue=(h,p)=>(h%p+p)%p;
+  const row=inner.map(h=>axes.map(p=>1<<residue(h,p)));
+  const limit=inner.map(h=>axes.map(p=>axes.reduce((s,q)=>
+    s+(q>13&&p!==q?Math.ceil((Math.abs(h)+1)/(p*q)):0),0)));
+  const ranks=axes.map(p=>2**p-2);
+  const corrupt=()=>{throw RangeError("Inconsistent lamp readings.");};
+  function read(oracle,primesOnly=false){
+    const live=ranks.slice(),dark=[],asked=[],history=[];
+    let bits="",progress=true;
+    const record=h=>{
+      const bit=oracle(h);
+      if(bit!==0&&bit!==1)throw TypeError("Supply 0 or 1 per reading.");
+      asked.push(h);
+      return bit;
+    };
+    function propagate(){
+      // A dark answer with a single possible cause fixes that axis.
+      while(progress){
+        progress=false;
+        for(const d of dark){
+          let only=-1;
+          for(let j=0;j<axes.length;j++)if(live[j]&d[j]){
+            if(only!==-1){only=-2;break;}
+            only=j;
+          }
+          if(only===-1)corrupt();
+          if(only>=0&&live[only]!==d[only]){
+            live[only]=d[only];
+            progress=true;
+          }
+        }
+      }
+    }
+    function infer(i){
+      let any=false;
+      for(let j=0;j<axes.length;j++)if(live[j]&row[i][j]){
+        any=true;
+        if(live[j]===row[i][j])return 0;
+      }
+      if(!any)return 1;
+      if(i>=260){
+        // Through 13 the true residues are already determined.
+        for(let j=5;j<axes.length;j++)if(live[j]&row[i][j]){
+          let count=0;
+          for(let k=0;k<i;k++)if(row[k][j]===row[i][j]){
+            let clear=true;
+            for(let t=0;t<5;t++)if(live[t]&row[k][t]){clear=false;break;}
+            if(clear)count++;
+          }
+          if(count>limit[i][j]){
+            live[j]=row[i][j];progress=true;
+            return 0;
+          }
+        }
+      }
+      return null;
+    }
+    for(let i=0;i<inner.length;i++){
+      if(i===260)for(let j=0;j<5;j++)if(live[j]&(live[j]-1))corrupt();
+      const assumed=infer(i), value=assumed===null?record(inner[i]):assumed;
+      if(value){
+        for(let j=0;j<axes.length;j++)if(live[j]&row[i][j]){
+          live[j]^=row[i][j];
+          if(!live[j])corrupt();
+          progress=true;
+        }
+      }else if(assumed===null){
+        dark.push(row[i]);
+        progress=true;
+      }
+      propagate();
+      history.push({h:inner[i],bit:value,asked:assumed===null});
+      bits+=value;
+    }
+    if(asked.length>169)corrupt();
+    const view=base.decode(bits,primesOnly);
+    const offset=view.next;
+    if(offset!==null){
+      const bit=record(offset);
+      bits+=bit;history.push({h:offset,bit,asked:true});
+    }
+    const result=offset===null?view:base.decode(bits,primesOnly);
+    if(!result.complete)corrupt();
+    return {...result,offset,reconstructed:result.used,used:asked.length,asked,history};
+  }
+  function scan(n,primesOnly=false){
+    if(typeof n==="number"&&!Number.isSafeInteger(n))throw TypeError("Use exact integers.");
+    const b=BigInt(n),w=BigInt(W),x=Number(((b%w)+w)%w);
+    if(!((x&1)&&axes.every(p=>x%p!==0)))throw RangeError("Expected a unit.");
+    if(primesOnly)base.scan(b,true); // Verify the explicit input promise.
+    return read(h=>Number(axes.every(p=>(x+h)%p!==0)),primesOnly);
+  }
+  return {read,scan};
+}
+if(typeof module!=="undefined"&&module.exports)module.exports=createGuardReader31;
+</script>
+<script>
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+const base=createMirror31(), guard=createGuardReader31();
+const {W,inner,axes}=base, high=axes.slice(5);
+const format=n=>n.toLocaleString("en-US"), sign=h=>h>0?"+"+h:String(h).replace("-","−");
+const mod=(a,p)=>(a%p+p)%p;
+const bits=h=>axes.map(p=>1<<mod(h,p));
+const rows=inner.map(bits);
+const count=m=>{let n=0;while(m){m&=m-1;n++;}return n;};
+const exact=m=>m!==0&&(m&(m-1))===0;
+const digit=m=>31-Math.clz32(m);
+const examples=[...base.examples.primes,10648539173,base.examples.units[0]];
+const root=()=>({live:axes.map(p=>2**p-2),dark:[],asked:0});
+const alive=(live,h)=>axes.flatMap((p,j)=>(live[j]&(1<<mod(h,p)))?[p]:[]);
+const label=(a,p)=>"shift "+a+" modulo "+p;
+const firstIndex=h=>Math.abs(h)-(h<0?2:1);
+const lamp=(n,h)=>Number(axes.every(p=>(n+h)%p!==0));
+const one=n=>n===1?"":"s";
+let home=0,secret=examples[0],replay=[],board=[],mode="watch",at=0,chosen=0;
+let lab,actions=[],focus=0,liveView,quiz=[],round=0,decision=null,wins=0;
+let timer=null,show=false,hover=null,request=null;
+const err=t=>{$("warning").textContent=t||"";$("warning").hidden=!t;};
+function ruleFor(live,h,i=-1){
+  const tested=bits(h),possible=[];
+  for(let j=0;j<axes.length;j++)if(live[j]&tested[j]){
+    if(live[j]===tested[j])return {type:"fixed",bit:0,p:axes[j],j};
+    possible.push(axes[j]);
+  }
+  if(!possible.length)return {type:"clear",bit:1};
+  if(i>=260)for(let j=5;j<axes.length;j++)if(live[j]&tested[j]){
+    const p=axes[j],limit=high.reduce((s,q)=>s+(q===p?0:Math.ceil((Math.abs(h)+1)/(p*q))),0);
+    let seen=0;
+    for(let a=0;a<i;a++)if(rows[a][j]===tested[j]&&rows[a].slice(0,5).every((v,k)=>!(live[k]&v)))seen++;
+    if(seen>limit)return {type:"many",bit:0,j,p,limit,seen};
+  }
+  return {type:"ask",possible};
+}
+function step(s,h,bit,why){
+  const before=s.live.slice(),r=bits(h),asked=why.type==="ask"||why.type==="last";
+  if(asked)s.asked++;
+  if(why.type==="many")s.live[why.j]=r[why.j];
+  if(bit){
+    for(let j=0;j<axes.length;j++)s.live[j]&=~r[j];
+  }else if(asked)s.dark.push(r);
+  let work=true;
+  while(work){
+    work=false;
+    for(const d of s.dark){
+      let k=-1;
+      for(let j=0;j<axes.length;j++)if(s.live[j]&d[j]){
+        if(k!==-1){k=-2;break;}
+        k=j;
+      }
+      if(k===-1)throw Error("A dark reading has no possible divisor.");
+      if(k>=0&&s.live[k]!==d[k]){s.live[k]=d[k];work=true;}
+    }
+  }
+  if(!s.live.every(Boolean))throw Error("A shift list became empty.");
+  return {h,bit,asked,why,before,live:s.live.slice(),used:s.asked};
+}
+function records(n){
+  const raw=guard.scan(n),s=root(),out=[];
+  for(const [i,e] of raw.history.entries()){
+    const why=i===418?{type:"last"}:ruleFor(s.live,e.h,i);
+    const change=step(s,e.h,e.bit,why);
+    if(change.asked!==e.asked||(!e.asked&&why.bit!==e.bit))
+       throw Error("Replay diverged from the exact decoder.");
+    out.push(change);
+  }
+  const match=base.decode(raw.bits.slice(0,418));
+  if(match.next!==null)out[417].pending=match.next;
+  if(raw.residue!==n||s.asked!==raw.used)throw Error("Address mismatch.");
+  out.at(-1).solution=raw.residue;
+  return out;
+}
+function labView(){
+  const s=root(),observed=new Map();
+  for(const h of actions){
+    const why=Math.abs(h)>418?{type:"last"}:ruleFor(s.live,h);
+    if(why.type!=="ask"&&why.type!=="last")throw Error("Redundant observation.");
+    observed.set(h,step(s,h,lamp(secret,h),why));
+  }
+  let resolved=0;
+  const lamps=inner.map(h=>{
+    if(observed.has(h)){resolved++;return observed.get(h);}
+    const why=ruleFor(s.live,h);
+    if(why.type==="ask")return null;
+    resolved++;
+    return {h,bit:why.bit,asked:false,why,live:s.live,before:s.live};
+  });
+  let pending=null,solution=null;
+  if(resolved===418){
+    let record=base.decode(lamps.map(e=>e.bit).join(""));
+    if(record.next!==null&&observed.has(record.next))
+      record=base.decode(record.bits+observed.get(record.next).bit);
+    pending=record.next;solution=record.residue;
+    if(!pending&&solution!==secret)throw Error("Manual reconstruction failed.");
+  }
+  return {s,observed,lamps,resolved,pending,solution};
+}
+function suggest(){
+  if(lab.solution!==null)return null;
+  if(lab.pending!==null)return lab.pending;
+  let best=0,pick=0;
+  for(let i=0;i<418;i++)if(!lab.lamps[i]){
+    const width=alive(lab.s.live,inner[i]).length;
+    if(width>best){best=width;pick=inner[i];}
+  }
+  return pick;
+}
+function quizSet(){
+  const categories=[[],[],[]];
+  for(const [i,e] of replay.entries()){
+    if(i<2||i>=418||e.why.type==="many")continue;
+    categories[e.asked?2:e.bit].push(i);
+  }
+  const indices=[];
+  for(const [type,fraction] of [[2,.13],[0,.1],[1,.14],[0,.62],[2,.8],[1,.71]]){
+    const list=categories[type];
+    if(!list.length)continue;
+    const k=list[Math.floor(list.length*fraction)];
+    if(!indices.includes(k))indices.push(k);
+  }
+  return indices;
+}
+function reason(e){
+  const {h,why,before,live,bit}=e;
+  if(why.type==="last"){
+    return "Two addresses gave the same 418 answers. They disagree at "+sign(h)+". This final reading selects one of them.";
+  }
+  if(why.type==="fixed"){
+    return "The blocking "+label(mod(h,why.p),why.p)+" was already fixed. Every offset with this remainder must be dark.";
+  }
+  if(why.type==="clear"){
+    return "Earlier lit readings ruled out every possible blocker here. This offset passes the wheel without another test.";
+  }
+  if(why.type==="many"){
+    return "This column already has "+why.seen+" dark positions that clear primes through 13. The other large primes cover at most "+why.limit+". Only "+why.p+" explains them all.";
+  }
+  const fixed=axes.filter((p,j)=>exact(live[j])&&!exact(before[j]));
+  let note="";
+  if(bit){
+    const a=why.possible;
+    note="This rules out "+label(mod(h,a[0]),a[0]);
+    if(a.length>1)note+=" and "+(a.length-1)+" other shift"+one(a.length-1);
+    note+=".";
+  }else{
+    note=why.possible.length===1
+      ?"Only "+why.possible[0]+" can divide this neighbor."
+      :"At least one of "+why.possible.join(", ")+" divides this neighbor. Keep these possibilities together.";
+  }
+  if(fixed.length)note+=" The evidence fixes "+(fixed.length===1?"axis ":"axes ")+fixed.join(", ")+".";
+  return note;
+}
+function finalLive(n){return axes.map(p=>1<<mod(-n,p));}
+function state(){
+  if(mode==="lab"){
+    const i=focus===null?-1:firstIndex(focus);
+    const e=lab.observed.get(focus)||lab.lamps[i]||null;
+    return {a:focus,e,live:lab.solution===null?lab.s.live:finalLive(lab.solution),
+      lamps:lab.lamps,used:actions.length,done:lab.resolved+(actions.some(h=>Math.abs(h)>418)?1:0),
+      solved:lab.solution,pending:lab.pending};
+  }
+  const testing=mode==="quiz"&&decision===null;
+  const limit=mode==="watch"?at:quiz[round]+(testing?0:1);
+  const e=limit?replay[limit-1]:null;
+  const a=testing?replay[quiz[round]].h:e?.h??null;
+  const solved=e?.solution??null;
+  return {e:testing?null:e,a,live:solved===null?(e?e.live:root().live):finalLive(solved),
+    lamps:replay.slice(0,Math.min(418,limit)),used:e?.used||0,done:limit,solved,
+    pending:e?.pending??null,testing};
+}
+
+function text(id,s){$(id).textContent=s;}
+function control(id,v){$(id).hidden=!v;}
+const tracks=[];
+for(let i=0;i<19;i++){
+  const marker=v=>{const span=document.createElement("span");span.className="marker";span.setAttribute("aria-hidden","true");span.textContent="±"+v;$("board").append(span);};
+  marker(22*i+2);
+  for(let j=0;j<11;j++){
+    const pair=document.createElement("span");pair.className="pair";
+    for(let k=0;k<2;k++){
+      const b=document.createElement("button"),index=board.length;
+      b.type="button";b.className="lamp empty";b.tabIndex=index?-1:0;
+      b.dataset.index=index;
+      b.addEventListener("click",()=>activate(index));
+      b.addEventListener("pointerenter",()=>announce(index));
+      b.addEventListener("pointerleave",()=>announce());
+      b.addEventListener("focus",()=>announce(index));
+      b.addEventListener("blur",()=>announce());
+      board.push(b);pair.append(b);
+    }
+    $("board").append(pair);
+  }
+  marker(22*i+22);
+}
+$("board").addEventListener("keydown",e=>{
+  const moves={ArrowUp:-22,ArrowDown:22,ArrowLeft:-1,ArrowRight:1};
+  const old=Number(e.target.dataset.index);
+  const next=e.key==="Home"?0:e.key==="End"?417:old+moves[e.key];
+  if(!Number.isInteger(next))return;
+  e.preventDefault();setFocus(Math.max(0,Math.min(417,next)),true);
+});
+function setFocus(i,move=false){
+  for(const [j,b] of board.entries())b.tabIndex=j===i?0:-1;
+  if(move)board[i].focus();
+}
+for(let j=0;j<axes.length;j++){
+  const p=axes[j],line=document.createElement("button");
+  line.className="track";
+  line.innerHTML="<span>"+p+"</span><span class='dots'>"+"<i></i>".repeat(p-1)+"</span><b></b>";
+  line.onclick=()=>{chosen=j;paintAxes(liveView);};
+  $("axisPanel").append(line);tracks.push(line);
+}
+function paintAxes(s){
+  for(let i=0;i<axes.length;i++){
+    const p=axes[i],line=tracks[i],m=s.live[i],single=exact(m),n=count(m);
+    line.setAttribute("aria-pressed",String(i===chosen));
+    line.setAttribute("aria-label","Prime "+p+", "+(single?"fixed shift "+digit(m):n+" possible shifts"));
+    line.classList.toggle("found",single);
+    line.lastChild.textContent=n;
+    for(const [j,dot] of [...line.children[1].children].entries()){
+      const a=j+1,bit=1<<a,possible=Boolean(m&bit);
+      const contact=s.a!==null&&a===mod(s.a,p);
+      let css=possible?(single?"fixed":"alive"):"";
+      if(contact&&possible&&!single)css="contact";
+      if(contact&&!possible&&s.e?.before[i]&bit)css="removed";
+      dot.className=css;dot.title="Shift "+a+" · "+(possible?(single?"fixed":"possible"):"ruled out");
+    }
+  }
+  const p=axes[chosen],m=s.live[chosen],a=mod(s.a,p),letters=[];
+  for(let z=1;z<p;z++)if(m&(1<<z))letters.push(z);
+  const head="Prime "+p+". ";
+  if(exact(m)){
+    const r=digit(m);
+    text("axisStory",head+"Shift "+r+" repeats every "+p+" steps. The hidden number therefore leaves remainder "+(p-r)+" modulo "+p+".");
+  }else if(s.a!==null&&a===0){
+    text("axisStory",head+sign(s.a)+" is a multiple of "+p+". Remainder zero cannot be a blocking shift for a wheel address.");
+  }else{
+    const tag=s.a===null?"":sign(s.a)+" tests shift "+a+", "+(m&(1<<a)?"still possible. ":"already ruled out. ");
+    text("axisStory",head+tag+(letters.length<=8?"Remaining shifts are "+letters.join(", ")+".":letters.length+" shifts remain."));
+  }
+}
+function announce(i=null){
+  if(!liveView)return;
+  const h=i===null?liveView.a:inner[i];
+  if(h===null)return text("readout","±2 to ±418");
+  const item=liveView.lamps[firstIndex(h)]||((Math.abs(h)>418&&liveView.a===h)?liveView.e:null);
+  const state=item?(item.asked?"read":"inferred")+(item.bit?" lit":" dark"):"unseen";
+  text("readout",sign(h)+" · "+state);
+}
+function paintBoard(s){
+  for(let i=0;i<board.length;i++){
+    const b=board[i],e=s.lamps[i],curr=inner[i]===s.a;
+    const cls="lamp "+(e?(e.bit?"lit":"dark")+(e.asked?"":" known"):"empty")+
+      (curr?(s.testing?" eclipse pick":" pick"):inner[i]===request?" hot":"");
+    if(b.className!==cls)b.className=cls;
+    const description=sign(inner[i])+" · "+(e?(e.asked?"read":"inferred")+(e.bit?" lit":" dark"):"unseen");
+    if(b.title!==description){b.title=description;b.setAttribute("aria-label",description);}
+    b.disabled=mode==="quiz";
+  }
+  announce();
+}
+function explain(s){
+  const {e,a,testing,solved,pending}=s;
+  $("kind").className="";
+  let badge,title,story;
+  if(testing){
+    badge="Practice · "+(round+1)+" of "+quiz.length;
+    title="Offset "+sign(a);
+    const possible=alive(s.live,a);
+    const fixed=axes.filter((p,j)=>s.live[j]===(1<<mod(a,p)));
+    story=fixed.length?"A fixed shift matches on "+fixed.join(", ")+". What does that mean for this lamp?"
+      :possible.length?"Possible divisors here are "+possible.join(", ")+". Does the reader know the result yet?"
+      :"Every possible divisor was ruled out here. Which lamp can the reader fill in?";
+  }else if(solved!==null&&mode!=="quiz"){
+    badge="Recovered · 31#";
+    title=format(solved);
+    story="You have the unique wheel address. "+(e?.why.type==="last"?"The final test at "+sign(e.h)+" broke the tie. ":"")+
+      "The reader used "+s.used+" observations and inferred "+(s.done-s.used)+" more answers.";
+    $("kind").className="positive";
+  }else if(pending!==null&&mode!=="quiz"){
+    badge="Two addresses remain";
+    title="One more at "+sign(pending);
+    story="Both addresses fit all 418 lamps. Their answers differ at "+sign(pending)+". "+(mode==="lab"?"Choose the last reading below.":"Take the next reading to separate them.");
+  }else if(e){
+    badge=e.asked?"Asked the lamp":"Inferred from earlier answers";
+    title=sign(e.h)+(e.bit?" is lit":" is dark");
+    story=reason(e);$("kind").className=e.bit?"positive":"negative";
+  }else if(a!==null){
+    badge="Unseen lamp";
+    title="Offset "+sign(a);
+    const aa=alive(s.live,a);
+    story="This shift could test "+aa.length+" possible divisor"+one(aa.length)+". "+(mode==="lab"?"Probe it to find out.":"");
+  }else{
+    badge=mode==="lab"?"Your turn":"Ready";
+    title=mode==="lab"?"Choose any lamp":"Start at −2";
+    story=mode==="lab"?"Tap an unseen lamp or type an even offset. Lit answers eliminate possible shifts. Dark answers keep at least one of them.":"The reader checks alternating negative and positive shifts. It skips any test it can already explain.";
+  }
+  text("kind",badge);text("event",title);text("story",story);
+  const reveal=show&&solved===null;
+  control("result",reveal);
+  text("result",reveal?"Hidden address · "+format(secret):"");
+  text("reveal",show?"Hide answer":"Show answer");
+  $("reveal").disabled=solved!==null;
+}
+function paint(){
+  const s=liveView=state();
+  text("used",s.used);text("inferred",s.done-s.used);
+  text("known",s.live.filter(exact).length+" / 10");
+  for(const el of $("modes").children)el.setAttribute("aria-pressed",String(el.dataset.mode===mode));
+  for(const id of ["watch","lab","quiz"])control(id,mode===id);
+  text("goal",mode==="watch"?"Explore any lamp or replay each step.":mode==="lab"?"Choose your own order.":"Decide whether a reading is needed.");
+  for(const key of ["restart","back"])$(key).disabled=at===0;
+  for(const key of ["next","finish"])$(key).disabled=at===replay.length;
+  $("probe").disabled=at===replay.length;
+  control("split",replay.length>418);$("split").disabled=at===418;
+  text("position",at+" / "+replay.length);
+  $("range").max=replay.length;$("range").value=at;
+  $("range").setAttribute("aria-valuetext",at===0?"Start":at+" of "+replay.length+", offset "+sign(replay[at-1].h));
+  text("play",timer!==null?"Pause":at===replay.length?"Replay":"Play");
+  if(mode==="lab"){
+    const closed=s.solved!==null,ending=s.pending!==null;
+    $("manual").hidden=closed;
+    $("offset").hidden=ending;$("offset").disabled=ending;
+    text("ask",ending?"Read "+sign(s.pending):"Probe");
+    $("hint").disabled=closed||ending;
+    $("solve").disabled=closed;
+    $("undo").disabled=actions.length===0;
+    $("reset").disabled=actions.length===0;
+    let hint=closed?"Replay used "+replay.at(-1).used+" readings for this address. Your run used "+s.used+".":ending?"The inner map is complete. The last offset lies outside the map."
+      :request!==null?"Try "+sign(request)+" to test "+alive(s.live,request).length+" possible shifts at once."
+      :"Enter an even step from −418 to +418. Each new reading counts once.";
+    text("customTip",hint);
+  }
+  if(mode==="quiz"){
+    text("question","At "+sign(replay[quiz[round]].h)+", what should the reader do?");
+    text("score",wins+" correct · "+(round+(decision!==null?1:0))+" / "+quiz.length);
+    const q=replay[quiz[round]],right=q.asked?2:q.bit;
+    for(const [i,b]of [...$("answerGrid").children].entries()){
+      b.disabled=decision!==null;
+      b.className=decision===null?"":i===right?"good":i===decision?"miss":"";
+    }
+    text("feedback",decision===null?"":decision===right?"Correct. See the explanation.":"The highlighted choice fits the evidence.");
+    control("quizNext",decision!==null);
+    text("quizNext",round+1===quiz.length?"Try again":"Next");
+  }
+  paintBoard(s);paintAxes(s);explain(s);
+}
+
+function pause(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;text("play",at===replay.length?"Replay":"Play");
+}
+function seek(value){
+  pause();at=Math.max(0,Math.min(value,replay.length));paint();
+}
+function chooseMode(m){
+  pause();err("");mode=m;request=null;
+  if(mode==="lab")focus=actions.at(-1)??null;
+  paint();
+}
+function manualMove(h){
+  if(!Number.isInteger(h)||h===0||h%2!==0||Math.abs(h)>418&&h!==lab.pending){
+    err("Choose a nonzero even offset from −418 to +418.");return;
+  }
+  err("");request=null;
+  const i=firstIndex(h);
+  if(lab.solution===null&&(h===lab.pending||!lab.lamps[i])){
+    actions.push(h);lab=labView();
+  }
+  focus=h;
+  if(Math.abs(h)<=418)$("offset").value=h;
+  paint();
+}
+function activate(i){
+  setFocus(i);
+  if(mode==="watch")seek(i+1);
+  if(mode==="lab")manualMove(inner[i]);
+}
+function load(n){
+  const next=records(n);
+  pause();err("");secret=n;replay=next;
+  at=Math.min(171,replay.length);show=false;
+  actions=[];focus=null;request=null;lab=labView();
+  $("offset").value=-2;
+  quiz=quizSet();round=0;decision=null;wins=0;chosen=0;
+  paint();
+}
+function randomUnit(){
+  let n;
+  do{n=1+2*Math.floor(Math.random()*(W/2));}while(!lamp(n,0));
+  return n;
+}
+$("example").onchange=()=>{
+  pause();err("");
+  const v=Number($("example").value);
+  control("entry",v===5);control("new",v===4);
+  if(v===5){$("integer").focus();return;}
+  load(v===4?randomUnit():examples[v]);
+};
+$("new").onclick=()=>load(randomUnit());
+$("entry").onsubmit=e=>{
+  e.preventDefault();
+  const raw=$("integer").value.trim().replace(/[\s,]/g,"");
+  if(!/^[+-]?\d+$/.test(raw)||raw.length>10000){
+    err("Enter a whole number with at most 10,000 characters.");return;
+  }
+  const w=BigInt(W),n=Number((BigInt(raw)%w+w)%w);
+  const factor=[2,...axes].find(p=>n%p===0);
+  if(factor){err("Divisible by "+factor+". Use a number with no prime factor through 31, such as 2027.");return;}
+  load(n);
+};
+for(const b of $("modes").children)b.onclick=()=>chooseMode(b.dataset.mode);
+$("reveal").onclick=()=>{show=!show;paint();};
+$("range").oninput=()=>seek(+$("range").value);
+$("restart").onclick=()=>seek(0);
+$("next").onclick=()=>seek(at+1);
+$("back").onclick=()=>seek(at-1);
+$("finish").onclick=()=>seek(replay.length);
+$("split").onclick=()=>seek(418);
+$("probe").onclick=()=>{
+  let i=at;while(i<replay.length&&!replay[i].asked)i++;
+  seek(i+1);
+};
+$("play").onclick=()=>{
+  if(timer!==null){pause();return;}
+  if(at===replay.length)at=0;
+  timer=setInterval(()=>{
+    at++;
+    if(at===replay.length)pause();
+    paint();
+  },100);
+  paint();
+};
+$("manual").onsubmit=e=>{e.preventDefault();manualMove(lab.pending??$("offset").valueAsNumber);};
+$("hint").onclick=()=>{
+  const h=suggest();if(h===null)return;
+  focus=request=h;$("offset").value=h;err("");
+  setFocus(firstIndex(h));paint();
+};
+$("undo").onclick=()=>{
+  err("");actions.pop();lab=labView();
+  focus=actions.at(-1)??null;request=null;
+  $("offset").value=suggest()??-2;paint();
+};
+$("reset").onclick=()=>{
+  err("");actions=[];lab=labView();request=focus=null;
+  $("offset").value=-2;paint();
+};
+$("solve").onclick=()=>{
+  err("");request=null;
+  for(let t=0;t<419&&lab.solution===null;t++){
+    const h=lab.pending??inner[lab.lamps.indexOf(null)];
+    if(!h)throw Error("Could not choose another reading.");
+    actions.push(h);lab=labView();
+  }
+  focus=actions.at(-1);paint();
+};
+for(const b of $("answerGrid").children)b.onclick=()=>{
+  if(decision!==null)return;
+  const e=replay[quiz[round]],choice=Number(b.dataset.choice);
+  if(choice===(e.asked?2:e.bit))wins++;
+  decision=choice;paint();
+};
+$("quizNext").onclick=()=>{
+  if(++round>=quiz.length){round=0;wins=0;}
+  decision=null;paint();
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+load(secret);
+})();
+</script>
+</body>
+</html>

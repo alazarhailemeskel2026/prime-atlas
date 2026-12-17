@@ -1,0 +1,3 @@
+PASS. 16,384 disjoint intervals. 1,458,176 sites. 131,072 primes.
+All 11,993,942 divisor primes up to 217,527,923 considered as needed.
+Smallest and largest anchor: 5779 47318397574430959

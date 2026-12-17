@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Prime Atlas · From a map of primes to a covering bound</title>
+ <meta name="description" content="Rotate an exact census of 252 trillion primes. Inspect 16,384 prime patterns and the Lean proof that at least 18 guesses are needed to cover all 14-bit strings at radius four.">
+ <meta name="theme-color" content="#071420">
+ <meta property="og:title" content="Prime Atlas · From primes to a coding proof">
+ <meta property="og:description" content="A 3D map of 252 trillion primes led to a lower bound of 18 for K₂(14,4). Explore the examples, read the paper and replay the proof.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://allprimes.com/share.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="mark.svg" type="image/svg+xml">
+ <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="atlas.css">
+ <script src="census.js" defer></script>
+ <script src="explore.js" defer></script>
+</head>
+<body>
+ <a href="#result" class="skip">Skip to the result</a>
+ <main id="start">
+ <div class="mast">
+ <header class="wrap top">
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">Prime Atlas</a>
+  <nav aria-label="Main"><a href="#result">The result</a><a href="#experiment">Try it</a><a href="#explore">Explore</a><a href="#verify">Verify</a></nav>
+  <a class="gh" href="https://github.com/alazarhailemeskel2026/prime-atlas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.5 1a2.5 2.5 0 0 1 .8-1.5C7.4 17.3 4.6 16.3 4.6 12a4.6 4.6 0 0 1 1.2-3.2 4.4 4.4 0 0 1 .1-3.2s1-.3 3.2 1.2a11.1 11.1 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.4 1 .5 2 .1 3.2a4.6 4.6 0 0 1 1.2 3.2c0 4.3-2.8 5.3-5.4 5.6.5.4.8 1.1.8 2.2v3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>GitHub</a>
+ </header>
+
+ <div class="wrap hero">
+  <section class="lead">
+   <div class="eyebrow">Number theory <span>·</span> Coding theory</div>
+   <h1>Mapping <br><em>252 trillion</em> <br>primes</h1>
+   <p>A 3D map led us to a question about 14-bit strings. How many guesses would it take to get within four bit flips of every possible string?</p>
+   <div class="buttons"><a class="button primary" href="#result">See the proof</a><a class="button secondary" href="atlas/#view=54">Open 3D atlas</a></div>
+  </section>
+  <figure class="viewer" aria-label="Prime density map">
+   <div class="universe">
+    <canvas id="map" tabindex="0" role="img" aria-describedby="map-help" aria-label="Rotatable 3D map of 4,096 intervals ranked by prime density.">Each point represents an interval of 2⁴¹ integers. The intervals cover every integer from zero up to 2⁵³, excluding 2⁵³.</canvas>
+    <div id="bubble" hidden></div>
+    <div class="guide" id="map-help">Drag to rotate · Select a point</div><button type="button" id="spin" aria-label="Pause rotation"></button>
+   </div>
+   <figcaption>
+   <div class="mapcontrols" role="group" aria-label="Spatial arrangement"><button data-mode="ring" aria-pressed="true">Torus</button><button data-mode="cube" aria-pressed="false">Cube</button><button data-mode="sphere" aria-pressed="false">Sphere</button></div>
+   <div class="key"><span>Fewer</span><i aria-hidden="true"></i><span>More primes</span></div>
+   </figcaption>
+  </figure>
+ </div>
+ <div class="wrap footline"><p><b>252,252,704,148,404 primes</b> below 2⁵³</p><p id="count-note">Each point represents one of 4,096 equal intervals.</p><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/census/intervals.csv">View counts</a></div>
+ </div>
+ <div class="paper">
+ <section id="result" class="wrap result">
+  <div>
+   <p class="eyebrow">The result <span>·</span> Lean 4.24.0</p>
+   <h2>Seventeen guesses<br>still fall short.</h2>
+   <p>Pick <strong>any 17 binary strings of length 14</strong>. At least <strong>128 of the 16,384</strong> possible strings differ from every one of your guesses in five or more positions.</p>
+   <p>So at least 18 guesses are necessary. This improves the lower bound of 16 in <a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2">Kéri’s table</a>. A known construction uses 28 guesses. Our proof leaves the exact minimum open.</p>
+   <div class="buttons"><a class="button ink" href="Prime%20Atlas%20-%20Limits.pdf">Read the paper <small>PDF</small></a><a class="plain" href="#verify">Verify in Lean</a></div>
+  </div>
+  <aside class="theorem">
+   <p>Binary covering number</p>
+   <div class="formula" aria-label="18 is less than or equal to K sub 2 of 14 and 4, which is less than or equal to 28"><strong>18</strong> ≤ <i>K</i><sub>2</sub>(14, 4) ≤ 28</div>
+   <p>The fewest guesses needed to cover every 14-bit string within four errors.</p>
+   <dl><div><dt>16 guesses</dt><dd>688 misses at best</dd></div><div><dt>17 guesses</dt><dd>At least 128 misses</dd></div><div><dt>28 guesses</dt><dd>Full cover known</dd></div></dl>
+   <p class="note">Lean’s kernel replayed the proof locally. We welcome independent review and references to earlier results.</p>
+  </aside>
+ </section>
+ <section class="wrap exercise" id="experiment">
+  <div class="split"><div><p class="eyebrow">The link to primes</p><h2>Build a prime pattern.</h2></div><p>Start at a prime <i>p</i>. Write 1 when <i>p</i> plus the offset is prime and 0 when it is composite. We found a real example of <strong>every</strong> 14-bit pattern. Select any bit to change the pattern and see its prime.</p></div>
+  <div class="demo">
+   <div class="whead"><div><span>Example prime</span><output id="anchor"></output></div><div class="buttons"><button class="button" id="miss">Next miss</button><button class="button" id="new">Random pattern</button></div></div>
+   <div class="rows" id="bits" aria-label="Change prime status by offset"></div>
+   <div class="wfoot"><p id="feedback" aria-live="polite"></p><a id="jump" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">Compare all guesses</a></div>
+  </div>
+  <div class="twocol"><p><b>Why 16 guesses?</b> A four-bit message can name one of 16 patterns. The receiver sees the message and uses the named pattern as a guess. We show the closest match in a well-studied list called a punctured simplex code.</p>
+  <p><b>Why a proof?</b> Testing this list gives exactly 688 misses. The proof shows that no list of 16 does better, and even adding a 17th guess leaves at least 128 misses. That last number is a lower bound. We don’t know whether 128 can be attained.</p></div>
+ </section>
+ </div>
+
+ <section id="explore" class="wrap labs">
+  <p class="eyebrow">Interactive studies</p>
+  <h2>Explore the atlas</h2>
+  <div class="labgrid">
+   <a class="lab" href="atlas/#view=54">
+    <canvas width="640" height="324" data-lab="cube" aria-hidden="true"></canvas>
+    <h3>Prime density</h3>
+    <p>Switch from 512 to 4,096 cells under Coverage and compare regions. The full atlas loads 54 MB.</p>
+   </a>
+   <a class="lab" href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">
+    <canvas width="640" height="324" data-lab="pair" aria-hidden="true"></canvas>
+    <h3>Prime addresses</h3>
+    <p>Compare two primes that agree on small-divisor tests at 1,015 offsets yet have different next gaps. Explore their reversible addresses.</p>
+   </a>
+   <a class="lab" href="Prime%20Atlas%20-%20Four%20Bits.html">
+    <canvas width="640" height="324" data-lab="bits" aria-hidden="true"></canvas>
+    <h3>Four-bit messages</h3>
+    <p>Try compressing data with a four-bit message. Compare reconstructions, error rates and uses of shared randomness.</p>
+   </a>
+  </div>
+  <div class="extra">
+   <a href="Prime%20Atlas%20-%20Coordinates.html#engine/first"><span>Adaptive engine</span><span>Inspect the evidence behind a prime-gap forecast.</span></a>
+   <a href="patterns/word-geometry.html"><span>Six-symbol patterns</span><span>Group primes by the words their neighborhoods spell.</span></a>
+   <a href="patterns/predictive-word.html"><span>Predicting gaps</span><span>Compare a prediction with the observed outcome.</span></a>
+   <a href="patterns/lamp-lab.html"><span>Reading a local pattern</span><span>See how an adaptive reader decides which offset to inspect next.</span></a>
+  </div>
+  <p class="fine">These maps arrange data for exploration. Changing the layout changes the shapes. Prime-gap forecasts are empirical. The covering proof applies to every binary string of the specified length.</p>
+ </section>
+ <div class="paper"><section id="verify" class="wrap review">
+  <div>
+   <p class="eyebrow">For reviewers</p>
+   <h2>Check the work.</h2>
+   <p>The <a href="Prime%20Atlas%20-%20Limits.pdf">14-page note</a> gives the statement and prior work on pages 1–2. Pages 7–9 rule out 17 guesses, and page 10 checks the 28-word cover. The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/lean/S128Main.lean">main theorem in Lean</a> states the bound on every list of at most 17 guesses.</p>
+   <p>We welcome independent checks, specific objections and references to earlier results. <a href="https://github.com/alazarhailemeskel2026/prime-atlas/issues/new">Send a review on GitHub.</a></p>
+   <div class="buttons"><a class="button ink" download href="Prime%20Atlas%20-%20Limits%20proofs.zip">Proof bundle <small>ZIP</small></a><a class="plain" href="https://github.com/alazarhailemeskel2026/prime-atlas">Source on GitHub</a></div>
+  </div>
+  <div class="replay">
+   <h3>Replay the formal proof</h3>
+   <p>Extract the bundle. With <a href="https://github.com/leanprover/lean4/releases/tag/v4.24.0">Lean 4.24.0</a> and Python 3.10+ installed, run these commands from the folder containing <code>Limits</code>.</p>
+   <div class="shell"><pre><code id="commands">cd Limits
+python -B build.py --replay</code></pre><button type="button" id="copy">Copy</button></div>
+   <p>The script rebuilds 98 modules from source, then replays each over its imports. See the <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/Lean-check.txt">recorded run</a> and <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/README.txt">separate arithmetic and prime checks</a>.</p>
+   <details><summary>How do we know the 14-bit examples are real?</summary><p>The file <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/anchors.txt">anchors.txt</a> gives one prime for each pattern. The sieve checks every integer from each anchor to 88 positions beyond it. Run <code>python -B sieve.py</code> inside <code>Limits</code>. The 1,458,176 positions lie in disjoint intervals.</p></details>
+   <details><summary>What is still unknown?</summary><p>We have no claim to the exact value of <i>K</i>₂(14,4), nor to the exact minimum number of misses with 17 guesses. Lean checks formal deductions. It cannot determine who first obtained the result. See <a href="https://arxiv.org/pdf/2504.01932v2#page=22">Gijswijt and Polak’s Table 5</a> and <a href="https://leapsinbounds.org/constants/covering-code-2-14-4/">Leaps in Bounds</a> for comparisons.</p></details>
+  </div>
+ </section></div>
+ </main>
+ <footer class="wrap bottom">
+  <div><a href="#start" class="brand"><img src="mark.svg" alt="" width="32" height="32">Prime Atlas</a><p>Research draft · 17 December 2026</p></div>
+  <p>Project by <a href="https://github.com/alazarhailemeskel2026">@alazarhailemeskel2026</a>.</p>
+  <a href="credits.html">Sources and credits</a>
+ </footer>
+</body>
+</html>
