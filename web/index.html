@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Prime Atlas · From a map of primes to a covering bound</title>
- <meta name="description" content="Rotate an exact census of 252 trillion primes. Inspect 16,384 prime patterns and the Lean proof that at least 18 guesses are needed to cover all 14-bit strings at radius four.">
+ <meta name="description" content="Rotate an exact census of 252 trillion primes. Explore 32,768 prime windows and the Lean proof that at least 18 guesses are needed to cover all 14-bit strings at radius four.">
  <meta name="theme-color" content="#071420">
  <meta property="og:title" content="Prime Atlas · From primes to a coding proof">
  <meta property="og:description" content="A 3D map of 252 trillion primes led to a lower bound of 18 for K₂(14,4). Explore the examples, read the paper and replay the proof.">
@@ -33,6 +33,7 @@
    <h1>Mapping <br><em>252 trillion</em> <br>primes</h1>
    <p>A 3D map led us to a question about 14-bit strings. How many guesses would it take to get within four bit flips of every possible string?</p>
    <div class="buttons"><a class="button primary" href="#result">See the proof</a><a class="button secondary" href="atlas/#view=54">Open 3D atlas</a></div>
+   <a class="cube-intro" href="cube/"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12c7 0 5-7 12-7M5 12c7 0 5 7 12 7"/><circle cx="4" cy="12" r="2"/><circle cx="19" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="#ffbf77" stroke="#ffbf77"/></svg>Explore the 32,768-point cube <span aria-hidden="true">↗</span></a>
   </section>
   <figure class="viewer" aria-label="Prime density map">
    <div class="universe">
@@ -70,7 +71,7 @@
   <div class="demo">
    <div class="whead"><div><span>Example prime</span><output id="anchor"></output></div><div class="buttons"><button class="button" id="miss">Next miss</button><button class="button" id="new">Random pattern</button></div></div>
    <div class="rows" id="bits" aria-label="Change prime status by offset"></div>
-   <div class="wfoot"><p id="feedback" aria-live="polite"></p><a id="jump" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">Compare all guesses</a></div>
+   <div class="wfoot"><p id="feedback" aria-live="polite"></p><div class="pattern-links"><a id="branch" href="cube/#w=16383">See both endings at +90</a><a id="jump" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">Compare all guesses</a></div></div>
   </div>
   <div class="twocol"><p><b>Why 16 guesses?</b> A four-bit message can name one of 16 patterns. The receiver sees the message and uses the named pattern as a guess. We show the closest match in a well-studied list called a punctured simplex code.</p>
   <p><b>Why a proof?</b> Testing this list gives exactly 688 misses. The proof shows that no list of 16 does better, and even adding a 17th guess leaves at least 128 misses. That last number is a lower bound. We don’t know whether 128 can be attained.</p></div>
@@ -98,6 +99,7 @@
    </a>
   </div>
   <div class="extra">
+   <a href="cube/"><span>One pattern, two futures</span><span>Take any of the 16,384 prime patterns and follow its two endings in a 32 × 32 × 32 cube.</span></a>
    <a href="Prime%20Atlas%20-%20Coordinates.html#engine/first"><span>Adaptive engine</span><span>Inspect the evidence behind a prime-gap forecast.</span></a>
    <a href="patterns/word-geometry.html"><span>Six-symbol patterns</span><span>Group primes by the words their neighborhoods spell.</span></a>
    <a href="patterns/predictive-word.html"><span>Predicting gaps</span><span>Compare a prediction with the observed outcome.</span></a>

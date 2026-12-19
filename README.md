@@ -1,6 +1,6 @@
 # Prime Atlas
 
-[allprimes.com](https://allprimes.com/) · [Try all 16,384 patterns](https://allprimes.com/#experiment) · [Review the proof](https://allprimes.com/#verify)
+[allprimes.com](https://allprimes.com/) · [Explore the 32,768-point cube](https://allprimes.com/cube/) · [Try all 16,384 patterns](https://allprimes.com/#experiment) · [Review the proof](https://allprimes.com/#verify)
 
 **How far can 17 guesses reach in a space of 16,384 binary strings?** Choose any 17 strings of length 14. At least 128 strings differ from **each** guess in at least five positions.
 
@@ -52,6 +52,12 @@ python -B sieve.py
 - **Prime witnesses** · The last checks the 16,384 disjoint intervals by a segmented sieve using the Python standard library. It is separate from the proof of the covering number.
 
 [Detailed instructions](Limits/README.txt) · [Checksums](Limits/SHA256SUMS.txt) · [Arithmetic log](Limits/Certificate-check.txt) · [Sieve log](Limits/Prime-check.txt)
+
+## One pattern, two futures
+
+Each of the 16,384 original patterns has two starting primes whose prime positions match through +89. At +90, one gives a prime and the other gives a composite. The [interactive cube](https://allprimes.com/cube/) shows all 32,768 examples. Choose **Replay split** to follow a pattern from the original map to both endings.
+
+[Try pattern #148](https://allprimes.com/cube/#w=148) · [Read the construction and run the checks](research/windows-15/) · [Inspect the paired data](research/windows-15/pairs.tsv) · [Viewer source](web/cube/)
 
 ## Explore the map
 

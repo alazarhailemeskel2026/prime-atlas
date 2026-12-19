@@ -12120,7 +12120,7 @@ views.patterns=(()=>{
          <div class="pairID"><span class="symbol">${idLetter(i)}</span><b class="${len>14?'large':''}">${short(p,17)}</b>${ico('checkWord:'+i,'focus','Check the prime window of '+idLetter(i))}</div>
          <div class="placeLine row"><span class="mono">(${xyz.join(', ')})</span><span>${n} on · ${c.gaps[w]===c.cube.k?'gap &gt; '+hEnd():'gap +'+c.cube.h[c.gaps[w]+1]}</span></div>
         </article>`;
-    }).join('')}</div>`;
+    }).join('')}</div>${key==='c14'?'<a class="link" style="display:inline-block;margin:12px 0 2px" href="cube/#w='+z.b+'">See both endings of B at +90 ↗</a>':''}`;
  }
  function pad(){
     return `<div class="neighborPad">${axisName.map((a,j)=>{
@@ -12282,6 +12282,7 @@ views.patterns=(()=>{
       <div class="box patternUnder">
        <div class="row"><h3>Try another collection</h3>${btn('patPage:limits','See the thresholds ↗','link')}</div>
        <div class="actions inkActions patButtonLine">
+        <a href="cube/" class="link">15 switches · 32,768 points ↗</a>
         ${btn('patKey:c14','14 switches · +64 changes','outline')+btn('patKey:c13','13 switches · +72 changes','outline')+btn('patKey:c9','A pattern with two witnesses','btn')+btn('patKey:decimal','25 digits · +2 and +222','btn')}</div>
        <div data-spot="hinge">${hinge()}</div>
       </div>

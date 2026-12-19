@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One pattern, two futures · The 32,768-point prime cube</title>
+  <meta name="description" content="Rotate a 32 × 32 × 32 cube of real prime windows. Every 14-bit history has a pair of starting primes with opposite outcomes at offset 90.">
+  <meta name="theme-color" content="#07131f">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="cube.css">
+  <script defer src="grid.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="cube.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-7.5.5L5 12a5 5 0 1 0 7 7l1.5-1.5m-3-11L12 5a5 5 0 1 1 7 7l-1.5 1.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5m4-5C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.3 7M4 4v6h6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Prime Atlas</a>
+    <nav aria-label="Main">
+      <a href="#guide">How it works</a>
+      <a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/windows-15">GitHub <svg><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>One pattern, <em>two futures.</em></h1>
+        <p>Each of the 16,384 patterns has two starting primes. Their prime and composite positions match through +89, then differ at +90.</p>
+      </div>
+      <button id="share"><svg><use href="#link"/></svg><span>Copy link</span></button>
+    </div>
+    <section class="lab" aria-label="Explore the prime cube">
+      <div class="visual">
+        <div class="toolbar">
+          <div class="views" role="group" aria-label="Cube layout">
+            <button data-view="history" aria-pressed="false">14 bits</button>
+            <button data-view="cube" aria-pressed="false">15 bits</button>
+            <button data-view="split" aria-pressed="true">Split pairs</button>
+          </div>
+          <button id="replay" title="Replay the transition from 14 bits to 15 bits, then separate the outcomes"><svg><use href="#play"/></svg>Replay<span> split</span></button>
+        </div>
+        <div id="stage">
+          <canvas id="space" tabindex="0" role="img" aria-label="3D prime cube" aria-describedby="instructions">Use the numbered pattern controls to explore the same data.</canvas>
+          <div id="caption"><strong id="total">32,768 points</strong><span id="shape">Two 32 × 32 × 16 halves</span></div>
+          <div id="hover" hidden></div>
+          <div class="camera" role="group" aria-label="Camera controls">
+            <button id="closer" aria-label="Zoom in" title="Zoom in"><svg><use href="#plus"/></svg></button>
+            <button id="farther" aria-label="Zoom out" title="Zoom out"><svg><use href="#minus"/></svg></button>
+            <button id="home" aria-label="Reset camera" title="Reset camera"><svg><use href="#reset"/></svg></button>
+          </div>
+          <div id="load" role="status">Loading prime windows…</div>
+          <noscript>Enable JavaScript to use the cube, or <a href="switches-15.json">download the data</a>.</noscript>
+        </div>
+        <div class="scenefoot">
+          <div class="legend" id="legend"><span class="prime">Prime</span><span class="composite">Composite</span><span class="common">14-bit pattern</span></div>
+          <div class="slice">
+            <button id="isolate" aria-pressed="false" title="Show only the selected 14-bit layer"><svg><use href="#layers"/></svg>One layer</button>
+            <label id="layerslider" hidden><span id="layername">z = 15</span><input id="layer" type="range" min="0" max="15" step="1" value="15" aria-label="Original z layer"></label>
+          </div>
+        </div>
+      </div>
+      <div class="inspector" aria-label="Selected prime pattern">
+        <div class="inspecthead">
+          <h2><label for="pattern">Pattern</label></h2>
+          <div class="picker">
+            <button id="prev" aria-label="Previous pattern" title="Previous pattern"><svg><use href="#back"/></svg></button>
+            <form id="choose"><span>#</span><input id="pattern" inputmode="numeric" type="text" maxlength="6" value="148" autocomplete="off" aria-describedby="range" title="Enter a pattern number from 0 to 16,383 and press Enter"></form>
+            <span id="range" class="sr">Enter a pattern number from 0 to 16,383 and press Enter.</span>
+            <button id="nextPair" aria-label="Next pattern" title="Next pattern"><svg><use href="#next"/></svg></button>
+          </div>
+          <button id="random" title="Random pattern" aria-label="Random pattern"><svg><use href="#shuffle"/></svg></button>
+        </div>
+        <p class="hint">Flip a bit to change both starts.</p>
+        <div id="bits" role="group" aria-label="Primality at the 14 shared offsets"></div>
+        <div class="fork"><svg aria-hidden="true" viewBox="0 0 28 26"><path d="M14 1v5c0 9-11 4-11 13v4M14 5c0 9 11 5 11 14v4"/><circle cx="3" cy="23" r="2"/><circle cx="25" cy="23" r="2"/></svg>Two outcomes at +90</div>
+        <section class="outcome prime" aria-label="Prime ending">
+          <h3><span>Prime</span><code><span class="prefix"></span><b>1</b></code></h3>
+          <dl>
+            <div><dt>Start <i>p</i> <small id="old1" hidden>Original</small></dt><dd id="p1">…</dd></div>
+            <div><dt><i>p</i> + 90</dt><dd id="n1">…</dd></div>
+          </dl>
+        </section>
+        <section class="outcome composite" aria-label="Composite ending">
+          <h3><span>Composite</span><code><span class="prefix"></span><b>0</b></code></h3>
+          <dl>
+            <div><dt>Start <i>p</i> <small id="old0" hidden>Original</small></dt><dd id="p0">…</dd></div>
+            <div><dt><i>p</i> + 90</dt><dd id="n0">…</dd></div>
+          </dl>
+        </section>
+        <a id="origin" href="../Prime%20Atlas%20-%20Coordinates.html#patterns/first/cube/c14/149/148/2/0/bit8/1">View original 14-bit point <svg><use href="#arrow"/></svg></a>
+        <p id="announcement" aria-live="polite" class="sr"></p>
+      </div>
+    </section>
+    <p id="instructions">Drag to rotate · Select a point to see its pair · Use + and − to zoom</p>
+    <details id="window">
+      <summary>Compare every position from the start through +90</summary>
+      <p>Move the marker to compare the same offset in both windows. Bright dots are prime. Dim dots are composite.</p>
+      <div class="track">
+        <div id="marks" aria-hidden="true"></div>
+        <input type="range" min="0" max="90" value="90" step="1" id="offset" aria-label="Offset after both starting primes">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>+15</span><span>+30</span><span>+45</span><span>+60</span><span>+75</span><span>+90</span></div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <strong id="offset-label"></strong>
+        <span id="value1"></span>
+        <span id="value0"></span>
+      </div>
+    </details>
+    <div id="message" role="status" hidden></div>
+    <section id="guide">
+      <h2>How to read the cube</h2>
+      <div class="columns">
+        <article><h3>01 &nbsp; Read the offsets</h3>
+          <p>Start at a prime <i>p</i> with remainder 109 when divided by 210. Each bit describes <i>p</i> plus the offset below it. A 1 means prime and a 0 means composite. All other positions from +1 to +89 are composite in these examples.</p>
+          <p>Try <button data-example="148">pattern #148</button>. Only +22, +34 and +60 are prime in both histories. At +90, one gives the prime 685,849. The other gives 705,589 = 53 × 13,313.</p>
+        </article>
+        <article><h3>02 &nbsp; Follow the split</h3>
+          <p>In <b>14 bits</b>, each point represents one history. In <b>15 bits</b>, each history becomes two adjacent points with the same x and y. The new bit records the status at +90. <b>Split pairs</b> separates the two endings for easier comparison.</p>
+          <p>Try <button data-example="0">all zeros</button> or <button data-example="16383">all ones</button>. The smaller start is the one shown in the original map. Of those original examples, 3,525 give a prime at +90 and 12,859 give a composite.</p>
+        </article>
+        <article><h3>03 &nbsp; Interpret the result</h3>
+          <p>All 32,768 patterns occur. Knowing just the shared history and residue cannot determine the next answer in every case. We selected one example of each ending, so the equal counts say nothing about their natural frequencies.</p>
+          <p>This is a finite result. It leaves open whether each pattern occurs infinitely often. The <a href="../#result">14-bit covering bound</a> is a separate theorem.</p>
+        </article>
+      </div>
+      <details>
+        <summary>Coordinates and keyboard controls</summary>
+        <p>Read bits from the smallest offset on the left. Their weights in the pattern number start at 1 and double each time. The 15th bit adds 16,384 to that number. Send successive bits to x, y and z in rotation and decode each axis as a reflected Gray code, most significant bit first. Each step along an axis in the full cube flips exactly one bit.</p>
+        <p id="location"></p>
+        <p>Focus the plot and use the arrow keys to rotate, + and − to zoom, or Home to reset the view. X, Y and Z move one original cell at a time. Hold Shift to reverse direction. Turn on <b>One layer</b> to explore the 1,024 histories at a chosen original z coordinate.</p>
+      </details>
+    </section>
+    <footer><a href="../">Prime Atlas</a><a href="switches-15.json" download>Download data · JSON</a><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/windows-15">Check all pairs <svg><use href="#arrow"/></svg></a></footer>
+  </main>
+</body>
+</html>

@@ -23,6 +23,9 @@ button{padding:0;background:none;border:0}
 .gh:before{content:"";width:1px;height:18px;display:block;background:#3b4e61;margin-right:clamp(.9rem,2.4vw,2.6rem)}
 .hero{display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(2.6rem,5.4vw,5.5rem) 0 clamp(3.1rem,5.25vw,5rem)}
 .lead{position:relative;z-index:1}
+.cube-intro{display:inline-flex;align-items:center;gap:.58rem;font-size:1.01rem;font-weight:550;color:var(--aqua);margin-top:1.2rem;text-decoration:none}
+.cube-intro:hover{color:white;text-decoration:underline}
+.pattern-links{display:flex;flex-wrap:wrap;gap:.65rem 1.6rem}
 .eyebrow,.whead span,.theorem>p:first-child{font-size:.87rem;font-weight:600;letter-spacing:.135em;text-transform:uppercase;color:var(--aqua);line-height:1.5}
 .eyebrow span{padding:0 .33rem;color:#7794a7}
 h1,h2,h3,.formula{font-family:var(--face);font-weight:400;line-height:1.02;text-wrap:balance}

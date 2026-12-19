@@ -168,6 +168,7 @@ function set(m){
  });
  const errs=dist[m],n=rows.filter(r=>pc[r^m]===errs).length;
  Q('#feedback').innerHTML='<strong>'+(errs>4?'Miss':'Covered')+' · '+errs+' error'+(errs===1?'':'s')+'.</strong> '+(n>1?'The lower row shows one of '+n+' equally close guesses.':'The lower row shows the closest guess.');
+ Q('#branch').href='cube/#w='+m;
  Q('#jump').href='Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/'+m;
 }
 Q('#new').onclick=()=>set((mask+1+Math.floor(Math.random()*16383))&16383);
