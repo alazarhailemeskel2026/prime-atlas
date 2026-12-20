@@ -1,0 +1,9 @@
+q=33 form=(2,0,33) (A,B)=(-5,2) u=  83 z=  9 symbol=(13/83)=-1 coefficient=-1
+q=33 form=(3,0,22) (A,B)=(-5,2) u=1411 z=673 symbol=(1341/1411)=-1 coefficient=-1
+q=33 form=(1,0,66) (A,B)=(-5,2) u=  67 z= 47 symbol=(22/67)=+1 coefficient=+1
+Example 4.1 before and after the change 6 32 modulo 33
+q=17 form=(1,0,34) (A,B)=(-3,-2) u=  43 z= 16 symbol=(8/43)=-1 coefficient=+1
+q=17 form=(1,0,34) (A,B)=(-3,-2) u= 137 z= 86 symbol=(99/137)=+1 coefficient=+1
+q=33 form=(3,0,22) (A,B)=(1,4) u=  97 z= 17 symbol=(69/97)=-1 coefficient=+1
+q=33 form=(3,0,22) (A,B)=(-5,2) u=  97 z= 17 symbol=(29/97)=-1 coefficient=-1
+PASS. The three examples and both failures of normalization agree.

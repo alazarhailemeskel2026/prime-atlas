@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131f">
+
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; object-src 'none'; connect-src 'none'">
+<title>Conjecture 4.9 · Alazar Hailemeskel · Preprint v1</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="paper.css">
+<script src="example.js" defer></script>
+<link rel="stylesheet" href="../research.css">
+<script defer src="../navigation.js"></script>
+
+<link rel="canonical" href="https://allprimes.com/conjecture-4-9/">
+<meta property="og:url" content="https://allprimes.com/conjecture-4-9/">
+<meta property="og:title" content="Conjecture 4.9 · Alazar Hailemeskel · Preprint v1">
+<meta property="og:description" content="Read my elementary proof of Evans and Van Veen’s Conjecture 4.9, explore examples and check the Lean proof files.">
+<meta property="og:type" content="article">
+<meta name="author" content="Alazar Hailemeskel">
+<meta name="description" content="Read my elementary proof of Evans and Van Veen’s Conjecture 4.9, explore examples and check the Lean proof files.">
+</head>
+<body id="start" class="ev-page">
+<a href="#result" class="skip">Skip to result</a>
+<div role="banner" class="pa-top">
+ <div class="pa-inner">
+ <a class="pa-brand" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="33" height="33" alt="">Prime Atlas</a>
+ <nav class="pa-nav" aria-label="Main">
+  <details class="pa-menu"><summary>Research</summary>
+   <div class="pa-choices"><a href="../index.html#research">All conjectures &amp; results</a><a href="../conjecture-4-9/index.html" aria-current="page">Conjecture 4.9</a><a href="../covering.html">14-bit covering problem</a></div>
+  </details>
+  <a class="pa-browse" aria-label="Explore primes" href="../index.html#prime-patterns">Explore<span> primes</span></a>
+  <a class="pa-map" href="../index.html#prime-map">Prime map</a>
+  <a class="pa-atlas" href="../atlas/index.html#view=54">3D atlas</a>
+  <a class="pa-cube" href="../cube/index.html">Prime cube</a>
+  <a class="pa-sources" href="../credits.html">Sources</a>
+ </nav>
+ <a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas" rel="noreferrer">GitHub</a>
+ </div></div>
+<main id="result">
+<div class="wrap hero">
+<section class="lead">
+<p class="kicker">Number theory &nbsp; / &nbsp; 20 December 2026</p>
+<h1>An elementary proof of <em>Conjecture 4.9</em></h1>
+<p class="dek">Evans and Van Veen asked whether two coefficients alone determine a sign. The proof shows why every allowed representation gives the same answer.</p>
+<p class="credit"><strong>Alazar Hailemeskel</strong></p>
+<div class="actions"><a class="button" href="Conjecture49.pdf">Read the paper </a>
+<a class="secondary" href="Conjecture-4.9-review.zip" download>Proof files </a></div>
+</section>
+<section class="play" id="examples" aria-labelledby="playtitle">
+<div class="playhead"><h2 id="playtitle">One form, many inputs</h2><span class="q">q = 33</span></div>
+<label class="sr" for="forms">Quadratic form</label>
+<select id="forms"><option value="2">2x² + 33y²</option><option value="3">3x² + 22y²</option><option value="1">x² + 66y²</option><option value="6">6x² + 11y²</option></select>
+<div class="chart" id="chart"><svg viewBox="0 0 480 234" id="plot" aria-hidden="true"></svg><div id="dots" role="group" aria-label="Admissible points"></div></div>
+<div class="selector">
+<button id="prev" type="button" aria-label="Previous input"><span class="prevMark" aria-hidden="true"></span></button>
+<label class="sr" for="inputs">Represented integer and coordinates</label>
+<select id="inputs"><option>u = 83 &nbsp; (5, 1)</option></select>
+<button id="next" type="button" aria-label="Next input"><span class="nextMark" aria-hidden="true"></span></button>
+</div>
+<div class="values" aria-live="polite" aria-atomic="true">
+<p id="numbers">83 = 2 · 5² + 33 · 1² = 9² + 2 · 1²</p>
+<div class="sign"><span>Definition <b id="definition">(13/83)</b></span><strong id="resultSign">−1</strong><span>Coefficients <b id="coefficients">(2/5) = (33/5)</b></span></div>
+</div>
+<p class="caption">Pick a highlighted lattice point to change <i>u</i>. Switch forms to see when the sign changes.</p>
+<noscript>The plotted examples require JavaScript. The PDF contains the full argument.</noscript>
+</section>
+</div>
+<div class="paper">
+<section class="wrap layout">
+<div class="side"><p class="kicker">The theorem</p><h2>Reading the sign from the coefficients</h2>
+<a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14" rel="noreferrer">Original conjecture</a></div>
+<div class="body">
+<p>Let <i>q</i> &gt; 1 be squarefree and congruent to 1 modulo 8. Every prime dividing <i>q</i> must be 1 or 3 modulo 8. Choose integers <i>A</i> and <i>B</i> with <i>q</i> = <i>A</i>² + 2<i>B</i>² and <i>A</i> + <i>B</i> ≡ 1 modulo 4. If any prime factor is 3 modulo 8, require <i>B</i> ≡ 2 modulo 4.</p>
+<p>For positive integers <i>r</i> and <i>c</i> with <i>rc</i> = 2<i>q</i>, the sign attached to the proper class of <i>rx</i>² + <i>cy</i>² is</p>
+<div class="formula" aria-label="J of r, zero, c equals the Jacobi symbol of r over absolute A and also of c over absolute A"><var>J</var>(<var>r</var>, 0, <var>c</var>) = <span class="jac"><span><var>r</var><br>|<var>A</var>|</span></span> = <span class="jac"><span><var>c</var><br>|<var>A</var>|</span></span></div>
+<p>The parentheses denote Jacobi symbols. Each side evaluates to +1 or −1. The formula avoids the search for an auxiliary integer represented by the form.</p>
+<details open><summary>How the selected example works</summary><p id="working">Here 33 = (−5)² + 2 · 2². The integer 83 has the second representation 9² + 2 · 1². The defining sign is (13/83) = −1. Both coefficient symbols agree.</p>
+<p>The plot shows primitive pairs with 1 ≤ <i>x</i> ≤ 14 and 1 ≤ <i>y</i> ≤ 6. Highlighted pairs have an odd value coprime to 33 and a primitive second representation <i>u</i> = <i>E</i>² + 2<i>F</i>². The curve passes through all real points of the selected level inside the displayed region.</p>
+</details>
+</div>
+</section>
+<section class="wrap layout" id="method">
+<div class="side"><p class="kicker">The argument</p><h2>Why the sign stays fixed</h2><a href="Conjecture49.pdf#page=2">Follow the proof</a></div>
+<div class="body">
+<h3>Construct an input</h3>
+<p>Put the odd coefficient <i>a</i> first, so the form is <i>ax</i>² + 2<i>by</i>² and <i>ab</i> = <i>q</i>. Factor <i>A</i> + <i>B</i>√−2 in ℤ[√−2]. A factor of norm <i>a</i> supplies an explicit integer with the two required representations. The authors’ class invariance then gives a short proof.</p>
+<h3>Handle every representation directly</h3>
+<p>In the alternative argument, a tempting cancellation can fail. For <i>q</i> = 33 and <i>u</i> = 67, the factor is 6, which shares a divisor with 33. Multiplication by a carefully chosen square preserves the sign and replaces 6 with a factor congruent to −1 modulo 33. Section 4 proves why this works in general.</p>
+<h3>Explain the two conventions</h3>
+<p>The converse separates two failures. Without the first choice the sign can vary on a single form. Without the second it can stay fixed but disagree with the coefficients. The last page proves the exact condition for agreement on all forms.</p>
+</div></section>
+</div>
+<section id="files" class="wrap layout files"><div class="side"><p class="kicker">Verification</p><h2>Check the result</h2></div>
+<div class="body">
+<p>Lean 4.24.0 replayed 286 declarations in 18 modules with zero skipped. The check covers the formal statements, including the converse. The interpretation of the source and the question of priority await independent review.</p>
+<div class="links"><a href="Conjecture49.pdf">Manuscript <span>PDF</span></a><a href="Conjecture-4.9-review.zip" download>Lean proofs, LaTeX and examples <span>ZIP</span></a><a href="Verified49.txt">Replay log <span>TXT</span></a><a href="https://doi.org/10.4064/aa240620-11-3" rel="noreferrer">Evans and Van Veen (2025) <span>DOI</span></a></div>
+</div></section>
+</main>
+<aside class="pa-next" aria-label="Other research"><strong>More research</strong><a href="../covering.html">The 14-bit covering problem</a></aside><footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="../index.html#research">All research</a><a href="../index.html#explore">Explore the atlas</a><a href="../credits.html">Sources and credits</a></div></footer>
+</body></html>

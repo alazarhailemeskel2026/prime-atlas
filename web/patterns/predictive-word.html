@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden sites · Prime Atlas</title>
+<style>
+:root{color-scheme:dark;--sky:#060f18;--rail:#0d1721;--lift:#14232f;--well:#09131d;--line:#253746;--brim:#344857;--ink:#ecf1f4;--soft:#afbeca;--dim:#93a8ba;--a:#80e1cd;--aw:#b8f9e7;--b:#ffc184;--blue:#9eb9fb;--lav:#c7b2ff;--red:#ff9b9b;--mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 var(--sans);font-variant-numeric:tabular-nums;background:var(--sky);color:var(--ink)}
+h1,h2,h3,p,figure,fieldset,output,ol{margin:0}
+button,select,input{font:inherit;color:inherit;background:var(--well);border:1px solid var(--brim);border-radius:7px;padding:8px 11px;min-width:0}
+button,select,summary,a{cursor:pointer;touch-action:manipulation}
+button,select{font-size:13px;font-weight:550;line-height:1.3}
+button:hover:not(:disabled),select:hover:not(:disabled),input:hover:not(:disabled){background:#182b3a;border-color:#54718a}
+button:disabled,input:disabled,select:disabled{opacity:.54;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+button[aria-pressed=true]{color:var(--aw);background:#163536;border-color:#448d80}
+button.b[aria-pressed=true]{background:#3a2c24;color:#ffdab5;border-color:#9c7247}
+button.primary{background:var(--a);color:#09221f;font-weight:680;border-color:var(--a)}
+button.primary:hover:not(:disabled){background:var(--aw)}
+a{color:var(--a);text-underline-offset:3px}
+a:hover{color:var(--aw)}
+p{color:var(--soft);line-height:1.5}
+b,strong{font-weight:620}
+code,.mono{font-family:var(--mono);font-size:.93em}
+code{color:var(--aw)}
+.wrap{max-width:1740px;margin:auto;padding:0 clamp(16px,2.5vw,46px) 40px}
+.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand,.linkSet,.row,.modes,.choice,.intro,.settings,.stagebar,.pickbar,.atFoot,.headstat,.setOptions,.question{display:flex;align-items:center;gap:10px}
+.brand{font-size:14px;font-weight:650;white-space:nowrap}
+.brand svg{width:33px;height:33px}
+.brand span{font-weight:400;color:var(--dim)}
+.linkSet{gap:20px;font-size:13px}
+.intro,.stagebar,.headstat,.pickbar,.atFoot,.question{justify-content:space-between}
+.intro{padding:19px 0 17px;align-items:flex-end;gap:22px}
+h1{font:normal clamp(27px,2.6vw,39px)/1.16 var(--serif);letter-spacing:-.018em}
+.intro p{margin-top:6px;max-width:850px;font-size:14px}
+.modes,.choice{gap:4px;flex-shrink:0}
+.modes{padding:4px;background:var(--rail);border:1px solid var(--line);border-radius:9px}
+.modes button{padding:10px 14px;border-color:transparent;background:none}
+.modes button[aria-pressed=true]{background:#18413e;border-color:#34695f}
+.settings{padding:12px 15px;background:var(--rail);border:1px solid var(--line);border-radius:10px 10px 0 0;gap:clamp(10px,1.6vw,28px);flex-wrap:wrap}
+.settings label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--soft)}
+.settings select,.settings input{padding:7px 8px;color:var(--ink);height:35px}
+.settings input{width:70px;font-size:14px}
+.settings select{font-weight:500}
+.settings .push{margin-left:auto;font-size:12px;text-align:right;color:var(--soft);line-height:1.5}
+#cuts{color:var(--ink);font-family:var(--mono);font-size:13px}
+.alert{color:var(--red);padding:8px 12px;border:1px solid #4d343d;font-size:14px;background:#21181e}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,31%,425px);border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.left{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 50% 45%,#122536 0,#081522 72%,#07121c 100%)}
+.stagebar{padding:14px 16px 2px;position:relative;z-index:2;flex-wrap:wrap}
+.stagebar strong{font-size:14px;font-weight:590}
+.stagebar strong span{color:var(--a)}
+.stagebar select,.stagebar button{font-size:12px;padding:7px 9px}
+.stagebar .row{gap:6px;flex-wrap:wrap}
+.canvasWrap{position:relative;flex:1 0 390px;min-height:390px;isolation:isolate;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.dragging{cursor:grabbing}
+.hover{position:absolute;z-index:1;pointer-events:none;background:rgba(7,17,27,.96);border:1px solid #4a6676;border-radius:8px;box-shadow:0 8px 20px #0509117a;padding:9px 12px;font-size:12px;line-height:1.6;color:var(--soft)}
+.hover b{display:block;color:var(--ink);font:600 13px var(--mono)}
+.plotNote{padding:0 16px 13px;font-size:12px;color:var(--dim)}
+.atFoot{padding:13px 16px;background:#0d1a26c2;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.atFoot .row{gap:12px;flex-wrap:wrap}
+.key{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--soft)}
+.dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:currentColor}
+.atFoot span.right{font-size:12px;color:var(--dim)}
+#key1{color:var(--a)}#key2{color:var(--blue)}#key3{color:var(--lav)}#key4{color:#94aaca}
+.side{background:var(--rail);border-left:1px solid var(--line)}
+.side section{padding:15px 18px}
+.side section+section{border-top:1px solid var(--line)}
+h2{font-size:16px;font-weight:620;letter-spacing:-.01em}
+.small{font-size:12px;color:var(--dim);line-height:1.5}
+.pickbar{margin-bottom:8px}
+.pickbar button{padding:6px 11px;font-size:12px;min-width:42px}
+.pickgrid{display:grid;grid-template-columns:23px repeat(3,minmax(0,1fr)) 45px;gap:7px;align-items:center;text-align:center;margin-top:5px}
+.pickgrid input{width:100%;padding:5px 3px 5px 10px;font-family:var(--mono);font-size:14px}
+.pickgrid .counts{display:contents}
+.pickgrid span{color:var(--soft);font-size:12px}
+.a,#labelA{color:var(--a)}
+.b,#labelB{color:var(--b)}
+#labelA,#labelB{font-weight:700;font-size:14px;text-align:left}
+#tailA,#tailB{font:14px var(--mono);color:var(--ink)}
+.setOptions{margin-top:12px;gap:6px;flex-wrap:wrap}
+.setOptions button{padding:7px 10px;font-size:12px}
+#pairNote{margin-top:10px;min-height:18px}
+.headstat{align-items:baseline;margin-top:9px}
+#result{font-family:var(--serif);font-size:38px;line-height:1.12;color:var(--aw)}
+#scoreNote{color:var(--soft);font-size:12px;text-align:right;max-width:145px}
+.track{margin-top:10px;height:6px;background:#203444;border-radius:4px;overflow:hidden}
+#adv{background:linear-gradient(90deg,#489d96,var(--a));height:100%;border-radius:inherit}
+.axisText{display:flex;justify-content:space-between;margin:3px 0 10px;font-size:11px;color:var(--dim)}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--soft);font-size:13px;margin-top:5px}
+.line b{font-family:var(--mono);font-size:13px;color:var(--ink);text-align:right}
+#smallMetrics{margin-top:9px}
+.bars{display:grid;grid-template-columns:57px minmax(0,1fr) 50px 50px;gap:7px 8px;align-items:center;margin-top:10px;font-size:12px;color:var(--soft)}
+.bars b{font:12px var(--mono);text-align:right}
+.barstack{display:grid;gap:3px}
+.barstack i{height:5px;display:block;background:var(--a);border-radius:0 4px 4px 0}
+.barstack i:nth-child(2){background:var(--b)}
+.chipRow{display:flex;gap:12px;font-size:12px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.extra{padding:16px 18px;border:1px solid var(--line);border-radius:9px;background:var(--rail);min-width:0}
+.extra h2{margin-bottom:6px}
+.extra p{font-size:13px}
+.extra .row{margin-top:12px;flex-wrap:wrap}
+.extra input{flex:1 1 140px;font:14px var(--mono);padding:9px 11px}
+.extra output{display:block;font-size:13px;line-height:1.55;margin-top:9px;color:var(--soft);overflow-wrap:anywhere}
+#trialCounts{font:14px var(--mono);color:var(--ink)}
+#answers{gap:6px;margin-left:auto}
+#answers button{font-weight:650}
+details{border:1px solid var(--line);border-radius:9px;margin-top:16px;background:var(--well)}
+summary{padding:15px 18px;font-size:14px;font-weight:590;color:var(--aw)}
+.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:3px 18px 18px;font-size:14px}
+.explain h3{font-size:14px;margin-bottom:6px}
+.explain p+p{margin-top:8px}
+.status{text-align:center;font-size:12px;color:var(--dim);margin-top:18px}
+@media(max-width:1060px){.lab{grid-template-columns:minmax(0,1fr) 335px}.settings{gap:11px}.settings .push{text-align:left;margin-left:0}.intro{align-items:flex-start;flex-wrap:wrap}.stagebar{gap:8px}.side section{padding:14px}.stagebar .row{gap:4px}.canvasWrap{min-height:360px}}
+@media(max-width:810px){.lab{grid-template-columns:1fr}.side{border:none;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.side section:nth-child(2){border-top:none;border-left:1px solid var(--line)}.side section:nth-child(3){grid-column:span 2}.canvasWrap{min-height:330px;flex-basis:clamp(335px,56vw,490px)}.extras,.explain{grid-template-columns:1fr}.intro{gap:14px;padding:14px 0}.top{height:53px}.linkSet{gap:12px}.brand span{display:none}}
+@media(max-width:535px){.side{display:block}.side section:nth-child(2){border-top:1px solid var(--line);border-left:none}.linkSet a:first-child{display:none}.stagebar{padding:12px 10px 0}.stagebar .row{gap:5px}.stagebar select,.stagebar button{font-size:12px;padding:7px}.canvasWrap{min-height:290px;flex-basis:300px}.modes{width:100%}.modes button{flex:1}.settings{padding:11px;display:grid;grid-template-columns:1fr 1fr}.settings label{justify-content:space-between}.settings label:first-child{grid-column:span 2}.settings .push{grid-column:span 2}.atFoot{padding:11px}.atFoot .row{gap:8px}.atFoot span.right{display:none}.wrap{padding-left:11px;padding-right:11px}.plotNote{padding:6px 11px 12px}.extra{padding:14px}.brand svg{width:27px;height:27px}.intro p{font-size:13px}#cuts{font-size:12px}.settings select{max-width:95px}.intro{align-items:flex-start}#answers{margin-left:0}}
+</style>
+<style>a.brand{color:inherit;text-decoration:none}a.brand:is(:focus-visible,:hover){color:var(--a)}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="Prime Atlas home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 27 16 4 31 24 5 27 20 17 31 24M16 4 20 17" fill="none" stroke="#7999b8" stroke-width="1.35"/><circle cx="5" cy="27" r="3.45" fill="#80e1cd"/><circle cx="16" cy="4" r="3.4" fill="#9eb9fb"/><circle cx="31" cy="24" r="3.55" fill="#ffc184"/><circle cx="20" cy="17" r="2.7" fill="#c7b2ff"/></svg>Prime Atlas <span>/ Divisor words</span></a>
+    <nav class="linkSet"><a href="#methods" id="guideLink">How it works</a><a id="neighbor" href="word-geometry.html">Word geometry ↗</a></nav>
+  </header>
+  <div class="intro">
+    <div><h1>What the hidden sites reveal</h1><p>Pick two patterns around a prime. Can you tell which one produced a hidden set of divisor tests?</p></div>
+    <div class="modes"><button id="ref" aria-pressed="true">Residue model</button><button id="real" aria-pressed="false">27,126 primes</button></div>
+  </div>
+  <div class="settings">
+    <label>Window H <select id="windowSize"><option>31</option><option>97</option><option selected>251</option><option>997</option><option>2047</option><option>11</option></select></label>
+    <label>Alphabet <select id="alphabet"><option>7</option><option>8</option><option selected>9</option></select></label>
+    <label>Visible <input type="number" id="visibleN" min="1" max="64" value="21"></label>
+    <label>Hidden <input type="number" id="hiddenN" min="1" max="64" value="9"></label>
+    <button id="reset" title="Reset data, pair and camera">Reset</button>
+    <div class="push">First three divisor cutoffs<br><span id="cuts"></span></div>
+  </div>
+  <div role="status" id="alert" class="alert" hidden></div>
+  <main class="lab">
+    <div class="left">
+      <div class="stagebar">
+        <strong><span id="pointCount"></span> visible patterns</strong>
+        <div class="row"><select id="coords" aria-label="Coordinate formula"><option value="linear">Linear axes</option><option value="xyz">Forecast centers</option></select><button id="stretch" aria-pressed="true" title="Scale each visual axis separately">Spread axes</button><button id="home">Fit view</button></div>
+      </div>
+      <div class="canvasWrap" id="frame">
+        <canvas tabindex="0" id="scene" aria-label="Rotatable 3D cloud. Drag to rotate, scroll to zoom, click to select. Use the arrow keys to rotate and plus or minus to zoom. The counts at right also select any point."></canvas>
+        <div id="hover" class="hover" hidden></div>
+      </div>
+      <p class="plotNote" id="plotNote"></p>
+      <div class="atFoot"><div class="row"><span class="key"><i id="key1" class="dot"></i>First band</span><span class="key"><i id="key2" class="dot"></i>Second</span><span class="key"><i id="key3" class="dot"></i>Third</span><span class="key"><i id="key4" class="dot"></i>Still clear</span></div><span class="right">Drag · scroll · click</span></div>
+    </div>
+    <aside class="side">
+      <section>
+        <div class="pickbar"><h2>Visible losses</h2><div class="choice"><button id="pickA" aria-pressed="false">Set A</button><button class="b" id="pickB" aria-pressed="true">Set B</button></div></div>
+        <div class="pickgrid">
+          <span></span><span>First</span><span>Second</span><span>Third</span><span>Clear</span>
+          <span id="labelA">A</span>
+          <input type="number" min="0" value="0" id="A0" aria-label="A first band count"><input type="number" min="0" value="0" id="A1" aria-label="A second band count"><input type="number" min="0" value="0" id="A2" aria-label="A third band count"><span id="tailA"></span>
+          <span id="labelB">B</span>
+          <input type="number" min="0" value="21" id="B0" aria-label="B first band count"><input type="number" min="0" value="0" id="B1" aria-label="B second band count"><input type="number" min="0" value="0" id="B2" aria-label="B third band count"><span id="tailB"></span>
+        </div>
+        <div class="setOptions"><button id="poles">Opposite ends</button><button id="near">Neighbors</button><button id="random">Typical pair</button></div>
+        <p id="pairNote" class="small"></p>
+      </section>
+      <section>
+        <h2>Chance of a correct match</h2>
+        <div class="headstat"><span id="result"></span><span id="scoreNote"></span></div>
+        <div class="track"><div id="adv"></div></div><div class="axisText"><span>50% · guessing</span><span>100%</span></div>
+        <div id="metrics"></div>
+        <p class="small" id="smallMetrics"></p>
+      </section>
+      <section>
+        <div class="pickbar"><h2>One hidden site</h2><div class="chipRow"><b class="a">A</b><b class="b">B</b></div></div>
+        <div id="bars" class="bars"></div>
+        <p class="small" id="barNote" style="margin-top:10px"></p>
+      </section>
+    </aside>
+  </main>
+  <div class="extras">
+    <section class="extra">
+      <h2>Try a blind match</h2>
+      <p id="trialIntro"></p>
+      <div class="row"><button id="draw" class="primary">Draw a word</button><div id="answers" class="row" style="margin-top:0"><button class="a" id="guessA" disabled>Guess A</button><button class="b" id="guessB" disabled>Guess B</button></div></div>
+      <output id="trialCounts" aria-live="polite"></output><output id="verdict" aria-live="polite"></output>
+    </section>
+    <section class="extra" id="finite" hidden>
+      <h2>Find a prime by its word</h2>
+      <p>In this census, <b>4</b> pools every symbol past the third band. The last part of the code is a zero-based rank among primes with the same ordered word.</p>
+      <div class="row"><input type="text" id="code" value="264467503" aria-label="Prime or PW1 code" maxlength="40" spellcheck="false"><button id="lookup">Look up</button><button id="newPrime">Random</button></div>
+      <output id="resolved" aria-live="polite"></output>
+    </section>
+    <section class="extra" id="reference">
+      <h2>Read the shape</h2>
+      <p id="shape"></p>
+      <output id="pairXYZ"></output>
+      <div class="row"><button id="primeView">Check a real prime</button></div>
+    </section>
+  </div>
+  <details id="methods">
+    <summary>How the experiment works</summary>
+    <div class="explain">
+      <div><h3>Divisor bands</h3><p>For each offset next to a prime, test divisors above H in increasing order. A loss means the first new divisor appears in that band. The fourth category pools all sites still clear at the third cutoff. A clear site may be composite.</p><p>Band i ends when the product of 1 − 1/(ℓ − 1) over tested primes first falls to 1 − i/D or below, where D is the alphabet size. Crossings can overshoot at small H.</p></div>
+      <div><h3>Two sources of evidence</h3><p>The model draws one independent nonzero center residue per tested prime. Each prime can hit at most one of the sites. A count recurrence evaluates all possible hidden loss counts under A and B.</p><p>The census samples primes q ≡ 223 mod 2310 in (256,666,410, 513,332,820]. Visible sites are q + 4 and q + 6. The hidden site is q + 10. Its finite comparisons pool visible positions with identical band counts.</p></div>
+      <div><h3>What the score means</h3><p>Give A and B equal prior odds. The best rule for each result chooses the history assigning it the larger probability. Its success is half of one plus the total variation distance.</p><p>The normal approximation Φ(distance/2) is a large-window estimate. The model and census scores use their own finite distributions. The upper-half score applies the rule learned from primes below the midpoint to primes above it.</p></div>
+    </div>
+  </details>
+  <p class="status">Prime Atlas · Predictive geometry of divisor words · Runs locally in your browser</p>
+  <noscript>This offline lab requires JavaScript to draw and verify the finite calculations.</noscript>
+</div>
+<script>
+/* Predictive divisor words. Plain script or Node, no network or dependencies.
+   const P = createPredictiveWord(251,21,9,9);
+   P.compare(P.indexOf([0,0,0]), P.indexOf([21,0,0]));
+   createPredictiveWord.actual(9).record(264467503);
+   The first 3 losses are distinguished. The tail of the alphabet is pooled.
+   DP and certified crossing logic follow ../message-check/word-geometry.js. */
+'use strict';
+const createPredictiveWord=(()=>{
+  function fail(s){throw new RangeError(s);}
+  function integer(n,lo,hi,name='value'){
+    if(!Number.isSafeInteger(n)||n<lo||n>hi)fail(name+' must be an integer from '+lo+' through '+hi);
+    return n;
+  }
+
+  function sieve(limit){
+    const composite=new Uint8Array(limit+1);
+    for(let l=2;l*l<=limit;l++) if(!composite[l])
+      for(let i=l*l;i<=limit;i+=l) composite[i]=1;
+    return composite;
+  }
+  function bandData(H,D){
+    const limit=Math.max(1024,Math.ceil(3*H**(D/(D-3))));
+    const composite=sieve(limit);
+    const scale=1n<<112n, base=BigInt(D);
+    let lo=scale,hi=scale,start=H,ps=[],T=0,logp=0;
+    const bands=[];
+    for(let l=H+1;l<=limit;l++) if(!composite[l]){
+      ps.push(l);
+      const den=BigInt(l-1),t=1/(l-1);
+      lo-= (lo+den-1n)/den;
+      hi-=hi/den;
+      T+=t*t;logp+=Math.log1p(-t);
+      const threshold=BigInt(D-1-bands.length)*scale;
+      if(base*lo>threshold)continue;
+      if(base*hi>threshold)fail('Unresolved survival crossing');
+      bands.push({start,end:l,T,survival:Math.exp(logp),primes:ps.length,ps});
+      if(bands.length===3)return bands;
+      start=l;ps=[];T=0;logp=0;
+    }
+    fail('Increase the crossing search bound');
+  }
+  function chooseRows(m){
+    const rows=[Float64Array.of(1)];
+    for(let n=1;n<=m;n++){
+      const row=rows[n]=new Float64Array(n+1);
+      row[0]=row[n]=1;
+      for(let r=1;r<n;r++)row[r]=rows[n-1][r]+rows[n-1][r-1];
+    }
+    return rows;
+  }
+  function specified(band,m,choose){
+    // rows[n][r] is the probability of ANY ONE prescribed subset of r losses.
+    const rows=[],row=rows[m]=new Float64Array(m+1);
+    row[0]=1;
+    for(const l of band.ps){
+      const t=1/(l-1);
+      for(let r=m;r>0;r--)row[r]=row[r]*(1-(m-r)*t)+row[r-1]*(m-r+1)*t;
+      row[0]*=1-m*t;
+    }
+    for(let r=0;r<=m;r++)row[r]/=choose[m][r];
+    for(let n=m-1;n>=0;n--){
+      const a=rows[n]=new Float64Array(n+1),z=rows[n+1];
+      for(let r=0;r<=n;r++)a[r]=z[r]+z[r+1];
+    }
+    if(Math.abs(rows[0][0]-1)>1e-9)fail('Probability normalization failed');
+    return rows;
+  }
+  function tetra(m){return (m+1)*(m+2)*(m+3)/6;}
+  function triples(n){
+    const count=tetra(n),counts=new Uint16Array(3*count);
+    let i=0;
+    for(let r=0;r<=n;r++)for(let s=0;s<=n-r;s++)for(let t=0;t<=n-r-s;t++){
+      counts[i++]=r;counts[i++]=s;counts[i++]=t;
+    }
+    function indexOf(c){
+      if(!c||c.length!==3)fail('Supply three nonnegative counts');
+      const r=integer(c[0],0,n,'r1'),s=integer(c[1],0,n-r,'r2'),t=integer(c[2],0,n-r-s,'r3');
+      return count-tetra(n-r)+s*(n-r+1)-s*(s-1)/2+t;
+    }
+    return {count,counts,indexOf};
+  }
+  function part(a,i,n=3){return Array.from(a.subarray(n*i,n*i+n));}
+  function distance(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);}
+  function gaussian(d){
+    if(!(d>=0))fail('A distance must be nonnegative');
+    const x=d/2;
+    if(x>=8.4)return 1;
+    // Positive-term expansion of the central normal integral.
+    let t=x,s=x;
+    for(let i=1;i<180;i++){
+      t*=x*x/(2*i+1);s+=t;
+      if(t<Number.EPSILON*s)break;
+    }
+    return Math.min(1,.5+s*Math.exp(-x*x/2)/Math.sqrt(2*Math.PI));
+  }
+  function divergence(p,q){
+    let tv=0,kl=0,affinity=0;
+    for(let i=0;i<p.length;i++){
+      tv+=Math.abs(p[i]-q[i]);
+      if(p[i]>0)kl+=q[i]===0?Infinity:p[i]*Math.log(p[i]/q[i]);
+      affinity+=Math.sqrt(p[i]*q[i]);
+    }
+    tv=Math.min(1,tv/2);
+    return {tv,success:.5*(1+tv),kl:Math.max(0,kl),affinity:Math.min(1,affinity)};
+  }
+  function create(H=251,b=21,k=9,D=9){
+    integer(H,11,4096,'H');integer(D,7,9,'D');
+    integer(b,1,100,'b');integer(k,1,64,'k');
+    const m=b+k;
+    if(m>=H||m>146)fail('Require b+k below H and at most 146');
+    const raw=bandData(H,D);
+    if(raw.some(v=>v.primes<b))fail('Choose fewer visible sites, or a larger H, so each band can realize all visible counts');
+    const choose=chooseRows(m);
+    const tables=raw.map(v=>specified(v,m,choose));
+    const bands=raw.map(({ps,...rest})=>rest);
+    const {count,counts,indexOf}=triples(b),hiddenGrid=triples(k);
+    const mass=new Float64Array(count),posterior=new Float64Array(4*count);
+    const xyz=new Float64Array(3*count),linear=new Float64Array(3*count);
+    const radius2=new Float64Array(count),linear2=new Float64Array(count);
+    const root=new Float64Array(3);
+    let survival=1,check=0;
+    for(let h=0;h<3;h++){
+      const v=D-h,w=v*(v-1)/D;
+      root[h]=Math.sqrt(k/w)*survival*(v*(1-bands[h].survival)-1);
+      survival*=bands[h].survival;
+    }
+    for(let i=0;i<count;i++){
+      let n=b,live=1,p=1;
+      for(let h=0;h<3;h++){
+        const r=counts[3*i+h],v=D-h,w=v*(v-1)/D,f=tables[h];
+        const event=f[n][r];
+        if(!(event>0))fail('A visible pattern has zero numerical mass');
+        const loss=f[n+1][r+1]/event;
+        p*=choose[n][r]*event;
+        posterior[4*i+h]=live*loss;
+        const g=xyz[3*i+h]=Math.sqrt(k/w)*live*(v*loss-1);
+        const x=linear[3*i+h]=Math.sqrt(k*w)*bands[h].T*(n-v*r);
+        radius2[i]+=g*g;linear2[i]+=x*x;
+        live*=1-loss;n-=r;
+      }
+      posterior[4*i+3]=live;mass[i]=p;check+=p;
+    }
+    if(Math.abs(check-1)>1e-9)fail('Visible probability check failed');
+    function point(i){
+      integer(i,0,count-1,'point index');
+      const c=part(counts,i);
+      return {index:i,counts:c,tail:b-c[0]-c[1]-c[2],xyz:part(xyz,i),linear:part(linear,i),
+        mass:mass[i],radius2:radius2[i],linear2:linear2[i],posterior:part(posterior,i,4)};
+    }
+    const cache=new Map();
+    function law(i){
+      integer(i,0,count-1,'point index');
+      if(cache.has(i))return cache.get(i);
+      // A row for each possible number of hidden sites entering this band.
+      const rows=[];
+      let n=b;
+      for(let h=0;h<3;h++){
+        const r=counts[3*i+h],f=tables[h],cond=rows[h]=[];
+        const norm=f[n][r];
+        for(let l=0;l<=k;l++){
+          const a=cond[l]=new Float64Array(l+1);
+          for(let s=0;s<=l;s++)a[s]=choose[l][s]*(f[n+l][r+s]/norm);
+        }
+        n-=r;
+      }
+      let total=0;
+      const out=new Float64Array(hiddenGrid.count);
+      for(let j=0;j<out.length;j++){
+        const r=hiddenGrid.counts[3*j],s=hiddenGrid.counts[3*j+1],t=hiddenGrid.counts[3*j+2];
+        const p=out[j]=rows[0][k][r]*rows[1][k-r][s]*rows[2][k-r-s][t];
+        total+=p;
+      }
+      if(Math.abs(total-1)>1e-9)fail('Hidden probability check failed');
+      if(cache.size>=8)cache.delete(cache.keys().next().value);
+      cache.set(i,out);
+      return out;
+    }
+    function hidden(i){return law(i).slice();}
+    function compare(i,j){
+      const a=point(i),b=point(j),d=distance(a.linear,b.linear),g=distance(a.xyz,b.xyz);
+      return {a,b,distance:d,refinedDistance:g,gaussian:gaussian(d),refinedGaussian:gaussian(g),
+        ...divergence(law(i),law(j)),oneSite:divergence(a.posterior,b.posterior)};
+    }
+    function classify(i,j,c){
+      const s=hiddenGrid.indexOf(c),p=law(i)[s],q=law(j)[s];
+      return {p,q,decision:p===q?'tie':(p>q?'A':'B'),posteriorA:p+q?p/(p+q):null};
+    }
+    function sample(i,uniform=Math.random){
+      const u=uniform();
+      if(!(u>=0&&u<1))fail('The random generator must return a value in [0,1)');
+      const a=law(i);
+      let sum=0,last=0;
+      for(let j=0;j<a.length;j++){
+        sum+=a[j];
+        if(a[j]>0)last=j;
+        if(u<sum)return part(hiddenGrid.counts,j);
+      }
+      return part(hiddenGrid.counts,last);
+    }
+    function observed(v){
+      if(typeof v!=='string'||v.length!==b||!/^[1-9]+$/.test(v))fail('Enter b digits, each from 1 to D');
+      const c=[0,0,0];
+      for(const d of v){
+        if(+d>D)fail('Digit above D');
+        if(+d<=3)c[+d-1]++;
+      }
+      return point(indexOf(c));
+    }
+    return {H,b,k,D,m,count,counts,indexOf,mass,posterior,bands,xyz,linear,radius2,linear2,root,
+      hiddenCount:hiddenGrid.count,hiddenCounts:hiddenGrid.counts,hiddenIndexOf:hiddenGrid.indexOf,
+      point,observed,hidden,compare,classify,sample};
+  }
+
+  // Census in the finite class. Digit 4 means surviving all three displayed bands.
+  function actual(D=9){
+    const geometry=create(11,2,1,D),M=2310,a=223,m=111111,Y=M*m;
+    const offsets=[4,6,10],cuts=geometry.bands.map(z=>z.end);
+    const limit=Math.floor(Math.sqrt(2*Y+11)),comp=sieve(limit);
+    const blocked=new Uint8Array(m),digits=new Uint8Array(3*m).fill(4);
+    function inverse(x,p){
+      let r=p,s=x%p,u=0,v=1;
+      while(s){
+        const j=Math.floor(r/s);
+        [r,s]=[s,r-j*s];[u,v]=[v,u-j*v];
+      }
+      if(r!==1)fail('Non-unit progression');
+      return (u%p+p)%p;
+    }
+    for(let l=13;l<=limit;l++)if(!comp[l]){
+      const inv=inverse(M,l),band=1+cuts.findIndex(c=>l<=c);
+      for(let h=-1;h<(band?3:0);h++){
+        const start=((l-(Y+a+(h<0?0:offsets[h]))%l)*inv)%l;
+        for(let t=start;t<m;t+=l){
+          if(h<0)blocked[t]=1;
+          else if(digits[3*t+h]===4)digits[3*t+h]=band;
+        }
+      }
+    }
+    const count=m-blocked.reduce((s,x)=>s+x,0);
+    if(count!==27126)fail('Prime census mismatch');
+    const values=new Uint32Array(count),points=new Uint8Array(count),labels=new Uint8Array(3*count);
+    const frequency=new Uint32Array(geometry.count),cell=new Uint32Array(4*geometry.count);
+    const posterior=new Float64Array(4*geometry.count),map=new Map(),records=new Map();
+    const upper=new Uint32Array(4*geometry.count),lower=new Uint32Array(4*geometry.count);
+    const rank=new Uint32Array(count);
+    let i=0;
+    for(let t=0;t<m;t++)if(!blocked[t]){
+      const q=values[i]=Y+a+M*t;
+      const abc=digits.subarray(3*t,3*t+3);
+      labels.set(abc,3*i);
+      const g=points[i]=geometry.observed(abc.subarray(0,2).join('')).index,j=4*g+abc[2]-1;
+      frequency[g]++;cell[j]++;
+      (q*2<=3*Y?lower:upper)[j]++;
+      map.set(q,i);
+      const key=abc.join('');
+      if(!records.has(key))records.set(key,[]);
+      const row=records.get(key);
+      rank[i]=row.length;row.push(q);i++;
+    }
+    for(let j=0;j<cell.length;j++)posterior[j]=cell[j]/frequency[Math.floor(j/4)];
+    function point(g){
+      const p=geometry.point(g);
+      return {...p,frequency:frequency[g],cell:part(cell,g,4),empirical:part(posterior,g,4)};
+    }
+    function record(q){
+      const i=map.get(q);
+      if(i===undefined)fail('Choose a prime in the displayed class and interval');
+      const word=part(labels,i).join('');
+      const code='PW1/'+D+'/'+word+'/'+rank[i];
+      return {index:i,prime:q,word,code,ordinal:rank[i],point:point(points[i])};
+    }
+    function decode(code){
+      if(typeof code!=='string'||code.length>40)fail('Invalid PW1 code');
+      const v=code.split('/');
+      if(v.length!==4||v[0]!=='PW1'||v[1]!==String(D)||!/^[1-4]{3}$/.test(v[2])||!/^(0|[1-9]\d*)$/.test(v[3]))fail('Expected PW1/D/three-digits/ordinal');
+      const q=(records.get(v[2])||[])[Number(v[3])];
+      if(q===undefined||record(q).code!==code)fail('No prime has this code');
+      return q;
+    }
+    function compare(i,j){
+      const x=geometry.compare(i,j),p=point(i),q=point(j);
+      const empirical=divergence(p.empirical,q.empirical);
+      function ratio(A,h){
+        const c=part(A,h,4),n=c.reduce((a,b)=>a+b,0);
+        return n?c.map(x=>x/n):null;
+      }
+      const trainA=ratio(lower,i),trainB=ratio(lower,j),testA=ratio(upper,i),testB=ratio(upper,j);
+      function score(a,b,t,u){
+        if(!a||!b||!t||!u)return null;
+        let v=0;
+        for(let l=0;l<4;l++)v+=a[l]>b[l]?t[l]/2:a[l]<b[l]?u[l]/2:(t[l]+u[l])/4;
+        return v;
+      }
+      return {...x,observedA:p,observedB:q,empirical,lowerToUpper:score(trainA,trainB,testA,testB),
+        referenceToUpper:score(p.posterior,q.posterior,testA,testB)};
+    }
+    function sampleIndex(g,uniform=Math.random){
+      integer(g,0,geometry.count-1);
+      const u=uniform();
+      if(!(u>=0&&u<1))fail('A random value must lie in [0,1)');
+      let index=Math.floor(frequency[g]*u);
+      for(let j=0;j<count;j++)if(points[j]===g&&index--===0)return j;
+      fail('Missing finite point');
+    }
+    return {D,Y,M,a,offsets,cuts,count,values,points,labels,frequency,cell,posterior,lower,upper,
+      geometry,point,record,decode,compare,sampleIndex};
+  }
+  create.actual=actual;
+  create.decode=code=>{
+    if(typeof code!=='string'||!/^PW1\/[789]\//.test(code))fail('Invalid PW1 code');
+    return actual(Number(code.split('/')[1])).decode(code);
+  };
+  create.gaussian=gaussian;
+  return create;
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=createPredictiveWord;
+
+</script>
+<script>
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const scene=$('scene'),ctx=scene.getContext('2d');
+  const fmt=x=>x.toLocaleString('en-US');
+  const pct=(x,n=2)=>x==null?'—':(100*x).toFixed(n)+'%';
+  const triple=v=>'('+v.join(', ')+')';
+  const vector=v=>'('+v.map(x=>x.toFixed(3)).join(', ')+')';
+  const names=['First','Second','Third','Clear'];
+  const color=['#80e1cd','#ffc184'];
+  const presets={11:[2,1],31:[4,2],97:[11,5],251:[21,9],997:[45,25],2047:[57,46]};
+  let real=false,C,G,pair=[0,1],target=1,compare,trial=null;
+  let spread=true,yaw=.69,pitch=-.32,zoom=1,modelPreset=[251,21,9],pending=false;
+  let xyz,rows,edges,vertices,hover=-1,down=null,projected=[],fit=0;
+  let tries=0,correct=0;
+  if(/\/Patterns\/[^/]+$/i.test(location.pathname))$('neighbor').href='word-geometry.html';
+  $('guideLink').onclick=()=>{$('methods').open=true;};
+  function alertText(message=''){
+    $('alert').hidden=!message;$('alert').textContent=message;
+  }
+  function pressed(id,value){$(id).setAttribute('aria-pressed',String(value));}
+  function schedule(){
+    if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;drawScene();});}
+  }
+  function resetCamera(){
+    yaw=.69;pitch=-.32;zoom=1;fit=0;hideHover();schedule();
+  }
+  function useTarget(j){
+    target=j;
+    pressed('pickA',j===0);pressed('pickB',j===1);
+    note();
+  }
+  function note(){
+    $('plotNote').textContent=(spread?'Axes stretched independently for visibility. Scores use the original distances. ':'Axes share one scale. ')+
+      'Click a point to set '+(target?'B':'A')+'.';
+  }
+  function loadScreen(){
+    let h=+$('windowSize').value,d=+$('alphabet').value,b=+$('visibleN').value,k=+$('hiddenN').value;
+    if(real){h=11;b=2;k=1;}
+    try{
+      const census=real?createPredictiveWord.actual(d):null;
+      const grid=census?census.geometry:createPredictiveWord(h,b,k,d);
+      C=census;G=grid;
+    }catch(e){
+      if(G){
+        $('windowSize').value=G.H;$('visibleN').value=G.b;$('hiddenN').value=G.k;$('alphabet').value=G.D;
+      }
+      alertText(e.message+'.');return;
+    }
+    if(!real)modelPreset=[h,b,k];
+    $('windowSize').value=h;$('visibleN').value=b;$('hiddenN').value=k;
+    $('visibleN').max=Math.min(64,...G.bands.map(x=>x.primes),h-1-k);
+    $('hiddenN').max=Math.min(64,h-1-b);
+    $('windowSize').disabled=$('visibleN').disabled=$('hiddenN').disabled=real;
+    $('finite').hidden=!real;$('reference').hidden=real;
+    pressed('ref',!real);pressed('real',real);alertText();
+    $('cuts').textContent=G.bands.map(x=>fmt(x.end)).join('   ·   ');
+    $('pointCount').textContent=fmt(G.count);
+    $('trialIntro').textContent=real?
+      'We choose A or B with equal probability, then a prime in that cell. Use the band of +10 to guess its history.':
+      'We choose A or B with equal probability, then draw '+k+' hidden '+(k===1?'site':'sites')+' from that model. Use the counts to guess the visible pattern.';
+    $('shape').textContent='Each point groups '+b+' visible sites by losses in three bands. Select likely patterns or opposite corners. The pooled fourth outcome means clear through '+fmt(G.bands[2].end)+'.';
+    pair=[0,G.count-1];useTarget(1);
+    prepareGeometry();resetCamera();update();
+    if(real){$('code').value='264467503';resolvePrime(false);}
+  }
+  function mode(value){
+    if(real===value)return;
+    real=value;
+    const chosen=real?[11,2,1]:modelPreset;
+    $('windowSize').value=chosen[0];$('visibleN').value=chosen[1];$('hiddenN').value=chosen[2];
+    loadScreen();
+  }
+  function siteDescription(p){
+    return real?fmt(C.frequency[p.index])+' primes':p.mass<.0001?(100*p.mass).toExponential(2)+'%':pct(p.mass,3);
+  }
+  function update(){
+    compare=real?C.compare(...pair):G.compare(...pair);
+    const here=compare;
+    for(let a=0;a<2;a++){
+      const ch=a?'B':'A',p=a?here.b:here.a;
+      for(let i=0;i<3;i++){
+        const e=$(ch+i);
+        e.value=p.counts[i];e.max=G.b;
+      }
+      $('tail'+ch).textContent=p.tail;
+    }
+    $('pairNote').textContent=(real?'Population':'Model mass')+'  ·  A '+siteDescription(here.a)+'   /   B '+siteDescription(here.b);
+    const success=real?here.empirical.success:here.success;
+    $('result').textContent=pct(success);
+    $('adv').style.width=pct((success-.5)*2,4);
+    $('scoreNote').textContent=real?'Equal prior odds':'Model, '+G.k+' hidden '+(G.k===1?'site':'sites');
+    const metric=(name,value)=>'<div class="line"><span>'+name+'</span><b>'+value+'</b></div>';
+    const g=$('coords').value==='xyz';
+    const theory=g?here.refinedGaussian:here.gaussian,d=g?here.refinedDistance:here.distance;
+    $('metrics').innerHTML=metric('Distance',d.toFixed(5))+metric('Normal estimate',pct(theory))+
+      (real?metric('Residue model',pct(here.success))+metric('Test on upper half',pct(here.lowerToUpper)):metric('Using one site',pct(here.oneSite.success)));
+    $('smallMetrics').textContent=real?
+      'Visible at +4 and +6. Hidden at +10. The test uses a decision rule fitted only to the lower half.':
+      'Equal prior odds. The model score uses the complete distribution of hidden counts. The normal estimate is asymptotic.';
+    const x=real?here.observedA.empirical:here.a.posterior;
+    const y=real?here.observedB.empirical:here.b.posterior;
+    const max=Math.max(...x,...y);
+    $('bars').innerHTML=names.map((title,i)=>'<span>'+title+'</span><div class="barstack"><i style="width:'+pct(x[i]/max,3)+'"></i><i style="width:'+pct(y[i]/max,3)+'"></i></div><b class="a">'+pct(x[i],1)+'</b><b class="b">'+pct(y[i],1)+'</b>').join('');
+    $('barNote').textContent=real&&G.D>=8&&(pair.includes(G.count-1))?
+      'Only 13 and 17 are in the first band. If both visible sites were hit there, neither divisor can also hit +10.':
+      'Clear means no new divisor through '+fmt(G.bands[2].end)+'. Later outcomes are grouped together.';
+    $('pairXYZ').textContent='A '+vector(here.a[$('coords').value])+'   /   B '+vector(here.b[$('coords').value]);
+    $('trialCounts').textContent='';$('verdict').textContent='';
+    $('guessA').disabled=$('guessB').disabled=true;trial=null;
+    $('draw').textContent='Draw a word';
+    tries=correct=0;note();hideHover();schedule();
+  }
+  function adjust(ch,h){
+    const j=ch==='A'?0:1,c=G.point(pair[j]).counts;
+    const v=Number($(ch+h).value);
+    if(!Number.isSafeInteger(v)||v<0||v>G.b){$(ch+h).value=c[h];return;}
+    c[h]=v;
+    let excess=c.reduce((a,b)=>a+b)-G.b;
+    for(let i=2;i>=0&&excess>0;i--)if(i!==h){
+      const change=Math.min(excess,c[i]);c[i]-=change;excess-=change;
+    }
+    pair[j]=G.indexOf(c);useTarget(j);update();
+  }
+  function weighted(){
+    let x=Math.random();
+    for(let i=0;i<G.count;i++){
+      x-=real?C.frequency[i]/C.count:G.mass[i];
+      if(x<0)return i;
+    }
+    return G.count-1;
+  }
+  function resolvePrime(select=true){
+    try{
+      const raw=$('code').value.trim();
+      if(/^PW1\/[789]\//.test(raw)&&+raw[4]!==G.D){
+        const q=createPredictiveWord.decode(raw);
+        $('alphabet').value=raw[4];loadScreen();$('code').value=raw;
+        if(C.decode(raw)!==q)throw Error('Code verification failed');
+      }
+      const r=C.record(raw.startsWith('PW1/')?C.decode(raw):Number(raw));
+      $('resolved').textContent=fmt(r.prime)+'  ·  '+r.code+'  ·  Visible '+triple(r.point.counts)+', hidden '+names[+r.word[2]-1].toLowerCase()+'.';
+      if(select){pair[target]=r.point.index;update();}
+    } catch(e){$('resolved').textContent=e.message+'.';}
+  }
+  function drawTrial(){
+    const j=Math.random()<.5?0:1,index=pair[j];
+    if(real){
+      const q=C.values[C.sampleIndex(index)];
+      const r=C.record(q),digit=Number(r.word[2])-1;
+      const p=compare.observedA.empirical[digit],v=compare.observedB.empirical[digit];
+      trial={j,q,code:r.code,posterior:p/(p+v)};
+      $('trialCounts').textContent='Hidden +10 · '+names[digit]+(digit<3?' band':'');
+    }else{
+      const c=G.sample(index),score=G.classify(...pair,c);
+      trial={j,posterior:score.posteriorA};
+      $('trialCounts').textContent='Hidden counts · '+[...c,G.k-c[0]-c[1]-c[2]].join(' · ');
+    }
+    $('guessA').disabled=$('guessB').disabled=false;
+    $('draw').textContent='Draw again';
+    $('verdict').textContent=real?'Which visible history generated this result?':'Counts are first, second, third and clear, in that order.';
+  }
+  function guess(j){
+    if(!trial)return;
+    const isRight=trial.j===j;tries++;if(isRight)correct++;
+    $('verdict').textContent=(isRight?'Correct. ':'This one came from '+(trial.j?'B':'A')+'. ')+
+      'Probability of A given these counts '+pct(trial.posterior,1)+'. Score '+correct+'/'+tries+'.'+
+      (real?' Prime '+fmt(trial.q)+' · '+trial.code:'');
+    $('guessA').disabled=$('guessB').disabled=true;trial=null;
+  }
+  // Geometry and rendering
+
+function prepareGeometry(){
+    xyz=G[$('coords').value];
+    const low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity];
+    for(let j=0;j<xyz.length;j++){const a=j%3;low[a]=Math.min(low[a],xyz[j]);high[a]=Math.max(high[a],xyz[j]);}
+    const range=high.map((n,i)=>Math.max(n-low[i],1e-12)),span=Math.max(...range);
+    vertices=[[G.b,0,0],[0,G.b,0],[0,0,G.b],[0,0,0]].map(c=>G.indexOf(c));
+    const center=[0,0,0];
+    for(const i of vertices)for(let a=0;a<3;a++)center[a]+=xyz[3*i+a]/4;
+    const palette=[[110,230,207],[133,178,255],[212,166,255],[143,168,205]];
+    const colors=new Map(),massMax=G.mass.reduce((a,b)=>Math.max(a,b),0);
+    rows=Array.from({length:G.count},(_,i)=>{
+      const c=Array.from(G.counts.subarray(3*i,3*i+3)),point=[];
+      for(let a=0;a<3;a++)point.push((xyz[3*i+a]-center[a])/(spread?range[a]:span));
+      const weights=[...c,G.b-c[0]-c[1]-c[2]];
+      const rgb=[0,1,2].map(j=>Math.round(weights.reduce((t,n,h)=>t+n*palette[h][j],0)/G.b));
+      const key=rgb.join();
+      if(!colors.has(key))colors.set(key,'rgb('+key+')');
+      return {i,x:point[0],y:point[1],z:point[2],color:colors.get(key),hot:(G.mass[i]/massMax)**.14,u:0,v:0,depth:0};
+    });
+    edges=[];
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+      const line=[];
+      for(let n=0;n<=G.b;n++){
+        const v=[0,0,0,0];v[i]=n;v[j]=G.b-n;
+        line.push(G.indexOf(v.slice(0,3)));
+      }
+      edges.push(line);
+    }
+    fit=0;hideHover();schedule();
+  }
+  function heightWidth(){
+    const f=$('frame').getBoundingClientRect();
+    return [f.width,f.height];
+  }
+  function drawScene(){
+    if(!G||!rows)return;
+    const [w,h]=heightWidth(),ratio=Math.min(window.devicePixelRatio||1,2);
+    if(w<=1||h<=1)return;
+    const pw=Math.round(w*ratio),ph=Math.round(h*ratio);
+    if(scene.width!==pw||scene.height!==ph){scene.width=pw;scene.height=ph;fit=0;}
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,w,h);
+    const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch);
+    let minX=1e6,maxX=-1e6,minY=1e6,maxY=-1e6;
+    for(const p of rows){
+      const u=p.x*a-p.z*b,z=p.x*b+p.z*a;
+      p.u=u;p.v=-p.y*c+z*d;p.depth=z*c+p.y*d;
+      minX=Math.min(minX,u);maxX=Math.max(maxX,u);minY=Math.min(minY,p.v);maxY=Math.max(maxY,p.v);
+    }
+    const gutter=w<460?52:72;
+    const desired=Math.min((w-gutter*2)/Math.max(.01,maxX-minX),(h-(w<460?92:102))/Math.max(.01,maxY-minY));
+    if(!fit||!down)fit=desired;
+    const scale=fit*zoom;
+    for(const p of rows){
+      p.u=w/2+scale*(p.u-(minX+maxX)/2);
+      p.v=h/2+scale*(p.v-(minY+maxY)/2);
+    }
+    projected=rows.slice().sort((a,b)=>a.depth-b.depth);
+    const r=Math.min(7,Math.max(1.6,21/Math.pow(G.count,.26)))*Math.min(1.3,Math.sqrt(zoom));
+    ctx.lineWidth=1;ctx.lineJoin='round';
+    for(const line of edges){
+      ctx.strokeStyle='#91b5dc4a';
+      ctx.beginPath();
+      line.forEach((n,i)=>{const p=rows[n];if(i)ctx.lineTo(p.u,p.v);else ctx.moveTo(p.u,p.v);});
+      ctx.stroke();
+    }
+    for(const p of projected){
+      if(p.u<-8||p.v<-8||p.u>w+8||p.v>h+8)continue;
+      const alpha=Math.min(.98,Math.max(.24,.48+.33*p.depth+.40*p.hot));
+      const size=r*(.62+.48*p.hot+.12*p.depth);
+      ctx.globalAlpha=alpha;ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.u,p.v,size,0,Math.PI*2);ctx.fill();
+      if(p.hot>.42){
+        ctx.globalAlpha=alpha*.11;
+        ctx.beginPath();ctx.arc(p.u,p.v,size*2.15,0,Math.PI*2);ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+    const p=rows[pair[0]],q=rows[pair[1]];
+    const grad=ctx.createLinearGradient(p.u,p.v,q.u,q.v);
+    grad.addColorStop(0,color[0]);grad.addColorStop(1,color[1]);
+    ctx.beginPath();ctx.moveTo(p.u,p.v);ctx.lineTo(q.u,q.v);ctx.strokeStyle='#060f18bd';ctx.lineWidth=4.5;ctx.stroke();
+    ctx.strokeStyle=grad;ctx.lineWidth=1.8;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+    const font=w<460?11:12;
+    ctx.font='500 '+font+'px "Segoe UI",system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
+    const labels=[];
+    const overlaps=(x,y,W,H)=>labels.some(v=>Math.abs(v.x-x)<(W+v.w)/2+3&&Math.abs(v.y-y)<(H+v.h)/2+3);
+    function badge(center,title,tint,ax,ay,bold=false){
+      if(center.u<0||center.u>w||center.v<0||center.v>h)return;
+      const W=Math.ceil(ctx.measureText(title).width)+16,H=bold?24:22;
+      const x0=center.u,y0=center.v,ar=Math.atan2(ay,ax);
+      let x,y;
+      for(const angle of [ar,ar+.7,ar-.7,ar+1.45,ar-1.45,ar+2.2,ar-2.2,ar+Math.PI]){
+        x=Math.max(W/2+2,Math.min(w-W/2-2,x0+Math.cos(angle)*(W/2+(bold?20:23))));
+        y=Math.max(H/2+3,Math.min(h-H/2-3,y0+Math.sin(angle)*(bold?31:35)));
+        if(!overlaps(x,y,W,H)&&!(Math.abs(x-x0)<W/2+8&&Math.abs(y-y0)<H/2+8))break;
+      }
+      labels.push({x,y,w:W,h:H});
+      ctx.strokeStyle=tint+'88';ctx.lineWidth=.9;
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke();
+      ctx.beginPath();ctx.roundRect(x-W/2,y-H/2,W,H,5);
+      ctx.fillStyle=bold?'#0a1722':'#091623e8';ctx.fill();
+      ctx.strokeStyle=tint+(bold?'c0':'45');ctx.stroke();ctx.fillStyle=tint;ctx.fillText(title,x,y-.4);
+    }
+    for(let j=0;j<2;j++){
+      const v=rows[pair[j]],s=Math.max(8,r+4);
+      ctx.fillStyle='#09121d';ctx.lineWidth=2.2;ctx.strokeStyle=color[j];
+      ctx.beginPath();ctx.arc(v.u,v.v,s,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.fillStyle=color[j];ctx.beginPath();ctx.arc(v.u,v.v,s*.44,0,Math.PI*2);ctx.fill();
+      const which=vertices.indexOf(pair[j]);
+      const txt=(j?'B':'A')+(which===-1?'':' · '+names[which]);
+      badge(v,txt,color[j],v.u-w/2,(j?1:-1)*Math.max(40,Math.abs(v.v-h/2)),true);
+    }
+    const hues=['#80e1cd','#9eb9fb','#cfb7ff','#bad0e2'];
+    vertices.forEach((i,j)=>{
+      if(pair.includes(i))return;
+      const v=rows[i];badge(v,names[j],hues[j],v.u-w/2,v.v-h/2);
+    });
+    if(hover>=0&&!pair.includes(hover)){
+      const v=rows[hover];ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(v.u,v.v,r+4,0,Math.PI*2);ctx.stroke();
+    }
+  }
+  function hideHover(){hover=-1;$('hover').hidden=true;}
+  function hit(e){
+    const bounds=scene.getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top;
+    let nearest=G.count>15000?7:13,index=-1;
+    for(let j=projected.length-1;j>=0;j--){
+      const p=projected[j],d=Math.hypot(p.u-x,p.v-y);
+      if(d<nearest){index=p.i;nearest=d;}
+    }
+    return {index,x,y};
+  }
+  function showHover(e){
+    const {index,x,y}=hit(e);hover=index;
+    if(index<0)hideHover();
+    else{
+      const p=G.point(index),box=$('hover');
+      box.hidden=false;
+      box.innerHTML='<b>'+triple(p.counts)+' · '+p.tail+' clear</b>'+siteDescription(p);
+      box.style.left=Math.max(4,Math.min(scene.clientWidth-box.offsetWidth-5,x+15))+'px';
+      box.style.top=Math.max(4,Math.min(scene.clientHeight-box.offsetHeight-5,y-45))+'px';
+    }
+    schedule();
+  }
+  scene.onpointerdown=e=>{
+    if(down||e.button!==0)return;
+    scene.setPointerCapture(e.pointerId);
+    down={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,b:pitch,moved:false};
+    hideHover();scene.classList.add('dragging');
+  };
+  scene.onpointermove=e=>{
+    if(!down){if(e.pointerType==='mouse')showHover(e);return;}
+    if(e.pointerId!==down.id)return;
+    const dx=e.clientX-down.x,dy=e.clientY-down.y;
+    if(!down.moved&&Math.hypot(dx,dy)<4)return;
+    down.moved=true;yaw=down.a+dx*.009;pitch=Math.max(-1.5,Math.min(1.5,down.b+dy*.009));schedule();
+  };
+  scene.onpointerup=e=>{
+    if(!down||e.pointerId!==down.id)return;
+    if(!down.moved){
+      const {index}=hit(e);
+      if(index>=0){pair[target]=index;useTarget(1-target);update();}
+    }
+    down=null;scene.classList.remove('dragging');schedule();
+  };
+  scene.onpointercancel=()=>{down=null;scene.classList.remove('dragging');schedule();};
+  scene.onpointerleave=()=>{hideHover();schedule();};
+  scene.addEventListener('wheel',e=>{
+    if(e.ctrlKey)return;
+    e.preventDefault();zoom=Math.max(.6,Math.min(6,zoom*Math.exp(-e.deltaY*.001)));hideHover();schedule();
+  },{passive:false});
+  scene.onkeydown=e=>{
+    switch(e.key){
+      case 'ArrowLeft':yaw-=.12;break;case 'ArrowRight':yaw+=.12;break;
+      case 'ArrowUp':pitch=Math.min(1.5,pitch+.1);break;case 'ArrowDown':pitch=Math.max(-1.5,pitch-.1);break;
+      case '+':case '=':zoom=Math.min(6,zoom*1.1);break;case '-':zoom=Math.max(.6,zoom/1.1);break;
+      case 'Home':resetCamera();break;default:return;
+    }
+    e.preventDefault();schedule();
+  };
+  $('windowSize').onchange=()=>{
+    const v=presets[+$('windowSize').value];
+    $('visibleN').value=v[0];$('hiddenN').value=v[1];loadScreen();
+  };
+  $('ref').onclick=()=>mode(false);$('real').onclick=$('primeView').onclick=()=>mode(true);
+  $('reset').onclick=()=>{
+    real=false;$('windowSize').value=251;$('visibleN').value=21;$('hiddenN').value=9;$('alphabet').value=9;
+    $('coords').value='linear';spread=true;pressed('stretch',true);loadScreen();
+  };
+  $('alphabet').onchange=()=>{
+    if(!real){
+      const h=+$('windowSize').value;
+      if(h===11)$('visibleN').value=Math.min(2,+$('visibleN').value);
+      if(h===31)$('visibleN').value=Math.min(5,+$('visibleN').value);
+      if(h===97)$('visibleN').value=Math.min(16,+$('visibleN').value);
+      if(h===251)$('visibleN').value=Math.min(44,+$('visibleN').value);
+    }
+    loadScreen();
+  };
+  $('visibleN').onchange=$('hiddenN').onchange=loadScreen;
+  $('home').onclick=resetCamera;
+  $('stretch').onclick=()=>{spread=!spread;pressed('stretch',spread);prepareGeometry();note();resetCamera();};
+  $('coords').onchange=()=>{prepareGeometry();update();resetCamera();};
+  $('pickA').onclick=()=>useTarget(0);$('pickB').onclick=()=>useTarget(1);
+  for(const ch of ['A','B'])for(let h=0;h<3;h++)$(ch+h).onchange=()=>adjust(ch,h);
+  $('poles').onclick=()=>{pair=[0,G.count-1];update();};
+  $('random').onclick=()=>{
+    pair=[weighted(),weighted()];
+    for(let x=0;x<40&&pair[0]===pair[1];x++)pair[1]=weighted();
+    update();
+  };
+  $('near').onclick=()=>{
+    const p=G.point(pair[0]),c=p.counts.slice();
+    if(p.tail)c[2]++;else if(c[2])c[2]--;else c[c[1]?1:0]--;
+    pair[1]=G.indexOf(c);update();
+  };
+  $('lookup').onclick=()=>resolvePrime();
+  $('newPrime').onclick=()=>{$('code').value=C.values[Math.floor(C.count*Math.random())];resolvePrime();};
+  $('code').onkeydown=e=>{if(e.key==='Enter')resolvePrime();};
+  $('draw').onclick=drawTrial;$('guessA').onclick=()=>guess(0);$('guessB').onclick=()=>guess(1);
+  new ResizeObserver(schedule).observe($('frame'));
+  loadScreen();
+})();
+
+</script>
+</body>
+</html>

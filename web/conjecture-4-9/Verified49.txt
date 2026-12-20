@@ -1,0 +1,70 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+ReplayProofs.lean f2bb7313a6f36c29d32ef6bb8c0a4a13ade0db4aa3fcabf8268a35d1590e5300
+NormFactor.lean 304996a987e496e7afbd421963f71f9497bc57906180b9a6a65f6efff8306d11
+'NormFactor.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NormFactor  replayed 11, skipped 0 unsafe or partial declarations #[]
+JacobiTools.lean 442331dbcd963ac7dc5b47475455010485e3482ba5163a98829e268a0bd94d55
+'JacobiTools.norm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobiTools.norm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS JacobiTools  replayed 37, skipped 0 unsafe or partial declarations #[]
+Numerators.lean b19a531b54e52a5ccfeaee2e26b0b10e2ddb3564b326fe53aaa51e872b00bf69
+'NormFactor.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Numerators  replayed 30, skipped 0 unsafe or partial declarations #[]
+JacobiSwitch.lean 46dde2418de930e3acc0fd62398664f95425071898f7ae9ee86b934eee48f6c9
+'NormFactor.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS JacobiSwitch  replayed 12, skipped 0 unsafe or partial declarations #[]
+Diagonal.lean 1721a08b18735b331da77403293c67ed9d8652f128ec94bcc5b621ac058487a7
+'NormFactor.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Diagonal  replayed 12, skipped 0 unsafe or partial declarations #[]
+NormWitness.lean c7b97edf2dc0ab32d719f0df1770d199c8ab8253e76b9d085ff18c2a0c953d73
+'NormFactor.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.secondary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NormWitness  replayed 14, skipped 0 unsafe or partial declarations #[]
+Membership.lean 190a3ec0b3be846c4d1d5f7f5394b46edde0e24874ff4867ed7c159b2a822f30
+'NormFactor.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Membership  replayed 7, skipped 0 unsafe or partial declarations #[]
+Conjecture49.lean eec6e8351d506259dd925ef186ab17e93cdfffc87d074498e90f1325fc725d83
+'NormFactor.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.conjecture49' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Conjecture49  replayed 20, skipped 0 unsafe or partial declarations #[]
+Printed49.lean a59fadc9c853af973536696490a593a92dc082a5825c5e04421c6cf091c8c5b5
+'NormFactor.printedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.printedConclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Printed49  replayed 28, skipped 0 unsafe or partial declarations #[]
+RationalSign.lean b1489b2c3b1ef8316832f39b19dd173a478ed60abff158e965ade5ac7b20b41b
+'NormFactor.rational_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RationalSign  replayed 12, skipped 0 unsafe or partial declarations #[]
+Axis.lean 14b6f04b2180ac9b4baedcef9059d8e70ee644049685f367ec77e327a67cfcea
+'NormFactor.choose_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Axis  replayed 13, skipped 0 unsafe or partial declarations #[]
+Transfer.lean b1fbf0443280871f8ebfd9c204a499b33e706bfc03bbb283bda2f9f2f502351f
+'NormFactor.clean_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Transfer  replayed 3, skipped 0 unsafe or partial declarations #[]
+FactorTransfer.lean 3948fb5cbff20c898f48a73715f6c281211dd39e378a97cf8ddf77bb783a2169
+'NormFactor.compare_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.member_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FactorTransfer  replayed 11, skipped 0 unsafe or partial declarations #[]
+Universal49.lean 4dd5fa26c78022f026964f601341488ecf77ed38902c16571a3fbdec6ff0db53
+'NormFactor.every_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.every_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.universal49' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Universal49  replayed 8, skipped 0 unsafe or partial declarations #[]
+ParityWitness.lean 115cfc7dcf6f11610903bb1debb5d2ca4eb4acb500ab2ac44f52f3888f7f6bcd
+'NormFactor.parity_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ParityWitness  replayed 19, skipped 0 unsafe or partial declarations #[]
+SignCriterion.lean ccdc0fd00b76c9cddc65fa3c39d9c2050171c27888303d977167b07ed3f94b71
+'NormFactor.opposite_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.sign_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SignCriterion  replayed 19, skipped 0 unsafe or partial declarations #[]
+Sharp49.lean 55d5daf5c005a5e274068e9c98c8d1b7bef430ee650f1f6cb37d7639740186b7
+'NormFactor.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.sharp49' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Sharp49  replayed 7, skipped 0 unsafe or partial declarations #[]
+Class49.lean 859601e9b60fc245c774369c38db563ac4ae68a13d032363bb16ceb24bd36db2
+'NormFactor.Forms49.class49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormFactor.Forms49.conjecture49' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Class49  replayed 23, skipped 0 unsafe or partial declarations #[]
+PASS 18 modules, 286 declarations, zero skipped.

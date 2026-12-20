@@ -1,0 +1,8 @@
+Example 9 -1 2 1 9 1 0 predicted 1
+ parity 0 u,x,y,E,F 1682857 1295 18 1297 18 unnormalized 1
+ parity 1 u,x,y,E,F 105787 323 9 325 9 unnormalized -1
+Example 9 -1 2 9 1 -1 2 predicted 1
+ parity 0 u,x,y,E,F 473 7 4 -9 14 unnormalized 1
+ parity 1 u,x,y,E,F 50963 75 13 -81 149 unnormalized -1
+Repeated prime moduli through 50000 {'common divisor': 26824, 'common factor 3': 18240, 'full modulus in common': 8640, 'evaluations': 93632, 'witnesses': 23408, 'pairs': 11704, 'square modulus pairs': 308, 'prime power enlargement': 720}
+PASS. Without A+B=1 mod 4 the sign differs from (2A/a) exactly at odd y.

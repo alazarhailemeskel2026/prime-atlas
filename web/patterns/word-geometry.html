@@ -1,0 +1,4713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060f18">
+<title>Prime Atlas · Six-symbol geometry</title>
+<style>:root{
+ color-scheme:dark; --sky:#060f18;--rail:#0d1721;--lift:#14232f;--well:#09131d;--line:#243543;--brim:#344857;
+ --ink:#ecf1f4;--soft:#afbeca;--dim:#91a4b4;--a:#80e1cd;--aw:#b8f9e7;--b:#ffc184;--red:#ff9b9b;--blue:#9eb9fb;
+ --mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--serif:Georgia,'Times New Roman',serif;
+ --bar:74px;--aside:333px;--gutter:clamp(19px,2.5vw,46px);--round:8px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;margin:0}
+body{font:15px/1.45 var(--sans);background:var(--sky);color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden}
+h1,h2,h3,p,ul,ol,details,figure,blockquote,dl,dd{margin:0}
+button,select,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:none;outline-offset:4px}
+button,select,input[type="range"],summary,a{cursor:pointer;touch-action:manipulation}
+button,a{text-underline-offset:3px}
+button,select{line-height:1.3}
+button{padding:0}
+button:disabled{opacity:.45;cursor:default}
+input:not([type="range"]),textarea,select{font-size:14px;padding:10px 11px;min-width:0;background:var(--well);border-radius:var(--round);border:1px solid var(--brim);width:100%}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+textarea{resize:vertical;min-height:56px;overflow-wrap:anywhere}
+input[type="range"]{width:100%;accent-color:var(--a);height:22px;margin:2px auto;display:block;min-width:0}
+select{padding:10px 25px 10px 11px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 15px) 49%,calc(100% - 10px) 49%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+option{color:var(--ink);background-color:var(--rail)}
+select:hover,input:not([type=range]):hover,textarea:hover{border-color:#587181}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+button:not(:disabled):hover{color:#fff}
+a{color:var(--a)}
+a:hover{color:var(--aw)}
+p{color:var(--soft);line-height:1.63}
+p b,p strong{color:var(--ink);font-weight:600}
+b{font-weight:600}
+em{font-family:var(--serif)}
+svg{display:block}
+svg.glyph{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+button,a{-webkit-tap-highlight-color:transparent}
+button.icon,.btn,.outline,.solid,.tabline button,.home,#openHelp,#pairMini{font-weight:500;border-radius:7px;font-size:13px;padding:9px 13px;display:inline-flex;gap:7px;align-items:center;justify-content:center;white-space:nowrap}
+button.icon{width:35px;height:35px;padding:0;color:var(--soft)}
+.btn,.home,#openHelp{color:var(--soft)}
+.outline,.solid,#pairMini{border:1px solid var(--brim);background:var(--lift);color:var(--ink)}
+.solid{background:var(--a);color:#09221f;font-weight:650;border-color:var(--a)}
+button.solid:not(:disabled):hover{background:var(--aw);color:#071b17}
+.btn:hover:not(:disabled),.home:hover,#openHelp:hover,.outline:not(:disabled):hover,.icon:hover:not(:disabled),#pairMini:hover{color:#fff;background:#1a2c39;border-color:#51717d}
+button[aria-pressed=true].outline{border-color:var(--a);background:#173535;color:var(--aw)}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--a);font-size:13px;font-weight:500;text-align:left;padding:5px 0}
+.flex{display:flex;align-items:center;gap:9px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{flex-wrap:wrap}
+.end{text-align:right}
+.mono,code,kbd,.num,textarea{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code,.break{overflow-wrap:anywhere}
+code{color:var(--aw)}
+.a{color:var(--a)!important}.b{color:var(--b)!important}.blue{color:var(--blue)!important}.bad{color:var(--red)!important}
+.sub{color:var(--soft)}
+.dim{color:var(--dim)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.cap{font:500 11px/1.55 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+.label{font-size:13px;color:var(--soft);display:block}
+.label>select,.label>input{margin-top:5px}
+.thin{height:1px;background:var(--line);border:0;margin:18px 0}
+*{scrollbar-color:#324c5c transparent;scrollbar-width:thin}
+#head{display:flex;align-items:center;gap:clamp(13px,2vw,52px);padding:0 23px;height:var(--bar);z-index:2;position:relative;background:var(--rail);border-bottom:1px solid var(--line)}
+#brand{font-family:var(--serif);display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-size:23px;line-height:1;white-space:nowrap;margin-right:clamp(2px,3vw,70px)}
+#brand svg{width:32px;color:var(--a)}
+#brand small{display:block;color:var(--a);font:10px/1.2 var(--mono);letter-spacing:.19em;text-transform:uppercase;padding:6px 0 0 1px}
+#tabs{display:flex;align-items:stretch;height:100%;gap:clamp(7px,1.5vw,30px)}
+#tabs button{min-width:0;color:var(--soft);font-size:14px;border-bottom:2px solid transparent;padding:1px 6px 0;font-weight:500;display:flex;align-items:center;gap:7px;white-space:nowrap}
+#tabs button:hover{color:var(--ink)}
+#tabs button[aria-current=page]{color:var(--aw);border-bottom-color:var(--a)}
+#tabs svg{width:16px;height:16px}
+.rightTools{display:flex;align-items:center;margin-left:auto;gap:6px}
+#pairMini{display:none}
+.home{text-decoration:none;border:1px solid var(--brim)}
+kbd{font-size:11px;color:var(--dim);text-align:center;border:1px solid var(--brim);border-radius:4px;padding:2px 5px;display:inline-block;min-width:19px;line-height:1.35}
+#app{height:calc(100% - var(--bar));display:grid;grid-template-columns:var(--aside) minmax(0,1fr);min-height:0}
+#side,#room{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#side{border-right:1px solid var(--line);background:var(--rail);padding:24px 21px 16px;display:flex;flex-direction:column;gap:18px}
+#side .segment{border-top:1px solid var(--line);padding-top:17px}
+.sideCaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sideCaption h2,.sideCaption h3{font-size:14px;font-weight:600}
+.sideCaption .link{padding:1px 0}
+#examples{margin-bottom:13px;background-color:#162532}
+.pairCard{padding:10px 12px 11px;border:1px solid var(--line);background:#0a131d;border-radius:10px;}
+.pairItem{--accent:var(--a)}
+.pairItem+ .pairItem{--accent:var(--b);border-top:1px solid var(--line);padding-top:11px;margin-top:10px}
+.pairID{display:flex;align-items:center;gap:9px;}
+.pairID .symbol,.symbol{font:600 13px/1 var(--mono);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#192b35;flex-shrink:0;color:var(--accent)}
+.pairN{font:500 20px/1.18 var(--mono);letter-spacing:-.035em;color:var(--accent);flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0;min-width:0}
+.pairN.medium{font-size:16px}.pairN.long{font-size:14px}
+.pairID .icon{width:23px;height:25px;flex-shrink:0}
+.pairID .glyph{width:15px}
+.pairInfo{padding-left:31px;font-size:12px;color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;line-height:1.5}
+.pairInfo button{font:12px/1.6 var(--sans);color:var(--soft)}
+.check{display:inline-block;width:6px;height:6px;border-radius:6px;background:var(--a);margin-right:5px;vertical-align:2px}
+.check.unknown{background:var(--b)}.check.no{background:var(--red)}
+#side p{font-size:13px;line-height:1.58}
+#side p+p{margin-top:8px}
+.callLine{padding:14px 0 1px}
+.pairNav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px;gap:5px}
+.pairNav button{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--soft);font-size:13px;line-height:1.4;min-height:32px;border-radius:5px}
+.pairNav .glyph{width:16px}
+.pairNav button:hover:not(:disabled){background:var(--lift)}
+.sideMetrics{display:flex;gap:12px;align-items:center;margin:12px 0 14px}
+.sideMetrics b{font:25px/1.2 var(--mono);color:var(--ink)}
+.sideMetrics>div{flex:1}
+.sideMetrics>div+div{border-left:1px solid var(--line);padding-left:18px}
+.sideMetrics span{color:var(--soft);font-size:12px;display:block}
+.sideFields{display:grid;gap:11px;margin-top:14px}
+.textRow{font-size:13px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:7px 0}
+.textRow .num{color:var(--ink)}
+.sideEnd{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.sideEnd button{width:100%;justify-content:space-between}
+.sideEnd .glyph{width:16px}
+.letterRows{display:grid;gap:5px;padding:3px 0 10px}
+.letterLine{display:flex;gap:4px;align-items:center;justify-content:flex-start}
+.letterLine>i{font:13px var(--mono);width:14px;flex-shrink:0;color:var(--dim)}
+.letterLine>span,.letterLine>button{font:12px/1.4 var(--mono);padding:6px 0;min-width:0;flex:1;text-align:center;border-radius:5px}
+.letterLine>span{color:var(--dim);line-height:1;padding:4px 0;font-size:11px}
+.letterLine>button{border:1px solid transparent;color:#bccbd8;background:var(--lift)}
+.letterLine>button.same{background:#163635;color:var(--aw)}
+.letterLine>button.different{background:#302c27;color:var(--b)}
+.letterLine>button.pick{border-color:currentColor}
+.letterLine>button:hover{background:#2b4350}
+.ellipsis{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+.pane{padding:clamp(20px,3.2vw,50px) var(--gutter) 60px;max-width:1540px;margin:0 auto}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.heading .cap{margin:0 0 7px}
+h1{font:400 clamp(29px,3.25vw,54px)/1.1 var(--serif);letter-spacing:-.043em;text-wrap:balance}
+h2{font:400 27px/1.18 var(--serif);letter-spacing:-.02em}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+.intro{max-width:78ch;text-wrap:pretty;font-size:15px;margin:9px 0 0}
+.blurb{font-size:14px;max-width:82ch;text-wrap:pretty}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.tabline{display:flex;max-width:100%;flex-wrap:wrap;align-items:center;border-radius:9px;padding:3px;gap:3px;background:var(--well);border:1px solid var(--line)}
+.tabline button{padding:8px 13px;color:var(--soft)}
+.tabline button[aria-pressed=true]{color:var(--aw);background:#203941}
+.tabline button:hover{color:var(--ink);background:var(--lift)}
+.box{background:#0d1924;border:1px solid var(--line);border-radius:13px;padding:clamp(16px,1.7vw,26px);min-width:0}
+.box>h3,.box>h2{margin-bottom:12px}
+.stack{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.actions .outline,.actions .solid{white-space:normal}
+.note{border-left:2px solid #315564;padding:0 0 0 13px;color:var(--soft);font-size:14px;line-height:1.58}
+.chips{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{font:13px var(--mono);background:#1b2c39;color:var(--ink);border-radius:6px;padding:5px 9px}
+.tableWrap{max-width:100%;overflow:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:10px 7px;white-space:nowrap}
+td{font-family:var(--mono)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+tbody tr:last-child td{border-bottom:0}
+dialog{width:min(675px,94vw);max-width:100%;max-height:92dvh;overflow:auto;margin:auto;border:1px solid var(--brim);border-radius:16px;box-shadow:0 28px 120px #000b;padding:0;background:var(--rail);color:var(--ink)}
+dialog.wide{width:min(955px,95vw)}
+dialog::backdrop{background:#02080fcf;backdrop-filter:blur(4px)}
+#modalTop{padding:20px 23px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--rail);z-index:4}
+#modalTop h2{font-size:25px}
+#close{font-size:24px}
+#popup{padding:20px 24px 25px}
+#popup p{font-size:14px}
+#popup .label{display:flex;align-items:baseline;gap:11px;justify-content:space-between}
+#popup .label b{font:16px var(--mono)}
+#popup .error{color:var(--red);font-size:13px;overflow-wrap:anywhere}
+#popup textarea{font-size:15px}
+#popup .btn{padding:8px}
+#popup .steps{padding-left:22px;font-size:14px;line-height:1.65;color:var(--soft)}
+.steps li+li{margin-top:10px}
+#popup .steps b{color:var(--ink)}
+#live{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1c3741;color:var(--ink);font-size:14px;z-index:8;padding:12px 22px;max-width:min(420px,89vw);box-shadow:0 9px 34px #0005;text-align:center;border-radius:10px;pointer-events:none}
+#live:empty{display:none}
+details>summary{font-size:14px;color:var(--a)}
+details[open]>summary{margin-bottom:12px}
+details>p+p{margin-top:10px}
+@media(max-width:1350px){
+ :root{--aside:303px;--bar:67px}
+ #side{padding:19px 17px;gap:14px}
+ #head{gap:16px;padding:0 19px}
+ #brand{margin-right:8px}
+ #tabs{gap:11px}
+}
+@media(max-width:1160px){
+ #tabs{gap:6px}
+ #tabs svg{display:none}
+ #head{gap:12px}
+ #brand{margin-right:4px;font-size:21px}
+ .letterLine>button{font-size:11px}
+ :root{--aside:286px}
+ #side{padding:17px 15px}
+}
+@media(max-width:1040px){
+ #tabs{gap:2px}
+ #openHelp kbd{display:none}
+ #openHelp,.home{padding:8px}
+ #brand{gap:8px}
+ #brand svg{width:27px}
+ #head{padding:0 16px}
+}
+@media(max-width:934px){
+ :root{--bar:109px}
+ #head{display:grid;grid-template-columns:1fr auto;grid-template-rows:61px 48px;gap:0}
+ #tabs{grid-area:2 / 1 / 3 / -1;justify-content:space-between}
+ #tabs svg{display:block}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:830px){
+ body{height:auto;min-height:100%;overflow:auto}
+ #head{position:relative}
+ #app{display:flex;flex-direction:column;height:auto}
+ #side{display:none}
+ #pairMini{display:inline-flex;color:var(--a)}
+ #room{overflow:visible}
+ #tabs svg{display:none}
+ .pane{padding-top:19px}
+ .heading{margin-bottom:14px}
+ .heading .cap{font-size:10px}
+ h1{font-size:32px}
+ .intro{font-size:14px}
+ input:not([type="range"]),textarea,select,#popup textarea{font-size:16px}
+ .mobilePair{padding:10px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;background:#0a141e;border-bottom:1px solid var(--line)}
+ .mobilePair button{min-height:30px;font-size:13px}
+ .mobilePair .mono{font-size:14px}
+}
+@media(min-width:831px){.mobilePair{display:none}}
+@media(max-width:600px){
+ #head{padding:0 12px}
+ #brand{font-size:19px}
+ #brand svg{width:24px}
+ #brand small{font-size:9px}
+ #openHelp{padding:8px 5px}
+ #tabs button{font-size:13px;padding:3px 4px}
+ .rightTools{gap:4px}
+ #pairMini{padding:8px 9px}
+ .home{display:none}
+ #popup{padding:18px}
+ #modalTop{padding:15px 14px 13px 18px}
+ :root{--gutter:14px}
+ .tabline{width:100%}
+ .tabline button{flex:1;font-size:12px;padding:9px}
+ .box{border-radius:10px;padding:14px}
+}
+@media(max-width:430px){
+ #tabs{gap:0}
+ #tabs button{font-size:12px;padding:4px 3px}
+ #brand svg{display:none}
+}
+@media(max-width:360px){
+ #tabs button{font-size:11px;padding-left:1px;padding-right:1px}
+ #head{padding:0 9px}
+}
+@media(pointer:coarse){
+ button.icon,.outline,.solid,.btn,#openHelp,#pairMini,.tabline button{min-height:42px}
+ button.icon{min-width:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{#head,#side,.mobilePair,#live{display:none}#room,#app,body{overflow:visible;height:auto;display:block}body{print-color-adjust:exact}.pane{padding-bottom:0}}
+
+body{height:auto;min-height:100%;overflow:auto}
+#head{height:66px;display:flex;align-items:center;gap:clamp(16px,4vw,56px);padding:0 var(--gutter)}
+#brand{margin:0}#brand svg{width:27px}
+#tabs{display:flex;gap:clamp(12px,2vw,30px)}
+#tabs button{padding:0 3px;font-size:14px}
+.home{text-decoration:none}
+main{max-width:1540px;margin:0 auto;padding:clamp(21px,2vw,34px) var(--gutter) 0}
+.heading{align-items:center;margin-bottom:23px;gap:14px}
+h1{font-size:clamp(33px,3vw,48px)}
+.intro{margin-top:7px;max-width:89ch;text-wrap:pretty;color:var(--soft)}
+#scalePicker{min-width:185px;display:flex;gap:13px;align-items:center}
+#scalePicker label{white-space:nowrap}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,29vw,395px);gap:18px;align-items:start}
+.visual,.inspector{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.visual{background:linear-gradient(145deg,#102332 0%,#091825 45%,#091620 90%);min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.paintHead{padding:14px 18px 6px;position:relative;z-index:1}
+.paintHead .cap{color:#afc3d2}
+.tabline button{font-size:13px;padding:7px 12px}
+.viewControls{display:flex;align-items:center;gap:8px;max-width:100%}
+#layers{width:auto;max-width:170px;font-size:13px;padding:9px 31px 9px 10px}
+.gapBox{margin-top:13px;border-top:1px solid var(--line);padding-top:6px}
+#gapText{line-height:1.45}
+#gapText b{font-family:var(--mono);color:var(--aw)}
+#viewport{height:clamp(385px,49vh,655px);min-height:365px;position:relative;flex:1 1 auto;isolation:isolate;background:radial-gradient(ellipse at 55% 60%,#1540495c,transparent 66%)}
+#plot{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-3px!important}
+#plot:active{cursor:grabbing}
+.canvasTools{position:absolute;right:14px;top:14px;display:grid;background:#0a1821d9;border:1px solid var(--brim);border-radius:8px}
+.canvasTools button{width:34px;height:35px;color:#c9dae5;font:20px/1 var(--sans);border-radius:7px}
+.canvasTools button:hover{background:var(--lift)}
+.canvasTools button+button{border-top:1px solid var(--line)}
+#hover{position:absolute;pointer-events:none;white-space:nowrap;padding:8px 11px;color:var(--ink);border:1px solid var(--brim);background:#06101bf2;border-radius:8px;font:12px/1.4 var(--mono)}
+.viewFoot{padding:5px 18px 15px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;align-items:center}
+.legend{display:flex;align-items:center;gap:8px}
+#colorBy{font-size:12px;width:auto;padding:7px 24px 7px 8px}
+#turn{font-size:13px}
+.hint{margin-left:auto}
+.legend i{height:6px;background:linear-gradient(90deg,#738ed3,#65bacb,#83f1c5);width:78px;border-radius:6px;order:1}
+#keyEnd{order:2}
+.readout{display:flex;align-items:start;justify-content:space-between;gap:17px;background:#0d1924d9;border-top:1px solid var(--line);padding:16px 21px}
+.readout .mono{font-size:clamp(14px,1.25vw,17px);margin-top:5px;color:var(--aw)}
+.readout>div:last-child{text-align:right}
+.inspector{background:var(--rail);padding:20px;min-width:0}
+.inspector h2{font-size:25px}
+#counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 14px}
+#counts label{font-size:12px;color:var(--soft)}
+#counts input{margin-top:4px;padding:7px 9px;font:17px var(--mono);color:var(--ink)}
+#censusTools,#modelTools{border-top:1px solid var(--line);padding-top:10px}
+#search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:3px auto 10px}
+#search input{font:17px var(--mono);color:var(--aw);padding:7px 11px}
+#status,#modelStatus{color:var(--red);font-size:13px}
+#status:not(:empty),#modelStatus:not(:empty){padding-bottom:11px}
+#offsets,#factors,#word{width:70%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:2px 0}
+.digits b{text-align:center;font:14px/1.46 var(--mono)}
+#offsets b{color:var(--dim);font-size:12px}
+#factors b{font-size:13px}
+#word b{font-size:20px;background:#1a3440;padding:4px 0;border-radius:6px}
+#word{margin-bottom:8px}
+.ranked{display:flex;align-items:center;justify-content:space-between;color:var(--soft);font-size:13px}
+.ranked .icon{width:31px;height:29px;font-size:21px;min-height:28px;color:var(--a)}
+.ranked button:disabled{opacity:.28}
+.codeRow{border-block:1px solid var(--line);padding:5px 0;margin-top:6px;gap:5px}
+.codeRow code{color:var(--b);font-size:15px}
+#jump{margin-top:11px;width:100%}
+#pairText{margin-top:9px;line-height:1.43}
+.shortcuts{margin:3px auto 20px;gap:7px}
+.shortcuts button{flex:1}
+.ratio{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 8px}
+.ratio b{font:21px var(--mono);color:var(--aw)}
+#errors{font-size:13px}
+#errors th,#errors td{padding:8px 2px}
+#errors th{font-size:12px}
+#errors td:first-child{font-family:var(--sans);font-size:14px}
+#modelNote{margin:9px 0 16px}
+#codec{border-top:1px solid var(--line);padding-top:11px}
+#codec textarea{font-size:14px;line-height:1.4;margin-top:4px;display:block;word-break:break-all}
+#codec label{margin-top:7px}
+.supplement{padding-top:34px}
+.sectionHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px 25px;flex-wrap:wrap;margin-bottom:18px}
+.sectionHead p{font-size:14px;max-width:91ch}
+.bands{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:24px;border-radius:8px;border:1px solid var(--line);overflow:hidden}
+.bands>div{padding:13px;background:var(--rail)}
+.bands>div+div{border-left:1px solid var(--line)}
+.bands .tag{font-size:13px;font-weight:600;letter-spacing:.025em}
+.bands .mono{margin-top:7px;font-size:clamp(12px,1.15vw,15px);white-space:nowrap}
+.bands .chosen{background:var(--lift);box-shadow:inset 0 2px var(--tone)}
+.statPanel{padding:20px 22px;border-top:1px solid var(--line);background:var(--rail);border-radius:9px;min-width:0}
+.statPanel p{font-size:14px;margin-top:13px}
+.statPanel p.small{font-size:13px}
+.statPanel select{width:105px;padding:7px 25px 7px 11px}
+.statPanel h3{font-size:18px}
+.statPanel .link{margin-top:10px;font-size:14px}
+.comparison{display:flex;gap:44px;margin:16px 0}
+.comparison b{display:block;margin-top:3px;font:23px var(--mono);color:var(--aw)}
+.comparison>div+div b{color:var(--b)}
+.chartLegend{justify-content:flex-start;gap:12px;font-size:12px;margin:8px 0}
+#terminalToggle{margin-left:auto}
+#terminalToggle button{font-size:12px;padding:6px 8px;min-height:26px}
+.panelSelect{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px;margin:13px 0 8px}
+.panelSelect select{width:100%;min-width:0}
+#panelSummary{line-height:1.6}
+#terminalDetails table{margin-top:12px}
+#terminalDetails td,#terminalDetails th{padding:9px 3px;font-size:13px}
+@media(max-width:540px){
+ .panelSelect{grid-template-columns:1fr}
+ #terminalDetails td,#terminalDetails th{font-size:12px}
+}
+.histrow{display:grid;grid-template-columns:20px minmax(0,1fr) 56px 56px;gap:8px;align-items:center;font:13px var(--mono);margin:10px 0;text-align:right}
+.histrow b{text-align:left}
+.histrow i{display:block;height:6px;border-radius:0 8px 8px 0}
+.histrow i+i{margin-top:3px}
+#allErrors button{padding:0;margin:0;font-size:14px;font-family:var(--sans)}
+#allErrors td{padding-top:8px;padding-bottom:8px}
+#howMany code{display:block;margin:10px 0;font:14px/1.4 var(--mono)}
+footer{margin-top:36px;padding:18px 0 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+#popup h3:not(:first-child){margin-top:20px}
+#popup p{margin-top:9px}
+.gateLabel{margin-top:21px;margin-bottom:9px}
+.gateFocus{background:linear-gradient(155deg,#102332,#0c1925)}
+#maskBits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#maskBits button{border:1px solid var(--brim);border-radius:9px;padding:12px 4px 10px;background:#0a1520;color:var(--soft)}
+#maskBits button[aria-pressed=true]{background:#173634;color:var(--aw);border-color:#528f81}
+#maskBits button:hover{border-color:var(--a)}
+#maskBits b{display:block;font:24px/1.18 var(--mono);margin-bottom:3px}
+#maskBits small{display:block;font-size:12px}
+#gateChart{border-block:1px solid var(--line);padding:3px 0}
+#gateChart .histrow{grid-template-columns:52px minmax(0,1fr) 65px 65px;margin:15px 0}
+#gateChart i{height:8px}
+.choice{margin:23px 0;padding:16px 18px;border:1px solid #3b5361;border-radius:10px;background:#101f2b}
+.choice h3{font:25px var(--serif);color:var(--aw);margin:6px 0}
+.choice p{margin-top:7px}
+.choice.verify{border-color:#a9794e;background:#291e17}
+.choice.verify h3{color:var(--b)}
+#gateScales tr.active{background:#1c303b}
+#gateScales .link{margin-top:0;padding:0}
+.gateMath{margin-top:16px}
+#gateLab .statPanel{padding:clamp(18px,2vw,29px)}
+#gateTable tr:last-child{color:var(--aw)}
+@media(max-width:500px){
+  .scaleRows,.scaleRows tbody{display:block}
+  .scaleRows thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scaleRows tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 9px;border-bottom:1px solid var(--line);padding:9px 5px}
+  #gateLab .scaleRows td{text-align:left;font-size:13px;border-bottom:0;padding:3px 4px}
+  #gateLab .scaleRows td:before{display:block;content:attr(data-label);font:11px var(--sans);color:var(--dim);margin-bottom:4px}
+}
+@media(max-width:1100px){
+  .workbench{grid-template-columns:minmax(0,1fr) 315px;gap:13px}
+  .inspector{padding:16px}
+  .readout{flex-wrap:wrap;padding:12px 16px}
+  .readout>div:first-child{width:100%}
+  .bands{grid-template-columns:repeat(3,1fr)}
+  .bands>div:nth-child(n+4){border-top:1px solid var(--line)}
+  .bands>div:nth-child(4){border-left:0}
+}
+@media(max-width:855px){
+  .workbench{grid-template-columns:minmax(0,1fr)}
+  .home{display:none}
+  #head{display:flex;gap:18px}
+  #tabs{height:100%;gap:16px}
+  .rightTools{margin-left:auto}
+  #viewport{height:415px;min-height:0}
+  .readout>div:first-child{width:auto}
+  .inspector{padding:18px}
+}
+@media(max-width:645px){
+  #head{display:grid;grid-template-rows:50px 42px;height:92px;grid-template-columns:1fr auto;gap:0 10px}
+  #brand svg{display:block;width:23px}
+  #brand{font-size:19px}
+  #tabs{justify-content:flex-start;gap:21px}
+  #tabs button{font-size:14px}
+  #openHelp{font-size:14px}
+  .home{display:none}
+  main{padding-top:19px}
+  h1{font-size:32px}
+  .heading{margin-bottom:16px}
+  .heading p{font-size:14px}
+  .paintHead{padding:11px 13px 0}
+  .paintHead .cap{font-size:10px;letter-spacing:.07em}
+  .paintHead .tabline{width:auto}
+  .viewControls{width:100%;justify-content:space-between;gap:4px}
+  #layers{padding:8px 27px 8px 9px;font-size:12px;max-width:132px}
+  .viewControls .tabline button{font-size:12px;padding:6px 8px}
+  .tabline button{padding:6px 10px;min-height:0}
+  #viewport{height:clamp(260px,82vw,390px)}
+  .canvasTools{right:8px;top:7px}
+  .canvasTools button{width:32px;height:32px}
+  .viewFoot{padding:6px 13px 11px}
+  .hint{display:none}
+  .viewFoot{justify-content:flex-start;gap:9px}
+  #colorBy{padding:7px 23px 7px 8px;max-width:120px}
+  #turn{margin-left:auto}
+  .legend i{width:42px}
+  .readout{gap:9px}
+  .readout>div:first-child{width:100%}
+  .readout .mono{margin-top:1px}
+  .readout .cap{font-size:10px}
+  .bands{grid-template-columns:repeat(2,1fr)}
+  .bands>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .bands>div:nth-child(2n){border-left:1px solid var(--line)}
+  .bands>div:nth-child(2n+1){border-left:0}
+  .statPanel{padding:15px}
+  .histrow{grid-template-columns:12px minmax(0,1fr) 46px 46px;gap:4px;font-size:12px}
+  .workbench{gap:12px}
+  #tabs{justify-content:space-between;gap:5px}
+  #tabs button{font-size:clamp(11px,3.35vw,14px);padding:0}
+  #gateChart .histrow{grid-template-columns:35px minmax(0,1fr) 51px 51px}
+  #gateLab .statPanel{padding:15px}
+  #gateLab th,#gateLab td{padding:9px 4px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header id="head">
+  <a id="brand" href="../index.html" aria-label="Prime Atlas home">
+    <svg viewBox="0 0 38 42" fill="none" aria-hidden="true">
+      <path d="M19 2 2 11v20l17 9 17-9V11L19 2Zm0 38V21m17-10-17 10L2 11m5-2 17 9v19m-12-31 17 9v19M2 25l17 9 17-9M2 18l17 9 17-9" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+      <circle cx="19" cy="21" r="3" fill="#ffbd79"/>
+    </svg>
+    <span>Prime Atlas<small>Divisor words</small></span>
+  </a>
+  <nav id="tabs" aria-label="Choose an experiment">
+    <button id="sampleTab" aria-current="page">Prime census</button>
+    <button id="modelTab">Residue model</button>
+    <button id="gateTab">When to check</button>
+  </nav>
+  <div class="rightTools">
+    <button id="openHelp">Guide <kbd>?</kbd></button>
+    <a class="home" id="other" href="predictive-word.html">Hidden symbols ↗</a>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div>
+      <h1 id="headline">A prime in six symbols</h1>
+      <p class="intro" id="lead">Follow the first divisor at three nearby sites. Count the first three symbols to place the prime in space.</p>
+    </div>
+    <div id="scalePicker" hidden>
+      <label for="scale" class="cap">Window H</label>
+      <select id="scale"><option value="11">11 · 3 sites</option><option value="97">97 · 12 sites</option><option value="251">251 · 26 sites</option><option selected value="997">997 · 81 sites</option></select>
+    </div>
+  </div>
+  <div class="workbench" id="workbench">
+    <section class="visual" aria-label="Three-dimensional count geometry">
+      <div class="row paintHead">
+        <div class="cap" id="population">Building prime census…</div>
+        <div class="viewControls">
+        <select id="layers" aria-label="Restrict visible points by first-band count"></select>
+        <div class="tabline" id="metric">
+          <button data-metric="linear" aria-pressed="false">Linear</button>
+          <button data-metric="xyz" aria-pressed="true">Curved</button>
+        </div></div>
+      </div>
+      <div id="viewport">
+        <canvas id="plot" tabindex="0" aria-label="Rotate the three-dimensional count points by dragging or using the arrow keys. Select a point with a click, or use the count controls."></canvas>
+        <div class="canvasTools">
+          <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="reset" title="Reset camera" aria-label="Reset camera">⟲</button>
+        </div>
+        <div id="hover" hidden></div>
+      </div>
+      <div class="viewFoot">
+        <div class="legend"><i></i><span id="key">Low</span><span id="keyEnd">High</span></div>
+        <select id="colorBy" aria-label="Color the points by">
+          <option value="mass">Population</option><option value="x1">Count of 1s</option><option value="x2">Count of 2s</option><option value="x3">Count of 3s</option>
+          <option value="distance">Radius</option><option value="gap">Gap known</option><option value="bias">Model error</option>
+        </select>
+        <button id="turn" aria-pressed="false" class="link">Rotate</button>
+        <span class="hint">Drag to turn · Select a point</span>
+      </div>
+      <div class="readout">
+        <div><span class="cap">Coordinates</span><div class="mono" id="coords"></div></div>
+        <div><span class="cap">Radius</span><div class="mono" id="radius"></div></div>
+        <div><span class="cap" id="massTitle">Point population</span><div class="mono" id="mass"></div></div>
+      </div>
+    </section>
+    <section class="inspector" aria-label="Selected point">
+      <div class="row"><h2>Selected point</h2><span class="cap" id="index"></span></div>
+      <div id="counts"></div>
+      <div id="censusTools">
+        <div class="row">
+          <label class="cap" for="prime">Prime or G1 code</label>
+          <button class="link" id="pair">Widest pair</button>
+        </div>
+        <form id="search"><input id="prime" autocomplete="off" spellcheck="false" aria-describedby="status"><button class="solid">Find</button></form>
+        <div id="status" role="status"></div>
+        <div class="row"><span class="label">Offset</span><div id="offsets" class="digits"><b>+4</b><b>+6</b><b>+10</b></div></div>
+        <div class="row"><span class="label">First factor</span><div id="factors" class="digits"></div></div>
+        <div class="row"><span class="label">Word</span><div id="word" class="digits"></div></div>
+        <div class="ranked"><button id="backWord" class="icon" aria-label="Previous word">‹</button><span id="wordCount"></span><button id="nextWord" class="icon" aria-label="Next word">›</button></div>
+        <div class="ranked"><button id="backPrime" class="icon" aria-label="Previous prime">‹</button><span id="primeCount"></span><button id="nextPrime" class="icon" aria-label="Next prime">›</button></div>
+        <div class="row codeRow"><code id="code"></code><button id="copy" class="link">Copy</button></div>
+        <button id="jump" class="outline"></button>
+        <p class="small" id="pairText"></p>
+        <div class="gapBox"><div class="row"><span class="cap">Next prime gap</span><button id="known" class="link">Exact example</button></div>
+          <p id="gapText" class="small"></p>
+        </div>
+      </div>
+      <div id="modelTools" hidden>
+        <div class="row shortcuts">
+          <button id="common" class="outline">Most common</button>
+          <button id="rare" class="outline">Rarest</button>
+        </div>
+        <div class="cap">Log mass ratio</div>
+        <div class="ratio"><span class="small">Count recursion</span><b id="ratio"></b></div>
+        <table id="errors">
+          <thead><tr><th>Estimate</th><th>Value</th><th>Abs. error</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="small" id="modelNote"></p>
+        <details id="codec"><summary>Read or reconstruct a word</summary>
+          <label class="label" for="modelWord">Six-symbol word</label>
+          <textarea id="modelWord" rows="3" spellcheck="false"></textarea>
+          <div class="row"><button id="goWord" class="link">Place word</button><button id="lastWord" class="link">Last at this point</button></div>
+          <label class="label" for="modelRank">Word rank from zero</label>
+          <textarea id="modelRank" rows="2" spellcheck="false"></textarea>
+          <div class="row"><button id="goRank" class="link">Recover word</button></div>
+          <div id="modelStatus" role="status"></div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <section id="sampleDetails" class="supplement">
+    <div class="sectionHead"><h2>Five cutoffs, six symbols</h2><p>At each offset, find the first prime factor above 11. Its band sets the symbol. A neighbor that passes all five bands gets 6.</p></div>
+    <div class="bands" id="bands"></div>
+    <div class="two">
+      <div class="statPanel"><div class="row"><h3>What the primes do</h3><select id="offset" aria-label="Neighbor for frequency chart"><option value="0">q + 4</option><option value="1">q + 6</option><option value="2">q + 10</option></select></div>
+        <div class="row chartLegend"><span class="a">● Prime census</span><span class="b" id="theoryName">● Residue model</span>
+          <div class="tabline" id="terminalToggle"><button id="plain" aria-pressed="true">Original</button><button id="adjust" aria-pressed="false">Adjusted</button></div>
+        </div>
+        <div id="chart"></div>
+      </div>
+      <div class="statPanel"><h3>Where the model changes</h3>
+        <p>The final cutoff exceeds every neighbor’s square root. A 6 certifies primality by complete trial division. In 15,108 of 27,126 cases the first 6 therefore gives the exact next gap. The original model undercounts these endings.</p>
+        <div class="comparison"><div><span class="cap">20 points</span><b id="pointTV"></b></div><div><span class="cap">216 words</span><b id="wordTV"></b></div></div>
+        <p class="small" id="tvExplanation">Total variation measures the largest probability difference over all events. Keeping just the first three counts hides much of the disagreement in the last two symbols.</p>
+        <button class="link" id="toModel">Try the larger model →</button>
+      </div>
+    </div>
+  </section>
+  <section id="terminalDetails" class="supplement">
+    <div class="sectionHead"><h2>Can the last band adapt?</h2><p>Keep the first four bands. Adjust only the split between 5 and 6 using the midpoint of each interval. This is an empirical rule for estimating frequencies.</p></div>
+    <div class="two">
+      <div class="statPanel"><h3>A test on 516,513 more primes</h3>
+        <p>Six classes and four larger intervals were fixed before the comparison. The numbers below are averages of the 24 separate distances, weighted by prime count.</p>
+        <div class="tableWrap"><table><thead><tr><th>Outcomes</th><th>Original</th><th>Adjusted</th><th>Improved</th></tr></thead><tbody id="combined"></tbody></table></div>
+        <p class="small">The four gap outcomes are the first, second or third surviving offset, or a gap above 11. This estimates how often each happens. It cannot identify the next prime in advance.</p>
+      </div>
+      <div class="statPanel"><div class="row"><h3>Inspect a comparison</h3></div>
+        <div class="panelSelect"><select id="testInterval" aria-label="Comparison interval"></select><select id="testClass" aria-label="Comparison class"></select></div>
+        <div id="panelSummary" class="small sub"></div>
+        <div class="tableWrap"><table><thead><tr><th>Outcomes</th><th>Original</th><th>Adjusted</th><th>Change</th></tr></thead><tbody id="panelResults"></tbody></table></div>
+        <p class="small" id="panelNote"></p>
+      </div>
+    </div>
+  </section>
+  <section id="modelDetails" class="supplement" hidden>
+    <div class="sectionHead"><h2>How close is the radius?</h2><p id="modelLead"></p></div>
+    <div class="two">
+      <div class="statPanel"><h3>Absolute log errors</h3><div class="tableWrap">
+        <table id="allErrors"><thead><tr><th>Estimate</th><th>Weighted mean</th><th>Maximum</th></tr></thead><tbody></tbody></table>
+        </div><p class="small">The average weights points by reference mass. Select an estimate to inspect its worst point.</p>
+      </div>
+      <div class="statPanel"><h3>One point, many words</h3>
+        <p id="howMany"></p>
+        <p class="small">Prime residues are independent across tested primes in this model. At each tested prime, at most one site can be hit. This competition is what the distance formula measures.</p>
+        <button class="link" id="toPrimes">Return to the finite census →</button>
+      </div>
+    </div>
+  </section>
+  <section id="gateLab" hidden>
+    <div class="two">
+      <section class="statPanel gateFocus">
+        <div class="row"><h2>Choose a screen</h2><span class="cap">678,745 primes</span></div>
+        <p>Keep neighbors with no factor through 37,657. At the smallest scale, a survivor is prime. At larger scales it can also be a product of two primes.</p>
+        <div class="panelSelect">
+          <select id="gateInterval" aria-label="Prime interval"></select>
+          <select id="gateClass" aria-label="Prime residue class"></select>
+        </div>
+        <div id="scaleInfo" class="small sub"></div>
+        <div class="row gateLabel"><span class="cap">Which offsets survive?</span><button id="gateExample" class="link">All pass</button></div>
+        <div id="maskBits" role="group" aria-label="Toggle surviving offsets"></div>
+        <div class="row gateLabel"><span id="gateCases" class="small sub"></span></div>
+        <div id="gateChart"></div>
+        <div class="row chartLegend"><span class="a">● Observed</span><span class="b">● Adaptive forecast</span></div>
+        <p class="small">The three offsets are the only possible prime neighbors through +11 in this class. The fourth outcome is a larger gap. Each forecast uses the same success probability for all survivors, with independent trials as an assumption.</p>
+      </section>
+      <section class="statPanel">
+        <h2>Guess or verify?</h2>
+        <p>A wrong category costs 1 unit. An extra check always gets the category right. Set its price to see when it is worth doing.</p>
+        <div class="row gateLabel"><label for="cost" class="cap">Verification price</label><output id="costOut" for="cost" class="mono a"></output></div>
+        <input type="range" id="cost" min="0" max="100" step="1" value="20">
+        <div class="row tiny dim"><span>Free</span><span>Same as a miss</span></div>
+        <div class="choice">
+          <div class="cap">For this mask</div>
+          <h3 id="action"></h3>
+          <p id="actionNote"></p>
+        </div>
+        <h3>Over all 30 sets</h3>
+        <div class="tableWrap"><table><thead><tr><th>Rule</th><th>Checks</th><th>Misses</th><th>Mean cost</th></tr></thead><tbody id="gateTable"></tbody></table></div>
+        <p class="small" id="gateOracle"></p>
+      </section>
+    </div>
+    <section class="supplement">
+      <div class="sectionHead"><h2>How often was the first survivor prime?</h2><p>Each row combines six residue classes. Choose a row to inspect it above. The action uses the selected price and applies to nonempty masks.</p></div>
+      <div class="statPanel"><div class="tableWrap"><table class="scaleRows"><thead><tr><th>Scale u</th><th>Nonempty</th><th>Observed</th><th>Adaptive</th><th>Product</th><th>Action</th></tr></thead><tbody id="gateScales"></tbody></table></div>
+      <p>The adaptive rule estimates the chance of a prime among numbers that pass the screen using a classical count of rough integers. Its five estimates are within 0.175 percentage points of the pooled observations here. For neighbors of primes this rule is a heuristic.</p>
+      <details class="gateMath"><summary>How the rule changes gears</summary>
+        <p>Write <code>u = log X / log Z</code> for interval midpoint X and screen Z = 37,657. If the entire interval of neighbors lies below Z², a survivor is certainly prime. In the four higher intervals all tested neighbors lie between Z² and Z³. The adaptive rule uses <code>p = 1 / (1 + log(u − 1))</code> there. Use natural logs. Beyond Z³ this branch no longer applies.</p>
+        <p>The certainty rule always takes the first survivor as prime. The product rule uses <code>p = min(1, 1 / (V log X))</code>, where V multiplies 1 − 1/ℓ over primes through Z. On a nonempty mask all three rules favor the first survivor. Verify when the expected mistake cost 1 − p exceeds the chosen price.</p>
+        <p>The fixed test compared all four predicted probabilities with the actual category by adding their squared errors, then averaging over centers. Scores were 0.18522 for certainty, 0.13988 for the product and 0.13762 for the adaptive rule. The adaptive rule improved on the product in 27 of 30 sets. The price exercise was added after that comparison. It treats all checks as equally costly and does not measure run time.</p>
+      </details>
+      </div>
+    </section>
+  </section>
+  <footer>Prime Atlas · Six-symbol geometry <a id="otherBottom" href="predictive-word.html">Explore hidden symbols ↗</a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div id="modalTop"><h2 id="guideTitle">Reading the geometry</h2><button id="close" class="icon" aria-label="Close">×</button></div>
+  <div id="popup">
+    <h3>The prime census</h3>
+    <p>The sample includes every prime <em>q</em> from 256,666,411 through 513,332,820 with remainder 223 after division by 2,310. Among offsets 1 to 11 only +4, +6 and +10 pass all prime tests through 11.</p>
+    <p>For each neighbor, classify its smallest factor above 11 using the five cutoffs below the plot. Read the word in offset order. Count its 1s, 2s and 3s. Each count triple has one point. Tiny dots spread coincident primes around that point so you can see the population.</p>
+    <h3>An exact address</h3>
+    <p>For <code>G1/1.2.0/0/123</code> the counts are one 1, two 2s and zero 3s. The first rank, 0, selects the first possible word in dictionary order, 122. The last rank, 123, picks the 124th prime with that word. Both ranks begin at zero. Type a code into the search field to test it.</p>
+    <h3>Why distance matters</h3>
+    <p>The linear coordinate for a band is <code>√T × (n − βr)</code>. Here <em>n</em> sites enter, <em>r</em> are lost, β is 6, 5 or 4, and T sums <code>1/(ℓ−1)²</code> over the primes ℓ in that band. The curved coordinate solves a scalar equation to refine the same count. Both have the same points in different positions.</p>
+    <p>The log mass ratio compares the model with uniform independent symbols. Each radius estimates that ratio by minus half its square. The corrected estimate also accounts for the exact band cutoffs and a factor from the curvature of the scalar equation. The comparison uses a direct count recursion as its benchmark.</p>
+    <p>The model experiment uses independent residue draws. Its finite probability errors concern that experiment alone. For actual primes the corresponding transfer is asymptotic, requires a sufficiently short window and has a separate error.</p>
+    <h3>One experimental adjustment</h3>
+    <p>For a chosen interval with midpoint X, multiply the final-band probability that a given set of k sites all survive by <code>cᵏ</code>, with <code>c = 1 / (V log X)</code>. Here V is the product of 1 − 1/p for primes p through 7,378,849. Inclusion-exclusion converts those probabilities into the split between 5 and 6. No coefficients are fitted.</p>
+    <p>This heuristic uses the prime density scale 1/log X when survival certifies primality. The 24 further comparisons cover six classes modulo 2,310 and four disjoint intervals. All observed reversals occurred in the largest interval. The original census motivated the adjustment and is excluded from these comparison scores.</p>
+    <h3>When to check</h3>
+    <p>The third tab changes to a four-symbol screen. Only the final pass or fail bit matters at each site. Pick an interval, a reduced class and a pattern of passing offsets. Move the verification price slider to compare guessing with a deeper check. The retrospective benchmark uses one action per nonempty group of a fixed class and interval. These samples use different centers from the six-symbol experiments.</p>
+    <h3>Controls</h3>
+    <p>Color points by a count, radius or the magnitude of the linear or curved log-mass error. In the prime census, “Gap known” colors each group by the fraction of its primes with a 6 anywhere in the word. Dot-cluster size always represents population. The colored counts on the chart refer to the neighboring offsets, in order.</p>
+    <p>Choose a layer to isolate one fixed count of 1s. Changing a count also changes the selected layer. Choose all layers to see the entire point cloud. Drag the plot or focus it and press the arrow keys. Use + and − to zoom or 0 to reset the camera. Choose counts directly in the inspector. The controls clamp later counts if their sum would exceed the number of sites.</p>
+  </div>
+</dialog>
+<div id="live" role="status"></div>
+<noscript>Open this offline page with JavaScript enabled to calculate the prime census.</noscript>
+<script type="application/json" id="roughData">{
+  "M": 2310,
+  "W": 256666410,
+  "Z": 37657,
+  "V": 0.0532528371016678,
+  "rows": [
+    {
+      "j": 0,
+      "a": 103,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410,
+      "X": 384999615,
+      "u": 1.8762565050604811,
+      "p": 1,
+      "p0": 0.9499001953158761,
+      "count": 27061,
+      "nonempty": 15108,
+      "first": 15108,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11953
+        ],
+        [
+          3814,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3700,
+          0,
+          0
+        ],
+        [
+          1181,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3776,
+          0
+        ],
+        [
+          1167,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1161,
+          0,
+          0
+        ],
+        [
+          309,
+          0,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0,
+        0.0027689133990702088,
+        0
+      ]
+    },
+    {
+      "j": 0,
+      "a": 163,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410,
+      "X": 384999615,
+      "u": 1.8762565050604811,
+      "p": 1,
+      "p0": 0.9499001953158761,
+      "count": 27062,
+      "nonempty": 15098,
+      "first": 15098,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11964
+        ],
+        [
+          3775,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3711,
+          0,
+          0
+        ],
+        [
+          1116,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3847,
+          0
+        ],
+        [
+          1201,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1106,
+          0,
+          0
+        ],
+        [
+          342,
+          0,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0,
+        0.002767423235287291,
+        0
+      ]
+    },
+    {
+      "j": 0,
+      "a": 307,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410,
+      "X": 384999615,
+      "u": 1.8762565050604811,
+      "p": 1,
+      "p0": 0.9499001953158761,
+      "count": 27110,
+      "nonempty": 15109,
+      "first": 15109,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          12001
+        ],
+        [
+          3799,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3770,
+          0,
+          0
+        ],
+        [
+          1115,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3825,
+          0
+        ],
+        [
+          1196,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1069,
+          0,
+          0
+        ],
+        [
+          335,
+          0,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0,
+        0.0027650009803791595,
+        0
+      ]
+    },
+    {
+      "j": 0,
+      "a": 431,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410,
+      "X": 384999615,
+      "u": 1.8762565050604811,
+      "p": 1,
+      "p0": 0.9499001953158761,
+      "count": 27133,
+      "nonempty": 15293,
+      "first": 15293,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11840
+        ],
+        [
+          3829,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3832,
+          0,
+          0
+        ],
+        [
+          1200,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3854,
+          0
+        ],
+        [
+          1124,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1126,
+          0,
+          0
+        ],
+        [
+          328,
+          0,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0,
+        0.0027961451574201896,
+        0
+      ]
+    },
+    {
+      "j": 0,
+      "a": 521,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410,
+      "X": 384999615,
+      "u": 1.8762565050604811,
+      "p": 1,
+      "p0": 0.9499001953158761,
+      "count": 27069,
+      "nonempty": 15216,
+      "first": 15216,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11853
+        ],
+        [
+          3770,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3797,
+          0,
+          0
+        ],
+        [
+          1177,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3863,
+          0
+        ],
+        [
+          1097,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1151,
+          0,
+          0
+        ],
+        [
+          361,
+          0,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0,
+        0.0027884050774869907,
+        0
+      ]
+    },
+    {
+      "j": 0,
+      "a": 611,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410,
+      "X": 384999615,
+      "u": 1.8762565050604811,
+      "p": 1,
+      "p0": 0.9499001953158761,
+      "count": 26899,
+      "nonempty": 15066,
+      "first": 15066,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11833
+        ],
+        [
+          3704,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3636,
+          0,
+          0
+        ],
+        [
+          1171,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3851,
+          0
+        ],
+        [
+          1146,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1215,
+          0,
+          0
+        ],
+        [
+          343,
+          0,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0,
+        0.0027772440838320315,
+        0
+      ]
+    },
+    {
+      "j": 1,
+      "a": 103,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100,
+      "X": 2694997305,
+      "u": 2.060943247584299,
+      "p": 0.944145870533262,
+      "p0": 0.8647770493965213,
+      "count": 24527,
+      "nonempty": 13384,
+      "first": 12641,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11143
+        ],
+        [
+          3126,
+          0,
+          0,
+          175
+        ],
+        [
+          0,
+          3205,
+          0,
+          202
+        ],
+        [
+          953,
+          45,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3240,
+          186
+        ],
+        [
+          951,
+          0,
+          55,
+          3
+        ],
+        [
+          0,
+          912,
+          51,
+          4
+        ],
+        [
+          254,
+          20,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0.0605862926570718,
+        0.0639301727495573,
+        0.0572616197277957
+      ]
+    },
+    {
+      "j": 1,
+      "a": 163,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100,
+      "X": 2694997305,
+      "u": 2.060943247584299,
+      "p": 0.944145870533262,
+      "p0": 0.8647770493965213,
+      "count": 24732,
+      "nonempty": 13558,
+      "first": 12800,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11174
+        ],
+        [
+          3250,
+          0,
+          0,
+          199
+        ],
+        [
+          0,
+          3213,
+          0,
+          190
+        ],
+        [
+          931,
+          42,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3270,
+          193
+        ],
+        [
+          923,
+          0,
+          46,
+          5
+        ],
+        [
+          0,
+          961,
+          61,
+          2
+        ],
+        [
+          252,
+          18,
+          1,
+          0
+        ]
+      ],
+      "score": [
+        0.061297104965227237,
+        0.06453801022169761,
+        0.05790748207024508
+      ]
+    },
+    {
+      "j": 1,
+      "a": 307,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100,
+      "X": 2694997305,
+      "u": 2.060943247584299,
+      "p": 0.944145870533262,
+      "p0": 0.8647770493965213,
+      "count": 24841,
+      "nonempty": 13531,
+      "first": 12765,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11310
+        ],
+        [
+          3260,
+          0,
+          0,
+          204
+        ],
+        [
+          0,
+          3235,
+          0,
+          182
+        ],
+        [
+          916,
+          57,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          3209,
+          185
+        ],
+        [
+          941,
+          0,
+          57,
+          2
+        ],
+        [
+          0,
+          944,
+          60,
+          1
+        ],
+        [
+          260,
+          14,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0.06167223541725373,
+        0.0646946172355576,
+        0.05821535008541357
+      ]
+    },
+    {
+      "j": 1,
+      "a": 431,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100,
+      "X": 2694997305,
+      "u": 2.060943247584299,
+      "p": 0.944145870533262,
+      "p0": 0.8647770493965213,
+      "count": 24755,
+      "nonempty": 13535,
+      "first": 12807,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11220
+        ],
+        [
+          3214,
+          0,
+          0,
+          175
+        ],
+        [
+          0,
+          3154,
+          0,
+          191
+        ],
+        [
+          998,
+          55,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          3248,
+          184
+        ],
+        [
+          944,
+          0,
+          53,
+          5
+        ],
+        [
+          0,
+          975,
+          45,
+          3
+        ],
+        [
+          274,
+          11,
+          0,
+          0
+        ]
+      ],
+      "score": [
+        0.05881640072712584,
+        0.06269660642439981,
+        0.05571374035162299
+      ]
+    },
+    {
+      "j": 1,
+      "a": 521,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100,
+      "X": 2694997305,
+      "u": 2.060943247584299,
+      "p": 0.944145870533262,
+      "p0": 0.8647770493965213,
+      "count": 24572,
+      "nonempty": 13468,
+      "first": 12780,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11104
+        ],
+        [
+          3225,
+          0,
+          0,
+          208
+        ],
+        [
+          0,
+          3271,
+          0,
+          167
+        ],
+        [
+          934,
+          45,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          3257,
+          166
+        ],
+        [
+          878,
+          0,
+          40,
+          4
+        ],
+        [
+          0,
+          943,
+          38,
+          1
+        ],
+        [
+          272,
+          13,
+          2,
+          0
+        ]
+      ],
+      "score": [
+        0.055998697704704545,
+        0.060652693577632213,
+        0.053202263235918035
+      ]
+    },
+    {
+      "j": 1,
+      "a": 611,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100,
+      "X": 2694997305,
+      "u": 2.060943247584299,
+      "p": 0.944145870533262,
+      "p0": 0.8647770493965213,
+      "count": 24672,
+      "nonempty": 13356,
+      "first": 12611,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          11316
+        ],
+        [
+          3205,
+          0,
+          0,
+          189
+        ],
+        [
+          0,
+          3159,
+          0,
+          179
+        ],
+        [
+          945,
+          51,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3183,
+          189
+        ],
+        [
+          971,
+          0,
+          61,
+          1
+        ],
+        [
+          0,
+          881,
+          55,
+          5
+        ],
+        [
+          267,
+          14,
+          1,
+          0
+        ]
+      ],
+      "score": [
+        0.06039234760051881,
+        0.06362691757449485,
+        0.05705598856406658
+      ]
+    },
+    {
+      "j": 2,
+      "a": 103,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 25666641000,
+      "X": 25794974205,
+      "u": 2.27532476808704,
+      "p": 0.8043752438992677,
+      "p0": 0.783297595849603,
+      "count": 22249,
+      "nonempty": 12781,
+      "first": 10310,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          9468
+        ],
+        [
+          2498,
+          0,
+          0,
+          645
+        ],
+        [
+          0,
+          2567,
+          0,
+          578
+        ],
+        [
+          832,
+          167,
+          0,
+          48
+        ],
+        [
+          0,
+          0,
+          2583,
+          590
+        ],
+        [
+          778,
+          0,
+          153,
+          35
+        ],
+        [
+          0,
+          791,
+          154,
+          40
+        ],
+        [
+          261,
+          47,
+          13,
+          1
+        ]
+      ],
+      "score": [
+        0.2221223425771945,
+        0.181721152531576,
+        0.18112242132999795
+      ]
+    },
+    {
+      "j": 2,
+      "a": 163,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 25666641000,
+      "X": 25794974205,
+      "u": 2.27532476808704,
+      "p": 0.8043752438992677,
+      "p0": 0.783297595849603,
+      "count": 22355,
+      "nonempty": 12749,
+      "first": 10240,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          9606
+        ],
+        [
+          2527,
+          0,
+          0,
+          623
+        ],
+        [
+          0,
+          2521,
+          0,
+          606
+        ],
+        [
+          830,
+          143,
+          0,
+          50
+        ],
+        [
+          0,
+          0,
+          2538,
+          652
+        ],
+        [
+          806,
+          0,
+          163,
+          29
+        ],
+        [
+          0,
+          784,
+          154,
+          25
+        ],
+        [
+          234,
+          50,
+          12,
+          2
+        ]
+      ],
+      "score": [
+        0.22446879892641466,
+        0.18234682954019132,
+        0.1819415097017586
+      ]
+    },
+    {
+      "j": 2,
+      "a": 307,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 25666641000,
+      "X": 25794974205,
+      "u": 2.27532476808704,
+      "p": 0.8043752438992677,
+      "p0": 0.783297595849603,
+      "count": 22160,
+      "nonempty": 12740,
+      "first": 10249,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          9420
+        ],
+        [
+          2554,
+          0,
+          0,
+          565
+        ],
+        [
+          0,
+          2512,
+          0,
+          595
+        ],
+        [
+          797,
+          161,
+          0,
+          43
+        ],
+        [
+          0,
+          0,
+          2565,
+          654
+        ],
+        [
+          809,
+          0,
+          171,
+          40
+        ],
+        [
+          0,
+          753,
+          164,
+          46
+        ],
+        [
+          259,
+          40,
+          10,
+          2
+        ]
+      ],
+      "score": [
+        0.22481949458483755,
+        0.18344372981561208,
+        0.1829302543629126
+      ]
+    },
+    {
+      "j": 2,
+      "a": 431,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 25666641000,
+      "X": 25794974205,
+      "u": 2.27532476808704,
+      "p": 0.8043752438992677,
+      "p0": 0.783297595849603,
+      "count": 22445,
+      "nonempty": 12787,
+      "first": 10300,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          9658
+        ],
+        [
+          2528,
+          0,
+          0,
+          582
+        ],
+        [
+          0,
+          2580,
+          0,
+          630
+        ],
+        [
+          786,
+          161,
+          0,
+          49
+        ],
+        [
+          0,
+          0,
+          2536,
+          604
+        ],
+        [
+          815,
+          0,
+          158,
+          49
+        ],
+        [
+          0,
+          813,
+          158,
+          29
+        ],
+        [
+          242,
+          52,
+          11,
+          4
+        ]
+      ],
+      "score": [
+        0.2216083760302963,
+        0.18107976854360694,
+        0.1805299306961574
+      ]
+    },
+    {
+      "j": 2,
+      "a": 521,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 25666641000,
+      "X": 25794974205,
+      "u": 2.27532476808704,
+      "p": 0.8043752438992677,
+      "p0": 0.783297595849603,
+      "count": 22212,
+      "nonempty": 12583,
+      "first": 10115,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          9629
+        ],
+        [
+          2563,
+          0,
+          0,
+          596
+        ],
+        [
+          0,
+          2445,
+          0,
+          604
+        ],
+        [
+          791,
+          153,
+          0,
+          44
+        ],
+        [
+          0,
+          0,
+          2553,
+          608
+        ],
+        [
+          745,
+          0,
+          154,
+          37
+        ],
+        [
+          0,
+          792,
+          163,
+          35
+        ],
+        [
+          226,
+          61,
+          10,
+          3
+        ]
+      ],
+      "score": [
+        0.2222222222222222,
+        0.18103430381223054,
+        0.18055998478075969
+      ]
+    },
+    {
+      "j": 2,
+      "a": 611,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 25666641000,
+      "X": 25794974205,
+      "u": 2.27532476808704,
+      "p": 0.8043752438992677,
+      "p0": 0.783297595849603,
+      "count": 22416,
+      "nonempty": 12806,
+      "first": 10303,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          9610
+        ],
+        [
+          2595,
+          0,
+          0,
+          586
+        ],
+        [
+          0,
+          2609,
+          0,
+          600
+        ],
+        [
+          757,
+          176,
+          0,
+          47
+        ],
+        [
+          0,
+          0,
+          2514,
+          637
+        ],
+        [
+          812,
+          0,
+          157,
+          39
+        ],
+        [
+          0,
+          772,
+          170,
+          30
+        ],
+        [
+          244,
+          45,
+          14,
+          2
+        ]
+      ],
+      "score": [
+        0.2233226266952177,
+        0.18217103365474444,
+        0.1816517658904681
+      ]
+    },
+    {
+      "j": 3,
+      "a": 103,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410000,
+      "X": 256794743205,
+      "u": 2.4934376793708712,
+      "p": 0.7137347977424816,
+      "p0": 0.714778811343431,
+      "count": 20328,
+      "nonempty": 11809,
+      "first": 8433,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          8519
+        ],
+        [
+          2052,
+          0,
+          0,
+          828
+        ],
+        [
+          0,
+          2003,
+          0,
+          842
+        ],
+        [
+          693,
+          189,
+          0,
+          86
+        ],
+        [
+          0,
+          0,
+          2145,
+          819
+        ],
+        [
+          666,
+          0,
+          196,
+          86
+        ],
+        [
+          0,
+          661,
+          180,
+          68
+        ],
+        [
+          213,
+          63,
+          9,
+          10
+        ]
+      ],
+      "score": [
+        0.3321526957890594,
+        0.24236518551941233,
+        0.24236441520589008
+      ]
+    },
+    {
+      "j": 3,
+      "a": 163,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410000,
+      "X": 256794743205,
+      "u": 2.4934376793708712,
+      "p": 0.7137347977424816,
+      "p0": 0.714778811343431,
+      "count": 20202,
+      "nonempty": 11796,
+      "first": 8497,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          8406
+        ],
+        [
+          2075,
+          0,
+          0,
+          815
+        ],
+        [
+          0,
+          2075,
+          0,
+          825
+        ],
+        [
+          695,
+          195,
+          0,
+          71
+        ],
+        [
+          0,
+          0,
+          2087,
+          810
+        ],
+        [
+          643,
+          0,
+          183,
+          87
+        ],
+        [
+          0,
+          679,
+          163,
+          75
+        ],
+        [
+          243,
+          50,
+          17,
+          8
+        ]
+      ],
+      "score": [
+        0.3266013266013266,
+        0.24020127852993076,
+        0.24021367815504022
+      ]
+    },
+    {
+      "j": 3,
+      "a": 307,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410000,
+      "X": 256794743205,
+      "u": 2.4934376793708712,
+      "p": 0.7137347977424816,
+      "p0": 0.714778811343431,
+      "count": 20364,
+      "nonempty": 11885,
+      "first": 8548,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          8479
+        ],
+        [
+          2077,
+          0,
+          0,
+          795
+        ],
+        [
+          0,
+          2086,
+          0,
+          838
+        ],
+        [
+          623,
+          186,
+          0,
+          93
+        ],
+        [
+          0,
+          0,
+          2159,
+          822
+        ],
+        [
+          689,
+          0,
+          188,
+          80
+        ],
+        [
+          0,
+          691,
+          185,
+          62
+        ],
+        [
+          223,
+          56,
+          19,
+          13
+        ]
+      ],
+      "score": [
+        0.3277352190139462,
+        0.24101227538124426,
+        0.24102404955122395
+      ]
+    },
+    {
+      "j": 3,
+      "a": 431,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410000,
+      "X": 256794743205,
+      "u": 2.4934376793708712,
+      "p": 0.7137347977424816,
+      "p0": 0.714778811343431,
+      "count": 20308,
+      "nonempty": 11790,
+      "first": 8398,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          8518
+        ],
+        [
+          2045,
+          0,
+          0,
+          805
+        ],
+        [
+          0,
+          2036,
+          0,
+          895
+        ],
+        [
+          666,
+          189,
+          0,
+          76
+        ],
+        [
+          0,
+          0,
+          2099,
+          813
+        ],
+        [
+          694,
+          0,
+          180,
+          84
+        ],
+        [
+          0,
+          666,
+          192,
+          73
+        ],
+        [
+          192,
+          57,
+          20,
+          8
+        ]
+      ],
+      "score": [
+        0.3340555446129604,
+        0.2431422005940166,
+        0.24313713244047983
+      ]
+    },
+    {
+      "j": 3,
+      "a": 521,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410000,
+      "X": 256794743205,
+      "u": 2.4934376793708712,
+      "p": 0.7137347977424816,
+      "p0": 0.714778811343431,
+      "count": 20484,
+      "nonempty": 11968,
+      "first": 8501,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          8516
+        ],
+        [
+          2095,
+          0,
+          0,
+          827
+        ],
+        [
+          0,
+          2057,
+          0,
+          823
+        ],
+        [
+          665,
+          211,
+          0,
+          83
+        ],
+        [
+          0,
+          0,
+          2100,
+          848
+        ],
+        [
+          687,
+          0,
+          213,
+          73
+        ],
+        [
+          0,
+          684,
+          211,
+          78
+        ],
+        [
+          213,
+          74,
+          18,
+          8
+        ]
+      ],
+      "score": [
+        0.33850810388595975,
+        0.24611018741621424,
+        0.24610349886148283
+      ]
+    },
+    {
+      "j": 3,
+      "a": 611,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410000,
+      "X": 256794743205,
+      "u": 2.4934376793708712,
+      "p": 0.7137347977424816,
+      "p0": 0.714778811343431,
+      "count": 20292,
+      "nonempty": 11921,
+      "first": 8467,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          8371
+        ],
+        [
+          2128,
+          0,
+          0,
+          844
+        ],
+        [
+          0,
+          2050,
+          0,
+          864
+        ],
+        [
+          688,
+          213,
+          0,
+          68
+        ],
+        [
+          0,
+          0,
+          2053,
+          830
+        ],
+        [
+          677,
+          0,
+          189,
+          84
+        ],
+        [
+          0,
+          673,
+          189,
+          88
+        ],
+        [
+          198,
+          63,
+          15,
+          7
+        ]
+      ],
+      "score": [
+        0.34042972600039423,
+        0.24721008759082572,
+        0.24720108929596846
+      ]
+    },
+    {
+      "j": 4,
+      "a": 103,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100000,
+      "X": 2566792433205,
+      "u": 2.711933818171805,
+      "p": 0.6503542137409848,
+      "p0": 0.6571902340231539,
+      "count": 18733,
+      "nonempty": 11001,
+      "first": 7165,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          7732
+        ],
+        [
+          1714,
+          0,
+          0,
+          960
+        ],
+        [
+          0,
+          1787,
+          0,
+          892
+        ],
+        [
+          600,
+          201,
+          0,
+          78
+        ],
+        [
+          0,
+          0,
+          1770,
+          983
+        ],
+        [
+          566,
+          0,
+          223,
+          122
+        ],
+        [
+          0,
+          539,
+          201,
+          87
+        ],
+        [
+          189,
+          57,
+          17,
+          15
+        ]
+      ],
+      "score": [
+        0.409544653819463,
+        0.2749299196018242,
+        0.27489708884748143
+      ]
+    },
+    {
+      "j": 4,
+      "a": 163,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100000,
+      "X": 2566792433205,
+      "u": 2.711933818171805,
+      "p": 0.6503542137409848,
+      "p0": 0.6571902340231539,
+      "count": 18804,
+      "nonempty": 11099,
+      "first": 7162,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          7705
+        ],
+        [
+          1832,
+          0,
+          0,
+          962
+        ],
+        [
+          0,
+          1756,
+          0,
+          966
+        ],
+        [
+          555,
+          189,
+          0,
+          126
+        ],
+        [
+          0,
+          0,
+          1698,
+          959
+        ],
+        [
+          586,
+          0,
+          202,
+          116
+        ],
+        [
+          0,
+          556,
+          187,
+          123
+        ],
+        [
+          179,
+          76,
+          24,
+          7
+        ]
+      ],
+      "score": [
+        0.41874069346947457,
+        0.2798634063674219,
+        0.27973157653769753
+      ]
+    },
+    {
+      "j": 4,
+      "a": 307,
+      "offsets": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100000,
+      "X": 2566792433205,
+      "u": 2.711933818171805,
+      "p": 0.6503542137409848,
+      "p0": 0.6571902340231539,
+      "count": 18741,
+      "nonempty": 10951,
+      "first": 7034,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          7790
+        ],
+        [
+          1660,
+          0,
+          0,
+          987
+        ],
+        [
+          0,
+          1790,
+          0,
+          971
+        ],
+        [
+          606,
+          194,
+          0,
+          102
+        ],
+        [
+          0,
+          0,
+          1679,
+          979
+        ],
+        [
+          559,
+          0,
+          196,
+          113
+        ],
+        [
+          0,
+          567,
+          194,
+          117
+        ],
+        [
+          173,
+          47,
+          11,
+          6
+        ]
+      ],
+      "score": [
+        0.41801398004375434,
+        0.276926609472041,
+        0.27673022812403286
+      ]
+    },
+    {
+      "j": 4,
+      "a": 431,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100000,
+      "X": 2566792433205,
+      "u": 2.711933818171805,
+      "p": 0.6503542137409848,
+      "p0": 0.6571902340231539,
+      "count": 18739,
+      "nonempty": 10977,
+      "first": 7089,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          7762
+        ],
+        [
+          1729,
+          0,
+          0,
+          926
+        ],
+        [
+          0,
+          1756,
+          0,
+          947
+        ],
+        [
+          535,
+          209,
+          0,
+          122
+        ],
+        [
+          0,
+          0,
+          1740,
+          942
+        ],
+        [
+          586,
+          0,
+          219,
+          108
+        ],
+        [
+          0,
+          564,
+          218,
+          108
+        ],
+        [
+          179,
+          58,
+          20,
+          11
+        ]
+      ],
+      "score": [
+        0.41496344522119644,
+        0.27762841758660683,
+        0.27752411709752
+      ]
+    },
+    {
+      "j": 4,
+      "a": 521,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100000,
+      "X": 2566792433205,
+      "u": 2.711933818171805,
+      "p": 0.6503542137409848,
+      "p0": 0.6571902340231539,
+      "count": 18786,
+      "nonempty": 11040,
+      "first": 7258,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          7746
+        ],
+        [
+          1747,
+          0,
+          0,
+          925
+        ],
+        [
+          0,
+          1796,
+          0,
+          932
+        ],
+        [
+          554,
+          203,
+          0,
+          107
+        ],
+        [
+          0,
+          0,
+          1778,
+          898
+        ],
+        [
+          579,
+          0,
+          210,
+          110
+        ],
+        [
+          0,
+          606,
+          199,
+          104
+        ],
+        [
+          198,
+          57,
+          23,
+          14
+        ]
+      ],
+      "score": [
+        0.40264026402640263,
+        0.2734260062871369,
+        0.2734848783099997
+      ]
+    },
+    {
+      "j": 4,
+      "a": 611,
+      "offsets": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100000,
+      "X": 2566792433205,
+      "u": 2.711933818171805,
+      "p": 0.6503542137409848,
+      "p0": 0.6571902340231539,
+      "count": 18694,
+      "nonempty": 10890,
+      "first": 7073,
+      "hist": [
+        [
+          0,
+          0,
+          0,
+          7804
+        ],
+        [
+          1742,
+          0,
+          0,
+          912
+        ],
+        [
+          0,
+          1755,
+          0,
+          919
+        ],
+        [
+          570,
+          195,
+          0,
+          113
+        ],
+        [
+          0,
+          0,
+          1635,
+          933
+        ],
+        [
+          586,
+          0,
+          220,
+          109
+        ],
+        [
+          0,
+          601,
+          209,
+          107
+        ],
+        [
+          184,
+          61,
+          23,
+          16
+        ]
+      ],
+      "score": [
+        0.4083663207446239,
+        0.2744393174744989,
+        0.2743781559062395
+      ]
+    }
+  ],
+  "all": {
+    "count": 678745,
+    "nonempty": 385295,
+    "first": 322436,
+    "accept": 0.8368548774315784,
+    "scores": [
+      0.185221253931889,
+      0.1398799051107816,
+      0.1376193028438926
+    ]
+  },
+  "scales": [
+    {
+      "count": 162334,
+      "nonempty": 90890,
+      "first": 90890,
+      "accept": 1,
+      "scores": [
+        0,
+        0.0027771938218329973,
+        0
+      ]
+    },
+    {
+      "count": 148099,
+      "nonempty": 80832,
+      "first": 76404,
+      "accept": 0.9452197149643705,
+      "scores": [
+        0.05979783793273419,
+        0.06335940277519388,
+        0.0565629484978748
+      ]
+    },
+    {
+      "count": 133837,
+      "nonempty": 76446,
+      "first": 61517,
+      "accept": 0.8047118227245376,
+      "scores": [
+        0.22309226895402617,
+        0.18196467046783213,
+        0.18145451780047597
+      ]
+    },
+    {
+      "count": 121978,
+      "nonempty": 71169,
+      "first": 50844,
+      "accept": 0.7144121738397335,
+      "scores": [
+        0.33325681680303004,
+        0.24334519078894545,
+        0.24334561776491045
+      ]
+    },
+    {
+      "count": 112497,
+      "nonempty": 65958,
+      "first": 42781,
+      "accept": 0.648609721337821,
+      "scores": [
+        0.41204654346338127,
+        0.27620402088485346,
+        0.27612609702125884
+      ]
+    }
+  ],
+  "priceExample": {
+    "c": 0.2,
+    "oracle": 0.06892485395840853,
+    "proposals": [
+      {
+        "checks": 0,
+        "errors": 62859,
+        "cost": 0.0926106269659445,
+        "integratedRegret": 0.012604059545245471
+      },
+      {
+        "checks": 213573,
+        "errors": 4428,
+        "cost": 0.06945553926732426,
+        "integratedRegret": 0.0005850766225686821
+      },
+      {
+        "checks": 137127,
+        "errors": 19357,
+        "cost": 0.06892485395840853,
+        "integratedRegret": 0.000002541962815067013
+      }
+    ]
+  }
+}
+</script>
+<script type="application/json" id="terminalData">{
+  "W": 256666410,
+  "M": 2310,
+  "tail": [
+    0.999999999999984,
+    0.5000870466162302,
+    0.2500764898282625,
+    0.12504944561125364
+  ],
+  "V": 0.03550265882414695,
+  "development": {
+    "j": 0,
+    "a": 223,
+    "h": [
+      4,
+      6,
+      10
+    ],
+    "Y": 256666410,
+    "n": 27126,
+    "c": 1.4248194935077294,
+    "word": {
+      "nullTV": 0.17135194641176796,
+      "newTV": 0.03248256101846875,
+      "deltaTV": 0.1388693853932992,
+      "nullLoss": 5.3602961650425325,
+      "newLoss": 5.269504569275978,
+      "gain": 0.0907915957665546
+    },
+    "gap": {
+      "nullTV": 0.1337700321604923,
+      "newTV": 0.005443427022615938,
+      "deltaTV": 0.12832660513787636,
+      "nullLoss": 1.323551911094278,
+      "newLoss": 1.2862865447818717,
+      "gain": 0.03726536631240629
+    },
+    "firstPositions": [
+      6442,
+      4806,
+      3860,
+      12018
+    ],
+    "digest": "022d3f68d712d31189a23b75577ccf22773e9f9be861dce0ae1ccaadfcaa37d7"
+  },
+  "checks": [
+    {
+      "j": 1,
+      "a": 13,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100,
+      "n": 24632,
+      "c": 1.297137534652812,
+      "word": {
+        "nullTV": 0.12192672000626095,
+        "newTV": 0.03675016735579654,
+        "deltaTV": 0.08517655265046442,
+        "nullLoss": 5.360084560541477,
+        "newLoss": 5.316654373193104,
+        "gain": 0.04343018734837312
+      },
+      "gap": {
+        "nullTV": 0.10003543185887218,
+        "newTV": 0.004995438598959234,
+        "deltaTV": 0.09503999325991294,
+        "nullLoss": 1.2780129596766692,
+        "newLoss": 1.2571924279738789,
+        "gain": 0.0208205317027903
+      },
+      "firstPositions": [
+        5392,
+        4126,
+        3370,
+        11744
+      ],
+      "digest": "86003b346e67d6158b4788f98d38d554aab902207e4ca701120a35b126c303dd"
+    },
+    {
+      "j": 1,
+      "a": 37,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100,
+      "n": 24678,
+      "c": 1.297137534652812,
+      "word": {
+        "nullTV": 0.12439709204733035,
+        "newTV": 0.04056361901131783,
+        "deltaTV": 0.08383347303601252,
+        "nullLoss": 5.360105917367642,
+        "newLoss": 5.317291684481353,
+        "gain": 0.04281423288628883
+      },
+      "gap": {
+        "nullTV": 0.10201824229884601,
+        "newTV": 0.004702210467132942,
+        "deltaTV": 0.09731603183171307,
+        "nullLoss": 1.2818300093205233,
+        "newLoss": 1.260578599530506,
+        "gain": 0.02125140979001716
+      },
+      "firstPositions": [
+        5322,
+        4203,
+        3436,
+        11717
+      ],
+      "digest": "472146e36dd5bd7732a0851fd9307a28b96bcf93adc4fd2ba9127a20b31dfe71"
+    },
+    {
+      "j": 1,
+      "a": 97,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100,
+      "n": 24653,
+      "c": 1.297137534652812,
+      "word": {
+        "nullTV": 0.11807868810549589,
+        "newTV": 0.03333410608710193,
+        "deltaTV": 0.08474458201839397,
+        "nullLoss": 5.361201854484977,
+        "newLoss": 5.319230000578875,
+        "gain": 0.041971853906102474
+      },
+      "gap": {
+        "nullTV": 0.09808890777131177,
+        "newTV": 0.0005537767725474069,
+        "deltaTV": 0.09753513099876436,
+        "nullLoss": 1.2753985069235616,
+        "newLoss": 1.2553804642409394,
+        "gain": 0.020018042682622195
+      },
+      "firstPositions": [
+        5329,
+        4196,
+        3326,
+        11802
+      ],
+      "digest": "3c39e4400ada15af71da87a563324f91166ee9bb59e8e6fa13eb91172757511b"
+    },
+    {
+      "j": 1,
+      "a": 101,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100,
+      "n": 24610,
+      "c": 1.297137534652812,
+      "word": {
+        "nullTV": 0.11675806222976925,
+        "newTV": 0.03538491434892264,
+        "deltaTV": 0.08137314788084662,
+        "nullLoss": 5.360367541581969,
+        "newLoss": 5.320508374776943,
+        "gain": 0.03985916680502566
+      },
+      "gap": {
+        "nullTV": 0.09656167648121655,
+        "newTV": 0.0022444738303257217,
+        "deltaTV": 0.09431720265089083,
+        "nullLoss": 1.2732993319507275,
+        "newLoss": 1.2538951348199003,
+        "gain": 0.019404197130827194
+      },
+      "firstPositions": [
+        5283,
+        4215,
+        3293,
+        11819
+      ],
+      "digest": "c7eeb314fee5297adfb9deb6959824ba761ce6c7a6b3dd6e4f0101c2e364df49"
+    },
+    {
+      "j": 1,
+      "a": 191,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100,
+      "n": 24611,
+      "c": 1.297137534652812,
+      "word": {
+        "nullTV": 0.12010097797195701,
+        "newTV": 0.03725212434684976,
+        "deltaTV": 0.08284885362510724,
+        "nullLoss": 5.359597225544396,
+        "newLoss": 5.317586456121536,
+        "gain": 0.04201076942286086
+      },
+      "gap": {
+        "nullTV": 0.09593107438987972,
+        "newTV": 0.003939103059731469,
+        "deltaTV": 0.09199197133014825,
+        "nullLoss": 1.2715321404407651,
+        "newLoss": 1.252078202469125,
+        "gain": 0.01945393797164008
+      },
+      "firstPositions": [
+        5325,
+        4237,
+        3214,
+        11835
+      ],
+      "digest": "985384e000b25c4244acb651e5237de91769aacca3389f29099b25c70c401330"
+    },
+    {
+      "j": 1,
+      "a": 221,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100,
+      "n": 24651,
+      "c": 1.297137534652812,
+      "word": {
+        "nullTV": 0.12005971172526991,
+        "newTV": 0.03896974679847074,
+        "deltaTV": 0.08108996492679918,
+        "nullLoss": 5.360784747660724,
+        "newLoss": 5.3190591481034595,
+        "gain": 0.041725599557264736
+      },
+      "gap": {
+        "nullTV": 0.0958189207769651,
+        "newTV": 0.0027130106604645876,
+        "deltaTV": 0.09310591011650052,
+        "nullLoss": 1.2721989838900871,
+        "newLoss": 1.2530677218951327,
+        "gain": 0.019131261994954407
+      },
+      "firstPositions": [
+        5323,
+        4148,
+        3323,
+        11857
+      ],
+      "digest": "9cb0487738416a3b805d1e209761358abb68c7ccb881fb9845b16a0face95475"
+    },
+    {
+      "j": 2,
+      "a": 13,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 25666641000,
+      "n": 22314,
+      "c": 1.1749209962138436,
+      "word": {
+        "nullTV": 0.08050342738575827,
+        "newTV": 0.03775048571896986,
+        "deltaTV": 0.04275294166678841,
+        "nullLoss": 5.361062138114303,
+        "newLoss": 5.346164974589022,
+        "gain": 0.01489716352528081
+      },
+      "gap": {
+        "nullTV": 0.05951504963117182,
+        "newTV": 0.002319834964265896,
+        "deltaTV": 0.05719521466690592,
+        "nullLoss": 1.2232050194288495,
+        "newLoss": 1.2158590940811629,
+        "gain": 0.007345925347686633
+      },
+      "firstPositions": [
+        4338,
+        3589,
+        2844,
+        11543
+      ],
+      "digest": "e97a2e73d7bbd8eb7227607f49352eaa1b32553b98df14e8cdae4331d98a4952"
+    },
+    {
+      "j": 2,
+      "a": 37,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 25666641000,
+      "n": 22408,
+      "c": 1.1749209962138436,
+      "word": {
+        "nullTV": 0.07671581837873769,
+        "newTV": 0.037688478825427384,
+        "deltaTV": 0.0390273395533103,
+        "nullLoss": 5.359539081275523,
+        "newLoss": 5.344771983926391,
+        "gain": 0.014767097349132285
+      },
+      "gap": {
+        "nullTV": 0.06186358874016048,
+        "newTV": 0.006696792977199731,
+        "deltaTV": 0.05516679576296075,
+        "nullLoss": 1.2247761399495243,
+        "newLoss": 1.2165346748082038,
+        "gain": 0.008241465141320514
+      },
+      "firstPositions": [
+        4538,
+        3516,
+        2815,
+        11539
+      ],
+      "digest": "f1160a316bd5f2dd683a4c200da2070a8e872d8a48a199872ce0e36fc69afd65"
+    },
+    {
+      "j": 2,
+      "a": 97,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 25666641000,
+      "n": 22361,
+      "c": 1.1749209962138436,
+      "word": {
+        "nullTV": 0.07773828297366539,
+        "newTV": 0.03647677934769726,
+        "deltaTV": 0.04126150362596813,
+        "nullLoss": 5.361116073890884,
+        "newLoss": 5.346451478857721,
+        "gain": 0.014664595033162975
+      },
+      "gap": {
+        "nullTV": 0.061004832385838835,
+        "newTV": 0.002342158580456735,
+        "deltaTV": 0.0586626738053821,
+        "nullLoss": 1.2256233252086395,
+        "newLoss": 1.2179874196047296,
+        "gain": 0.0076359056039099205
+      },
+      "firstPositions": [
+        4376,
+        3534,
+        2917,
+        11534
+      ],
+      "digest": "396a71654b4f9d19acffbd717a828769c7678f68baf12fe241a227bb2ed8ffe3"
+    },
+    {
+      "j": 2,
+      "a": 101,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 25666641000,
+      "n": 22328,
+      "c": 1.1749209962138436,
+      "word": {
+        "nullTV": 0.07357434688579778,
+        "newTV": 0.037512994825653914,
+        "deltaTV": 0.03606135206014387,
+        "nullLoss": 5.360760628305604,
+        "newLoss": 5.347449997579467,
+        "gain": 0.013310630726136807
+      },
+      "gap": {
+        "nullTV": 0.05553986957910436,
+        "newTV": 0.003794658941846815,
+        "deltaTV": 0.051745210637257545,
+        "nullLoss": 1.2177808423199787,
+        "newLoss": 1.211411744892617,
+        "gain": 0.006369097427361803
+      },
+      "firstPositions": [
+        4330,
+        3497,
+        2862,
+        11639
+      ],
+      "digest": "106bac1d287dcde5ce49a6903c93ccad20a4da8d9fd2d5a1ad6941023aa3bb65"
+    },
+    {
+      "j": 2,
+      "a": 191,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 25666641000,
+      "n": 22436,
+      "c": 1.1749209962138436,
+      "word": {
+        "nullTV": 0.07876453445816899,
+        "newTV": 0.03697022832915525,
+        "deltaTV": 0.041794306129013734,
+        "nullLoss": 5.360385250007705,
+        "newLoss": 5.34603461507469,
+        "gain": 0.014350634933014916
+      },
+      "gap": {
+        "nullTV": 0.06201595995159836,
+        "newTV": 0.0031201649524689595,
+        "deltaTV": 0.0588957949991294,
+        "nullLoss": 1.2263676723430477,
+        "newLoss": 1.2183587990213596,
+        "gain": 0.008008873321688093
+      },
+      "firstPositions": [
+        4417,
+        3603,
+        2866,
+        11550
+      ],
+      "digest": "56e638d2bb2e665a18c2d679a97e4c8d5d8d4bcc51bd06f5d44c26cef5a3b4b0"
+    },
+    {
+      "j": 2,
+      "a": 221,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 25666641000,
+      "n": 22271,
+      "c": 1.1749209962138436,
+      "word": {
+        "nullTV": 0.07959904917172567,
+        "newTV": 0.03904561704612767,
+        "deltaTV": 0.040553432125598,
+        "nullLoss": 5.35927167206031,
+        "newLoss": 5.3443086974625,
+        "gain": 0.014962974597810152
+      },
+      "gap": {
+        "nullTV": 0.0608960456372214,
+        "newTV": 0.005459170930102675,
+        "deltaTV": 0.05543687470711873,
+        "nullLoss": 1.224908806525706,
+        "newLoss": 1.2171879325773376,
+        "gain": 0.007720873948368512
+      },
+      "firstPositions": [
+        4326,
+        3652,
+        2803,
+        11490
+      ],
+      "digest": "d6ee7941c9903e43fdbccaef5021cd233819dabeb457c312fe7d2e58a0972470"
+    },
+    {
+      "j": 3,
+      "a": 13,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410000,
+      "n": 20508,
+      "c": 1.072145041100596,
+      "word": {
+        "nullTV": 0.05027637566932393,
+        "newTV": 0.0416481783735704,
+        "deltaTV": 0.00862819729575353,
+        "nullLoss": 5.3617744019012505,
+        "newLoss": 5.359625693223671,
+        "gain": 0.0021487086775797692
+      },
+      "gap": {
+        "nullTV": 0.02376113926110554,
+        "newTV": 0.003960484752376578,
+        "deltaTV": 0.019800654508728963,
+        "nullLoss": 1.1749470799503001,
+        "newLoss": 1.17382179672895,
+        "gain": 0.0011252832213501929
+      },
+      "firstPositions": [
+        3643,
+        2968,
+        2555,
+        11342
+      ],
+      "digest": "33aab22c81359e282e62152e1fbce94cb02d40a745ec8010c7fc87ca44067d36"
+    },
+    {
+      "j": 3,
+      "a": 37,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410000,
+      "n": 20321,
+      "c": 1.072145041100596,
+      "word": {
+        "nullTV": 0.04990203713220985,
+        "newTV": 0.03765007379345567,
+        "deltaTV": 0.012251963338754182,
+        "nullLoss": 5.359879538450183,
+        "newLoss": 5.357243569736104,
+        "gain": 0.0026359687140793397
+      },
+      "gap": {
+        "nullTV": 0.026889882364758075,
+        "newTV": 0.004959000424920229,
+        "deltaTV": 0.021930881939837846,
+        "nullLoss": 1.1796812092733664,
+        "newLoss": 1.1782671732219994,
+        "gain": 0.0014140360513670291
+      },
+      "firstPositions": [
+        3570,
+        3050,
+        2526,
+        11175
+      ],
+      "digest": "cb2ed62bf5f715e9d96310e3e11b88e1f71e5d8c9fe6660380452ae37f655088"
+    },
+    {
+      "j": 3,
+      "a": 97,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 256666410000,
+      "n": 20425,
+      "c": 1.072145041100596,
+      "word": {
+        "nullTV": 0.05241046538322837,
+        "newTV": 0.04015732021528747,
+        "deltaTV": 0.012253145167940897,
+        "nullLoss": 5.359900263592688,
+        "newLoss": 5.356858875642847,
+        "gain": 0.003041387949840768
+      },
+      "gap": {
+        "nullTV": 0.02866183180512634,
+        "newTV": 0.004345185086439468,
+        "deltaTV": 0.02431664671868687,
+        "nullLoss": 1.1818167659656544,
+        "newLoss": 1.180195883046336,
+        "gain": 0.0016208829193185004
+      },
+      "firstPositions": [
+        3637,
+        3048,
+        2544,
+        11196
+      ],
+      "digest": "0e39ed2dbffd152f19f886d457e92d98ebf68c0391036a86294cd0922b5cc4b4"
+    },
+    {
+      "j": 3,
+      "a": 101,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410000,
+      "n": 20464,
+      "c": 1.072145041100596,
+      "word": {
+        "nullTV": 0.05134765809087578,
+        "newTV": 0.04096421042643386,
+        "deltaTV": 0.010383447664441915,
+        "nullLoss": 5.360372834257753,
+        "newLoss": 5.358014482174856,
+        "gain": 0.0023583520828962534
+      },
+      "gap": {
+        "nullTV": 0.02115488884268721,
+        "newTV": 0.004586758783693426,
+        "deltaTV": 0.016568130058993782,
+        "nullLoss": 1.1712279139733432,
+        "newLoss": 1.170360732737469,
+        "gain": 0.0008671812358742592
+      },
+      "firstPositions": [
+        3597,
+        2987,
+        2509,
+        11371
+      ],
+      "digest": "6af09ceb5afd2c8d2f4add98620602dd9eea3ae455b48d482568013f4c8a3d09"
+    },
+    {
+      "j": 3,
+      "a": 191,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410000,
+      "n": 20435,
+      "c": 1.072145041100596,
+      "word": {
+        "nullTV": 0.04689018994666455,
+        "newTV": 0.039036291703507094,
+        "deltaTV": 0.007853898243157457,
+        "nullLoss": 5.358760331619676,
+        "newLoss": 5.356841718456013,
+        "gain": 0.001918613163662819
+      },
+      "gap": {
+        "nullTV": 0.021051433848084895,
+        "newTV": 0.0038899568677029164,
+        "deltaTV": 0.01716147698038198,
+        "nullLoss": 1.1707199986214176,
+        "newLoss": 1.1698342738015914,
+        "gain": 0.0008857248198261836
+      },
+      "firstPositions": [
+        3605,
+        2996,
+        2477,
+        11357
+      ],
+      "digest": "50e4b532e694eca09a5dfa5db3f85cf3ccc7f4aed3be4de00620c40ba7ac6b1d"
+    },
+    {
+      "j": 3,
+      "a": 221,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 256666410000,
+      "n": 20392,
+      "c": 1.072145041100596,
+      "word": {
+        "nullTV": 0.04723262158534944,
+        "newTV": 0.039819172657093796,
+        "deltaTV": 0.007413448928255642,
+        "nullLoss": 5.359626021249061,
+        "newLoss": 5.357585197074446,
+        "gain": 0.0020408241746148192
+      },
+      "gap": {
+        "nullTV": 0.022086262534435325,
+        "newTV": 0.002960387038162246,
+        "deltaTV": 0.01912587549627308,
+        "nullLoss": 1.1720552541441633,
+        "newLoss": 1.1710557948850977,
+        "gain": 0.0009994592590656382
+      },
+      "firstPositions": [
+        3627,
+        2967,
+        2486,
+        11312
+      ],
+      "digest": "48e3635a16dbdbda3b7d6a425e32e67b8996c5c1ecbc6c2584b6d6f0c655e2c8"
+    },
+    {
+      "j": 4,
+      "a": 13,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100000,
+      "n": 18510,
+      "c": 0.9857640423662795,
+      "word": {
+        "nullTV": 0.04012056905713975,
+        "newTV": 0.0396188222454036,
+        "deltaTV": 0.0005017468117361548,
+        "nullLoss": 5.361036332201054,
+        "newLoss": 5.360798667317371,
+        "gain": 0.00023766488368259786
+      },
+      "gap": {
+        "nullTV": 0.007664097256140062,
+        "newTV": 0.0036826092039919864,
+        "deltaTV": 0.003981488052148076,
+        "nullLoss": 1.1342277141776127,
+        "newLoss": 1.1341464084181674,
+        "gain": 0.00008130575944531593
+      },
+      "firstPositions": [
+        3027,
+        2501,
+        2195,
+        10787
+      ],
+      "digest": "2eb228721cf46aa2d2f96f65ba516b9e8e58c3f3ca2ada39191149f197917b29"
+    },
+    {
+      "j": 4,
+      "a": 37,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100000,
+      "n": 18668,
+      "c": 0.9857640423662795,
+      "word": {
+        "nullTV": 0.042941394215869934,
+        "newTV": 0.04227362457167667,
+        "deltaTV": 0.0006677696441932668,
+        "nullLoss": 5.361628122911062,
+        "newLoss": 5.3614743584045055,
+        "gain": 0.0001537645065567972
+      },
+      "gap": {
+        "nullTV": 0.007666431520701372,
+        "newTV": 0.00427000778187215,
+        "deltaTV": 0.0033964237388292226,
+        "nullLoss": 1.1334804493158783,
+        "newLoss": 1.133395160640358,
+        "gain": 0.00008528867552026753
+      },
+      "firstPositions": [
+        3006,
+        2632,
+        2144,
+        10886
+      ],
+      "digest": "9434bed95452792170f409919fe6c01e5ad7f82aa57a7606ca27711057d3431f"
+    },
+    {
+      "j": 4,
+      "a": 97,
+      "h": [
+        4,
+        6,
+        10
+      ],
+      "Y": 2566664100000,
+      "n": 18808,
+      "c": 0.9857640423662795,
+      "word": {
+        "nullTV": 0.04328648833901473,
+        "newTV": 0.04330695201374259,
+        "deltaTV": -0.000020463674727862202,
+        "nullLoss": 5.357334343708751,
+        "newLoss": 5.357353918899535,
+        "gain": -0.00001957519078388259
+      },
+      "gap": {
+        "nullTV": 0.0021999663379598036,
+        "newTV": 0.006478578054176981,
+        "deltaTV": -0.0042786117162171775,
+        "nullLoss": 1.1441517161312238,
+        "newLoss": 1.1442301043373673,
+        "gain": -0.00007838820614347597
+      },
+      "firstPositions": [
+        3121,
+        2655,
+        2211,
+        10821
+      ],
+      "digest": "1bae3448563cf1ac476a44979444329b50d99c83fc3ffd6fd2255c2860b775c7"
+    },
+    {
+      "j": 4,
+      "a": 101,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100000,
+      "n": 18698,
+      "c": 0.9857640423662795,
+      "word": {
+        "nullTV": 0.04251291717871351,
+        "newTV": 0.04224187816551382,
+        "deltaTV": 0.0002710390131996851,
+        "nullLoss": 5.3608164885643115,
+        "newLoss": 5.360745880096626,
+        "gain": 0.0000706084676851404
+      },
+      "gap": {
+        "nullTV": 0.006709240223209838,
+        "newTV": 0.002727752171061762,
+        "deltaTV": 0.003981488052148076,
+        "nullLoss": 1.1346430503441645,
+        "newLoss": 1.1345633524598484,
+        "gain": 0.00007969788431605451
+      },
+      "firstPositions": [
+        3028,
+        2574,
+        2203,
+        10893
+      ],
+      "digest": "a65e71f784a0722ad48447b450f131cb2b90dc811b243059097e2b63b89682ab"
+    },
+    {
+      "j": 4,
+      "a": 191,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100000,
+      "n": 18624,
+      "c": 0.9857640423662795,
+      "word": {
+        "nullTV": 0.042507434917421594,
+        "newTV": 0.04261309169451765,
+        "deltaTV": -0.00010565677709605675,
+        "nullLoss": 5.360574629036822,
+        "newLoss": 5.360619045109932,
+        "gain": -0.00004441607310923246
+      },
+      "gap": {
+        "nullTV": 0.0038350188386252412,
+        "newTV": 0.0011702333562272904,
+        "deltaTV": 0.002664785482397951,
+        "nullLoss": 1.1366023389670645,
+        "newLoss": 1.1365736984446158,
+        "gain": 0.00002864052244877513
+      },
+      "firstPositions": [
+        3061,
+        2591,
+        2158,
+        10814
+      ],
+      "digest": "7f088ec02f57676c2a69ff225d7944ba02c90417986004eb2e27e5e4263c27fe"
+    },
+    {
+      "j": 4,
+      "a": 221,
+      "h": [
+        2,
+        6,
+        8
+      ],
+      "Y": 2566664100000,
+      "n": 18707,
+      "c": 0.9857640423662795,
+      "word": {
+        "nullTV": 0.040130087196060635,
+        "newTV": 0.0405210984787454,
+        "deltaTV": -0.0003910112826847681,
+        "nullLoss": 5.359864220920268,
+        "newLoss": 5.359762280755473,
+        "gain": 0.0001019401647948115
+      },
+      "gap": {
+        "nullTV": 0.005035879348763081,
+        "newTV": 0.0029685876461800834,
+        "deltaTV": 0.0020672917025829976,
+        "nullLoss": 1.137793709767725,
+        "newLoss": 1.137760489955891,
+        "gain": 0.000033219811834017676
+      },
+      "firstPositions": [
+        3046,
+        2590,
+        2215,
+        10856
+      ],
+      "digest": "edaf33c225731db4b92d4f05b0476f7e710f12ff3b0ef8cfc6f20ee248deaca1"
+    }
+  ]
+}
+</script>
+<script>/* Six-symbol divisor geometry. Browser or Node, no external modules.
+   createWordGeometry(997).point(0)
+   createWordGeometry.primes().encode(264467503)
+   createWordGeometry.decode(code) re-sieves the finite prime class. */
+'use strict';
+const createWordGeometry=(()=>{
+  function fail(s){throw RangeError(s)}
+  function integer(n,lo,hi){
+    if(!Number.isSafeInteger(n)||n<lo||n>hi)fail('Integer outside supported range');
+    return n;
+  }
+  function parse(s){
+    if(typeof s!=='string'||s.length>128||!/^(0|[1-9]\d*)$/.test(s))fail('Invalid nonnegative integer');
+    return BigInt(s);
+  }
+  function sieve(n){
+    const composite=new Uint8Array(n+1);
+    for(let p=2;p*p<=n;p++)if(!composite[p])for(let q=p*p;q<=n;q+=p)composite[q]=1;
+    return composite;
+  }
+  function bands(H,k){
+    // Directed integer rounding certifies each crossing.
+    const limit=k===5?7400000:Math.min(4000000,4*H*H+2000);
+    const comp=sieve(limit),scale=10n**36n;
+    let low=scale,high=scale,start=H,ps=[];
+    const out=[];
+    for(let p=H+1;p<=limit;p++)if(!comp[p]){
+      ps.push(p);
+      const den=BigInt(p-1),threshold=BigInt(5-out.length)*scale;
+      low-= (low+den-1n)/den;
+      high-=high/den;
+      if(6n*low>threshold)continue;
+      if(6n*high>threshold)fail('Unresolved survival-product crossing');
+      out.push({start,end:p,ps});ps=[];start=p;
+      if(out.length===k)return out;
+    }
+    fail('Prime search bound reached');
+  }
+  function table(b,m){
+    const a=new Float64Array(m+1);a[m]=1;
+    let logp=0,T=0,logt=0;
+    for(const p of b.ps){
+      const t=1/(p-1);logp+=Math.log1p(-t);T+=t*t;logt+=Math.log(t);
+      for(let r=0;r<m;r++)a[r]=a[r]*(1-r*t)+a[r+1]*(r+1)*t;
+      a[m]*=1-m*t;
+    }
+    // Marginalize a uniformly deleted site. Rows index entering and surviving counts.
+    const rows=[];rows[m]=a;
+    for(let n=m;n>0;n--){
+      const v=rows[n],w=rows[n-1]=new Float64Array(n);
+      for(let r=0;r<n;r++)w[r]=((n-r)*v[r]+(r+1)*v[r+1])/n;
+    }
+    return {rows,T,logt,logp,logloss:Math.log(-Math.expm1(logp)),primes:b.ps.length,
+      start:b.start,end:b.end,ps:b.ps};
+  }
+  function curved(b){
+    const tau=1/(b.ps[0]-1),sums=new Float64Array(56);
+    for(const p of b.ps){
+      const t=1/(p-1),u=t/tau;
+      let w=t;
+      for(let j=0;j<sums.length;j++){sums[j]+=w;w*=u}
+    }
+    function parts(s){
+      let F=0,q=0,A=0;
+      if(Math.abs(s*tau)<=.45){
+        const v=-s*tau;
+        for(let j=sums.length-1;j>=0;j--){
+          q=q*v+sums[j];F=F*v+sums[j]/(j+1);if(j)A=A*v+j*sums[j];
+        }
+        F*=s;A*=tau;
+      }else{
+        for(const p of b.ps){const u=1/(p-1+s);F+=Math.log1p(s/(p-1));q+=u;A+=u*u}
+      }
+      return [F,q,A];
+    }
+    const p0=-sums[0],l0=Math.log(-Math.expm1(p0));
+    return function(n,r){
+      if(!n)return {x:0,corrected:0};
+      let E=0,corrected=0;
+      if(r===b.primes){
+        // Finite endpoint r = n = number of primes. Use s -> +infinity.
+        E=b.logt+r*Math.log(r)-r;
+        corrected=b.logt;for(let j=2;j<=r;j++)corrected+=Math.log(j);
+      }else{
+        let lo=-n,hi=n;
+        if(r===0)hi=lo;
+        else{
+          const f=s=>(s+n)*(-Math.expm1(-parts(s)[1]));
+          while(f(hi)<r){hi*=2;if(hi>1e12)fail('Unresolved scalar root')}
+          for(let j=0;j<56;j++){
+            const mid=.5*(lo+hi);if(f(mid)<r)lo=mid;else hi=mid;
+          }
+        }
+        const s=.5*(lo+hi),[F,q,A]=parts(s),loss=-Math.expm1(-q);
+        E=F-(s+n-r)*q+r*Math.log(loss);
+        corrected=E-.5*Math.log1p(-r*Math.exp(-q)*A/(loss*loss));
+      }
+      const deficit=(n-r)*p0+r*l0-E;
+      if(deficit< -1e-9)fail('Negative deficit');
+      return {x:Math.sign(n*(-Math.expm1(p0))-r)*Math.sqrt(2*Math.max(0,deficit)),corrected};
+    };
+  }
+  function choose(n,k){
+    let z=1n;
+    for(let i=1;i<=k;i++)z=z*BigInt(n+1-i)/BigInt(i);
+    return z;
+  }
+  function ways(m,c){
+    let z=1n;
+    for(const k of c){z*=choose(m,k);m-=k}
+    return z*3n**BigInt(m);
+  }
+  function ordinal(m,c,w,value){
+    const k=[...c,m-c[0]-c[1]-c[2]];
+    let z=ways(m,c),j=0n,out='';
+    const rev=w===null;
+    if(rev){j=parse(String(value));if(j>=z)fail('Word rank outside this point')}
+    for(let i=0;i<m;i++){
+      const n=BigInt(m-i);
+      for(let a=0;a<6;a++){
+        const h=Math.min(a,3),width=z*BigInt(k[h])/(a<3?n:3n*n);
+        if(rev?j<width:w.charCodeAt(i)===49+a){
+          if(!width)fail('Word does not belong to point');
+          z=width;k[h]--;out+=String(a+1);break;
+        }
+        j+=rev?-width:width;
+      }
+    }
+    if(out.length!==m||z!==1n||(rev&&j!==0n))fail('Invalid word ordinal');
+    return rev?out:j.toString();
+  }
+  function tetra(m){return (m+1)*(m+2)*(m+3)/6}
+  function create(H=997,m=Math.round(.5614594835668851*H/Math.log(H))){
+    integer(H,11,1000);integer(m,1,Math.min(100,H-1));
+    const spec=bands(H,3);
+    if(spec.some(x=>x.ps.length<m))fail('Too few primes in a band for a full count tetrahedron');
+    const tables=spec.map(t=>table(t,m));
+    const logfac=[0];for(let n=1;n<=m;n++)logfac[n]=logfac[n-1]+Math.log(n);
+    const curves=tables.map(b=>curved(b));
+    const coords=tables.map((t,i)=>{
+      const grid=[];
+      for(let n=i===0?m:0;n<=m;n++){
+        const row=grid[n]=[];
+        for(let r=0;r<=n;r++){
+          const prob=t.rows[n][n-r];
+          if(!(prob>0))fail('Transition probability out of numerical range');
+          const logbinom=logfac[n]-logfac[r]-logfac[n-r],logword=Math.log(prob)-logbinom;
+          const {x,corrected}=curves[i](n,r),baseline=n*Math.log(6-i)-(n-r)*Math.log(5-i);
+          row.push({prob,linear:Math.sqrt(t.T)*(n-(6-i)*r),x,logCorrected:corrected+baseline,
+            logCompetition:logword-(n-r)*t.logp-r*t.logloss,
+            logRelative:logword+baseline});
+        }
+      }
+      return grid;
+    });
+    const count=tetra(m),counts=new Uint16Array(3*count);
+    const xyz=new Float32Array(3*count),linear=new Float32Array(3*count);
+    const mass=new Float64Array(count),logRelative=new Float64Array(count),logCompetition=new Float64Array(count);
+    const radius2=new Float64Array(count),linear2=new Float64Array(count),logCorrected=new Float64Array(count);
+    function indexOf(c){
+      if(!c||c.length!==3)fail('Supply a triple of counts');
+      const i=integer(c[0],0,m),j=integer(c[1],0,m-i),k=integer(c[2],0,m-i-j);
+      return count-tetra(m-i)+j*(m-i+1)-j*(j-1)/2+k;
+    }
+    let i=0;
+    for(let a=0;a<=m;a++)for(let b=0;b<=m-a;b++)for(let c=0;c<=m-a-b;c++){
+      const v=[a,b,c];counts.set(v,3*i);mass[i]=1;
+      let n=m;
+      for(let h=0;h<3;h++){
+        const d=coords[h][n][v[h]];n-=v[h];
+        xyz[3*i+h]=d.x;linear[3*i+h]=d.linear;
+        mass[i]*=d.prob;
+        radius2[i]+=d.x*d.x;linear2[i]+=d.linear*d.linear;
+        logRelative[i]+=d.logRelative;logCompetition[i]+=d.logCompetition;logCorrected[i]+=d.logCorrected;
+      }
+      i++;
+    }
+    function triple(v,i){return Array.from(v.subarray(3*i,3*i+3))}
+    function point(i){
+      integer(i,0,count-1);const c=triple(counts,i);
+      return {index:i,counts:c,xyz:triple(xyz,i),linear:triple(linear,i),words:ways(m,c).toString(),
+        radius2:radius2[i],linear2:linear2[i],mass:mass[i],logRelative:logRelative[i],logCompetition:logCompetition[i],logCorrected:logCorrected[i]};
+    }
+    function encodeWord(w){
+      if(typeof w!=='string'||w.length!==m||!/^[1-6]+$/.test(w))fail('Use exactly m digits from 1 through 6');
+      const c=[0,0,0];for(const x of w)if(+x<=3)c[+x-1]++;
+      return {counts:c,index:indexOf(c),rank:ordinal(m,c,w)};
+    }
+    function decodeWord(c,j){
+      indexOf(c);
+      if(typeof j!=='string'&&typeof j!=='bigint'&&!Number.isSafeInteger(j))fail('Use an exact nonnegative rank');
+      return ordinal(m,c,null,j);
+    }
+    return {H,m,count,counts,xyz,linear,radius2,linear2,mass,logRelative,logCompetition,logCorrected,
+      bands:tables.map(b=>({start:b.start,end:b.end,T:b.T,survival:Math.exp(b.logp),primes:b.primes})),
+      point,indexOf,encodeWord,decodeWord};
+  }
+
+  // The finite class uses all three offsets surviving through 11.
+  function primes(){
+    const G=create(11,3),M=2310,a=223,N=111111,Y=M*N,offsets=[4,6,10];
+    const tables=bands(11,5).map(x=>table(x,3)),cuts=tables.map(x=>x.end);
+    const limit=Math.floor(Math.sqrt(2*Y+11)),comp=sieve(limit);
+    let V=480/M;
+    for(const b of tables)for(const p of b.ps)V*=1-1/p;
+    const tail=tables[4].rows.map((v,i)=>v[i]);
+    if(cuts[4]<limit||cuts[4]>=Y)fail('Unexpected tail crossing');
+    const words=[],byKey=new Map(),records=new Map();
+    for(let i=0;i<216;i++){
+      const key=[Math.floor(i/36)+1,Math.floor(i/6)%6+1,i%6+1].join('');
+      const {index,rank}=G.encodeWord(key);
+      let reference=1,n=3;
+      for(let h=0;h<5;h++){
+        const r=Array.from(key).filter(z=>Number(z)===h+1).length;
+        reference*=tables[h].rows[n][n-r]/Number(choose(n,r));n-=r;
+      }
+      const row={key,index,rank,reference,count:0,number:i};
+      words.push(row);byKey.set(key,row);records.set(key,[]);
+    }
+    function inverse(x,p){
+      let r=p,s=x%p,u=0,v=1;
+      while(s){const k=Math.floor(r/s);[r,s]=[s,r-k*s];[u,v]=[v,u-k*v]}
+      if(r!==1)fail('Invalid progression');
+      return (u%p+p)%p;
+    }
+    const blocked=new Uint8Array(N),digits=new Uint8Array(3*N).fill(6);
+    for(let p=13;p<=limit;p++)if(!comp[p]){
+      const inv=inverse(M,p),band=1+cuts.findIndex(c=>p<=c);
+      for(let j=-1;j<3;j++){
+        const start=((p-(Y+a+(j<0?0:offsets[j]))%p)*inv)%p;
+        for(let t=start;t<N;t+=p){
+          if(j<0)blocked[t]=1;
+          else if(digits[3*t+j]===6)digits[3*t+j]=band;
+        }
+      }
+    }
+    const count=N-blocked.reduce((a,b)=>a+b,0);
+    const values=new Uint32Array(count),ordinal=new Uint16Array(count);
+    const points=new Uint8Array(count),wordIndex=new Uint8Array(count),map=new Map();
+    const frequency=new Uint32Array(G.count);
+    let z=0;
+    for(let t=0;t<N;t++)if(!blocked[t]){
+      const key=digits.subarray(3*t,3*t+3).join(''),row=byKey.get(key);
+      const q=Y+a+M*t;
+      map.set(q,z);values[z]=q;points[z]=row.index;wordIndex[z]=row.number;ordinal[z]=row.count++;
+      records.get(key).push(q);frequency[row.index]++;z++;
+    }
+    function encode(q){
+      const i=map.get(q);
+      if(i===undefined)fail('Prime outside the fixed class and interval');
+      const w=words[wordIndex[i]];
+      return 'G1/'+G.counts.subarray(3*w.index,3*w.index+3).join('.')+'/'+w.rank+'/'+ordinal[i];
+    }
+    function decode(code){
+      if(typeof code!=='string'||code.length>40)fail('Invalid geometry code');
+      const parts=code.split('/');
+      if(parts.length!==4||parts[0]!=='G1')fail('Expected G1/counts/word-rank/prime-rank');
+      const c=parts[1].split('.').map(v=>Number(parse(v)));
+      const key=G.decodeWord(c,parts[2]),j=Number(parse(parts[3]));
+      const q=records.get(key)[j];
+      if(q===undefined||encode(q)!==code)fail('Invalid or absent prime ordinal');
+      return q;
+    }
+    // Exploratory terminal calibration when the final sieve already reaches sqrt(X).
+    function terminal(X){
+      if(!Number.isFinite(X)||X<=cuts[4]||Math.sqrt(X)>cuts[4])fail('Use a midpoint with the final cutoff between its square root and itself');
+      const c=1/(V*Math.log(X));
+      const factor=(n,r,z)=>{
+        let sum=0;
+        for(let j=0;j<=r;j++){
+          const h=n-r+j;
+          sum+=(j%2?-1:1)*Number(choose(r,j))*tail[h]*z**h;
+        }
+        return sum;
+      };
+      const probability=Float64Array.from(words,w=>{
+        const s=Array.from(w.key),n=s.filter(d=>+d>=5).length,r=s.filter(d=>d==='5').length;
+        return w.reference*factor(n,r,c)/factor(n,r,1);
+      });
+      if(probability.some(v=>!(v>0))||Math.abs(probability.reduce((s,v)=>s+v,0)-1)>1e-10)fail('Invalid terminal calibration');
+      return {X,V,c,tail:tail.slice(),probability};
+    }
+    function nextGap(q){
+      const i=map.get(q);
+      if(i===undefined)fail('Prime outside the fixed class and interval');
+      const w=words[wordIndex[i]],j=w.key.indexOf('6'),gapFromWord=j<0?null:offsets[j];
+      // This separate full trial-division check is independent of the word.
+      outer:for(let gap=2;gap<=1000;gap+=2){
+        const n=q+gap;
+        for(let d=3;d*d<=n;d+=2)if(n%d===0)continue outer;
+        if((gapFromWord===null&&gap<=11)||(gapFromWord!==null&&gap!==gapFromWord))fail('Neighbor status mismatch');
+        return {gapFromWord,verifiedGap:gap,next:n};
+      }
+      fail('Gap search bound reached');
+    }
+    function point(i){
+      integer(i,0,count-1);
+      const q=values[i],w=words[wordIndex[i]];
+      return {prime:q,word:w.key,wordRank:w.rank,primeRank:ordinal[i],code:encode(q),reference:w.reference,
+        wordCount:w.count,pointCount:frequency[points[i]],point:G.point(points[i])};
+    }
+    return {geometry:G,Y,M,a,offsets,cuts,count,values,points,wordIndex,ordinal,frequency,words,point,encode,decode,nextGap,terminal};
+  }
+  create.primes=primes;
+  create.decode=code=>primes().decode(code);
+  return create;
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=createWordGeometry;
+</script>
+<script>'use strict';
+(()=>{
+  const $=id=>document.getElementById(id);
+  const buttons=(selector,cb)=>document.querySelectorAll(selector).forEach(cb);
+  const on=(id,fn)=>{$(id).onclick=fn};
+  const number=x=>x.toLocaleString('en-US');
+  const fmt=x=>Math.abs(x)<.0001&&x!==0?x.toExponential(2).replace('e-','e−'):x.toFixed(5);
+  const signed=x=>x.toFixed(3).replace(/^-0\.000$/,'0.000').replace('-','−');
+  const pct=x=>x<1e-6?x.toExponential(3):((100*x).toFixed(x<.001?5:3)+'%');
+  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const tones=['#84e6d3','#a4bdfb','#ffc289','#ceaffc','#f1a7b8','#c7db8d'];
+  const short=(x,n=23)=>x.length>n?x[0]+'.'+x.slice(1,5)+' × 10^'+(x.length-1):x;
+  if(/\/Patterns\/[^/]+$/i.test(location.pathname)){
+    $('other').href='predictive-word.html';$('otherBottom').href='predictive-word.html';
+  }
+  const data=createWordGeometry.primes(),storage=new Map([[11,data.geometry]]);
+  const members=data.words.map(()=>[]),pointWords=Array.from(data.frequency,()=>[]);
+  const primeLookup=new Map();
+  for(let i=0;i<data.count;i++){
+    members[data.wordIndex[i]].push(i);primeLookup.set(data.values[i],i);
+  }
+  for(const w of data.words)pointWords[w.index][Number(w.rank)]=w.number;
+  const isPair=[256754413,513134383].map(q=>primeLookup.get(q));
+  const knownRate=Array.from(data.frequency,(n,i)=>pointWords[i].reduce((s,k)=>s+(data.words[k].key.includes('6')?data.words[k].count:0),0)/n);
+  let model=false,G=data.geometry,entry=isPair[0],idx=data.points[entry],metric='xyz',rank='0';
+  let stats=null,alertTimer=0,layer=-1;
+  const message=t=>{
+    clearTimeout(alertTimer);$('live').textContent=t;
+    alertTimer=setTimeout(()=>{$('live').textContent=''},2400);
+  };
+  const cfields=[];
+  for(let h=0;h<3;h++){
+    const l=document.createElement('label'),f=document.createElement('input');
+    l.textContent='Count of '+(h+1)+'s';l.style.color=tones[h];f.type='number';f.step='1';f.min='0';f.inputMode='numeric';
+    f.onchange=()=>{
+      const c=G.point(idx).counts;
+      let left=G.m;
+      for(let i=0;i<3;i++){
+        c[i]=clamp(i===h?Math.round(+f.value||0):c[i],0,left);left-=c[i];
+      }
+      pick(G.indexOf(c));
+    };
+    l.append(f);$('counts').append(l);cfields.push(f);
+  }
+  function firstDivisor(n){
+    for(let d=13;d*d<=n;d+=2)if(n%d===0)return String(d);
+    return 'prime';
+  }
+  function setBands(){
+    const key=data.words[data.wordIndex[entry]].key;
+    $('bands').innerHTML=tones.map((t,j)=>{
+      const selected=key.includes(String(j+1)),range=j===5?'Survives':(j===0?'12':number(data.cuts[j-1]+1))+' – '+number(data.cuts[j]);
+      return '<div class="'+(selected?'chosen':'')+'" style="--tone:'+t+'"><span class="tag" style="color:'+t+'">Symbol '+(j+1)+'</span><div class="mono">'+range+'</div></div>';
+    }).join('');
+  }
+  let adjusted=false;
+  const prediction=data.terminal(1.5*data.Y),test=JSON.parse($('terminalData').textContent);
+  function terminalPanel(){
+    const j=+$('testInterval').value,a=+$('testClass').value;
+    const row=test.checks.find(v=>v.j===j&&v.a===a);
+    $('panelSummary').textContent=number(row.n)+' primes in class '+a+' mod 2,310. Offsets +'+row.h.join(', +')+'.';
+    $('panelResults').innerHTML=['word','gap'].map(k=>{
+      const d=row[k];
+      return '<tr><td>'+(k==='word'?'Words':'Gaps')+'</td><td>'+d.nullTV.toFixed(5)+'</td><td>'+d.newTV.toFixed(5)+'</td><td class="'+
+        (d.deltaTV>=0?'a':'b')+'">'+(d.deltaTV>=0?'−':'+')+Math.abs(d.deltaTV).toFixed(5)+'</td></tr>';
+    }).join('');
+    $('panelNote').textContent='Final-band multiplier '+row.c.toFixed(5)+'. '+
+      (row.word.deltaTV<0&&row.gap.deltaTV<0?'Both distances increased here.':
+        row.word.deltaTV<0?'Word distance increased, while gap distance decreased.':'Both distances decreased here.');
+  }
+  $('testInterval').innerHTML=[1,2,3,4].map(j=>'<option value="'+j+'">'+number(test.W*10**j+1)+' – '+number(test.W*(10**j+1))+'</option>').join('');
+  $('testClass').innerHTML=test.checks.slice(0,6).map(v=>'<option value="'+v.a+'">Class '+v.a+'</option>').join('');
+  $('testInterval').value='4';$('testClass').value='97';
+  $('testInterval').onchange=terminalPanel;$('testClass').onchange=terminalPanel;
+  $('combined').innerHTML=['word','gap'].map(k=>{
+    const n=test.checks.reduce((s,t)=>s+t.n,0);
+    const avg=v=>test.checks.reduce((s,t)=>s+t.n*t[k][v],0)/n;
+    const better=test.checks.filter(t=>t[k].deltaTV>0).length;
+    return '<tr><td>'+(k==='word'?'216 words':'4 gaps')+'</td><td>'+avg('nullTV').toFixed(5)+'</td><td class="a">'+avg('newTV').toFixed(5)+'</td><td>'+better+'/24</td></tr>';
+  }).join('');
+  terminalPanel();
+  function chart(){
+    const h=+$('offset').value,A=Array(6).fill(0),B=A.slice();
+    let tv=0;
+    for(const w of data.words){
+      const i=Number(w.key[h])-1,p=adjusted?prediction.probability[w.number]:w.reference;
+      A[i]+=w.count/data.count;B[i]+=p;
+      tv+=Math.abs(w.count/data.count-p)*.5;
+    }
+    const pt=data.frequency.reduce((s,n,i)=>s+.5*Math.abs(n/data.count-data.geometry.mass[i]),0);
+    $('pointTV').textContent=pt.toFixed(5);$('wordTV').textContent=tv.toFixed(5);
+    const row=(v,color)=>'<i style="width:'+v*400+'%;background:var(--'+color+')"></i>';
+    $('chart').innerHTML=A.map((v,i)=>'<div class="histrow"><b style="color:'+tones[i]+'">'+(i+1)+'</b><div>'+row(v,'a')+row(B[i],'b')+'</div>'+
+      '<span class="a">'+(v*100).toFixed(2)+'%</span><span class="b">'+(B[i]*100).toFixed(2)+'%</span></div>').join('');
+  }
+  const toggle=flag=>{
+    adjusted=flag;
+    $('adjust').setAttribute('aria-pressed',String(flag));$('plain').setAttribute('aria-pressed',String(!flag));
+    $('theoryName').textContent=flag?'● Adjusted model':'● Residue model';
+    $('tvExplanation').textContent=flag?
+      'The adjusted model splits 5 and 6 differently. This reduces the full-word distance while preserving every three-count point. The original census motivated the adjustment.':
+      'Total variation measures the largest probability difference over all events. Keeping just the first three counts hides much of the disagreement in the last two symbols.';
+    chart();
+  };
+  on('plain',()=>toggle(false));on('adjust',()=>toggle(true));
+  $('offset').onchange=chart;chart();
+  function census(){
+    const q=data.values[entry],w=data.words[data.wordIndex[entry]],set=members[w.number];
+    const wr=Number(w.rank),p=data.ordinal[entry],n=pointWords[idx].length;
+    $('status').textContent='';$('prime').value=number(q);
+    $('word').innerHTML=Array.from(w.key,a=>'<b style="color:'+tones[+a-1]+'">'+a+'</b>').join('');
+    $('factors').innerHTML=data.offsets.map(h=>'<b>'+firstDivisor(q+h)+'</b>').join('');
+    $('wordCount').textContent='Word '+(wr+1)+' of '+n+' at this point';
+    $('primeCount').textContent='Prime '+(p+1)+' of '+w.count+' with '+w.key;
+    $('backWord').disabled=wr===0;$('nextWord').disabled=wr===n-1;
+    $('backPrime').disabled=p===0;$('nextPrime').disabled=p===w.count-1;
+    $('code').textContent=data.encode(q);
+    const target=p>=(w.count-1)/2?set[0]:set.at(-1);
+    $('jump').textContent='Jump to '+number(data.values[target])+' →';
+    $('jump').onclick=()=>showPrime(target);
+    $('pairText').textContent=number(Math.abs(q-data.values[target]))+' apart on the number line. Both primes share word '+w.key+' and this point.';
+    const {gapFromWord,verifiedGap,next}=data.nextGap(q);
+    $('gapText').innerHTML=(gapFromWord===null?'No 6 appears. The word gives a gap above 11. ':'The first 6 gives a gap of <b>'+gapFromWord+'</b>. ')+
+      'Direct division finds <b>'+number(next)+'</b> at +'+verifiedGap+'.';
+    $('known').textContent=gapFromWord===null?'Exact example':'Longer gap';
+    $('known').onclick=()=>showPrime(gapFromWord===null?data.wordIndex.findIndex(j=>data.words[j].key.indexOf('6')===1):isPair[0]);
+    setBands();
+  }
+  function modelData(){
+    const a=['Linear','Curved','Corrected'].map(name=>({name,mean:0,max:0,index:0}));
+    let common=0,rare=0;
+    for(let i=0;i<G.count;i++){
+      const p=G.mass[i],r=G.logRelative[i],v=[-G.linear2[i]/2,-G.radius2[i]/2,G.logCorrected[i]];
+      if(p>G.mass[common])common=i;
+      if(p<G.mass[rare])rare=i;
+      for(let j=0;j<3;j++){
+        const d=Math.abs(v[j]-r);
+        a[j].mean+=p*d;
+        if(d>a[j].max){a[j].index=i;a[j].max=d}
+      }
+    }
+    stats={a,common,rare};
+    $('allErrors').querySelector('tbody').innerHTML=a.map(v=>
+      '<tr><td><button class="link" data-worst="'+v.index+'">'+v.name+' ↗</button></td><td>'+fmt(v.mean)+'</td><td>'+fmt(v.max)+'</td></tr>').join('');
+    buttons('[data-worst]',b=>b.onclick=()=>{pick(+b.dataset.worst);$('metric').scrollIntoView({block:'nearest'})});
+    $('modelLead').textContent='Over all '+number(G.count)+' points the benchmark uses a direct count recursion. The first three bands end at '+G.bands.map(b=>number(b.end)).join(' · ')+'.';
+  }
+  function inspectModel(p){
+    const vals=[-p.linear2/2,-p.radius2/2,p.logCorrected];
+    $('ratio').textContent=p.logRelative.toFixed(6);
+    $('errors').querySelector('tbody').innerHTML=stats.a.map((a,i)=>{
+      const glow=(i===0&&metric==='linear'||i===1&&metric==='xyz')?' class="a"':'';
+      return '<tr'+glow+'><td>'+a.name+'</td><td>'+fmt(vals[i])+'</td><td>'+fmt(Math.abs(vals[i]-p.logRelative))+'</td></tr>';
+    }).join('');
+    const cutoff=G.H===11?' At H = 11 the all-1s endpoint uses its exact finite count in the correction.':'';
+    $('modelNote').textContent='Compare point mass with independent uniform symbols. A ratio of '+fmt(Math.exp(p.logRelative))+' gives the natural log shown above.'+cutoff;
+    $('modelWord').value=G.decodeWord(p.counts,rank);
+    $('modelRank').value=rank;
+    $('modelStatus').textContent='';
+    $('howMany').innerHTML='The selected point represents this many full six-symbol words <code>'+p.words+'</code> out of '+short((6n**BigInt(G.m)).toString())+' possibilities. Recover any one by rank using the word controls above.';
+  }
+  function update(){
+    const p=G.point(idx);
+    if(layer>=0)layer=p.counts[0];
+    $('layers').value=String(layer);
+    $('index').textContent=number(idx+1)+' / '+number(G.count);
+    $('coords').textContent='('+p[metric].map(signed).join(', ')+')';
+    $('radius').textContent=Math.sqrt(metric==='xyz'?p.radius2:p.linear2).toFixed(4);
+    $('massTitle').textContent=model?'Reference mass':'Point population';
+    $('mass').textContent=model?p.mass.toExponential(5):number(data.frequency[idx])+' primes';
+    let left=G.m;
+    cfields.forEach((f,j)=>{f.value=p.counts[j];f.max=left;left-=p.counts[j]});
+    if(model)inspectModel(p);else census();
+    paint();
+  }
+  function pick(i,j='0'){
+    idx=i;rank=j;
+    if(!model)entry=members[pointWords[i][0]][0];
+    update();
+  }
+  function showPrime(i){entry=i;idx=data.points[i];update()}
+  function adjacent(d,isWord){
+    const w=data.words[data.wordIndex[entry]];
+    if(isWord)showPrime(members[pointWords[idx][Number(w.rank)+d]][0]);
+    else showPrime(members[w.number][data.ordinal[entry]+d]);
+  }
+  on('backWord',()=>adjacent(-1,true));on('nextWord',()=>adjacent(1,true));
+  on('backPrime',()=>adjacent(-1,false));on('nextPrime',()=>adjacent(1,false));
+  on('pair',()=>showPrime(isPair[entry===isPair[0]?1:0]));
+  $('search').onsubmit=e=>{
+    e.preventDefault();
+    try{
+      const s=$('prime').value.trim(),q=s.startsWith('G1/')?data.decode(s):+s.replace(/[,\s]/g,'');
+      if(!primeLookup.has(q))throw Error('Use a census prime or an exact G1 code. See Guide for the range.');
+      showPrime(primeLookup.get(q));
+    }catch(err){$('status').textContent=err.message}
+  };
+  on('copy',async()=>{
+    try{await navigator.clipboard.writeText($('code').textContent);message('Address copied')}
+    catch{
+      const s=window.getSelection();s.removeAllRanges();const r=document.createRange();r.selectNodeContents($('code'));s.addRange(r);
+      message('Address selected. Use your copy shortcut.');
+    }
+  });
+  on('common',()=>pick(stats.common));on('rare',()=>pick(stats.rare));
+  on('goWord',()=>{
+    try{const r=G.encodeWord($('modelWord').value.trim());pick(r.index,r.rank)}
+    catch{$('modelStatus').textContent='Enter exactly '+G.m+' digits, using 1 through 6.'}
+  });
+  on('goRank',()=>{
+    const j=$('modelRank').value.trim();
+    try{G.decodeWord(G.point(idx).counts,j);pick(idx,j)}
+    catch{$('modelStatus').textContent='Choose a whole-number rank from 0 through '+(BigInt(G.point(idx).words)-1n)+'.'}
+  });
+  on('lastWord',()=>pick(idx,(BigInt(G.point(idx).words)-1n).toString()));
+  on('openHelp',()=>$('guide').showModal());on('close',()=>$('guide').close());
+  window.addEventListener('keydown',e=>{
+    if(e.key==='?'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('guide').open)$('guide').showModal();
+  });
+  const canvas=$('plot'),ctx=canvas.getContext('2d',{alpha:true});
+  let W=0,L=0,zoom=1,a=0,b=0,o=0,frame=0,drag=null,px,py,depth,area,lines,colors,zorder,turnTimer=0;
+  function turn(go){
+    clearInterval(turnTimer);turnTimer=0;
+    $('turn').setAttribute('aria-pressed',String(go));$('turn').textContent=go?'Pause':'Rotate';
+    if(go){
+      $('hover').hidden=true;
+      turnTimer=setInterval(()=>{if(!document.hidden){a+=.014;paint()}},55);
+    }
+  }
+  on('turn',()=>turn(!turnTimer));
+  const palette=Array.from({length:80},(_,j)=>{
+    const t=j/79,v=t<.5?[115,142,211]:[101,186,203],u=t<.5?[101,186,203]:[131,241,197];
+    return 'rgb('+v.map((c,i)=>Math.round(c+(u[i]-c)*(t<.5?2*t:2*t-1))).join(',')+')';
+  });
+  const golden=2.399963229728653,spiralX=new Float32Array(6000),spiralY=new Float32Array(6000);
+  for(let i=0;i<spiralX.length;i++){
+    const t=golden*i,r=Math.sqrt(i+.3);spiralX[i]=r*Math.cos(t);spiralY[i]=r*Math.sin(t);
+  }
+  function resetView(){
+    turn(false);const tight=canvas.clientWidth<600;
+    [a,b,o]=model&&G.H>11?(tight?[1.773,.356,1.85]:[1.283,.643,1.308]):
+      (tight?[1.88035,.20608,1.04815]:[1.77483,.30302,1.13402]);
+    zoom=1;paint();
+  }
+  function prepare(){
+    px=new Float32Array(G.count);py=new Float32Array(G.count);depth=new Float32Array(G.count);
+    area=new Float32Array(G.count);colors=new Uint8Array(G.count);
+    const colorBy=$('colorBy').value;
+    const val=i=>{
+      if(colorBy[0]==='x')return G.counts[3*i+(+colorBy[1])-1];
+      if(colorBy==='gap')return knownRate[i];
+      const d=metric==='xyz'?G.radius2[i]:G.linear2[i];
+      if(colorBy==='distance')return Math.sqrt(d);
+      if(colorBy==='bias')return Math.abs(G.logRelative[i]+d/2);
+      return model?Math.log(G.mass[i]):Math.sqrt(data.frequency[i]);
+    };
+    let low=Infinity,high=-Infinity;
+    for(let i=0;i<G.count;i++){const x=val(i);low=Math.min(low,x);high=Math.max(high,x)}
+    zorder=Array.from(G.mass,(_,i)=>i);
+    for(let i=0;i<G.count;i++)colors[i]=Math.round(79*(val(i)-low)/(high-low));
+    if(model)zorder.sort((i,j)=>colors[i]-colors[j]);
+    lines=[];
+    const v=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]];
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+      const line=[];
+      for(let h=0;h<=G.m;h++)line.push(G.indexOf(v[i].map((c,k)=>c*(G.m-h)+v[j][k]*h)));
+      lines.push(line);
+    }
+    if(G.m<=12){
+      for(let i=0;i<G.count;i++){
+        const c=G.counts.subarray(3*i,3*i+3);
+        for(let j=0;j<3;j++){
+          const t=Array.from(c);t[j]++;
+          if(t[0]+t[1]+t[2]<=G.m)lines.push([i,G.indexOf(t)]);
+          for(let k=0;k<j;k++)if(t[k]){t[k]--;lines.push([i,G.indexOf(t)]);t[k]++}
+        }
+      }
+    }
+  }
+  function paint(){
+    if(!frame)frame=requestAnimationFrame(draw);
+  }
+  function draw(){
+    frame=0;
+    const rect=canvas.getBoundingClientRect(),ratio=Math.min(2.25,window.devicePixelRatio||1);
+    W=rect.width;L=rect.height;
+    if(!W||!L)return;
+    if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(L*ratio)){
+      canvas.width=Math.round(W*ratio);canvas.height=Math.round(L*ratio);
+    }
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,L);
+    const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),co=Math.cos(o),so=Math.sin(o);
+    const v=G[metric],N=G.count;
+    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity,zmin=Infinity,zmax=-Infinity;
+    for(let i=0;i<N;i++){
+      const x=v[3*i],y=v[3*i+1],z=v[3*i+2];
+      const u=ca*x+sa*z,t=ca*z-sa*x,w=cb*y-sb*t;
+      const X=co*u-so*w,Y=so*u+co*w,Z=cb*t+sb*y;
+      px[i]=X;py[i]=Y;depth[i]=Z;
+      xmin=Math.min(xmin,X);xmax=Math.max(xmax,X);ymin=Math.min(ymin,Y);ymax=Math.max(ymax,Y);
+      zmin=Math.min(zmin,Z);zmax=Math.max(zmax,Z);
+    }
+    const size=clamp(Math.min(W/780,L/415),.51,1.45),margin=(model?56:91)*size;
+    const scale=zoom*Math.min((W-margin-35)/(xmax-xmin),(L-margin)/(ymax-ymin));
+    const cx=(W-33)/2,cy=L/2;
+    const centerX=(xmin+xmax)/2,centerY=(ymin+ymax)/2,focus=Math.max(0,1-1/zoom);
+    const aimX=centerX+(px[idx]-centerX)*focus,aimY=centerY+(py[idx]-centerY)*focus;
+    for(let i=0;i<N;i++){
+      px[i]=cx+(px[i]-aimX)*scale;py[i]=cy-(py[i]-aimY)*scale;
+      depth[i]=(depth[i]-zmin)/(zmax-zmin);
+    }
+    // Light guide lines connect immediate changes in one or two counts.
+    const path=(from,to,color,width)=>{
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+      for(let j=from;j<to;j++){
+        const line=lines[j];
+        for(let k=0;k<line.length;k++){
+          const i=line[k];if(k)ctx.lineTo(px[i],py[i]);else ctx.moveTo(px[i],py[i]);
+        }
+      }
+      ctx.stroke();
+    };
+    if(layer>=0)ctx.globalAlpha=.35;
+    if(lines.length>6)path(6,lines.length,G.m===3?'#55889a65':'#578ea632',.9);
+    path(0,6,'#7ba8b57c',1.1);ctx.globalAlpha=1;
+    let r0=0;
+    if(model){
+      const r=(G.m===3?8:G.m===12?3.8:G.m===26?2.2:1)*size*Math.min(2,zoom);
+      let prev=-1;
+      for(let k=0;k<N;k++){
+        const i=zorder[k],x=px[i],y=py[i];
+        if(x<0||x>W||y<0||y>L||(layer>=0&&G.counts[3*i]!==layer))continue;
+        const v=colors[i];
+        if(v!==prev){
+          ctx.fillStyle=palette[v];
+          ctx.globalAlpha=layer>=0?.93:Math.min(1,(G.m===81?.115:G.m===26?.39:.74)*(1+.7*v/79));
+          prev=v;
+        }
+        const q=area[i]=r*(.64+.48*depth[i])*(layer>=0&&G.m>20?1.45:1);
+        if(G.m>20)ctx.fillRect(x-q,y-q,2*q,2*q);
+        else{ctx.beginPath();ctx.arc(x,y,q,0,Math.PI*2);ctx.fill()}
+      }
+      ctx.globalAlpha=1;r0=area[idx]+3;
+    }else{
+      zorder.sort((i,j)=>depth[i]-depth[j]);
+      const step=.55*size*Math.min(1.5,zoom),dot=Math.max(.42,1.10*step);
+      for(const i of zorder){
+        if(layer>=0&&G.counts[3*i]!==layer)continue;
+        const x=px[i],y=py[i],n=data.frequency[i],r=area[i]=Math.max(4,Math.sqrt(n)*step);
+        ctx.fillStyle=palette[colors[i]];
+        ctx.globalAlpha=.165;
+        ctx.beginPath();ctx.arc(x,y,r+1,0,Math.PI*2);ctx.fill();
+        ctx.globalAlpha=.78+.20*depth[i];
+        for(let j=0;j<n;j++)ctx.fillRect(x+spiralX[j]*step-dot*.5,y+spiralY[j]*step-dot*.5,dot,dot);
+        ctx.globalAlpha=1;
+        ctx.strokeStyle=palette[colors[i]];ctx.lineWidth=.75;
+        ctx.beginPath();ctx.arc(x,y,r+1.5,0,Math.PI*2);ctx.stroke();
+        if(!drag&&i!==idx&&r>=16){
+          ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 11px Consolas, monospace';
+          ctx.fillStyle='#07131cc9';ctx.beginPath();ctx.roundRect(x-15,y-8,30,16,5);ctx.fill();
+          ctx.fillStyle='#d7fff1';ctx.fillText(String(n),x,y+.5);
+        }
+      }
+      r0=area[idx]+5;
+    }
+    const x=px[idx],y=py[idx];
+    ctx.strokeStyle='#ffc184';ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.arc(x,y,Math.max(7,r0),0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#ffd79b';ctx.beginPath();ctx.arc(x,y,model?3.1:2.4,0,Math.PI*2);ctx.fill();
+    if(!drag&&x>=0&&x<=W&&y>=0&&y<=L){
+      const str=Array.from(G.counts.subarray(3*idx,3*idx+3)).join(' · ');
+      ctx.font='12px Consolas, monospace';
+      const w=ctx.measureText(str).width+18,side=x>W*.63?-1:1;
+      const sx=clamp(x+(Math.max(r0,7)+16)*side-(side<0?w:0),3,W-w-3);
+      const sy=clamp(y+(y>L*.46?-1:1)*(Math.max(7,r0)+18),15,L-15);
+      ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(side===1?sx:sx+w,sy);ctx.stroke();
+      ctx.fillStyle='#3a3028';ctx.beginPath();ctx.roundRect(sx,sy-12,w,24,5);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffd69d';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(str,sx+w/2,sy+.5);
+    }
+  }
+  function nearest(e){
+    if(!px)return -1;
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+    let best=-1,d=Infinity;
+    for(let i=0;i<G.count;i++){
+      if(layer>=0&&G.counts[3*i]!==layer)continue;
+      const dx=px[i]-x,dy=py[i]-y,rr=dx*dx+dy*dy,limit=Math.max(10,area[i]+4);
+      if(rr<=limit*limit&&rr<d){d=rr;best=i}
+    }
+    return best;
+  }
+  function hover(e){
+    const i=nearest(e),tip=$('hover');tip.hidden=i<0;canvas.style.cursor=i<0?'grab':'pointer';
+    if(i<0)return;
+    const s=G.counts.subarray(3*i,3*i+3).join(' · ');
+    tip.textContent=s+'   /   '+(model?G.mass[i].toExponential(3):number(data.frequency[i])+' primes');
+    tip.style.left=clamp(px[i]+14,2,W-tip.offsetWidth-3)+'px';
+    tip.style.top=clamp(py[i]-44,3,L-38)+'px';
+  }
+  function stepZoom(d){zoom=clamp(zoom*d,.5,12);$('hover').hidden=true;paint()}
+  on('plus',()=>stepZoom(1.3));on('minus',()=>stepZoom(1/1.3));on('reset',resetView);
+  canvas.onpointerdown=e=>{
+    if(drag||e.button!==0)return;
+    turn(false);
+    canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';$('hover').hidden=true;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,a,b,moved:false};
+  };
+  canvas.onpointermove=e=>{
+    if(!drag){if(e.pointerType!=='touch')hover(e);return}
+    if(drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
+    if(drag.moved){
+      a=drag.a+(.009*dx*Math.cos(o)-.009*dy*Math.sin(o));
+      b=drag.b+(.009*dy*Math.cos(o)+.009*dx*Math.sin(o));paint();
+    }
+  };
+  canvas.onpointerup=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const tap=!drag.moved;drag=null;canvas.style.cursor='grab';paint();
+    if(tap){const i=nearest(e);if(i>=0)pick(i)}
+  };
+  canvas.onlostpointercapture=()=>{drag=null;paint()};
+  canvas.onpointerleave=()=>{$('hover').hidden=true};
+  canvas.onkeydown=e=>{
+    if(e.key==='ArrowLeft')a-=.13;else if(e.key==='ArrowRight')a+=.13;
+    else if(e.key==='ArrowUp')b+=.13;else if(e.key==='ArrowDown')b-=.13;
+    else if(e.key==='+'||e.key==='=')stepZoom(1.15);else if(e.key==='-')stepZoom(1/1.15);
+    else if(e.key==='0')resetView();else return;
+    e.preventDefault();paint();
+  };
+  buttons('[data-metric]',el=>el.onclick=()=>{
+    metric=el.dataset.metric;
+    buttons('[data-metric]',b=>b.setAttribute('aria-pressed',String(b.dataset.metric===metric)));
+    prepare();update();
+  });
+  const rough=JSON.parse($('roughData').textContent);
+  let mask=7;
+  const confidence=(v,k)=>[1,v.p0,v.p][k];
+  const percent=x=>(100*x).toFixed(2)+'%';
+  $('gateClass').innerHTML=rough.rows.slice(0,6).map(r=>'<option value="'+r.a+'">Class '+r.a+'</option>').join('');
+  $('gateInterval').innerHTML=rough.scales.map((_,j)=>'<option value="'+j+'">'+number(rough.W*10**j+1)+' – '+number(rough.W*(10**j+1))+'</option>').join('');
+  $('gateInterval').value='4';
+  function gateUpdate(){
+    const j=+$('gateInterval').value,a=+$('gateClass').value,v=rough.rows.find(t=>t.j===j&&t.a===a),price=+$('cost').value/100;
+    const hist=v.hist[mask],n=hist.reduce((s,k)=>s+k,0),first=v.offsets.find((_,k)=>mask&(1<<k));
+    const verify=!!mask&&1-v.p>price;
+    $('scaleInfo').textContent=number(v.count)+' centers · u = '+v.u.toFixed(4)+' · '+(j===0?'Complete trial division':'Partial screen');
+    $('maskBits').innerHTML=v.offsets.map((h,k)=>{
+      const yes=!!(mask&(1<<k));
+      return '<button aria-pressed="'+yes+'" data-offset="'+k+'"><b>+'+h+'</b><small>'+(yes?'Survives':'Blocked')+'</small></button>';
+    }).join('');
+    buttons('[data-offset]',b=>b.onclick=()=>{mask^=1<<Number(b.dataset.offset);gateUpdate();$('maskBits').children[Number(b.dataset.offset)].focus({preventScroll:true})});
+    $('gateCases').textContent=number(n)+' primes share this pattern';
+    let left=1;
+    const bars=(s,key)=>'<i style="width:'+100*s+'%;background:var(--'+key+')"></i>';
+    $('gateChart').innerHTML=hist.map((f,k)=>{
+      const p=k===3?left:(mask&(1<<k)?v.p*left:0);
+      left-=p;
+      const r=n?f/n:0;
+      return '<div class="histrow"><b>'+(k===3?'&gt;11':'+'+v.offsets[k])+'</b><div>'+bars(r,'a')+bars(p,'b')+'</div><span class="a">'+(n?percent(r):'—')+'</span><span class="b">'+percent(p)+'</span></div>';
+    }).join('');
+    $('costOut').textContent=price.toFixed(2)+' units';
+    $('action').textContent=!mask?'Gap above 11':j===0?'Confirmed gap of '+first:verify?'Verify the gap':'Guess a gap of '+first;
+    $('action').parentElement.classList.toggle('verify',verify);
+    $('actionNote').textContent=!mask?'Every offset through 11 has a proper divisor. No extra check is needed.':
+      j===0?'The screen covers the square root of every neighbor here. The first survivor is prime.':
+      'First survivor +'+first+' has estimated probability '+percent(v.p)+' of being prime. Guessing costs '+(1-v.p).toFixed(4)+' in expectation, compared with '+price.toFixed(2)+' to verify.';
+    $('gateTable').innerHTML=['Certainty','Product','Adaptive'].map((name,k)=>{
+      let checked=0,errors=0;
+      for(const t of rough.rows){
+        if(1-confidence(t,k)>price)checked+=t.nonempty;
+        else errors+=t.nonempty-t.first;
+      }
+      return '<tr><td>'+name+'</td><td>'+number(checked)+'</td><td>'+number(errors)+'</td><td>'+((errors+checked*price)/rough.all.count).toFixed(5)+'</td></tr>';
+    }).join('');
+    const hindsight=rough.rows.reduce((s,t)=>s+Math.min(price*t.nonempty,t.nonempty-t.first),0)/rough.all.count;
+    $('gateOracle').textContent='With hindsight, choosing one action per set for all its nonempty masks gives a mean cost of '+hindsight.toFixed(5)+'. Empty masks always identify a gap above 11.';
+    $('gateScales').innerHTML=rough.scales.map((s,i)=>{
+      const t=rough.rows[6*i],verify=1-t.p>price;
+      return '<tr class="'+(i===j?'active':'')+'"><td><button data-scale="'+i+'" class="link">'+t.u.toFixed(3)+' ↗</button></td><td>'+number(s.nonempty)+'</td><td class="a">'+percent(s.accept)+'</td><td>'+percent(t.p)+'</td><td>'+percent(t.p0)+'</td><td class="'+(verify?'b':'')+'">'+(i===0?'Certified':verify?'Verify':'Guess')+'</td></tr>';
+    }).join('');
+    const labels=['Scale u','Nonempty','Observed','Adaptive','Product','Action'];
+    buttons('#gateScales tr',tr=>Array.from(tr.children,(td,k)=>td.dataset.label=labels[k]));
+    buttons('[data-scale]',b=>b.onclick=()=>{$('gateInterval').value=b.dataset.scale;gateUpdate();$('gateLab').scrollIntoView({block:'start'})});
+  }
+  $('gateInterval').onchange=$('gateClass').onchange=$('cost').oninput=gateUpdate;
+  on('gateExample',()=>{mask=7;gateUpdate()});
+  on('gateTab',()=>{
+    turn(false);
+    for(const id of ['sampleTab','modelTab'])$(id).setAttribute('aria-current','false');
+    $('gateTab').setAttribute('aria-current','page');
+    $('headline').textContent='When is a survivor worth checking?';
+    $('lead').textContent='Forecast the next gap from three pass or fail indicators. Change the price of certainty to control the decision.';
+    for(const id of ['workbench','scalePicker','modelDetails','sampleDetails','terminalDetails'])$(id).hidden=true;
+    $('gateLab').hidden=false;gateUpdate();
+  });
+  function mode(useModel){
+    $('gateTab').setAttribute('aria-current','false');
+    $('gateLab').hidden=true;$('workbench').hidden=false;
+    const H=useModel?+$('scale').value:11;
+    if(!storage.has(H))storage.set(H,createWordGeometry(H));
+    G=storage.get(H);model=useModel;rank='0';layer=-1;$('hover').hidden=true;
+    $('layers').innerHTML='<option value="-1">All layers</option>'+Array.from({length:G.m+1},(_,j)=>'<option value="'+j+'">Count of 1s · '+j+'</option>').join('');
+    $('sampleTab').setAttribute('aria-current',model?'false':'page');
+    $('modelTab').setAttribute('aria-current',model?'page':'false');
+    $('headline').textContent=model?'How rare is a point?':'A prime in six symbols';
+    $('lead').textContent=model?'Compare the two radii and a finite correction with direct counts in the first three bands.':'Follow the first divisor at three nearby sites. Count the first three symbols to place the prime in space.';
+    for(const id of ['modelTools','scalePicker','modelDetails'])$(id).hidden=!model;
+    for(const id of ['censusTools','sampleDetails','terminalDetails'])$(id).hidden=model;
+    $('population').textContent=(model?G.m+' sites':number(data.count)+' primes')+'  /  '+number(G.count)+' points';
+    $('colorBy').value='mass';
+    $('colorBy').querySelector('option[value="mass"]').textContent=model?'Log mass':'Population';
+    $('colorBy').querySelector('option[value="gap"]').disabled=model;
+    if(model){modelData();idx=stats.rare}else idx=data.points[entry];
+    prepare();resetView();update();
+  }
+  on('sampleTab',()=>mode(false));on('modelTab',()=>mode(true));
+  on('toPrimes',()=>{mode(false);window.scrollTo(0,0)});on('toModel',()=>{mode(true);window.scrollTo(0,0)});
+  $('colorBy').onchange=()=>{prepare();paint()};
+  $('layers').onchange=()=>{
+    layer=+$('layers').value;
+    if(layer<0||G.counts[3*idx]===layer){update();return}
+    let t=G.indexOf([layer,0,0]),i=t;
+    while(i<G.count&&G.counts[3*i]===layer){
+      if((model?G.mass[i]:data.frequency[i])>(model?G.mass[t]:data.frequency[t]))t=i;
+      i++;
+    }
+    pick(t);
+  };
+  $('scale').onchange=()=>mode(true);
+  new ResizeObserver(paint).observe(canvas);
+  function address(){
+    const hash=location.hash.slice(1);
+    if(hash==='check')$('gateTab').click();
+    else if(hash==='model')mode(true);
+    else{
+      mode(false);
+      if(hash.startsWith('G1/')){
+        try{showPrime(primeLookup.get(data.decode(hash)))}
+        catch(e){$('status').textContent=e.message}
+      }
+    }
+  }
+  window.addEventListener('hashchange',address);
+  address();
+})();
+</script>
+</body></html>

@@ -1,0 +1,2 @@
+Through 50000 {'largest auxiliary': 19168135287018649495849, 'prime tests': 40468, 'auxiliary tests': 20234, 'common divisor': 6296, 'common factor 3': 5556}
+PASS. Both norms, primitivity, both signs, the rotation and the predicted values agree.

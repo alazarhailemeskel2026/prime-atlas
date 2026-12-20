@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sources and credits · Prime Atlas</title><link rel="stylesheet" href="atlas.css"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="research.css"><meta name="referrer" content="no-referrer"><script src="navigation.js" defer></script>
+<link rel="canonical" href="https://allprimes.com/credits.html">
+<meta property="og:url" content="https://allprimes.com/credits.html">
+<meta property="og:title" content="Sources and credits · Prime Atlas">
+<meta property="og:description" content="Sources for my research, proofs and interactive prime maps.">
+<meta property="og:type" content="website">
+<meta name="author" content="Alazar Hailemeskel">
+<meta name="description" content="Sources for my research, proofs and interactive prime maps.">
+</head>
+<body><div role="banner" class="pa-top">
+ <div class="pa-inner">
+ <a class="pa-brand" href="index.html" aria-label="Prime Atlas home"><img src="mark.svg" width="33" height="33" alt="">Prime Atlas</a>
+ <nav class="pa-nav" aria-label="Main">
+  <details class="pa-menu"><summary>Research</summary>
+   <div class="pa-choices"><a href="index.html#research">All conjectures &amp; results</a><a href="conjecture-4-9/index.html">Conjecture 4.9</a><a href="covering.html">14-bit covering problem</a></div>
+  </details>
+  <a class="pa-browse" aria-label="Explore primes" href="index.html#prime-patterns">Explore<span> primes</span></a>
+  <a class="pa-map" href="index.html#prime-map">Prime map</a>
+  <a class="pa-atlas" href="atlas/index.html#view=54">3D atlas</a>
+  <a class="pa-cube" href="cube/index.html">Prime cube</a>
+  <a class="pa-sources" href="credits.html">Sources</a>
+ </nav>
+ <a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas" rel="noreferrer">GitHub</a>
+ </div></div>
+<main class="wrap credits">
+<h1>Sources and credits</h1>
+<p><a href="https://github.com/alazarhailemeskel2026"><strong>Alazar Hailemeskel</strong></a></p>
+<p>I started Prime Atlas to see whether primes that share a pattern could sit side by side on a 3D map, even when they’re far apart on the number line. I wanted each prime to have a unique address so you could recover the number from its coordinates alone.</p>
+<p>I also explored how to adjust predictions of the next prime gap based on the pattern around each prime. I led the search for the exact value of <a href="covering.html">K₂(14, 4)</a> and compared independent calculations of which primes quadratic forms represent.</p>
+<h2>Conjecture 4.9</h2>
+<p>The <a href="conjecture-4-9/index.html">preprint</a> addresses <a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14">Evans and Van Veen’s conjecture</a> in <a href="https://doi.org/10.4064/aa240620-11-3">Acta Arithmetica 219 (2025), 223–247</a>.</p>
+<h2>Research illustrations</h2>
+<p>The ellipses are levels of 2x² + 33y². The gold ellipse meets the four lattice points (±5, ±1). The second image projects the 16,384 binary words onto a plane using 14 equally spaced directions over a half-turn. White marks denote the 16 words of the punctured simplex code. The 688 orange points fall outside its radius-four balls. The projection is an illustration of that example.</p>
+<h2>Prime census</h2>
+<p>The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/census/intervals.csv">4,096 data rows</a> partition the integers from 0 through 2⁵³ − 1 into equal intervals of length 2⁴¹. Each count is a difference of two prime counts. The counts were computed using Meissel’s identity. Moving a cut at a positive multiple of 2⁴¹ from one interval to the other makes no difference because every such cut is composite.</p>
+<p>The colors on the home page rank intervals by prime count, from blue to orange. The cube follows a 3D Hilbert path. The torus places intervals in coils, and the sphere uses a golden-angle spiral. These are choices of layout. The count table stays fixed. Rotate by dragging or using the arrow keys. Pause with Space. Choose successive intervals with Enter or the bracket keys.</p>
+<h2>Binary patterns</h2>
+<p>The example selector uses the verified <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/anchors.txt">list of prime anchors</a>. The lowest bit corresponds to +4. A separate segmented sieve verified the examples. The comparison list consists of the 16 words with bit <i>j</i> equal to the parity of the binary dot product of <i>j</i> and the four-bit message for <i>j</i> from 1 to 14.</p>
+<p>The three previews show the same census in a cube, the matching 31-primorial screens centered at 16,095,497,357 and 29,034,883,817, and the distance to the nearest simplex guess in Gray-code order. Orange marks a miss on the distance map.</p>
+<h2>Reading and verification</h2>
+<ul><li><a href="Prime%20Atlas%20-%20Limits.pdf">The limit of four bits</a>, including the earlier results and references on page 2.</li><li><a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2">Kéri’s binary covering table</a> and <a href="https://arxiv.org/pdf/2504.01932v2#page=22">Gijswijt and Polak, Table 5</a>.</li><li><a href="https://doi.org/10.1109/TIT.2004.836708">Helleseth, Kløve and Levenshtein</a> on the simplex construction.</li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas">GitHub repository</a> with source files, hashes and replay instructions.</li></ul>
+<h2>Data and typography</h2>
+<p>Additional data notes are in each experiment. The four-bit experiment includes examples from the <a href="https://archive.ics.uci.edu/dataset/178/semeion+handwritten+digit">Semeion Handwritten Digit dataset</a>, distributed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>The home page uses Newsreader and DM Sans from Google Fonts. The licenses are available for <a href="fonts/newsreader-license.txt">Newsreader</a>, <a href="fonts/dmsans-license.txt">DM Sans</a>, <a href="fonts/KaTeX-LICENSE.txt">KaTeX</a> and <a href="fonts/KaTeX-fonts-LICENSE.txt">KaTeX fonts</a>.</p></main><footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="index.html#research">All research</a><a href="index.html#explore">Explore the atlas</a><a href="credits.html">Sources and credits</a></div></footer></body></html>

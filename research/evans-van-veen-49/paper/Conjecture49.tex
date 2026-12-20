@@ -1,0 +1,420 @@
+% Preprint v1. Typeset with amsart. No external figures or shell commands.
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage{amssymb}
+\usepackage[letterpaper,textwidth=5.86in,textheight=8.64in,headsep=15pt,footskip=26pt,centering]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An elementary proof of Conjecture 4.9 of Evans and Van Veen},
+ pdfauthor={Alazar Hailemeskel},pdfsubject={Jacobi symbols on ambiguous classes of binary quadratic forms}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\js}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\ev}{\textup{EV}}
+\newcommand{\qf}[2]{(#1,0,#2)}
+\newcommand{\troot}{\sqrt{-2}}
+\newcommand{\enorm}{\operatorname{N}}
+\newcommand{\sign}{\mathcal L}
+\newcommand{\casefont}[1]{\textup{\texttt{#1}}}
+\newcommand{\evpage}[2]{\href{https://mathweb.ucsd.edu/~revans/jac19.pdf\#page=#1}{#2}}
+\newcommand{\draftline}{Preprint v1 \textperiodcentered\ 20 December 2026}
+\setlength\emergencystretch{1.3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\begin{document}
+\title[Jacobi symbols on ambiguous classes]{An elementary proof of Conjecture 4.9\\ of Evans and Van Veen}
+\author[A. Hailemeskel]{Alazar Hailemeskel}
+\date{\draftline}
+\begin{abstract}
+We evaluate the Jacobi symbol of Evans and Van Veen on the ambiguous
+classes of discriminant $-8q$. After putting the odd coefficient $a$ first,
+the sign is $(2A/a)$, where $q=A^2+2B^2$ and $A+B\equiv1\pmod4$.
+The proof constructs a represented integer and gives a direct argument
+for every representation. We also prove a converse explaining the two sign
+conventions in the conjecture.
+\end{abstract}
+\maketitle
+\section{The result}\label{sec:statement}
+Let $q>1$ be squarefree, $q\equiv1\pmod8$, with every prime divisor
+congruent to $1$ or $3$ modulo $8$. Fix integers $A,B$ such that
+\begin{equation}\label{eq:choice}
+ q=A^2+2B^2,\qquad A+B\equiv1\pmod4.
+\end{equation}
+Then $A$ is odd, $B$ is even and $\gcd(A,B)=1$. We use Jacobi symbols
+with positive odd denominator, including $(d/1)=1$. Write $\qf{r}{c}$
+for the proper class of the positive integral form $rx^2+cy^2$ of
+discriminant $-4rc=-8q$.
+
+Evans and Van Veen \cite[\evpage{2}{(1.2)--(1.5)}]{EV} take $U$ to be the
+nonempty products of odd primes $p$ satisfying
+$(p/q)=(-2/p)=1$. For a proper class $\Cl$ representing $u\in U$, choose
+a primitive representation $u=E^2+2F^2$ and put
+\begin{equation}\label{eq:J}
+ J(\Cl)=L(u)=\sign_{A,B}(u,E,F):=\js{A+Bz}{u},\qquad z\equiv E/F\pmod u.
+\end{equation}
+Here and below primitive means that the two variables are coprime.
+Representations by a class are primitive throughout. Proper changes of variables
+have determinant one, so they preserve this condition in both directions.
+
+\begin{theorem}[Evans and Van Veen, \evpage{14}{Conjecture 4.9}]\label{th:main}
+Suppose in addition that $B\equiv2\pmod4$ whenever some prime
+divisor of $q$ is $3$ modulo $8$. For positive integers $r,c$ with $rc=2q$, the class
+$\Cl=\qf{r}{c}$ represents a member of $U$, and every evaluation in
+\eqref{eq:J} gives
+\begin{equation}\label{eq:target}
+             J(\Cl)=\js{r}{|A|}=\js{c}{|A|}.
+\end{equation}
+\end{theorem}
+
+\begin{example}\label{ex:83}
+In the example of \cite[\evpage{14}{p.~14 of the online version}]{EV},
+$q=33$, $(A,B)=(-5,2)$ and $\Cl=\qf{2}{33}$. We have
+$83=2\cdot5^2+33=9^2+2\cdot1^2$. Thus $z=9$ and
+$(13/83)=-1=(2/5)=(33/5)$.
+\end{example}
+
+The substitution $(x,y)\mapsto(-y,x)$ puts the odd coefficient first.
+Write the form as $\qf{a}{2b}$, where $ab=q$. We first obtain $(2A/a)$
+from one witness. A second argument proves the same value for every input,
+without invoking class invariance. Section~\ref{sec:sharp} identifies precisely
+when the conventions are necessary.
+\newpage
+
+\section{Reciprocity and a divisor of the norm}\label{sec:factor}
+Put $t=\troot$, write $\enorm(P+Qt)=P^2+2Q^2$ and fix
+$s\equiv A/B\pmod q$. Since $\gcd(B,q)=1$, we have $s^2\equiv-2\pmod q$.
+Consider an odd $u>1$ coprime to $q$ with
+\begin{equation}\label{eq:inputs}
+ u=ax^2+2by^2=E^2+2F^2,\qquad \gcd(x,y)=\gcd(E,F)=1 .
+\end{equation}
+For every prime $p\mid u$, primitivity gives $p\nmid Fy$. The two equations
+for $u$ and $au=(ax)^2+2qy^2$ show that $-2$ and $-2q$ are squares
+modulo $p$. Hence $(p/q)=(q/p)=1$, so $u\in U$. Conversely $u\in U$
+is odd and coprime to $q$. Every such $u$ has a primitive norm representation
+by \cite[\evpage{2}{p.~2}]{EV}. This also follows by taking one prime
+above each $p\mid u$ in $\ZZ[t]$ with its full multiplicity, as below.
+
+\begin{lemma}\label{lem:norm}
+If $n=P^2+2Q^2$ is odd and $\gcd(P,Q)=1$, then
+\[
+ \js{Q}{n}=\begin{cases}
+ 1 & n\equiv1\pmod8,\\
+ (-1)^{(Q-1)/2} & n\equiv3\pmod8.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+These are the only two residues since $P$ is odd. The case $n=1$ is
+immediate. Otherwise $Q\ne0$. For each odd prime $\ell\mid Q$ we have
+$(n/\ell)=(P^2/\ell)=1$. For $n\equiv1\pmod8$ apply reciprocity,
+using $(-1/n)=(2/n)=1$. For $n\equiv3\pmod8$ the integer $Q$ is odd.
+Each odd prime factor contributes its sign modulo $4$ by reciprocity, and
+a negative sign contributes $(-1/n)=-1$. Their product gives the formula.
+\end{proof}
+
+\begin{lemma}[{\cite[\evpage{5}{Thm.~2.2}]{EV}}]\label{lem:switch}
+For \eqref{eq:inputs} we have
+$\displaystyle \sign_{A,B}(u,E,F)=\js{E+Fs}{q}$.
+\end{lemma}
+\begin{proof}
+Write $(A+Bt)(E+Ft)=G+Ht$, so $H=AF+BE$. This product is primitive.
+A prime dividing $G,H$ divides $qu$. If it divides $q$, then $E+Ft$
+is a unit modulo that prime, contradicting primitivity of $A+Bt$. The
+case of a prime dividing $u$ is symmetric. As $qu\equiv u\pmod8$,
+Lemma~\ref{lem:norm} yields $(H/(qu))=(F/u)$. In the case $u\equiv3\pmod8$
+this uses $H-F=(A+B-1)F+B(E-F)\equiv0\pmod4$ since $E,F$ are odd.
+Now $H\equiv B(E+Fs)\pmod q$ and $H\equiv F(A+Bz)\pmod u$.
+Use $(B/q)=1$ and cancel $(F/u)=\pm1$. The two desired signs have
+product $1$.
+\end{proof}
+
+\subsection*{Choosing a divisor.}
+The ring $\ZZ[t]$ is norm Euclidean. Rounding each coordinate in a quotient
+gives an error of norm at most $1/4+2/4<1$. Each prime $\ell\mid q$ splits
+because $X^2+2$ has distinct roots modulo $\ell$. More explicitly, reduction
+at either root gives an ideal of index $\ell$, hence a generator of norm
+$\ell$. Exactly one of the two conjugate factors divides $A+Bt$, by
+squarefreeness. Collecting the factors above $a$ gives
+\begin{equation}\label{eq:factor}
+ A+Bt=(C+Dt)(R+St),\quad C^2+2D^2=a,\quad R^2+2S^2=b .
+\end{equation}
+Use the factor $1$ for norm $1$. Both factors are primitive. Similarly,
+to obtain the primitive representation of $u$ asserted above, each odd
+prime $p\mid u$ splits since $(-2/p)=1$. The product of the chosen prime
+powers has norm $u$. No rational prime divides both coordinates, since that
+would require both conjugate factors.
+\newpage
+
+\section{Evaluation at one explicit integer}\label{sec:one}
+\begin{lemma}\label{lem:divisor}
+For the factor chosen in \eqref{eq:factor} we have
+\begin{equation}\label{eq:divisor}
+                  \js{C+Ds}{q}=\js{2A}{a}.
+\end{equation}
+In particular $C+Ds$ is a unit modulo $q$.
+\end{lemma}
+\begin{proof}
+The identities $AD-BC=-aS$ and $AS-BR=-bD$ give
+$Ds\equiv C\pmod a$ and $Ss\equiv R\pmod b$. Thus $C+Ds\equiv2C\pmod a$
+and $S(C+Ds)\equiv CS+DR=B\pmod b$. If $a=1$, both sides of
+\eqref{eq:divisor} are $1$. If $b=1$, the numerator on the left reduces to
+$2A$ modulo $q$. Otherwise $D$ and $S$ are units modulo $a$ and $b$
+respectively. Using $BC\equiv AD\pmod a$, the ratio of the two sides is
+\[
+ \js{C}{a}\js{A}{a}\js{B}{b}\js{S}{b}
+   =\js{B}{q}\js{D}{a}\js{S}{b}.
+\]
+The first factor is $1$ by Lemma~\ref{lem:norm}. As $ab\equiv1\pmod8$,
+either both $a,b$ are $1$ modulo $8$, in which case the other two factors
+are also $1$, or both are $3$ modulo $8$. In the latter case $C,D,R,S$
+are odd, and
+\[
+ 1\equiv A+B=(C+D)(R+S)-3DS\equiv DS\pmod4 .
+\]
+Thus $D\equiv S\pmod4$ and the two signs in Lemma~\ref{lem:norm} cancel.
+Finally $\gcd(2A,a)=1$, proving the unit assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:witness}
+There is an input \eqref{eq:inputs} with $u>1$ odd and coprime to $q$
+for which $\sign_{A,B}(u,E,F)=(2A/a)$.
+\end{proposition}
+\begin{proof}
+For $a>1$, take $v=CD$ and set
+\[
+ x=2bv^2-1,\qquad y=2Cv,\qquad E=C(1+2bv^2),\qquad F=-Dx .
+\]
+Here $v\ne0$ and $u=ax^2+2by^2$ is odd and greater than one. Since
+$(1+2bv^2)^2-x^2=8bv^2$, we have $E^2+2F^2=u$.
+The odd numbers $1\pm2bv^2$ are coprime to each other and to $CD$,
+and $\gcd(C,D)=1$. Both representations are therefore primitive.
+At primes of $a$ the term $2by^2$ is nonzero, as $CD$ is a unit modulo
+$a$. At primes of $b$ we have $x\equiv-1$. Thus $\gcd(u,q)=1$.
+The point of the construction is
+\[
+ E+Fs=C+Ds+2bv^2(C-Ds)\equiv C+Ds\pmod q .
+\]
+Lemmas~\ref{lem:switch} and \ref{lem:divisor} give the result.
+
+If $a=1$, let $x=2q-1-2q^2$, $y=2$, $E=x+2$ and $F=2q$.
+Then $u=x^2+8q=E^2+2F^2$. Here $x$ is odd, $x\equiv-1\pmod q$
+and $E\equiv1\pmod{2q}$. These imply primitivity, coprimality with $q$
+and $E+Fs\equiv1\pmod q$, as required.
+\end{proof}
+
+By \cite[\evpage{9}{Cor.~3.3 and (3.10)}]{EV}, a single input determines the
+class value. Combining this proposition with the normalization in
+Section~\ref{sec:conclusion} already proves Theorem~\ref{th:main}. We next
+remove the reliance on that corollary.
+
+\begin{example}\label{ex:1411}
+For $q=33$ and $A+Bt=-5+2t=(-1+t)(3+t)$ take $a=3$, $b=11$.
+Here $s=14$ and the construction gives $x=21$, $y=2$, $E=-23$, $F=-21$.
+Then $u=1411=17\cdot83$ and $E+Fs\equiv13\pmod{33}$.
+Thus $(13/33)=-1=(3/5)$. This witness need not be prime.
+\end{example}
+\newpage
+
+\section{A direct proof for every representation}\label{sec:direct}
+For any input \eqref{eq:inputs} let
+\[
+ M+Nt=(C+Dt)(E+Ft),\qquad X=ax,\qquad Y=y .
+\]
+Taking norms gives
+\begin{equation}\label{eq:equal}
+             M^2+2N^2=X^2+2qY^2=au .
+\end{equation}
+We have $\gcd(X,Y)=1$, since a prime dividing $a$ and $y$ would divide
+$u$. Also $Y\ne0$, since otherwise $x=\pm1$ and $u=a$, impossible for
+$u>1$ coprime to $q$. By Lemma~\ref{lem:divisor} and
+$(E+Fs)(E-Fs)\equiv u\pmod q$, the product
+$M+Ns\equiv(C+Ds)(E+Fs)\pmod q$ is a unit. It therefore suffices to show
+\begin{equation}\label{eq:goal}
+                         \js{M+Ns}{q}=1 .
+\end{equation}
+The identity $(M+Ns+X)^2\equiv2(M+X)(M+Ns)\pmod q$ suggests a way to
+remove $s$. But if $M+X$ shares a factor with $q$, the Jacobi symbols on
+both sides of this congruence vanish.
+
+\subsection*{Making the factor invertible.}
+Set
+\[
+ d=\gcd(q,M+X),\qquad v=(q/d)u,\qquad T=d^2+2v^2.
+\]
+Since $q$ is squarefree and $\gcd(q,u)=1$, we have $dv=qu$ and
+$\gcd(d,v)=1$. The integer $d$ is odd, so $\gcd(T,qu)=1$. Define
+\begin{equation}\label{eq:rotation}
+ m+nt=(M+Nt)(d+vt)^2,\qquad X'=TX,\quad Y'=TY .
+\end{equation}
+Both norms in \eqref{eq:equal} have now been multiplied by $T^2$, so
+$m^2+2n^2=X'^2+2qY'^2$. In the residue ring, evaluating at $t=s$ gives
+\[
+ m+ns\equiv(M+Ns)(d+vs)^2\pmod q.
+\]
+The symbol of
+$m+ns$ equals that of $M+Ns$, since $(d+vs)(d-vs)\equiv T\pmod q$.
+Expanding and using $q\mid dv$ gives
+\begin{equation}\label{eq:local}
+ m+X'\equiv d^2(M+X)-2v^2(M-X)\pmod q .
+\end{equation}
+At any prime $\ell\mid q/d$ the first term is nonzero and the second vanishes.
+At any $\ell\mid d$, we have $M+X\equiv0\pmod\ell$. If $M-X$ also
+vanished, then $M,X$ and, by \eqref{eq:equal}, $N$ would all vanish
+modulo $\ell$. This contradicts the unit property of $M+Ns$. Thus in
+this case only the second term survives. We have proved $\gcd(m+X',q)=1$.
+Now
+\[
+                (m+ns+X')^2\equiv2(m+X')(m+ns)\pmod q .
+\]
+To see the congruence, use $(m+ns)(m-ns)\equiv X'^2\pmod q$
+to replace the final square in the expansion of the left side.
+The right side is a unit and $(2/q)=1$. Taking symbols yields
+\begin{equation}\label{eq:reduced}
+              \js{M+Ns}{q}=\js{m+ns}{q}=\js{m+X'}{q}.
+\end{equation}
+
+\begin{example}\label{ex:67}
+Take $q=33$, $(A,B)=(-5,2)$, $a=1$, $b=33$ and
+$67=(-1)^2+66\cdot1^2=7^2+2\cdot3^2$. Here $s=14$,
+$M=7$, $N=3$ and $X=-1$. The initial factor $6$ is divisible by $3$.
+With $d=3$ and $v=737$, \eqref{eq:local} gives $m+X'\equiv-1\pmod{33}$,
+whose symbol is $1$.
+\end{example}
+\newpage
+
+\subsection*{The remaining rational symbol.}
+We prove that $( (m+X')/q )=1$. Since $q\equiv1\pmod8$, the sign and
+powers of $2$ in $m+X'$ contribute $1$. By reciprocity it suffices to
+prove that each odd prime $\ell\mid m+X'$ with $(q/\ell)=-1$ occurs to
+even exponent. Fix such a prime. The equality
+\begin{equation}\label{eq:valuation}
+                (m+X')(m-X')=2(qY'^2-n^2)
+\end{equation}
+implies $\ell\mid Y',n$, since $q$ is a nonsquare modulo $\ell$.
+Moreover the right side is nonzero, since $Y'\ne0$ and $q$ is nonsquare.
+Removing $\ell^{2\min(v_\ell(Y'),v_\ell(n))}$ from $qY'^2-n^2$ leaves
+a unit modulo $\ell$ by the same nonsquare argument. Here $v_\ell(0)=+\infty$.
+
+It remains to exclude $\ell\mid m-X'$. If this held, then $\ell\mid m,X'$,
+so $\ell\mid T$ by $\ell\mid Y'$ and $\gcd(X,Y)=1$.
+As $\gcd(T,qu)=1$ and $a\mid q$, we have $\ell\nmid au$. But
+\eqref{eq:equal} and \eqref{eq:rotation} give
+\[
+                   Mm+2Nn=au(d^2-2v^2).
+\]
+Hence $\ell\mid d^2-2v^2$ as well as $\ell\mid d^2+2v^2$.
+This contradicts $\gcd(d,v)=1$ because $\ell$ is odd. Thus the full
+even valuation on the right of \eqref{eq:valuation} belongs to $m+X'$.
+This proves \eqref{eq:goal} by \eqref{eq:reduced}.
+
+The residues $C+Ds$ and $E+Fs$ therefore have the same symbol, as their
+product has symbol $1$. Lemmas~\ref{lem:switch} and \ref{lem:divisor} now give
+\begin{equation}\label{eq:strong}
+               \sign_{A,B}(u,E,F)=\js{2A}{a}
+\end{equation}
+for every input \eqref{eq:inputs}. Together with
+Proposition~\ref{prop:witness} this proves existence and uniqueness of a
+sign on each of the indicated classes under the original restrictions on
+$q$ and \eqref{eq:choice}, before the extra condition on $B$.
+
+\section{Recovering both coefficients}\label{sec:conclusion}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For the signed odd integer $A$, reciprocity gives
+\[
+ \js{a}{|A|}=\js{A}{a}(-1)^{((A-1)/2)((a-1)/2)} .
+\]
+For $A<0$ this follows by absorbing $(-1/a)$ into the exponent.
+If $a\equiv1\pmod8$, the sign is $(2/a)=1$. If $a\equiv3\pmod8$,
+at least one prime divisor of $q$ is $3$ modulo $8$. The extra stipulation
+$B\equiv2\pmod4$ and \eqref{eq:choice} give $A\equiv3\pmod4$.
+The sign is then $-1=(2/a)$. These are the only two residues for $a$.
+Thus the first symbol is $(2A/a)$. Finally,
+\[
+                a(2b)=2q\equiv4B^2\pmod{|A|}
+\]
+is a unit square, so $(a/|A|)=(2b/|A|)$. This includes $|A|=1$.
+Equation~\eqref{eq:strong} proves the required equality for either ordering
+of the two coefficients.
+\end{proof}
+
+\subsection*{What changes without the congruences?}
+For $q=17$ take $(A,B)=(-3,-2)$, so $A+B\equiv3\pmod4$.
+The form $x^2+34y^2$ represents $43=3^2+34=5^2+2\cdot3^2$ and
+$137=1^2+34\cdot2^2=3^2+2\cdot8^2$. Substitution into \eqref{eq:J}
+gives $(8/43)=-1$ and $(99/137)=1$. The sign varies on the same form.
+
+For $q=33$ take $(A,B)=(1,4)$. Here \eqref{eq:choice} holds, but the
+extra condition fails. On $3x^2+22y^2$ the fixed value in
+\eqref{eq:strong} is $(2/3)=-1$, whereas $(3/1)=1$. This time the sign
+is constant and the proposed coefficient formula fails.
+\newpage
+
+\section{A converse for fixed signed data}\label{sec:sharp}
+Keep the conditions on $q$ but now fix $q=A^2+2B^2$ without either
+sign convention. The expression $\sign_{A,B}$ in \eqref{eq:J} still
+makes sense on each input.
+
+\begin{theorem}\label{th:sharp}
+The following statements are equivalent.
+\begin{enumerate}
+\item For every factorization $q=ab$ into positive integers and every
+input \eqref{eq:inputs} with $u>1$ odd and coprime to $q$,
+$\sign_{A,B}(u,E,F)=(a/|A|)=(2b/|A|)$.
+\item $A+B\equiv1\pmod4$ and, if any prime divisor of $q$ is $3$ modulo $8$,
+then $B\equiv2\pmod4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $A+B\equiv3\pmod4$, apply \eqref{eq:strong} to $(-A,-B)$.
+As $x$ is odd and $u\equiv a+2y^2\pmod4$, we find
+\[
+ \sign_{A,B}(u,E,F)=\js{-1}{u}\js{-1}{a}\js{2A}{a}
+                   =(-1)^y\js{2A}{a}.
+\]
+Both parities occur on each form. In fact choose $y\ne0$ with either parity,
+$y\equiv s\pmod a$ and $y\equiv0\pmod b$, possible by the Chinese
+remainder theorem. With \eqref{eq:factor} put
+\[
+ X=\frac{q-1}{2}y^2-1,\qquad x=X/a,\qquad
+ E+Ft=\frac{(C+Dt)(X+2+yt)}{a}.
+\]
+Modulo $a$ we have $y^2\equiv-2$ and $C\equiv Dy$. Thus $a\mid X$
+and $2(C-Dy)\equiv2D+Cy\equiv0\pmod a$, so all entries are integral.
+The identity $(X+2)^2+2y^2=X^2+2qy^2$ gives \eqref{eq:inputs} by taking
+norms. Since $X\equiv-1\pmod y$ and $(C-Dt)(E+Ft)=X+2+yt$, both
+representations are primitive. Also $X$ is odd, $u>1$, and $u$ is a unit
+at primes of $a$ by $y\equiv s\pmod a$, and at primes of $b$ by
+$X\equiv-1\pmod b$. Thus the first convention is necessary.
+
+Under that convention, if a prime $p\equiv3\pmod8$ divides $q$, take
+$a=p$. If $B\equiv0\pmod4$ then $A\equiv1\pmod4$, so reciprocity gives
+$(2A/p)=-(p/|A|)$, which contradicts the desired equality by
+\eqref{eq:strong}. Sufficiency is Theorem~\ref{th:main}.
+\end{proof}
+
+\subsection*{Verification.}
+The accompanying Lean 4.24.0 development proves the class statement in
+\casefont{Class49.lean} and the converse in \casefont{Sharp49.lean}.
+The replay log records 286 declarations across 18 modules, with none
+skipped. The check concerns the formal statements. Their correspondence
+with \cite{EV} and the priority of the results await independent assessment.
+
+\subsection*{AI assistance.}
+I used OpenAI Codex to develop the proof of
+Theorem~\ref{th:main} and the converse in Theorem~\ref{th:sharp}, formalize both in
+Lean, write the numerical checks and draft the manuscript. This draft
+awaits independent peer review.
+
+\begin{thebibliography}{EV}
+\bibitem[EV]{EV}
+R.~Evans and M.~Van Veen,
+\emph{Jacobi symbols on class groups of quadratic forms},
+Acta Arith. \textbf{219} (2025), 223--247.
+\href{https://doi.org/10.4064/aa240620-11-3}{doi:10.4064/aa240620-11-3}.
+Page links refer to the \evpage{1}{authors' online version}.
+\end{thebibliography}
+\end{document}

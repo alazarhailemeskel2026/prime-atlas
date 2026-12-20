@@ -1,0 +1,231 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Cube.lean
+Checking Sums.lean
+Checking Dist.lean
+Checking InterTriple.lean
+Checking Inter.lean
+Checking Extend.lean
+Checking HoleDefs.lean
+Checking ExtendHoles.lean
+Checking ExtendRandom.lean
+Checking ExtendSimplex.lean
+Checking Exception.lean
+Checking OptTail.lean
+Checking OptHistogram.lean
+Checking Average.lean
+Checking OptMean.lean
+Checking OptMeanCoins.lean
+'Cube.Optimal.translation_weighted' depends on axioms: [propext, Quot.sound]
+Checking OptDefs.lean
+Checking OptTables.lean
+Checking OptInter.lean
+Checking OptPay.lean
+Checking OptCases.lean
+Checking OptWeights.lean
+Checking OptCoeffs.lean
+Checking OptPartition.lean
+Checking OptProof.lean
+Checking OptFast.lean
+Checking OptPoly.lean
+Checking OptProfile.lean
+Checking OptCheck.lean
+Checking OptSym.lean
+Checking OptCancel.lean
+Checking OptPSD.lean
+Checking OptGram.lean
+Checking OptGramExpand.lean
+Checking OptRead.lean
+Checking OptCharge.lean
+Checking OptPayBound.lean
+Checking OptRowT.lean
+Checking OptPrice.lean
+Checking OptRadial.lean
+Checking OptCount.lean
+Checking OptPadding.lean
+Checking OptMain.lean
+'Cube.Optimal.characterize14' depends on axioms: [propext, Quot.sound]
+'Cube.Optimal.lower14' depends on axioms: [propext, Quot.sound]
+'Cube.Optimal.equality14' depends on axioms: [propext, Quot.sound]
+Checking Minimax.lean
+'Cube.Optimal.best_pair' depends on axioms: [propext, Quot.sound]
+'Cube.Optimal.example_pair' depends on axioms: [propext, Quot.sound]
+'Cube.Optimal.optimal_random' depends on axioms: [propext, Quot.sound]
+'Cube.Optimal.minimax_misses' depends on axioms: [propext, Quot.sound]
+'Cube.Optimal.minimax_mean' depends on axioms: [propext, Quot.sound]
+Checking S17Sums.lean
+Checking S17Defs.lean
+Checking S17Charge.lean
+Checking S17Sym.lean
+Checking S17Cancel.lean
+Checking S17Count.lean
+Checking S17PayBound.lean
+Checking S17RowT.lean
+Checking S17Price.lean
+Checking S17Gram.lean
+Checking S17GramExpand.lean
+Checking S17Read.lean
+Checking S17Radial.lean
+Checking S17Bridge.lean
+Checking S17CertData.lean
+Checking S17CertProfile.lean
+Checking S17CertTables.lean
+Checking S17Cert.lean
+Checking ExtendUpper.lean
+Checking ExtendList.lean
+Checking S17PadInput.lean
+Checking S17Pad.lean
+Checking S17Main.lean
+'Cube.S17.holes57' depends on axioms: [propext, Quot.sound]
+'Cube.S17.uncovered14' depends on axioms: [propext, Quot.sound]
+'Cube.S17.covering14' depends on axioms: [propext, Quot.sound]
+Checking S128Guard.lean
+Checking S128F.lean
+Checking S128Defs.lean
+Checking S128PriceDefs.lean
+Checking S128Overlap.lean
+Checking S128Six.lean
+Checking S128RowF.lean
+Checking S128Price.lean
+Checking S128Gram.lean
+Checking S128GramExpand.lean
+Checking S128Read.lean
+Checking S128Extra.lean
+Checking S128Radial.lean
+Checking S128Roots.lean
+Checking S128Eight.lean
+Checking S128Energy.lean
+Checking S128EnergyRead.lean
+Checking S128Bridge.lean
+Checking S128CertData.lean
+Checking S128CertTables.lean
+Checking S128CertProfile.lean
+Checking S128CertPoly.lean
+Checking S128Cert.lean
+Checking S128Main.lean
+'Cube.S17.Adv.holes128' depends on axioms: [propext, Quot.sound]
+'Cube.S17.Adv.uncovered14' depends on axioms: [propext, Quot.sound]
+'Cube.S17.Adv.covering14' depends on axioms: [propext, Quot.sound]
+Checking S128Random.lean
+'Cube.S17.Adv.weightedMiss' depends on axioms: [propext, Quot.sound]
+'Cube.S17.Adv.equalized' depends on axioms: [propext, Quot.sound]
+Checking AuditRules.lean
+'Cube.Audit.mean_iff' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.misses_iff' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.list_bound' depends on axioms: [propext, Quot.sound]
+Checking AuditFair.lean
+'Cube.Audit.fair_necessary' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.uniform_hist' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.fair_sufficient' depends on axioms: [propext, Quot.sound]
+Checking AuditMixed.lean
+'Cube.Audit.unique_receiver' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.private_invariance' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.mean_saturation' depends on axioms: [propext, Quot.sound]
+Checking AuditBalance.lean
+'Cube.Audit.Balance.centers' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.Balance.weight_bound' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.Balance.joint_histogram' depends on axioms: [propext, Quot.sound]
+Checking AuditRigid.lean
+'Cube.Audit.threshold_unique' depends on axioms: [propext, Quot.sound]
+'Cube.Audit.threshold_private' depends on axioms: [propext, Quot.sound]
+Checking M5UpperList.lean
+'Cube.UpperList.upper28' depends on axioms: [propext, Quot.sound]
+Replaying the declarations of each project module over its imports
+PASS Cube  replayed 56, skipped 6 unsafe or partial declarations #[Cube.wt._unsafe_rec, Cube.instReprW.repr._unsafe_rec, Cube.maj._unsafe_rec, Cube.sum._unsafe_rec, Cube.instDecidableEqW.decEq._unsafe_rec, Cube.dist._unsafe_rec]
+PASS Sums  replayed 24, skipped 0 unsafe or partial declarations #[]
+PASS Dist  replayed 28, skipped 0 unsafe or partial declarations #[]
+PASS InterTriple  replayed 50, skipped 4 unsafe or partial declarations #[_private.InterTriple.0.Cube.sumC._unsafe_rec, _private.InterTriple.0.Cube.sumD._unsafe_rec, _private.InterTriple.0.Cube.sumA._unsafe_rec, _private.InterTriple.0.Cube.sumB._unsafe_rec]
+PASS Inter  replayed 69, skipped 2 unsafe or partial declarations #[_private.Inter.0.Cube.alike._unsafe_rec, _private.Inter.0.Cube.unlike._unsafe_rec]
+PASS Extend  replayed 41, skipped 1 unsafe or partial declarations #[_private.Extend.0.Cube.search._unsafe_rec]
+PASS HoleDefs  replayed 5, skipped 0 unsafe or partial declarations #[]
+PASS ExtendHoles  replayed 18, skipped 0 unsafe or partial declarations #[]
+PASS ExtendRandom  replayed 45, skipped 2 unsafe or partial declarations #[Cube.SharedCoins.best._unsafe_rec, Cube.SharedCoins.shift._unsafe_rec]
+PASS ExtendSimplex  replayed 83, skipped 0 unsafe or partial declarations #[]
+PASS Exception  replayed 42, skipped 0 unsafe or partial declarations #[]
+PASS OptTail  replayed 57, skipped 1 unsafe or partial declarations #[_private.OptTail.0.Cube.Optimal.least._unsafe_rec]
+PASS OptHistogram  replayed 54, skipped 0 unsafe or partial declarations #[]
+PASS Average  replayed 13, skipped 0 unsafe or partial declarations #[]
+PASS OptMean  replayed 36, skipped 0 unsafe or partial declarations #[]
+PASS OptMeanCoins  replayed 14, skipped 0 unsafe or partial declarations #[]
+PASS OptDefs  replayed 7, skipped 0 unsafe or partial declarations #[]
+PASS OptTables  replayed 4, skipped 0 unsafe or partial declarations #[]
+PASS OptInter  replayed 22, skipped 0 unsafe or partial declarations #[]
+PASS OptPay  replayed 3, skipped 0 unsafe or partial declarations #[]
+PASS OptCases  replayed 7, skipped 0 unsafe or partial declarations #[]
+PASS OptWeights  replayed 6, skipped 0 unsafe or partial declarations #[]
+PASS OptCoeffs  replayed 9, skipped 0 unsafe or partial declarations #[]
+PASS OptPartition  replayed 3, skipped 0 unsafe or partial declarations #[]
+PASS OptProof  replayed 77, skipped 0 unsafe or partial declarations #[]
+PASS OptFast  replayed 42, skipped 0 unsafe or partial declarations #[]
+PASS OptPoly  replayed 21, skipped 0 unsafe or partial declarations #[]
+PASS OptProfile  replayed 290, skipped 0 unsafe or partial declarations #[]
+PASS OptCheck  replayed 79, skipped 0 unsafe or partial declarations #[]
+PASS OptSym  replayed 13, skipped 0 unsafe or partial declarations #[]
+PASS OptCancel  replayed 22, skipped 0 unsafe or partial declarations #[]
+PASS OptPSD  replayed 19, skipped 0 unsafe or partial declarations #[]
+PASS OptGram  replayed 8, skipped 0 unsafe or partial declarations #[]
+PASS OptGramExpand  replayed 17, skipped 0 unsafe or partial declarations #[]
+PASS OptRead  replayed 9, skipped 0 unsafe or partial declarations #[]
+PASS OptCharge  replayed 17, skipped 0 unsafe or partial declarations #[]
+PASS OptPayBound  replayed 24, skipped 0 unsafe or partial declarations #[]
+PASS OptRowT  replayed 12, skipped 0 unsafe or partial declarations #[]
+PASS OptPrice  replayed 3, skipped 0 unsafe or partial declarations #[]
+PASS OptRadial  replayed 23, skipped 0 unsafe or partial declarations #[]
+PASS OptCount  replayed 10, skipped 0 unsafe or partial declarations #[]
+PASS OptPadding  replayed 21, skipped 0 unsafe or partial declarations #[]
+PASS OptMain  replayed 25, skipped 0 unsafe or partial declarations #[]
+PASS Minimax  replayed 6, skipped 0 unsafe or partial declarations #[]
+PASS S17Sums  replayed 22, skipped 0 unsafe or partial declarations #[]
+PASS S17Defs  replayed 21, skipped 0 unsafe or partial declarations #[]
+PASS S17Charge  replayed 18, skipped 0 unsafe or partial declarations #[]
+PASS S17Sym  replayed 13, skipped 0 unsafe or partial declarations #[]
+PASS S17Cancel  replayed 22, skipped 0 unsafe or partial declarations #[]
+PASS S17Count  replayed 10, skipped 0 unsafe or partial declarations #[]
+PASS S17PayBound  replayed 24, skipped 0 unsafe or partial declarations #[]
+PASS S17RowT  replayed 12, skipped 0 unsafe or partial declarations #[]
+PASS S17Price  replayed 3, skipped 0 unsafe or partial declarations #[]
+PASS S17Gram  replayed 22, skipped 0 unsafe or partial declarations #[]
+PASS S17GramExpand  replayed 16, skipped 0 unsafe or partial declarations #[]
+PASS S17Read  replayed 9, skipped 0 unsafe or partial declarations #[]
+PASS S17Radial  replayed 58, skipped 0 unsafe or partial declarations #[]
+PASS S17Bridge  replayed 5, skipped 0 unsafe or partial declarations #[]
+PASS S17CertData  replayed 10, skipped 0 unsafe or partial declarations #[]
+PASS S17CertProfile  replayed 329, skipped 0 unsafe or partial declarations #[]
+PASS S17CertTables  replayed 75, skipped 0 unsafe or partial declarations #[]
+PASS S17Cert  replayed 79, skipped 0 unsafe or partial declarations #[]
+PASS ExtendUpper  replayed 39, skipped 1 unsafe or partial declarations #[Cube.repeatBit._unsafe_rec]
+PASS ExtendList  replayed 18, skipped 1 unsafe or partial declarations #[Cube.binaryValue._unsafe_rec]
+PASS S17PadInput  replayed 9, skipped 0 unsafe or partial declarations #[]
+PASS S17Pad  replayed 15, skipped 0 unsafe or partial declarations #[]
+PASS S17Main  replayed 4, skipped 0 unsafe or partial declarations #[]
+PASS S128Guard  replayed 6, skipped 0 unsafe or partial declarations #[]
+PASS S128F  replayed 2, skipped 0 unsafe or partial declarations #[]
+PASS S128Defs  replayed 6, skipped 0 unsafe or partial declarations #[]
+PASS S128PriceDefs  replayed 3, skipped 0 unsafe or partial declarations #[]
+PASS S128Overlap  replayed 20, skipped 0 unsafe or partial declarations #[]
+PASS S128Six  replayed 27, skipped 0 unsafe or partial declarations #[]
+PASS S128RowF  replayed 9, skipped 0 unsafe or partial declarations #[]
+PASS S128Price  replayed 6, skipped 0 unsafe or partial declarations #[]
+PASS S128Gram  replayed 10, skipped 0 unsafe or partial declarations #[]
+PASS S128GramExpand  replayed 16, skipped 0 unsafe or partial declarations #[]
+PASS S128Read  replayed 10, skipped 0 unsafe or partial declarations #[]
+PASS S128Extra  replayed 1, skipped 0 unsafe or partial declarations #[]
+PASS S128Radial  replayed 67, skipped 0 unsafe or partial declarations #[]
+PASS S128Roots  replayed 48, skipped 1 unsafe or partial declarations #[_private.S128Roots.0.Cube.S17.Adv.binaryRank._unsafe_rec]
+PASS S128Eight  replayed 29, skipped 0 unsafe or partial declarations #[]
+PASS S128Energy  replayed 26, skipped 0 unsafe or partial declarations #[]
+PASS S128EnergyRead  replayed 5, skipped 0 unsafe or partial declarations #[]
+PASS S128Bridge  replayed 5, skipped 0 unsafe or partial declarations #[]
+PASS S128CertData  replayed 34, skipped 0 unsafe or partial declarations #[]
+PASS S128CertTables  replayed 78, skipped 0 unsafe or partial declarations #[]
+PASS S128CertProfile  replayed 331, skipped 0 unsafe or partial declarations #[]
+PASS S128CertPoly  replayed 70, skipped 0 unsafe or partial declarations #[]
+PASS S128Cert  replayed 38, skipped 0 unsafe or partial declarations #[]
+PASS S128Main  replayed 5, skipped 0 unsafe or partial declarations #[]
+PASS S128Random  replayed 5, skipped 0 unsafe or partial declarations #[]
+PASS AuditRules  replayed 36, skipped 0 unsafe or partial declarations #[]
+PASS AuditFair  replayed 46, skipped 1 unsafe or partial declarations #[_private.AuditFair.0.Cube.Audit.paste._unsafe_rec]
+PASS AuditMixed  replayed 20, skipped 0 unsafe or partial declarations #[]
+PASS AuditBalance  replayed 50, skipped 0 unsafe or partial declarations #[]
+PASS AuditRigid  replayed 71, skipped 0 unsafe or partial declarations #[]
+PASS M5UpperList  replayed 59, skipped 4 unsafe or partial declarations #[Cube.UpperList.balls._unsafe_rec, Cube.UpperList.word._unsafe_rec, Cube.UpperList.index._unsafe_rec, Cube.UpperList.mask._unsafe_rec]
+PASS. All modules were rebuilt in an empty temporary folder.

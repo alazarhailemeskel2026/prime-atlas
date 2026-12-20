@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131f">
+
+<meta name="referrer" content="no-referrer">
+<title>The 14-bit covering problem · Prime Atlas</title>
+
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="research.css">
+<script src="navigation.js" defer></script>
+<script src="census.js" defer></script>
+<script src="covering.js" defer></script>
+
+<link rel="canonical" href="https://allprimes.com/covering.html">
+<meta property="og:url" content="https://allprimes.com/covering.html">
+<meta property="og:title" content="The 14-bit covering problem · Prime Atlas">
+<meta property="og:description" content="Seventeen guesses miss at least 128 binary words of length 14, even allowing four bit errors. Read the proof and try the experiment.">
+<meta property="og:type" content="article">
+<meta name="author" content="Alazar Hailemeskel">
+<meta property="og:image" content="https://allprimes.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Seventeen guesses miss at least 128 binary words of length 14, even allowing four bit errors. Read the proof and try the experiment.">
+</head><body id="start" class="cover-page"><a href="#result" class="skip">Skip to result</a>
+<div role="banner" class="pa-top">
+ <div class="pa-inner">
+ <a class="pa-brand" href="index.html" aria-label="Prime Atlas home"><img src="mark.svg" width="33" height="33" alt="">Prime Atlas</a>
+ <nav class="pa-nav" aria-label="Main">
+  <details class="pa-menu"><summary>Research</summary>
+   <div class="pa-choices"><a href="index.html#research">All conjectures &amp; results</a><a href="conjecture-4-9/index.html">Conjecture 4.9</a><a href="covering.html" aria-current="page">14-bit covering problem</a></div>
+  </details>
+  <a class="pa-browse" aria-label="Explore primes" href="index.html#prime-patterns">Explore<span> primes</span></a>
+  <a class="pa-map" href="index.html#prime-map">Prime map</a>
+  <a class="pa-atlas" href="atlas/index.html#view=54">3D atlas</a>
+  <a class="pa-cube" href="cube/index.html">Prime cube</a>
+  <a class="pa-sources" href="credits.html">Sources</a>
+ </nav>
+ <a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas" rel="noreferrer">GitHub</a>
+ </div></div><main><div class="paper">
+ <section id="result" class="wrap result">
+  <div>
+   <p class="eyebrow">Coding theory <span>·</span> 17 December 2026</p>
+   <h1>The 14-bit covering problem</h1><p class="cover-byline">Alazar Hailemeskel</p>
+   <p>Pick <strong>any 17 binary strings of length 14</strong>. At least <strong>128 of the 16,384</strong> possible strings differ from every one of your guesses in five or more positions.</p>
+   <p>So at least 18 guesses are necessary. This improves the lower bound of 16 in <a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2">Kéri’s table</a>. A known construction uses 28 guesses. My proof leaves the exact minimum open.</p>
+   <div class="buttons"><a class="button ink" href="Prime%20Atlas%20-%20Limits.pdf">Read the paper <small>PDF</small></a><a class="plain" href="#verify">Verify in Lean</a></div>
+  </div>
+  <aside class="theorem">
+   <p>Binary covering number</p>
+   <div class="formula" aria-label="18 is less than or equal to K sub 2 of 14 and 4, which is less than or equal to 28"><strong>18</strong> ≤ <i>K</i><sub>2</sub>(14, 4) ≤ 28</div>
+   <p>The fewest guesses needed to cover every 14-bit string within four errors.</p>
+   <dl><div><dt>16 guesses</dt><dd>688 misses at best</dd></div><div><dt>17 guesses</dt><dd>At least 128 misses</dd></div><div><dt>28 guesses</dt><dd>Full cover known</dd></div></dl>
+   <p class="note">Lean’s kernel replayed the proof locally. I welcome independent review and references to earlier results.</p>
+  </aside>
+ </section>
+ <section class="wrap exercise" id="experiment">
+  <div class="split"><div><p class="eyebrow">The link to primes</p><h2>Build a prime pattern.</h2></div><p>Start at a prime <i>p</i>. Write 1 when <i>p</i> plus the offset is prime and 0 when it is composite. I found an example of <strong>every</strong> 14-bit pattern. Select any bit to change the pattern and see its prime.</p></div>
+  <div class="demo">
+   <div class="whead"><div><span>Example prime</span><output id="anchor"></output></div><div class="buttons"><button class="button" id="miss">Next miss</button><button class="button" id="new">Random pattern</button></div></div>
+   <div class="rows" id="bits" aria-label="Change prime status by offset"></div>
+   <div class="wfoot"><p id="feedback" aria-live="polite"></p><div class="pattern-links"><a id="branch" href="cube/index.html#w=16383">See both endings at +90</a><a id="jump" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">Compare all guesses</a></div></div>
+  </div>
+  <div class="twocol"><p><b>Why 16 guesses?</b> A four-bit message can name one of 16 patterns. The receiver sees the message and uses the named pattern as a guess. The tool shows the closest match in a well-studied list called a punctured simplex code.</p>
+  <p><b>Why a proof?</b> Testing this list gives exactly 688 misses. The proof shows that no list of 16 does better, and even adding a 17th guess leaves at least 128 misses. That last number is a lower bound. My proof leaves open whether 128 misses are possible.</p></div>
+ </section>
+ </div>
+
+ <div class="paper"><section id="verify" class="wrap review">
+  <div>
+   <p class="eyebrow">For reviewers</p>
+   <h2>Check the work.</h2>
+   <p>The <a href="Prime%20Atlas%20-%20Limits.pdf">14-page note</a> gives the statement and prior work on pages 1–2. Pages 7–9 rule out 17 guesses, and page 10 checks the 28-word cover. The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/lean/S128Main.lean">main theorem in Lean</a> states the bound on every list of at most 17 guesses.</p>
+   <p>I welcome independent checks, specific objections and references to earlier results. <a href="https://github.com/alazarhailemeskel2026/prime-atlas/issues/new">Send a review on GitHub.</a></p>
+   <div class="buttons"><a class="button ink" download href="Prime%20Atlas%20-%20Limits%20proofs.zip">Proof bundle <small>ZIP</small></a><a class="plain" href="https://github.com/alazarhailemeskel2026/prime-atlas">Source on GitHub</a></div>
+  </div>
+  <div class="replay">
+   <h3>Replay the formal proof</h3>
+   <p>Extract the bundle. With <a href="https://github.com/leanprover/lean4/releases/tag/v4.24.0">Lean 4.24.0</a> and Python 3.10+ installed, run these commands from the folder containing <code>Limits</code>.</p>
+   <div class="shell"><pre><code id="commands">cd Limits
+python -B build.py --replay</code></pre><button type="button" id="copy">Copy</button></div>
+   <p>The script rebuilds 98 modules from source, then replays each over its imports. See the <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/Lean-check.txt">recorded run</a> and <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/README.txt">separate arithmetic and prime checks</a>.</p>
+   <details><summary>How can I check the 14-bit examples?</summary><p>The file <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/anchors.txt">anchors.txt</a> gives one prime for each pattern. The sieve checks every integer from each anchor to 88 positions beyond it. Run <code>python -B sieve.py</code> inside <code>Limits</code>. The 1,458,176 positions lie in disjoint intervals.</p></details>
+   <details><summary>What is still unknown?</summary><p>I make no claim about the exact value of <i>K</i>₂(14,4) or the exact minimum number of misses with 17 guesses. Lean checks formal deductions. It cannot determine who first obtained the result. See <a href="https://arxiv.org/pdf/2504.01932v2#page=22">Gijswijt and Polak’s Table 5</a> and <a href="https://leapsinbounds.org/constants/covering-code-2-14-4/">Leaps in Bounds</a> for comparisons.</p></details>
+  </div>
+ </section></div>
+ </main>
+<aside class="pa-next" aria-label="Other research"><strong>More research</strong><a href="conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></aside><footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="index.html#research">All research</a><a href="index.html#explore">Explore the atlas</a><a href="credits.html">Sources and credits</a></div></footer></body></html>

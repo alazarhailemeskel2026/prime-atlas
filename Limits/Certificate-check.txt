@@ -1,0 +1,73 @@
+Simplex [(0, 16), (1, 224), (2, 1456), (3, 5824), (4, 8176), (5, 672), (6, 16)]
+Cover [(0, 28), (1, 392), (2, 2548), (3, 8652), (4, 4764)]
+Batch thresholds and parity sum checked.
+
+Checking verify2.py
+3876 2294 2293
+Verified 58 triangle entries and 3876 profiles.
+Shell test admits 2294. Equality only at (0,0,0,15,0).
+Minimum strict margin 64551/600000 at (1, 5, 7, 0, 2).
+At least 688 holes. Equality requires every distance to equal eight.
+
+Checking confirm688.py dual2.json
+Number admitted: 2294
+Minimum strict slack: (Fraction(64551, 1), (1, 5, 7, 0, 2)) in units of 1/ 600000
+Minimum by delta, scaled units: [(-9, '66888'), (-8, '66983'), (-7, '66816'), (-6, '66684'), (-5, '66418'), (-4, '66800'), (-3, '66526'), (-2, '66542'), (-1, '66294'), (0, '0'), (1, '66992'), (2, '66760'), (3, '66882'), (4, '66912'), (5, '67002'), (6, '66744'), (7, '66746'), (8, '66416'), (9, '65956'), (10, '66430'), (11, '67646'), (12, '64602'), (13, '65640'), (14, '68392'), (15, '65828'), (16, '65985'), (17, '66946'), (18, '64551')]
+Sufficient shell tests: [((8, 10), (8750, [0, 330, 666, 946, 1221])), ((6,), (4317, [715, 715, 595, 420, 210]))]
+
+Checking check128.cjs
+Certificate SHA256 ae5e39744ecf044036d80c35eb9674fef3f717d43d513a513004e1b3dfc88e9a
+{
+  cases: 182,
+  total: 74613,
+  eligible: 23813,
+  compressed: 2426,
+  low: 19474480n,
+  witness: [ 0, 0, 14, 0, 2 ]
+}
+Degree range -8 19
+PASS. Any 17 radius-4 balls in the 14-cube leave at least 128 words.
+
+Checking confirm128.py cert128.json
+Actual profiles: 74613 Actual admitted: 23813 Admissible clipped profiles: 2426
+Minimum scaled margin, with profile: (19474480, (0, 0, 14, 0, 2))
+PASS. Any seventeen guesses miss at least 128 words at radius four.
+
+Checking S128Compare.py cert128.json
+Seven distances: 74613 tested, 23813 retained, 2426 after clipping.
+Five counts: 4845 tested, 2439 retained, 13 additional.
+All common profiles have identical energy values.
+Seven distances: minimum 19474480 at (0, 0, 14, 0, 2).
+Five counts: minimum 19474480 at (0, 0, 14, 0, 2).
+
+Checking access-check.cjs --all
+One query {
+  input: 5779,
+  shift: 123,
+  choice: 4,
+  message: 10,
+  recovered: 7858,
+  bit0: 0
+}
+PASS 16384 targets, 117440512 encodings. Every position has 5394/7168 success.
+Each sender choice separately has the exact distance counts [
+    1, 14, 91, 364,
+  511, 42,  1
+]
+PASS all 1,024 Walsh coefficients are nonzero.
+
+Checking round-check.cjs --all
+PASS all seven rotation prefixes for 16384 inputs and all 14 requests per input.
+With ten shared bits {
+  seeds: 1024n,
+  maximumErrors: 254n,
+  minimumCorrect: 770n,
+  thresholdFails: 43n
+}
+With ten shared bits and a public draw from seven choices {
+  seeds: 7168n,
+  maximumErrors: 1774n,
+  minimumCorrect: 5394n,
+  thresholdFails: 301n
+}
+All independent checks passed. Run sieve.py and build.py separately.
