@@ -1,0 +1,60 @@
+\def\TitleMeta{Dainiak's conjecture and the earlier bounds}
+\input{common.tex}
+\newcommand{\lgk}{\log_2 k}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\alphab}{p_b}
+\begin{document}
+\spacings
+\book{The formal result and the earlier bounds}
+\titleLine{What the proof establishes}
+\byline
+Let $B(k)$ be the fewest vertices in a finite bipartite graph with exactly $k$ inclusion-maximal independent sets. \href{https://arxiv.org/pdf/1111.4442\#page=4}{Dainiak's 2011 conjecture} is $B(k)\sim 2\lgk$. With $y=\lfloor\lgk\rfloor$, the formal proof gives, for every integer $k\ge1$,
+\[
+\boxed{\quad 2\lceil\lgk\rceil\ \le\ B(k)\ \le\ 2y+32\lfloor\sqrt y\rfloor+28 .\quad}
+\]
+Dividing by $2\lgk$ for $k>1$ gives the conjectured limit of one. These inequalities determine the leading term. They leave room for different exact values at individual $k$.
+
+\head{Why prescribing the count matters}
+In a maximal independent set, the vertices chosen on one side determine the other side completely. Every vertex with no chosen neighbor must be included. Both sides therefore need at least $\lceil\lgk\rceil$ vertices. For $k=2^m$, a matching of $m$ disjoint edges attains the bound. The difficult step is to prescribe \emph{every} count while keeping the relative overhead close to zero.
+
+\head{Where the improvement comes from}
+\href{https://www.mathnet.ru/php/getFT.phtml?jrnid=da\&option_lang=rus\&paperid=804\&what=fullt\#page=5}{Dainiak and Kurnosov (2015), p.~23}, give a general upper bound of $2.69\lgk+O(1)$ and restate the conjecture. Their sharper asymptotic result applies to a restricted class of integers.
+
+There is also an earlier route through partial orders. \href{https://arxiv.org/pdf/0802.2550\#page=11}{Ragnarsson and Tenner, Theorem 3.11}, realize $k$ downward-closed subsets, or ideals, using at most $\tfrac43y+2$ points for $k\ge2$. Make two copies of the order and join $x_L$ to $y_R$ exactly when $x\le y$. The maximal independent sets correspond to the ideals by complementation of minimal vertex covers, as in \href{https://arxiv.org/pdf/0806.1088\#page=3}{Herzog, Hibi and Ohsugi, Lemma 2.1}. Together these results give $B(k)\le\tfrac83y+4$.
+
+The key step of the formal proof is an order with exactly $k$ ideals on at most $y+16\lfloor\sqrt y\rfloor+14$ points. A square array encodes the low binary digits of the count. A smaller order corrects the remaining digits. Doubling proves the graph bound. The same ideals form a topology, so the minimum number of points supporting $k$ open sets is asymptotic to $\lgk$.
+
+\head{What Lean checked}
+The statements \code{DC.bounds}, \code{DC.dainiak\_limit} and \code{DC.topology\_limit} cover the finite graph bounds and both limits. Lean 4.24.0 rebuilt all 11 modules from the proof package and replayed all 229 declarations. No project declarations were skipped. The proof on the next page is a separate written argument.
+
+\head{A concrete example}
+The graph included in the proof archive has $80$ vertices, $451$ edges and exactly $1{,}000{,}003$ maximal independent sets. All these sets have size $40$. In the doubled order, the ideal and its complement select exactly one copy of every point. The general lower bound is $40$ vertices for this target, so this example establishes $40\le B(1{,}000{,}003)\le80$.
+\newpage
+\pdfbookmark[0]{A separate deduction from a theorem on set families}{sets}
+\topline{A second route using set families}
+The following deduction uses a theorem of \href{https://doi.org/10.1016/j.jcta.2026.106182}{Chandran, Gajjala and Meel (2026)}. Their theorem bounds the number of generators of a set family. The reduction to a bipartite graph is given here. It gives the leading constant without using the partial order construction on page 1.
+
+\head{1. Count intersections}
+Given a finite set $U$ and a list of subsets of $U$, make the elements the left vertices and the listed subsets the right vertices. Join $u$ to $F$ if $u\notin F$. The number of maximal independent sets is the number of distinct intersections of sublists, counting the empty intersection as $U$.
+
+In fact, if the left selection is $A$, maximality forces the right selection to be all listed sets containing $A$. Their intersection must equal $A$. Conversely, if $A$ is already an intersection, intersecting all listed sets containing it gives $A$ again. This gives the required bijection.
+
+\head{2. Encode blocks of digits}
+Fix a block length $b\ge 2$. Let $p_b$ be the maximum, for $1\le d<2^b$, of the fewest sets $F_i$ needed for $\left|\bigcup_i 2^{F_i}\right|=d$, where $2^F$ denotes the power set. Apply Theorem 3 of the cited paper for $d\ge3$ and use one set for $d=1,2$. This gives $p_b=O(\sqrt b\log b)=o(b)$. Choose at most $p_b$ generators for each $d$. Each has size at most $b$ because $2^{|F_i|}\le d$. Thus their union uses at most $h=bp_b$ coordinates.
+
+Put $s=\lfloor\lgk\rfloor-1$ and take $k$ large enough that $s\ge h$. Write $k-2^{s+1}$ in bit positions $0,\ldots,s$, padding with zeros. Starting at the low bit, take blocks of $b$ bits while their starting positions $a$ satisfy $a+h\le s$. Treat the remaining at most $h$ bits separately. Discard zero terms. Each term has value $2^a d$, with $d=1$ for a single bit.
+
+Take $U=X\sqcup Z$ with $|X|=s$. Give each term a distinct element of $Z$, called a tag. Pad with unused tags only until $|Z|\ge2$. List $X$ and all $U\setminus\{x\}$ for $x\in X$. Their intersections are precisely $A$ and $A\cup Z$ for $A\subseteq X$, giving $2^{s+1}$ possibilities.
+
+For a term with tag $z$, choose $P\subseteq X$ of size $a$ and place the sets $F_i$ realizing $d$ inside $X\setminus P$. For a single bit take $F_1=\varnothing$. List $P\cup F_i\cup\{z\}$ for each $i$. Intersections retaining just $z$ now give exactly $2^a d$ possibilities, since any coordinates of $X$ can be deleted independently. Mixing different tags leaves no tag and adds nothing to the original count.
+
+\head{3. Count vertices}
+The graph has exactly $k$ maximal independent sets. At most $s/b+1$ full blocks cost at most $p_b+1$ vertices each. The single bits and padding cost at most $2h+2$ vertices. Thus
+\[
+ \limsup_{k\to\infty}\frac{B(k)}{\lgk}\le 2+\frac{p_b+1}{b}.
+\]
+Let $b$ tend to infinity and use the lower bound on page 1. This proves the limit.\done
+
+\head{A small example of the counting step}
+For $269=256+3\cdot 2^2+1$, take $X=\{1,\dots,7\}$ and $Z=\{z,w\}$. The first eight sets give $256$ intersections. Add $\{1,2,3,z\}$ and $\{1,2,4,z\}$. With $z$ present there are four choices on $\{1,2\}$ and three on $\{3,4\}$, giving twelve more. Finally $\{w\}$ adds one. This gives $269$ maximal independent sets on $9+11=20$ vertices.
+\end{document}

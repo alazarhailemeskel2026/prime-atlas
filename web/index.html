@@ -21,10 +21,10 @@
 <link rel="canonical" href="https://allprimes.com/">
 <meta property="og:url" content="https://allprimes.com/">
 <meta property="og:title" content="Conjectures and results · Prime Atlas">
-<meta property="og:description" content="Explore 939 views of prime numbers and read my research on hypercube intersections, cube roots in ring class fields, quadratic forms and binary covering codes.">
+<meta property="og:description" content="Explore 939 views of prime numbers and read my proofs on bipartite graphs, hypercube intersections, cube roots, quadratic forms and binary covering codes.">
 <meta property="og:type" content="website">
 <meta name="author" content="Alazar Hailemeskel">
-<meta name="description" content="Explore 939 views of prime numbers and read my research on hypercube intersections, cube roots in ring class fields, quadratic forms and binary covering codes.">
+<meta name="description" content="Explore 939 views of prime numbers and read my proofs on bipartite graphs, hypercube intersections, cube roots, quadratic forms and binary covering codes.">
 <style>.prime-view img{filter:url(#pa-neutral-plate)}</style>
 <style>.pa-trial a{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:#0d0d0e;border:1px solid #333335;border-radius:12px;padding:14px 19px;margin:0 0 21px;text-decoration:none}.pa-trial a:hover{border-color:var(--sea);background:#141415}.pa-trial a span,.pa-trial a i{font:550 .89rem "DM Sans",sans-serif;color:var(--sea)}.pa-trial a b{font:500 1.4rem var(--serif-pa);padding-top:4px;color:#f5f5f5}.pa-trial a i{margin-left:auto;font-size:1.15rem}.pa-trial a small{font-size:.96rem;color:#c7c7c7}@media(max-width:920px){.pa-trial a{gap:5px 14px}.pa-trial a small{flex-basis:100%;order:3}}</style></head>
 <body id="start" class="research-index">
@@ -35,7 +35,7 @@
  <a class="pa-brand" href="#start" aria-label="Prime Atlas home"><img src="mark.svg" width="33" height="33" alt="">Prime Atlas</a>
  <nav class="pa-nav" aria-label="Main">
   <details class="pa-menu"><summary>Research</summary>
-   <div class="pa-choices"><a href="#research">All conjectures &amp; results</a><a href="conjecture-c/index.html">Conjecture C</a><a href="cube-roots/">Conjectures 7.4 and 7.7</a><a href="conjecture-4-9/index.html">Conjecture 4.9</a><a href="covering.html">14-bit covering problem</a></div>
+   <div class="pa-choices"><a href="#research">All conjectures &amp; results</a><a href="dainiak/">Dainiak’s conjecture</a><a href="conjecture-c/index.html">Conjecture C</a><a href="cube-roots/">Conjectures 7.4 and 7.7</a><a href="conjecture-4-9/index.html">Conjecture 4.9</a><a href="covering.html">14-bit covering problem</a></div>
   </details>
   <a class="pa-browse" aria-label="Explore primes" href="#prime-patterns">Explore<span> primes</span></a>
   <a class="pa-map" href="#prime-map">Prime map</a>
@@ -52,6 +52,15 @@
 <p>Alazar Hailemeskel</p>
 </div>
 <div class="pa-trial"><a href="new-maps/index.html"><span>New in 3D</span><b>One more prime</b><small>Of 12,957 groups of four primes, which 1,099 have a fifth?</small></a></div>
+<article class="cc-feature dg-feature" aria-labelledby="dg-title">
+  <div class="cc-copy">
+    <div class="cc-meta"><span>Graph theory</span><span>Lean verified</span></div>
+    <h2 id="dg-title"><a href="dainiak/">Dainiak’s <em>conjecture</em></a></h2>
+    <p>I prove that the minimum number of vertices in a bipartite graph with exactly <i>k</i> maximal independent sets is asymptotic to 2 log₂ <i>k</i>. Explore an example with 80 vertices and 1,000,003 such sets.</p>
+    <div class="cc-links"><span aria-hidden="true">Explore result</span><a href="dainiak/Graphs.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read the paper on Dainiak’s conjecture in a new tab">Paper <small>PDF</small></a><a href="dainiak/Dainiak-proofs.zip" download aria-label="Download the Lean proof of Dainiak’s conjecture">Proof files <small>ZIP</small></a></div>
+  </div>
+  <figure><img width="580" height="410" src="dainiak/graph.svg" alt="Two rings of 40 vertices. Gold vertices show one maximal independent set in the 80-vertex graph."></figure>
+</article>
 <article class="cc-feature" aria-labelledby="cc-title">
   <div class="cc-copy">
     <div class="cc-meta"><span>Discrete geometry</span><span>Lean verified</span></div>

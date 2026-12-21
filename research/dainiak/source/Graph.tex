@@ -1,0 +1,116 @@
+\def\TitleMeta{Bipartite graphs with a prescribed number of maximal independent sets}
+\input{common.tex}
+\linespread{1.14}
+\begin{document}
+\spacings
+\book{Graphs and topologies}
+\kicker{Extremal combinatorics}
+\titleLine{Bipartite graphs with a prescribed\\number of maximal independent sets}
+\byline
+
+\Thm{Abstract.} For each positive integer $k$, I construct a finite partial order with exactly $k$ order ideals on $\log_2 k+O(\sqrt{\log_2 k})$ points. Two copies of this order give a bipartite graph with exactly $k$ maximal independent sets. The graph has the asymptotically least possible number of vertices, as conjectured by Dainiak in 2011. The same construction determines the leading term for the minimum number of points in a topology with $k$ open sets.
+
+\head{1. Two inverse counting problems}
+Let $B(k)$ denote the minimum number of vertices of a finite simple bipartite graph having exactly $k$ inclusion-maximal independent sets. Let $M(k)$ be the minimum cardinality of a finite set carrying a topology with exactly $k$ open sets. I allow the empty graph and the empty space at $k=1$. Write $y=\lfloor\log_2 k\rfloor$.
+
+\Thm{Theorem 1.} For every $k\ge1$,
+\begin{align*}
+  2\lceil\log_2 k\rceil &\le B(k)\le 2y+32\lfloor\sqrt y\rfloor+28,\\
+  \lceil\log_2 k\rceil &\le M(k)\le y+16\lfloor\sqrt y\rfloor+14 .
+\end{align*}
+The upper bounds hold even if the graph must have a perfect matching and all maximal independent sets of equal size, or if the space must be $T_0$. In particular,
+\[
+  \lim_{k\to\infty}\frac{B(k)}{2\log_2 k}
+  =\lim_{k\to\infty}\frac{M(k)}{\log_2 k}=1.
+\]
+
+Dainiak posed the first limit in \refn{1}. Dainiak and Kurnosov obtained an upper bound with leading coefficient $2.69$ for the graph problem \refn{2}. The bound of Ragnarsson and Tenner for topologies is $M(k)\le \frac43 y+2$ for $k\ge2$ \refn{3}. Their construction with order ideals also gives a graph bound by the reduction below.
+
+\head{The lower bounds}
+In a bipartite graph, the vertices of a maximal independent set on either side determine the entire set. The other side contains precisely the vertices with no chosen neighbor. If the side sizes are $a,b$, then $k\le2^{\min(a,b)}$. Likewise a topology on $m$ points contains at most $2^m$ subsets. These give the two lower bounds.
+
+\newpage
+\heading{Construction}{2. Encoding a square of binary digits}
+An order ideal is a subset closed downward. Fix an integer $W\ge0$ and write $r=W^2$. I first construct a two-level partial order with $r+6W$ points. The upper level consists of $W$ labels $f_t$ and $2W$ controls $u_{j,e}$, where $0\le t,j<W$ and $e\in\{0,1\}$. Choose a binary matrix $\delta=(\delta_{tj})$ of size $W\times W$.
+
+Both levels are antichains. In the table, an allowed pair is incomparable. In every other cross-level pair, the lower point lies strictly below the upper point. Indices start at zero.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+\colh{Lower point}&\colh{Range}&\colh{Allows label $f_t$}&\colh{Allows control $u_{j,e}$}\\
+\midrule
+Base $b_h$ & $0\le h<r$& $h<Wt$ & always\\
+Prefix $p_i$ & $0\le i<W$ & always & $i<j$\\
+Private $v_i$ & $0\le i<W$ & always & $i=j$ and $e=1$\\
+Data $D_s$ & $0\le s<W$ & $s=t$ & $e=\delta_{sj}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $c(\delta)$ for the number of ideals. An ideal corresponds to a choice of the upper points it contains and the lower points it omits. Every pair across these two choices must be allowed. Below, a chosen lower point always means an omitted point.
+
+\Thm{Lemma 2.} There is an integer $C_W$, independent of the matrix, such that
+\[
+ c(\delta)\equiv C_W+
+ \sum_{t,j=0}^{W-1}\delta_{tj}\,2^{Wt+j}\pmod{2^r}.
+\]
+In particular $C_W$ can be replaced by $c(0)$.
+
+\Thm{Proof.} With no label chosen, all $r$ base points are free. These choices contribute a multiple of $2^r$. If there is a label but no data point, the count is independent of $\delta$.
+
+If both are present, the chosen labels and data points must be precisely $f_t,D_t$ for a common index $t$. With no control chosen the matrix has no effect. If there are controls but no private points, each selected control index has just one possible bit, namely $\delta_{tj}$. The set of indices determines which prefix points are free, independently of these bits.
+
+It remains to have a private point and a control. Their choices must be exactly $v_j$ and $u_{j,1}$ for some $j$, possible precisely when $\delta_{tj}=1$. There are $Wt$ free base points and $j$ free prefix points, hence $2^{Wt+j}$ choices. Summing proves the formula.\done
+
+\newpage
+\heading{Exact count}{3. Correcting the higher digits}
+Take $W=\lfloor\sqrt{y+9}\rfloor-3$. Squaring the inequalities defining the floor gives
+\[
+  W^2+6W\le y<W^2+8W+7,\qquad W\le\lfloor\sqrt y\rfloor.
+\]
+Choose the entries of $\delta$ to be the $r$ low binary digits of $k-c(0)$, read modulo $2^r$ in order of increasing $Wt+j$. By Lemma 2, $c=c(\delta)$ satisfies $c\equiv k\bmod 2^r$. Since there are at most $y$ points so far, $c\le2^y\le k$. Thus
+\[
+ d=\frac{k-c}{2^r}\ \in\Z_{\ge0},\qquad d<2^{8W+7}.
+\]
+
+\Thm{Lemma 3.} Every integer $1\le u\le2^h$ occurs as the number of ideals of a partial order on at most $2h$ points.
+
+\Thm{Proof.} Start with the empty order, whose only ideal is the empty set. Read the digits of $u$ after its leading one, from left to right. For each digit add an isolated point, doubling the number of ideals. When the digit is one, also add a new greatest point, increasing the count by one. This realizes the binary expansion.\done
+
+Use Lemma 3 to make an order $Y$ with $d+1$ ideals on at most $2(8W+7)$ points. Place every point of $Y$ below all array points except the base points, to which it is incomparable. These relations are transitive because the base points are minimal in the array.
+
+An ideal containing all of $Y$ is determined by one of the $c$ original choices. Otherwise it contains a proper ideal of $Y$, no nonbase array point, and an arbitrary subset of the $r$ base points. The combined order $P$ thus has
+\[
+ c+d\,2^r=k\quad\text{ideals},\qquad
+ |P|\le r+6W+16W+14\le y+16\lfloor\sqrt y\rfloor+14.
+\]
+This includes $W=0$. In that case the array is empty and the binary construction supplies the entire order.
+
+\head{A numerical example}
+For $k=1{,}000{,}003$, one has $y=19$, $W=2$, $r=4$ and $c(0)=1{,}874$. The required residue is $1$, so only $\delta_{00}$ is set. Direct counting gives $c=1{,}859$ and $d=62{,}384$. The $16$ array points and $24$ additional points give $1{,}859+16\cdot62{,}384=1{,}000{,}003$ ideals on $40$ points.
+
+\newpage
+\heading{Applications}{4. From orders to graphs and topologies}
+Take disjoint left and right copies of $P$. Join $x_L$ to $y_R$ exactly when $x\le y$. Every ideal $I$ gives the independent set
+\[
+             (P\setminus I)_L\ \cup\ I_R .
+\]
+It is maximal, since each unselected vertex has its opposite copy selected. Conversely, if the chosen right vertices correspond to $J$, maximality forces the left vertices to correspond to $P\setminus{\downarrow J}$. Every vertex of $\downarrow J$ can then be included on the right. Thus $J=\downarrow J$ and the two maps are inverse. The diagonal gives a perfect matching and every maximal independent set has $|P|$ members.
+
+On $P$ itself the ideals form a topology. Arbitrary unions and intersections of ideals are ideals. For distinct points $x,y$, antisymmetry ensures that one of the principal ideals $\downarrow x,\downarrow y$ separates them. This gives the $T_0$ property. The size estimate for $P$ proves both upper bounds, and division by the corresponding logarithms proves the limits in Theorem 1.\done
+
+\Thm{Corollary.} Let $f(n)$ be the first integer $k\ge2$ absent from the possible topology sizes on $n$ points. Then $\log_2 f(n)/n\to1$. In fact take $t=n-16\lfloor\sqrt n\rfloor-14$ for $n$ sufficiently large. Each $2\le k\le2^t$ occurs on at most $n$ points by Theorem 1. Pulling back the open sets along a surjection from $n$ points preserves the count. Thus $2^t<f(n)\le2^n+1$. This last padding step can lose the $T_0$ property.
+
+\head{Formal proof and reproducible example}
+The Lean statements \code{DC.bounds} and \code{DC.topology\_bounds} give the integer estimates. The statements \code{DC.dainiak\_limit} and \code{DC.topology\_limit} express the limits over the real numbers. In the graph model a relation between two finite sets gives the complete cross-edge list. Maximality is inclusion maximality among independent pairs of subsets.
+
+The example file \code{million.json} lists the neighbors of each right vertex of the $80$-vertex graph. A direct enumeration of maximal cliques in its complement gives $1{,}000{,}003$ sets. The generator and this finite check are separate from the general Lean proof.
+
+\head{References}
+\reference{1}{A. Dainiak. \href{https://arxiv.org/pdf/1111.4442\#page=4}{Inverse problems for the number of maximal independent sets}. arXiv:1111.4442 (2011), p.~4, conjecture preceding Lemma 3.}
+\reference{2}{A. B. Dainiak and A. D. Kurnosov. \href{https://www.mathnet.ru/eng/da804}{On an extremal inverse problem in graph theory}. \emph{J. Appl. Ind. Math.} \textbf{9} (2015), 157--164. See Theorem 1 and the following conjecture.}
+\reference{3}{K. Ragnarsson and B. E. Tenner. \href{https://arxiv.org/pdf/0802.2550\#page=11}{Obtainable sizes of topologies on finite sets}. \emph{J. Combin. Theory Ser. A} \textbf{117} (2010), 138--151. See Theorem 3.11 and Corollary 3.12.}
+\end{document}
+

@@ -6,10 +6,21 @@ I started Prime Atlas to see whether primes far apart on the number line could b
 
 | Research | Paper | Check the result |
 | --- | --- | --- |
+| [Dainiak’s conjecture](https://allprimes.com/dainiak/) | [Bipartite graphs · 4 pages](research/dainiak/Graphs.pdf) | [Lean proof and instructions](research/dainiak/) |
 | [Conjecture C on the hypercube](https://allprimes.com/conjecture-c/) | [Density zero for intersection sizes · 4 pages](research/conjecture-c/Density.pdf) | [Lean proof and instructions](research/conjecture-c/) |
 | [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
 | [Evans and Van Veen’s Conjecture 4.9](https://allprimes.com/conjecture-4-9/) | [Preprint v1 · 6 pages](research/evans-van-veen-49/paper/Conjecture49.pdf) | [Lean proof and review guide](research/evans-van-veen-49/) |
 | [The 14-bit covering problem](https://allprimes.com/covering.html) | [The limit of four bits · 14 pages](Limits/Limits.pdf) | [Lean proof and checks](Limits/README.txt) |
+
+## Dainiak’s conjecture
+
+**How few vertices does a bipartite graph need for exactly $k$ maximal independent sets?** I prove [Dainiak’s 2011 conjecture](https://arxiv.org/pdf/1111.4442#page=4). The minimum is asymptotic to $2\log_2 k$. The same construction shows that the fewest points needed for a topology with $k$ open sets is asymptotic to $\log_2 k$.
+
+[Build a graph](https://allprimes.com/dainiak/#explore) and inspect any of the 1,000,003 maximal independent sets in the 80-vertex example. The [saved graph and two counting methods](research/dainiak/example/) reproduce the count.
+
+- [Research paper](research/dainiak/Graphs.pdf) and [companion note](research/dainiak/Scope.pdf). The note compares earlier bounds and gives a separate written proof of the graph limit.
+- [Formal statements](research/dainiak/lean/DCLimit.lean#L45), [build instructions](research/dainiak/lean/README.md#replay) and [verification log](research/dainiak/lean/replay.txt). Lean 4.24.0 replayed all 229 declarations in 11 modules.
+- [Download the complete proof package](https://allprimes.com/dainiak/Dainiak-proofs.zip).
 
 ## Conjecture C on the hypercube
 
@@ -101,12 +112,12 @@ Each of the 16,384 original patterns has two starting primes whose prime positio
 
 ## Run the website locally
 
-The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, all four papers and their downloadable proof packages. From the repository root, run
+The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, all five research papers and their downloadable proof packages. From the repository root, run
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,037 website files.
+Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,046 website files.
 
 I welcome independent checks and references to earlier work. [Open a GitHub issue](https://github.com/alazarhailemeskel2026/prime-atlas/issues/new) with the relevant theorem, page or example.
