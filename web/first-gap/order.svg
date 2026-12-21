@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="264" viewBox="0 0 510 264" fill="none">
+<title>Adding a greatest point to an order with 6,910 ideals</title>
+<defs>
+<radialGradient id="halo"><stop stop-color="#8bf2e0" stop-opacity=".3"/><stop offset="1" stop-color="#8bf2e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="shine"><stop stop-color="#ffc676" stop-opacity=".5"/><stop offset="1" stop-color="#fbc06a" stop-opacity="0"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d2fff9"/><stop offset="1" stop-color="#55cfc0"/></linearGradient>
+</defs>
+<path stroke="#4fa99f" stroke-width="2.1" d="M84 134 L32 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M84 134 L76 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M84 134 L120 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M84 134 L164 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M84 134 L208 230"/>
+<path stroke="#c39457" stroke-width="2.1" d="M84 134 L252 36"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M221 134 L252 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M221 134 L296 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M221 134 L340 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M221 134 L164 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M221 134 L208 230"/>
+<path stroke="#c39457" stroke-width="2.1" d="M221 134 L252 36"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M407 134 L428 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M407 134 L472 230"/>
+<path stroke="#c39457" stroke-width="2.1" d="M407 134 L252 36"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M331 134 L384 230"/>
+<path stroke="#4fa99f" stroke-width="2.1" d="M331 134 L208 230"/>
+<path stroke="#c39457" stroke-width="2.1" d="M331 134 L252 36"/>
+<path stroke="#c39457" stroke-width="2.1" d="M475 134 L252 36"/>
+<circle cx="32" cy="230" r="32" fill="url(#halo)"/><circle cx="32" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="32" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="76" cy="230" r="32" fill="url(#halo)"/><circle cx="76" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="76" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="120" cy="230" r="32" fill="url(#halo)"/><circle cx="120" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="120" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="164" cy="230" r="32" fill="url(#halo)"/><circle cx="164" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="164" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="208" cy="230" r="32" fill="url(#halo)"/><circle cx="208" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="208" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="252" cy="230" r="32" fill="url(#halo)"/><circle cx="252" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="252" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="296" cy="230" r="32" fill="url(#halo)"/><circle cx="296" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="296" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="340" cy="230" r="32" fill="url(#halo)"/><circle cx="340" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="340" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="384" cy="230" r="32" fill="url(#halo)"/><circle cx="384" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="384" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="428" cy="230" r="32" fill="url(#halo)"/><circle cx="428" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="428" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="472" cy="230" r="32" fill="url(#halo)"/><circle cx="472" cy="230" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="472" cy="230" r="8.3" fill="url(#leaf)"/>
+<circle cx="84" cy="134" r="32" fill="url(#halo)"/><circle cx="84" cy="134" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="84" cy="134" r="8.3" fill="url(#leaf)"/>
+<circle cx="221" cy="134" r="32" fill="url(#halo)"/><circle cx="221" cy="134" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="221" cy="134" r="8.3" fill="url(#leaf)"/>
+<circle cx="407" cy="134" r="32" fill="url(#halo)"/><circle cx="407" cy="134" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="407" cy="134" r="8.3" fill="url(#leaf)"/>
+<circle cx="331" cy="134" r="32" fill="url(#halo)"/><circle cx="331" cy="134" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="331" cy="134" r="8.3" fill="url(#leaf)"/>
+<circle cx="475" cy="134" r="32" fill="url(#halo)"/><circle cx="475" cy="134" r="13" fill="#071310" stroke="url(#leaf)" stroke-width="1.2"/><circle cx="475" cy="134" r="8.3" fill="url(#leaf)"/>
+<circle cx="252" cy="36" r="32" fill="url(#shine)"/><circle cx="252" cy="36" r="13" fill="#071310" stroke="#ffd28a" stroke-width="1.2"/><circle cx="252" cy="36" r="8.3" fill="#ffd28a"/>
+</svg>

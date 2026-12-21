@@ -11,6 +11,7 @@ I started Prime Atlas to see whether primes far apart on the number line could b
 | [The 14-bit covering problem](https://allprimes.com/covering.html) | [The limit of four bits · 14 pages](Limits/Limits.pdf) | [Lean proof and checks](Limits/README.txt) |
 | [Evans and Van Veen’s Conjecture 4.9](https://allprimes.com/conjecture-4-9/) | [Preprint v1 · 6 pages](research/evans-van-veen-49/paper/Conjecture49.pdf) | [Lean proof and review guide](research/evans-van-veen-49/) |
 | [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
+| [The first gap on 16 points](https://allprimes.com/first-gap/) | [Cliques and finite topologies · 4 pages](research/first-gap/FirstGap.pdf) | [Examples, two exclusions and Lean witness](research/first-gap/) |
 | [Sun’s Conjecture 8.1](https://allprimes.com/sun-8-1/) | [Counterexample · 2 pages](research/sun-8-1/Sun81.pdf) | [Lean proof and instructions](research/sun-8-1/) |
 
 ## Dainiak’s conjecture
@@ -71,6 +72,14 @@ For example, the form $2x^2+33y^2$ represents $83=2\cdot5^2+33\cdot1^2$. The ori
 **Which ring class fields contain a given real cube root?** I propose proofs of [Conjectures 7.4 and 7.7](https://mathweb.ucsd.edu/~revans/hasse8.pdf#page=14) using a single test modulo 27. Theorem C gives the smallest index and describes all the indices that work.
 
 [Try the test](https://allprimes.com/cube-roots/#explore) or [read the paper](web/cube-roots/CubicRoots.pdf). The [verification package](web/cube-roots/CubicRoots-proof-files.zip) includes 6,435 field membership checks and 1,143 discriminant calculations. [Lean checks](web/cube-roots/Lean-Verification.txt) cover the integer congruences. The field arguments are in the paper.
+
+## The first gap on 16 points
+
+**Which integer first goes missing in both lists?** Every count from 17 through 6,910 occurs as the total number of cliques of a graph on 16 vertices. Every count from 2 through 6,910 occurs as the number of open sets of a topology on 16 points. I prove that 6,911 requires 17 points in both problems.
+
+[Explore the orders and their cliques](https://allprimes.com/first-gap/#explore) · [Read the paper](research/first-gap/FirstGap.pdf) · [Reproduce the computation](research/first-gap/) · [Download proof files](https://allprimes.com/first-gap/FirstGap-proofs.zip)
+
+Two enumeration programs rule out 6,911 on 16 vertices. A separate checker counts ideals and antichains for the smaller examples. Lean 4.24.0 verifies the 17-point order and its 6,911 ideals.
 
 ## Sun’s Conjecture 8.1
 

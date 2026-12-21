@@ -1,0 +1,196 @@
+\def\TitleMeta{The first gap in clique counts and finite topologies on 16 points}
+\input{common.tex}
+\linespread{1.09}
+\begin{document}
+\spacings
+\book{The first gap on 16 points}
+\kicker{Extremal graph theory and finite topology}
+\titleLine{The first gap in clique counts and\\finite topologies on 16 points}
+\byline
+
+How far can one count without a gap by varying a graph on 16 vertices, or by
+varying a topology on 16 points? I give a finite computer-assisted proof that the
+two lists first skip the same integer. The positive part uses a common family
+of partial orders. The exclusion ranges over all simple graphs.
+
+\head{Two first gaps}
+Write $c(n)$ for the least integer greater than $n+1$ missing from the clique
+counts of simple undirected graphs on $n$ vertices \refn{1}. Count every clique,
+including the empty set and singletons. Write $f(n)$ for the least integer
+$k\ge 2$ missing from the numbers of open sets of topologies on $n$ points, and
+$m(k)$ for the fewest points supporting $k$ open sets \refn{2}. There is no
+separation axiom.
+
+\Thm{Theorem.} Every integer from $17$ to $6{,}910$ occurs as a clique count on
+$16$ vertices. Every integer from $2$ to $6{,}910$ occurs as an open-set count
+on $16$ points. Both counts first attain $6{,}911$ at order $17$. In particular,
+\[
+   \boxed{\quad c(16)=f(16)=6{,}911 \qquad m(6{,}911)=17.\quad}
+\]
+The first gap is well below the maximum. The complete graph and the discrete
+topology each give $2^{16}=65{,}536$.
+
+\head{One construction for both lists}
+An ideal of a partial order is a subset closed under passing to smaller
+elements. In a finite order, taking maximal elements maps ideals bijectively
+to antichains. The inverse takes downward closure. Antichains are exactly the
+cliques in the graph joining incomparable pairs. The ideals also form a
+topology, since unions and intersections preserve downward closure.
+
+Conversely, for a finite topology put $x\preceq y$ when every open set
+containing $y$ contains $x$. This is a preorder. The principal lower set of
+$y$ is open by finite intersection, so its lower sets are exactly the open
+sets. Identifying points satisfying $x\preceq y$ and
+$y\preceq x$ gives a partial order with the same ideal count. Thus an
+exclusion for graphs on at most $16$ vertices also excludes all topologies
+on at most $16$ points.
+
+\newpage
+\heading{Construction}{From 6,910 to 6,911}
+Start with eleven incomparable points $0,\ldots,10$. Add points $11,\ldots,15$
+with respective strict lower sets $D_i$ encoded by the five integers
+\[
+         1543,\qquad 1592,\qquad 192,\qquad 1280,\qquad 0 .
+\]
+Bit $j$ has value $2^j$ and records membership of $j$. For instance,
+$D_{11}=\{0,1,2,9,10\}$. There are no other strict comparisons.
+Once an ideal meets the five added points in $S$, all points of
+$\bigcup_{i\in S}D_i$ are forced. Every remaining lower point is free.
+Writing $r(S)=11-|\bigcup_{i\in S}D_i|$ gives the following short calculation.
+\begin{center}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+$r$&0&1&2&3&4&5&6&7&8&9&10&11\\
+$\#\{S:r(S)=r\}$&2&2&2&6&4&4&4&2&0&4&0&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sum of $2^{r(S)}$ over these $32$ choices is $6{,}910$. Adjoin a greatest
+point. All old ideals remain ideals, and the only ideal containing the new
+point is the whole order. This adds exactly one. In the incomparability graph,
+the new vertex is isolated and adds just its singleton clique.
+
+\head{A certificate for the entire interval}
+Entry $k-1$ of the array in \code{orders.json} gives a list of masks
+$d_0,\ldots,d_{n-1}$ for each $1\le k\le 6{,}911$. Here $d_j$ includes $j$.
+The checker requires the highest set bit of $d_j$ to be $j$ and requires
+$d_i\subseteq d_j$ whenever bit $i$ occurs in $d_j$. These tests give the
+three partial-order axioms. It counts all masks $A$ satisfying
+$j\in A\Rightarrow d_j\subseteq A$. The result is $k$ in every case,
+with $n\le16$ through $6{,}910$. The first record represents the empty order. Each ideal test is a
+bitwise intersection of the truth tables of the required implications.
+A second count uses the comparability graph $G$. Its independent sets
+either omit $v$ or contain $v$ and avoid every neighbor, giving
+$I(G)=I(G-v)+I(G-N[v])$, with $I(\varnothing)=1$.
+
+\head{Reaching exactly sixteen points}
+For $k\ge2$, pull back the ideal topology under a surjection from a
+$16$-point set onto the order whenever $n\le16$. Surjectivity keeps distinct
+sets distinct. For $k\ge17$ and $n<16$, the clique graph must have an edge
+$ab$, since an edgeless graph has $n+1$ cliques. Delete $ab$ and adjoin a
+vertex adjacent exactly to the old common neighbors of $a,b$ \refn{1}.
+Replacing $\{a,b\}$ by that vertex pairs lost cliques with new ones.
+Repeat to reach $16$ vertices. This also reduces the exclusion to order $16$.
+
+\newpage
+\heading{Exclusion}{Why 6,911 cannot occur on 16 vertices}
+Pass to the complement graph and count independent sets. Suppose there
+are $K=6{,}911$. Choose a maximum independent set $X$ of size $w$, put
+$Y=V\setminus X$ and $t=16-w$. Let $u(S)$ count the neighbors in $X$ of
+$S\subseteq Y$. An independent $S$ can be extended by any subset of the
+unblocked vertices of $X$. Maximality of the size $w$ gives
+$|S|+w-u(S)\le w$. Hence
+\[
+ K=\sum_{\substack{S\subseteq Y\\S\ {\rm independent}}}2^{w-u(S)},
+ \qquad 2^w\le K,\qquad 11\le 2^t,\qquad K\le 2^w(3/2)^t .
+\]
+The binary expansion of $K$ has eleven ones, and adding a power of two
+increases the number of ones by at most one. The last bound sums
+$2^{w-|S|}$ over all subsets. Only $t=4,5,6,7$ remain.
+
+\head{Screening possible degrees}
+An isolated vertex would make the count even. Sort $Y$ by nondecreasing
+degrees $d_i$ into $X$. Each $d_i\ge1$ by maximality of $X$, and
+$\sum d_i\ge w$. Subtract $2^w+\sum_i2^{w-d_i}$ from $K$ to obtain the
+residual $R$. Each $S$ of size at least two contributes either zero or
+$2^j$ with
+\[
+  \max\Big(0,w-\sum_{i\in S}d_i\Big)\le j\le
+  w-\max\big(|S|,\max_{i\in S}d_i\big).
+\]
+The union contains each individual neighborhood and has size at most the sum of their sizes. Discard
+$R<0$ and $R$ exceeding the sum of the maxima. Starting with $B=\{0\}$,
+replace $B$ for each $S$ by $B\cup\bigcup_j(B+2^j)$, keeping values at
+most $R$. Reject if $R$ is absent. Allowing each choice independently
+can only enlarge the set of possible totals. The program represents $B$
+by a bit vector. It takes each shift from the same old vector, so a single
+subset cannot contribute twice.
+
+\head{Enumerating the edges}
+Fill the $X$-by-$Y$ incidence matrix one column at a time. Within any
+class of $h$ identical row prefixes, choose $v$ ones followed by $h-v$
+zeros, trying all choices that give the prescribed column sum. Permutations
+within each class preserve earlier columns, so induction retains every
+matrix up to a permutation of $X$. Reject if the remaining degrees cannot
+cover the untouched rows.
+
+For each completed matrix, repeat the upper-bound and sum tests with the
+actual $u(S)$, allowing only zero when $u(S)<|S|$. For every survivor try
+all $2^{\binom t2}$ edge sets on $Y$ and evaluate the exact sum above.
+This final step counts every independent $S$ for those edges, even if
+$X$ would cease to be maximum. The table on the next page gives the totals.
+
+\newpage
+\heading{Verification}{Reproducing the result}
+The columns below give the degree profiles after the numerical bounds and
+after the first sum test, the complete incidence matrices examined, the
+numbers surviving the upper and exact sum tests, and the final
+matrix--graph pairs evaluated by \code{cube/exclude.cjs}.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$t$&\colh{Bounds}&\colh{Sums}&\colh{Matrices}&\colh{Upper}&\colh{Exact}&\colh{Pairs}&\colh{Hits}\\
+\midrule
+4&171&71&7,389&2,851&215&13,760&0\\
+5&181&137&44,360&3,362&711&728,064&0\\
+6&87&84&878,680&416&276&9,043,968&0\\
+7&28&28&989,217&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of $1{,}919{,}646$ incidence matrices, $1{,}202$ reach the last step.
+None of the $9{,}785{,}792$ pairs gives $6{,}911$. Together with the
+constructions this proves the theorem.\done
+
+\head{A second enumeration}
+The program \code{row\_check.cjs} uses the same maximum-set reduction.
+It also bounds $j$ by $\sum_{i\notin S}d_i$, since every free row must
+meet $Y\setminus S$. It groups the rows by their first neighbor and
+enumerates sorted multisets of the remaining neighbors. Adding an edge
+inside $Y$ removes every contribution containing that pair. Trying pairs
+in increasing order covers every edge set, and totals can only decrease.
+This search examined $1{,}694{,}153$ matrices and also found no solution.
+
+\head{What the files verify}
+The \href{https://allprimes.com/first-gap/FirstGap-proofs.zip}{proof package}
+includes the two exclusions and \code{verify\_orders.py}, which checks
+$208{,}173{,}651$ subsets and counts antichains separately.
+Lean 4.24.0 verifies the encoded $17$-point order and its exact count in
+\code{Order6911.lean}. The interval and exclusion rely on the programs.
+
+The supplementary table of $m(k)$ uses Ayala's histograms through $15$
+points \refn{3}. Assuming those data are complete, $1{,}185$ integers
+through $6{,}910$ require exactly $16$ points. The theorem above uses
+no external histogram.
+
+\head{References}
+\reference{1}{P. Erd\H{o}s and M. Ern\'e,
+\href{https://www.renyi.hu/~p_erdos/1986-02.pdf}{Clique numbers of graphs},
+\emph{Discrete Mathematics} \textbf{59} (1986), 235--242. See pp.\ 235--236.}
+\reference{2}{K. Ragnarsson and B. E. Tenner,
+\href{https://arxiv.org/abs/0802.2550}{Obtainable sizes of topologies on finite sets},
+\emph{J. Combin. Theory Ser. A} \textbf{117} (2010), 138--151. Definitions 1.1 and 1.4.}
+\reference{3}{R. Ayala, \href{https://arxiv.org/abs/2606.31526}{The number of labeled partial orders and topologies on 19 points} (2026).
+See the accompanying \href{https://github.com/Rafael-Ayala/posets-and-topologies-19/blob/main/data/d_histograms.txt}{histograms of ideal counts}.}
+\end{document}

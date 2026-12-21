@@ -155,31 +155,16 @@
 @media print{.pa-top,.pa-end,.pa-next{display:none}}
 @media(prefers-reduced-motion:reduce){.art img,.study{transition:none}}
 
-/* Keep the three studies together on wide screens. */
+/* Two rows of paired studies on larger screens. */
 .study.cube-roots{--tint:#a7c9ff}
-@media(min-width:1050px){
- .catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.55vw,1.4rem)}
- .studybody{padding:clamp(1.2rem,1.74vw,1.65rem) clamp(1.14rem,1.72vw,1.56rem) .35rem}
- .studyline{font-size:.85rem;margin-bottom:1rem}
- .studyline span:first-child{font-size:.76rem}
- .study h2{font-size:clamp(1.63rem,2.44vw,2.08rem)}
- .studybody p{font-size:clamp(.97rem,1.21vw,1.04rem);line-height:1.54;margin:.86rem 0 1.45rem}
- .studyfoot{font-size:clamp(.88rem,1.16vw,.96rem);gap:clamp(.6rem,1.1vw,1rem)}
- .studyfoot a,.opener{padding:.95rem 0}
- .art span{font-size:clamp(1rem,1.42vw,1.2rem);left:clamp(.92rem,1.5vw,1.48rem)}
-}
-@media(min-width:1050px) and (max-width:1280px){.studyfoot small{display:none}}
 @media(min-width:701px) and (max-width:1049px){
- .catalog .study:first-child{grid-column:1/-1;display:grid;grid-template-columns:39% minmax(0,1fr)}
- .study:first-child .art{aspect-ratio:auto;border:0;border-right:1px solid #414142}
- .study:first-child .art img{position:absolute;inset:0;object-position:82% center}
- .study:first-child .art:before,.study:first-child .art span{display:none}
- .study:first-child .studybody{padding-inline:clamp(1.4rem,3vw,2rem)}
- .study:first-child .studybody p{margin:.7rem 0 1.1rem}
- .study:first-child h2{font-size:clamp(2.1rem,4.5vw,2.9rem)}
- .study:not(:first-child) h2{font-size:clamp(1.62rem,3.82vw,2.2rem)}
+ .study h2{font-size:clamp(1.62rem,3.82vw,2.2rem)}
  .studyfoot small{display:none}
 }
+.study.first-gap{--tint:#ffcf87}
+.first-gap .art img{width:66%;margin-left:auto;object-fit:contain}
+.first-gap .art:before{background:linear-gradient(90deg,#000 0%,transparent 37%)}
+@media(max-width:700px){.first-gap .art{aspect-ratio:3.14}}
 @media(max-width:700px){.cube-roots .art{aspect-ratio:3.14}.cube-roots .art img{object-fit:cover}}
 .sun-feature .art img{width:65%;margin-left:auto;object-fit:contain}
 .sun-feature .art:before{background:linear-gradient(90deg,#000 0%,transparent 43%)}
