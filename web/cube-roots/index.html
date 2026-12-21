@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://allprimes.com/cube-roots/">
+<meta name="description" content="Explore my proposed proofs of Conjectures 7.4 and 7.7. Try the test modulo 27 on 1,143 quadratic integers and compare it with field calculations.">
+<meta property="og:url" content="https://allprimes.com/cube-roots/">
+<meta property="og:title" content="Cube roots in ring class fields · Prime Atlas">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Explore my proposed proofs of Conjectures 7.4 and 7.7. Try the test modulo 27 on 1,143 quadratic integers and compare it with field calculations.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="author" content="Alazar Hailemeskel">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<title>Cube roots in ring class fields · Prime Atlas</title>
+<script defer src="sample.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the overview</a>
+<header class="mast"><div class="shell mast-inner"><a class="brand" href="../" aria-label="Prime Atlas home"><img src="mark.svg" width="37" height="37" alt=""><span>Prime <em>Atlas</em></span></a>
+<nav aria-label="Main">
+<a href="#results">Results</a>
+<a href="#explore">Examples</a>
+<a href="#checks">Verification</a>
+<a href="paper.html">Paper</a>
+</nav>
+<a class="access" href="../#research">All research</a></div></header>
+<main id="main">
+<section class="hero shell" aria-labelledby="title">
+<div class="intro">
+<p class="overline">Algebraic number theory</p>
+<h1 id="title">Cube roots in<br><em>ring class fields</em></h1>
+<p class="intro-text">I propose proofs of Conjectures 7.4 and 7.7 using one test modulo 27. I combine the test with the reduced input’s coefficients to find every field in the family that contains the real cube root.</p>
+<div class="byline"><strong>Alazar Hailemeskel</strong><span>Preprint v1 · 20 December 2026</span></div>
+<div class="links"><a class="button primary" href="paper.html"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 6c-3-2.4-6.2-2.4-10-1v14c3.6-1.5 7.4-1.2 10 1 2.6-2.2 6.4-2.5 10-1V5c-3.8-1.4-7-1.4-10 1v14"/></svg> Read the paper</a><a class="button" href="CubicRoots.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 20 19v-3"/></svg> Download PDF</a></div>
+</div>
+<figure class="clock">
+<svg id="wheel" viewBox="-265 -265 530 530" role="img" aria-label="Cubic map of the 27 residues"></svg>
+<figcaption>
+<div class="live-formula" id="live-formula">g(T) = T³ + 24T − 218</div>
+<div class="keyline"><span id="wheel-key">Gold paths end at zero</span><span class="sep">·</span><a href="#explore">Change example</a></div>
+</figcaption>
+</figure>
+</section>
+<section class="shell section" id="results" aria-labelledby="results-title">
+<div class="section-head">
+<h2 id="results-title">Two conjectures, one test</h2>
+<p>I use the same cubic congruence to answer two questions from the <a href="https://mathweb.ucsd.edu/~revans/hasse8.pdf#page=14" target="_blank" rel="noopener noreferrer">2025 paper by Evans, Lemmermeyer, Sun and Van Veen</a>.</p>
+</div>
+<div class="findings">
+<details open>
+<summary><span class="idtag">Conjecture 7.4</span><span class="question">Which cube roots belong to the field?</span><span class="toggler"></span></summary>
+<div class="answer"><p>Let <i>d</i> &gt; 1 be squarefree. Take a nonzero algebraic integer <i>u</i> in ℚ(√<i>d</i>) with trace <i>s</i> and norm <i>n</i>³, where <i>n</i> is an integer and 3 ∤ <i>n</i>. I replace the published table with a single test for an integer solution <i>T</i>.</p>
+<p class="display">T³ − 3nT − s ≡ 0 &nbsp; (mod 27)</p>
+<p>The real cube root of <i>u</i> lies in <i>M</i><sub>c</sub> if and only if the congruence has a solution. Here <i>M</i><sub>e</sub> is the ring class field for ℤ[<i>e</i>√(−3<i>d</i>)] and <i>c</i> is the product of the distinct rational primes dividing <i>u</i> but not <i>d</i>. The proof explains why the behavior at 3 decides membership.</p><a href="paper.html#page-2">Read the local argument</a></div>
+</details>
+<details>
+<summary><span class="idtag">Conjecture 7.7</span><span class="question">What is the discriminant?</span><span class="toggler"></span></summary>
+<div class="answer"><p>For a noncube with cube-free rational content, I use the same test to select a row, even when 3 divides <i>n</i>. The column depends on whether 3 divides <i>d</i>. The entries are the norms of the relative discriminant after dividing by <i>c</i><sub>*</sub>⁸.</p>
+<table><thead><tr><th>Real cube root</th><th>3 ∤ d</th><th>3 ∣ d</th></tr></thead><tbody><tr><td>In <i>M</i><sub>c</sub></td><td>1</td><td>3⁶</td></tr><tr><td>Outside <i>M</i><sub>c</sub></td><td>3⁸</td><td>3¹⁸</td></tr></tbody></table>
+<p>Use <i>c</i><sub>*</sub> = <i>c</i>, except when <i>d</i> ≡ 3 (mod 4). In that case take the odd part of <i>c</i>.</p><a href="paper.html#page-4">Read the discriminant calculation</a></div>
+</details>
+<details>
+<summary><span class="idtag">Theorem C</span><span class="question">What is the smallest possible index?</span><span class="toggler"></span></summary>
+<div class="answer"><p>Divide <i>u</i> by the largest positive integer cube that divides it in the ring of integers. Recompute <i>s</i>, <i>n</i> and <i>c</i> for this reduced input. Let <i>m</i> be the odd part of <i>c</i> if the congruence has a solution, and three times that odd part otherwise.</p>
+<p class="display">∛u ∈ M<sub>e</sub> &nbsp;⇔&nbsp; m ∣ e</p>
+<p>This gives every index, including the smallest. For example, the real cube root of 6 + 3√7 belongs to precisely the fields with index divisible by 9.</p><a href="paper.html#page-5">Read the proof of Theorem C</a></div>
+</details></div>
+</section>
+<section id="explore" class="shell section explore" aria-labelledby="ex-title">
+<div class="section-head"><h2 id="ex-title">Try the test</h2><p>Choose a quadratic integer from the experiment. Compare the formula with direct field calculations for indices 1 through 9.</p></div>
+<div class="lab">
+<div class="select-pane">
+<div class="select-pair">
+<div><label for="filter">Sample</label><div class="select-wrap"><select class="filter" id="filter"><option value="featured">Featured</option><option value="all">All noncubes</option><option value="exception">Table disagreements</option></select></div></div>
+<div><label for="case">Quadratic integer <i>u</i></label>
+<div class="select-wrap"><select id="case" aria-describedby="case-caption"></select></div></div>
+</div>
+<p id="case-caption">Six featured examples from 1,143 noncubes.</p>
+<dl class="facts">
+<div><dt>Trace <i>s</i></dt><dd id="trace"></dd></div>
+<div><dt>Norm <i>n</i>³</dt><dd id="norm"></dd></div>
+<div><dt>Product <i>c</i></dt><dd id="product"></dd></div>
+</dl>
+<p class="case-note" id="case-note"></p>
+<div class="example-actions"><button type="button" id="next">Next example</button><a href="#top">View residue map</a></div>
+</div>
+<div class="prediction" aria-live="polite" aria-atomic="true">
+<p id="outcome"></p>
+<p class="equation" id="expr"></p>
+<p id="roots"></p>
+<div class="scale-head">Field index <i>e</i></div>
+<div id="levels"></div>
+<div class="legend"><span>Included</span><span>Excluded</span><span>Prediction only</span></div>
+<p class="level-summary" id="level-summary"></p>
+<p class="normline">Normalized discriminant norm <strong id="d-norm"></strong></p>
+</div>
+</div>
+<noscript>The interactive examples need JavaScript. All arguments, the worked cases and the results are available in the paper.</noscript>
+</section>
+<section class="shell section" id="checks" aria-labelledby="checks-title">
+<div class="section-head"><h2 id="checks-title">Verification</h2><p>I welcome independent review of the written proofs. The verification package includes the source, scripts, numerical results and Lean log.</p></div>
+<div class="stats"><div><b>6,435</b><strong>Field membership checks</strong><p>I checked 1,292 inputs, including 149 cubes. All 2,199 inclusions and 4,236 exclusions matched the formula.</p></div><div><b>1,143</b><strong>Discriminant calculations</strong><p>Every noncube in the sample matched the predicted value. Different inputs can generate the same field.</p></div><div><b>57</b><strong>Lean declarations replayed</strong><p>Lean verified the integer congruences. I give the field-theoretic proofs in the paper. Those arguments have yet to be formalized.</p></div></div>
+<div class="links"><a class="button primary" href="CubicRoots-proof-files.zip" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 20 19v-3"/></svg> Verification package</a><a href="Lean-Verification.txt" target="_blank" rel="noopener noreferrer">Lean log</a><a href="paper.html#page-8">Sources</a></div>
+</section>
+</main>
+<footer class="shell"><a href="../#research">All research</a><a href="../credits.html">Sources and credits</a><a href="#top">Back to top</a></footer>
+</body>
+</html>

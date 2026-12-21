@@ -1,0 +1,26 @@
+{
+  "roots": [
+    "GJDensityIntervals",
+    "GJDensityAmbient",
+    "GJProjectionBridge"
+  ],
+  "lean": "4.24.0",
+  "recommended_mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "sha256": {
+    "BooleanBound.lean": "fc1854849cd71d6802bbf7d221ae25ae14e2c2b36d7ee944168479a1dff10cb1",
+    "GJModel.lean": "b9d58407924254926bea418e576d9ec48dfe211dbf0af7ef016960dcbdbb74cf",
+    "GJProjection.lean": "9552d38a6cc8279aee6b254b8ef503093966464ffae1ca6cf19288f9c320abc8",
+    "GJUnary.lean": "cb9283d87d9cb674b15168e7e1285dcea9d200a47afde6294f70b7221ca8839d",
+    "SupportBound.lean": "6c7c800c286c098e5b19fdeda1cce13c06a32e97ba6e9965815eefbff80a7ad0",
+    "GJSplit.lean": "4be9613e6d6490c211e8383e402b6c670fb16cc9c29067845207e6a2739ade17",
+    "GJCore.lean": "f36154fac021875c8d62e0cc34637168212ab4efb161d28386cd37b16ee498fc",
+    "GJDensity.lean": "3bb19c89635acd36fd8c1ca17f9ffa8b8853ba4a74c0f8b56dfe36782f3d5ecc",
+    "GJProjectionSizes.lean": "bb6d6eed1712bcb453f55572424d6bf5361bd41ac108ad24bc6c0108edf0a32e",
+    "GJDensityIntervals.lean": "8636d78e365bd53d33f3fe7b672475d05153db77883aadbff71d51d57d63098e",
+    "GJDensityAmbient.lean": "00ce8ad3e737264b38b5f00e7a82a508143552b129c09866813790956ef35887",
+    "GJProjectionBridge.lean": "50b3ba384791bf2a427a8743c668a747d292ab8a11c693611425514e4b6f5863",
+    "AuditGJ.lean": "f2da2df596dd87db6107a27371840c1bdffceced211de047fcd60036c101a734",
+    "verify_gj.py": "59451bffdb25113637322c5089a99ead82cb6f371e428b387e3515672b16becb",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  }
+}

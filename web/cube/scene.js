@@ -132,7 +132,7 @@ function createPrimeScene(canvas, onPick, onMove, onHover) {
     function point([x,y],color,r) {
       ctx.shadowColor=color; ctx.shadowBlur=10*dpr;
       ctx.beginPath();ctx.arc(x,y,r,0,tau);
-      ctx.fillStyle='#05111e';ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle='#000000';ctx.fill();ctx.shadowBlur=0;
       ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();
       ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r*.53,0,tau);ctx.fill();
       ctx.fillStyle='white';ctx.beginPath();ctx.arc(x,y,r*.235,0,tau);ctx.fill();
@@ -158,10 +158,10 @@ function createPrimeScene(canvas, onPick, onMove, onHover) {
           const [ex,ey] = b?p1:p0;
           ctx.beginPath();ctx.moveTo(joint,ty);
           ctx.bezierCurveTo(lerp(joint,ex,.48),ty,lerp(joint,ex,.47),ey,ex,ey);
-          ctx.strokeStyle='rgba(1,9,18,.68)';ctx.lineWidth=4;ctx.stroke();
+          ctx.strokeStyle='rgba(0,0,0,.68)';ctx.lineWidth=4;ctx.stroke();
           ctx.strokeStyle=colors[b];ctx.lineWidth=1.6;ctx.stroke();
         }
-        ctx.fillStyle='#0a1e30';ctx.strokeStyle='#7390a8';ctx.lineWidth=1;
+        ctx.fillStyle='#000000';ctx.strokeStyle='#7390a8';ctx.lineWidth=1;
         ctx.beginPath();ctx.roundRect(tx-tw/2,ty-12,tw,24,6);ctx.fill();ctx.stroke();
         ctx.fillStyle='#f7fbff';ctx.textAlign='center';ctx.textBaseline='middle';
         ctx.fillText(word,tx,ty+.5);

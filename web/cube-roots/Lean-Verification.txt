@@ -1,0 +1,19 @@
+lean --version
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+lean -j1 -M1600 -s65536 -o CubicTable74.olean CubicTable74.lean
+'CubicTable74.table' depends on axioms: [propext, Quot.sound]
+'CubicTable74.halfTrace' depends on axioms: [propext, Quot.sound]
+'CubicTable74.nineTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTable74.integerRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTable74.shiftedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTable74.allRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTable74.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j1 -M1600 -s65536 --run Replay.lean
+PASS CubicTable74. Replayed 57 declarations. Zero skipped.
+
+SHA-256
+e11558d8bad465d6e210abe02c011bbf9eeeaeb128116be997ac0b2c3e46e854  CubicTable74.lean
+e1f2d3d831931698ccc304abac79cd9e6d6722099a7d7ed611b06a619ac6181f  Replay.lean
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain

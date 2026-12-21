@@ -2,12 +2,25 @@
 
 **Alazar Hailemeskel** · [allprimes.com](https://allprimes.com/) · [Explore 939 prime patterns](https://allprimes.com/#prime-patterns) · [Open the 3D atlas](https://allprimes.com/atlas/#view=54)
 
-I started Prime Atlas to see whether primes far apart on the number line could become neighbors on a map. Here are the two papers, their proofs and the experiments behind them.
+I started Prime Atlas to see whether primes far apart on the number line could become neighbors on a map. This repository contains my research papers, proof files and interactive examples.
 
 | Research | Paper | Check the result |
 | --- | --- | --- |
+| [Conjecture C on the hypercube](https://allprimes.com/conjecture-c/) | [Density zero for intersection sizes · 4 pages](research/conjecture-c/Density.pdf) | [Lean proof and instructions](research/conjecture-c/) |
+| [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
 | [Evans and Van Veen’s Conjecture 4.9](https://allprimes.com/conjecture-4-9/) | [Preprint v1 · 6 pages](research/evans-van-veen-49/paper/Conjecture49.pdf) | [Lean proof and review guide](research/evans-van-veen-49/) |
 | [The 14-bit covering problem](https://allprimes.com/covering.html) | [The limit of four bits · 14 pages](Limits/Limits.pdf) | [Lean proof and checks](Limits/README.txt) |
+
+## Conjecture C on the hypercube
+
+**How many vertices of a Boolean cube can lie on a real subspace?** For fixed dimension $k$, let $H_k$ collect every distinct count attainable in any ambient dimension $n \ge k$. I prove that $|H_k|/2^k$ tends to zero as $k$ grows. This proves [Groenland and Johnston’s Conjecture C](https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf#page=14) and answers the interval question that follows it.
+
+Above any fixed positive fraction of $2^k$, the number of distinct attainable counts grows at most polynomially in $k$. The [four-page paper](research/conjecture-c/Density.pdf) gives the direct geometric proof. [Rotate a plane through the cube](https://allprimes.com/conjecture-c/) or [compare exact upper-half counts](https://allprimes.com/conjecture-c/#counts) from Groenland and Johnston’s earlier theorem.
+
+- [Formal statement](research/conjecture-c/lean/GJDensityIntervals.lean#L63) and [definition in real space](research/conjecture-c/lean/GJProjectionBridge.lean#L63)
+- [Rebuild instructions](research/conjecture-c/lean/VERIFY.md), [verification log](research/conjecture-c/lean/replay.log) and [downloadable proof files](https://allprimes.com/conjecture-c/Conjecture-C-proofs.zip)
+
+Lean 4.24.0 replayed all 130 declarations across 12 project modules. Independent mathematical review and assessment of priority are pending.
 
 ## Evans and Van Veen’s Conjecture 4.9
 
@@ -88,12 +101,12 @@ Each of the 16,384 original patterns has two starting primes whose prime positio
 
 ## Run the website locally
 
-The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, both papers and the downloadable proof packages. From the repository root, run
+The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, all four papers and their downloadable proof packages. From the repository root, run
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 988 website files.
+Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,037 website files.
 
 I welcome independent checks and references to earlier work. [Open a GitHub issue](https://github.com/alazarhailemeskel2026/prime-atlas/issues/new) with the relevant theorem, page or example.

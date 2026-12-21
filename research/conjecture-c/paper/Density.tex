@@ -1,0 +1,130 @@
+\def\TitleMeta{Density zero for intersection sizes of real subspaces with Boolean cubes}
+\input{common.tex}
+\linespread{1.108}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\bounds}{(k+2)^{2^{4\cdot 4^d}}}
+\newcommand{\key}[1]{\textsf{\bfseries\color{jade}#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\begin{document}
+\spacings
+\titleLine{Density zero for intersection sizes of\\real subspaces with Boolean cubes}
+{\large Alazar Hailemeskel\par}
+{\sffamily\color{soft}Extremal combinatorics \quad $\cdot$ \quad Discrete geometry\par}
+\vspace{3pt}
+
+A real $k$-dimensional subspace contains at most $2^k$ vertices of a Boolean cube. If the ambient dimension can be chosen freely, how many different counts between $1$ and $2^k$ are possible? I prove that the fraction of attainable integers tends to zero. This answers Conjecture~C of Groenland and Johnston and the interval question immediately following it~\refn{1}.
+
+\head{1 \quad The result}
+Put $Q_n=\B^n$ and define the set of distinct intersection sizes
+\[
+ \cH_k=\{\,|V\cap Q_n|: n\ge k,\ V\le\R^n,\ \dim V=k\,\}.
+\]
+Write $\cH_k^{\rm aff}$ for the corresponding set obtained by allowing affine translates of $V$. Here $k$ is fixed inside each union, with no upper bound on $n$.
+
+\tagline{Theorem 1.}For either $H_k=\cH_k$ or $H_k=\cH_k^{\rm aff}$,
+\[
+ \lim_{k\to\infty}\frac{|H_k|}{2^k}=0 .
+\]
+More precisely, for integers $0\le d\le k$,
+\[
+ \big|H_k\cap[2^{k-d},2^k]\big|\;\le\; \bounds .
+ \tag{1}
+\]
+For each fixed $d$, the right side is a polynomial in $k$. The exponent is large, so the estimate is most useful as $k$ tends to infinity.
+
+\head{Why powers of two appear}
+For $k\ge2$, the plane $z=x+y$ in $\R^3$ contains three cube vertices. In its product with $\R^{k-2}$ the count is $3\cdot2^{k-2}$. More generally, after fixing a suitable set of coordinates, every nonempty branch of the intersection has a power-of-two size. The key is that a large intersection needs only a bounded number of coordinates to reach this point.
+
+\head{Prior work}
+Melo and Winter describe the projection onto independent coordinates~\refn{2}. Groenland and Johnston use antichains and condition on fresh coordinates to bound intersection sizes~\refn{1}. For graph clique counts, Erd\H{o}s and Ern\'e use a decomposition into powers of two~\refn{3}. The proof below combines these ideas by stopping as soon as every residual test concerns at most one bit.
+\newpage
+\topline{From linear tests to subcubes}
+\head{2 \quad A bound for a single test}
+Let $L$ be a real affine form with $r\ge2$ nonzero coefficients on independent uniform bits $X_1,\ldots,X_r$. Then
+\[
+ \Pr[L(X)\in\B]\le
+ \rho(r):=2^{-r}\binom{r+1}{\lfloor(r+1)/2\rfloor}
+ \le (1+r/4)^{-1/2}. \tag{2}
+\]
+For each successful input there is a unique bit $y$ with $L(X)-y=0$. Complement the variables with negative coefficients, including $y$, and absorb the constant terms. All coefficients are now positive. Identifying an assignment with the set of its ones, two distinct solutions cannot be nested. They form an antichain.
+
+A uniformly random permutation of the $r+1$ indices gives a chain of initial segments. The chain meets the antichain at most once. A given set of size $j$ appears with probability $1/\binom{r+1}{j}$, at least the reciprocal of the largest binomial coefficient. Summing these probabilities proves the first bound.
+
+For $j\ge1$, both $\rho(2j)$ and $\rho(2j+1)$ equal $a_j=\binom{2j+1}{j}/4^j$. Since
+\[
+ a_1^2=\frac9{16}\le\frac47,\qquad
+ \frac{a_{j+1}^2}{a_j^2}=\frac{(2j+3)^2}{(2j+4)^2}
+ \le \frac{2j+5}{2j+7},
+\]
+induction gives $a_j^2\le4/(2j+5)$, which suffices for both parities.
+
+\head{3 \quad Exposing coordinates}
+Choose $k$ ambient coordinates on which the projection of the affine space is bijective onto $\R^k$. A nonsingular $k$-row minor of a basis matrix for its direction space gives such a projection. Every remaining coordinate is an affine form in the $k$ inputs. Thus the intersection size $t$ counts inputs $x\in Q_k$ for which every form takes a value in $\B$.
+
+Start with no exposed inputs. Whenever a form has at least two unexposed inputs with nonzero coefficients, select it and expose all those inputs. Fix the choices from the supports alone, before sampling any bits. Write $r_1,\ldots,r_s$ for the numbers of fresh inputs at successive steps and $B=\sum_i r_i$.
+
+For each assignment of the earlier bits, the current test has $r_i$ independent fresh bits. Its constant term may change, but (2) holds uniformly. All earlier selected tests are already determined. Success on every test implies success on the selected ones, so
+\[
+ \frac{t}{2^k}\le\prod_{i=1}^s(1+r_i/4)^{-1/2}
+ \le (1+B/4)^{-1/2}. \tag{3}
+\]
+The second inequality follows by expanding the product of $1+r_i/4$. Overlap among the original supports is allowed.
+\newpage
+\topline{Counting the possible sizes}
+\head{4 \quad Proof of Theorem 1}
+Fix one of the $2^B$ assignments to the exposed bits. At termination every residual form is constant or depends on just one remaining input. A constant can reject the whole branch. Tests involving a single bit intersect to allow no values, one value or both. Thus each nonempty branch is a subcube of the input cube, of size $2^e$ for some integer $0\le e\le k$.
+
+The branches account for all successful inputs exactly once. For some $B$ with $0\le B\le k$, equation (3) and the branch decomposition give
+\[
+ (B+4)t^2\le4\,(2^k)^2,\qquad
+ t=\sum_{\nu=1}^{u}2^{e_\nu},\qquad u\le 2^B. \tag{4}
+\]
+Allow the empty sum if $t=0$. This bound does not involve the number of output forms or their coefficients.
+
+Suppose now that $t\ge2^{k-d}$. Then $B+4\le4\cdot4^d$. To encode any such $t$, take $2^{4\cdot 4^d}$ slots and put one summand in each used slot. Each slot has $k+2$ options, namely $0,2^0,\ldots,2^k$. The sum of the entries recovers $t$. Counting all lists, including many that have the same sum, gives (1).
+
+At most $2^{k-d}$ nonnegative integers are smaller than the threshold. Hence
+\[
+ 0\le \frac{|H_k|}{2^k}
+ \le 2^{-d}+\frac{\bounds}{2^k}.
+\]
+For each fixed $d$ the second term tends to zero. The upper limit is at most $2^{-d}$ for every $d$, so it is zero.\done
+
+\head{5 \quad Conjecture C and the interval question}
+For any fixed integer $M\ge0$, and $k\ge M$, the theorem gives
+\[
+ \frac{|\cH_k\cap[0,2^{k-M}]|}{2^{k-M}}
+ \le 2^M\frac{|\cH_k|}{2^k}\longrightarrow0 .
+\]
+In particular the left side is at most $1/2$ for all sufficiently large $k$, proving Conjecture~C with $\varepsilon=1/2$. Likewise, for fixed $0<\alpha<\beta<1$,
+\[
+ \frac{|\cH_k\cap[\alpha2^k,\beta2^k]|}{(\beta-\alpha)2^k}
+ \le\frac{|\cH_k|}{(\beta-\alpha)2^k}\longrightarrow0 .
+\]
+The number of integers in either interval differs from its length by at most one. In each case the fraction missing therefore tends to one. The same arguments apply to affine subspaces. The estimates do not locate the first missing positive integer.
+\newpage
+\topline{Extensions and verification}
+\head{6 \quad One ambient cube}
+Let $S_n$ consist of the sizes obtained from all subspace dimensions in the single cube $Q_n$. Then $|S_n|=o(2^n)$. The set $S_n$ is contained in $\bigcup_{k=0}^n H_k$. Given $\eta>0$, choose $K$ so that $|H_k|\le\eta 2^k$ for $k\ge K$. After division by $2^n$, the sum of the first $K$ cardinalities tends to zero and the remaining sum is at most $2\eta$. Let $\eta$ decrease to zero.
+
+\head{A second route to density zero}
+There is also a short deduction from Tantau's closure theorem~\refn{4}. If $t/2^k\ge\delta>0$, every coordinate test must pass with probability at least $\delta$. By (2), each test therefore depends on at most $w=\lceil4/\delta^2\rceil$ bits. For each rejected pattern on its support, impose a clause false exactly on that pattern. Their conjunction has clause width at most $w$ and acceptance probability $t/2^k$.
+
+These probabilities lie in a closed countable subset of $[0,1]$. Closure follows from~\refn{4}, and countability from finite descriptions. A compact countable set can be covered by finitely many open intervals of arbitrarily small total length. For a fixed cover of total length $\eta$ with $m$ intervals, at most $\eta 2^k+2m$ points of the grid $2^{-k}\mathbb Z$ lie in it. Let $k$ grow, then let $\eta$ and $\delta$ decrease to zero. This argument gives the limit without the polynomial estimate (1).
+
+\head{Formal verification}
+The accompanying Lean 4.24.0 files prove the direct argument. The definitions are related to real subspaces by \code{GJ.linearSizes\_spec} and \code{GJ.affineSizes\_spec}. The main statements are \code{GJ.real\_cube\_density\_zero}, \code{GJ.conjectureC} and \code{GJ.linear\_interval\_density\_zero}. The kernel replay covers 130 declarations in 12 project modules. The alternative argument using~\refn{4} is separate from the formal proof.
+
+\head{References}
+{\small
+\refn{1} C. Groenland and T. Johnston. \href{https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf\#page=14}{Intersection sizes of linear subspaces with the hypercube}. \emph{J. Combin. Theory Ser. A} \textbf{170} (2020), 105142. See the authors' 2018 revision, pp.~10--11 and \S6, p.~14. \href{https://doi.org/10.1016/j.jcta.2019.105142}{Journal record}.
+
+\refn{2} N. Melo and A. Winter. \href{https://arxiv.org/pdf/1712.01763\#page=2}{Intersection patterns of linear subspaces with the hypercube}. \emph{J. Combin. Theory Ser. A} \textbf{164} (2019), 60--71. See the preprint, p.~2.
+
+\refn{3} P. Erd\H{o}s and M. Ern\'e. \href{https://www.renyi.hu/~p_erdos/1986-02.pdf\#page=2}{Clique numbers of graphs}. \emph{Discrete Math.} \textbf{59} (1986), 235--242. See the proof of Theorem~1.
+
+\refn{4} T. Tantau. \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol234-ccc2022/LIPIcs.CCC.2022.2/LIPIcs.CCC.2022.2.pdf\#page=16}{On the satisfaction probability of $k$-CNF formulas}. \emph{CCC 2022}, article 2, Corollary~3.6, p.~2:16.\par}
+\credits{I used AI assistance to develop the argument, search the literature, formalize the proof in Lean and draft this paper. External mathematical review and assessment of priority are pending.}
+\end{document}

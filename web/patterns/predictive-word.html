@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#000000">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hidden sites · Prime Atlas</title>
 <style>
-:root{color-scheme:dark;--sky:#060f18;--rail:#0d1721;--lift:#14232f;--well:#09131d;--line:#253746;--brim:#344857;--ink:#ecf1f4;--soft:#afbeca;--dim:#93a8ba;--a:#80e1cd;--aw:#b8f9e7;--b:#ffc184;--blue:#9eb9fb;--lav:#c7b2ff;--red:#ff9b9b;--mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--serif:Georgia,'Times New Roman',serif}
+:root{color-scheme:dark;--sky:#000000;--rail:#101011;--lift:#1c1c1d;--well:#070708;--line:#2d2d2e;--brim:#414142;--ink:#ecf1f4;--soft:#c0c1c2;--dim:#abacad;--a:#80e1cd;--aw:#b8f9e7;--b:#ffc184;--blue:#9eb9fb;--lav:#c7b2ff;--red:#ff9b9b;--mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace;--sans:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;font:15px/1.45 var(--sans);font-variant-numeric:tabular-nums;background:var(--sky);color:var(--ink)}
@@ -13,7 +14,7 @@ h1,h2,h3,p,figure,fieldset,output,ol{margin:0}
 button,select,input{font:inherit;color:inherit;background:var(--well);border:1px solid var(--brim);border-radius:7px;padding:8px 11px;min-width:0}
 button,select,summary,a{cursor:pointer;touch-action:manipulation}
 button,select{font-size:13px;font-weight:550;line-height:1.3}
-button:hover:not(:disabled),select:hover:not(:disabled),input:hover:not(:disabled){background:#182b3a;border-color:#54718a}
+button:hover:not(:disabled),select:hover:not(:disabled),input:hover:not(:disabled){background:#212122;border-color:#6a6a6b}
 button:disabled,input:disabled,select:disabled{opacity:.54;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 button[aria-pressed=true]{color:var(--aw);background:#163536;border-color:#448d80}
@@ -50,7 +51,7 @@ h1{font:normal clamp(27px,2.6vw,39px)/1.16 var(--serif);letter-spacing:-.018em}
 #cuts{color:var(--ink);font-family:var(--mono);font-size:13px}
 .alert{color:var(--red);padding:8px 12px;border:1px solid #4d343d;font-size:14px;background:#21181e}
 .lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,31%,425px);border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
-.left{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 50% 45%,#122536 0,#081522 72%,#07121c 100%)}
+.left{display:flex;flex-direction:column;min-width:0;background:#000000}
 .stagebar{padding:14px 16px 2px;position:relative;z-index:2;flex-wrap:wrap}
 .stagebar strong{font-size:14px;font-weight:590}
 .stagebar strong span{color:var(--a)}
@@ -59,15 +60,15 @@ h1{font:normal clamp(27px,2.6vw,39px)/1.16 var(--serif);letter-spacing:-.018em}
 .canvasWrap{position:relative;flex:1 0 390px;min-height:390px;isolation:isolate;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas.dragging{cursor:grabbing}
-.hover{position:absolute;z-index:1;pointer-events:none;background:rgba(7,17,27,.96);border:1px solid #4a6676;border-radius:8px;box-shadow:0 8px 20px #0509117a;padding:9px 12px;font-size:12px;line-height:1.6;color:var(--soft)}
+.hover{position:absolute;z-index:1;pointer-events:none;background:rgba(0,0,0,.96);border:1px solid #5d5d5e;border-radius:8px;box-shadow:0 8px 20px #0404047a;padding:9px 12px;font-size:12px;line-height:1.6;color:var(--soft)}
 .hover b{display:block;color:var(--ink);font:600 13px var(--mono)}
 .plotNote{padding:0 16px 13px;font-size:12px;color:var(--dim)}
-.atFoot{padding:13px 16px;background:#0d1a26c2;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.atFoot{padding:13px 16px;background:#111112c2;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
 .atFoot .row{gap:12px;flex-wrap:wrap}
 .key{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--soft)}
 .dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:currentColor}
 .atFoot span.right{font-size:12px;color:var(--dim)}
-#key1{color:var(--a)}#key2{color:var(--blue)}#key3{color:var(--lav)}#key4{color:#94aaca}
+#key1{color:var(--a)}#key2{color:var(--blue)}#key3{color:var(--lav)}#key4{color:#b1b2b3}
 .side{background:var(--rail);border-left:1px solid var(--line)}
 .side section{padding:15px 18px}
 .side section+section{border-top:1px solid var(--line)}
@@ -89,7 +90,7 @@ h2{font-size:16px;font-weight:620;letter-spacing:-.01em}
 .headstat{align-items:baseline;margin-top:9px}
 #result{font-family:var(--serif);font-size:38px;line-height:1.12;color:var(--aw)}
 #scoreNote{color:var(--soft);font-size:12px;text-align:right;max-width:145px}
-.track{margin-top:10px;height:6px;background:#203444;border-radius:4px;overflow:hidden}
+.track{margin-top:10px;height:6px;background:#2a2a2b;border-radius:4px;overflow:hidden}
 #adv{background:linear-gradient(90deg,#489d96,var(--a));height:100%;border-radius:inherit}
 .axisText{display:flex;justify-content:space-between;margin:3px 0 10px;font-size:11px;color:var(--dim)}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--soft);font-size:13px;margin-top:5px}
@@ -786,7 +787,7 @@ function prepareGeometry(){
     const p=rows[pair[0]],q=rows[pair[1]];
     const grad=ctx.createLinearGradient(p.u,p.v,q.u,q.v);
     grad.addColorStop(0,color[0]);grad.addColorStop(1,color[1]);
-    ctx.beginPath();ctx.moveTo(p.u,p.v);ctx.lineTo(q.u,q.v);ctx.strokeStyle='#060f18bd';ctx.lineWidth=4.5;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(p.u,p.v);ctx.lineTo(q.u,q.v);ctx.strokeStyle='#000000bd';ctx.lineWidth=4.5;ctx.stroke();
     ctx.strokeStyle=grad;ctx.lineWidth=1.8;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
     const font=w<460?11:12;
     ctx.font='500 '+font+'px "Segoe UI",system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
@@ -806,12 +807,12 @@ function prepareGeometry(){
       ctx.strokeStyle=tint+'88';ctx.lineWidth=.9;
       ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke();
       ctx.beginPath();ctx.roundRect(x-W/2,y-H/2,W,H,5);
-      ctx.fillStyle=bold?'#0a1722':'#091623e8';ctx.fill();
+      ctx.fillStyle=bold?'#111112':'#111112e8';ctx.fill();
       ctx.strokeStyle=tint+(bold?'c0':'45');ctx.stroke();ctx.fillStyle=tint;ctx.fillText(title,x,y-.4);
     }
     for(let j=0;j<2;j++){
       const v=rows[pair[j]],s=Math.max(8,r+4);
-      ctx.fillStyle='#09121d';ctx.lineWidth=2.2;ctx.strokeStyle=color[j];
+      ctx.fillStyle='#0c0c0c';ctx.lineWidth=2.2;ctx.strokeStyle=color[j];
       ctx.beginPath();ctx.arc(v.u,v.v,s,0,Math.PI*2);ctx.fill();ctx.stroke();
       ctx.fillStyle=color[j];ctx.beginPath();ctx.arc(v.u,v.v,s*.44,0,Math.PI*2);ctx.fill();
       const which=vertices.indexOf(pair[j]);

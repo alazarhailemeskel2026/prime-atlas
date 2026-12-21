@@ -32,7 +32,7 @@ function paint(g,w,h,view,angle,tilt,dots,small=false){
  g.clearRect(0,0,w,h);
  if(!small){
   const glow=g.createRadialGradient(O,P,0,O,P,k*1.2);
-  glow.addColorStop(0,'#153c5361');glow.addColorStop(.6,'#12395431');glow.addColorStop(1,'#0d234000');
+  glow.addColorStop(0,'#0f0f0f61');glow.addColorStop(.6,'#09090931');glow.addColorStop(1,'#00000000');
   g.fillStyle=glow;g.fillRect(0,0,w,h);
   for(const [x,y,sz,al] of stars){
     g.globalAlpha=al;g.fillStyle='#a6dcff';g.fillRect(x*w,y*h,sz,sz);

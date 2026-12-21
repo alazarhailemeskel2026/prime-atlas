@@ -1,0 +1,56 @@
+Building Mathlib.Combinatorics.Enumerative.DoubleCounting  sha256 70edf918a1f952df982d317ae3714faf35359b1996f6a3ad51de2308160789ef
+Building Mathlib.Order.Grade  sha256 fae048a6377afb2fd30fe039f2047396a390cbb9ef442d256a295907ae56a438
+Building Mathlib.Data.Finset.Grade  sha256 b96443bc6cfa2dcd0bc34a42aa72bde12a8a46fe6bcb81b8371d05d351c3535d
+Building Mathlib.Data.Finset.Slice  sha256 cb8fb90f15256241fb67aefcdf2bfeafddafac555e4328f7eeaaf6444e5de259
+Building Mathlib.Data.Set.Sups  sha256 a295ef8f6d10790bea955074221a6e72f09c1eb5755425bad4edb408ef74da98
+Building Mathlib.Data.Finset.Sups  sha256 f03de6c5d91a9d33b45b73c6a2c103b4d966887bfd2542d4e9f3a82fdb8bbf41
+Building Mathlib.Combinatorics.SetFamily.Shadow  sha256 037535403082f2f993c505ea0d07dd4bfe356b63679cc73cea5e1f75bb70718c
+Building Mathlib.Combinatorics.SetFamily.LYM  sha256 2e1131c9333b64aab79c6c7bfc83c2b952183e78a466d3bc3eebe1896dd7ae9d
+Building BooleanBound  sha256 fc1854849cd71d6802bbf7d221ae25ae14e2c2b36d7ee944168479a1dff10cb1
+'GJ.boolean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJModel  sha256 b9d58407924254926bea418e576d9ec48dfe211dbf0af7ef016960dcbdbb74cf
+Building GJProjection  sha256 9552d38a6cc8279aee6b254b8ef503093966464ffae1ca6cf19288f9c320abc8
+'GJ.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.affine_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJUnary  sha256 cb9283d87d9cb674b15168e7e1285dcea9d200a47afde6294f70b7221ca8839d
+'GJ.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SupportBound  sha256 6c7c800c286c098e5b19fdeda1cce13c06a32e97ba6e9965815eefbff80a7ad0
+'GJ.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJSplit  sha256 4be9613e6d6490c211e8383e402b6c670fb16cc9c29067845207e6a2739ade17
+Building GJCore  sha256 f36154fac021875c8d62e0cc34637168212ab4efb161d28386cd37b16ee498fc
+'GJ.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJDensity  sha256 3bb19c89635acd36fd8c1ca17f9ffa8b8853ba4a74c0f8b56dfe36782f3d5ecc
+'GJ.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJProjectionSizes  sha256 bb6d6eed1712bcb453f55572424d6bf5361bd41ac108ad24bc6c0108edf0a32e
+'GJ.mem_linearSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.mem_affineSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.affine_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.linear_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJDensityIntervals  sha256 8636d78e365bd53d33f3fe7b672475d05153db77883aadbff71d51d57d63098e
+'GJ.conjectureC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.linear_dyadic_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.linear_interval_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.affine_conjectureC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.affine_interval_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJDensityAmbient  sha256 00ce8ad3e737264b38b5f00e7a82a508143552b129c09866813790956ef35887
+'GJ.fixed_linear_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.fixed_affine_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GJProjectionBridge  sha256 50b3ba384791bf2a427a8743c668a747d292ab8a11c693611425514e4b6f5863
+'GJ.real_affine_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.linearSizes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.affineSizes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GJ.real_cube_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed BooleanBound  15 declarations, shared #[], none skipped
+Replayed GJModel  5 declarations, shared #[], none skipped
+Replayed GJProjection  16 declarations, shared #[], none skipped
+Replayed GJUnary  2 declarations, shared #[], none skipped
+Replayed SupportBound  18 declarations, shared #[], none skipped
+Replayed GJSplit  9 declarations, shared #[], none skipped
+Replayed GJCore  5 declarations, shared #[], none skipped
+Replayed GJDensity  18 declarations, shared #[], none skipped
+Replayed GJProjectionSizes  12 declarations, shared #[], none skipped
+Replayed GJDensityIntervals  8 declarations, shared #[], none skipped
+Replayed GJDensityAmbient  10 declarations, shared #[], none skipped
+Replayed GJProjectionBridge  12 declarations, shared #[], none skipped
+Transitive axioms #[propext, Quot.sound, Classical.choice]
+PASS 12 modules, 130 replayed declarations.
