@@ -1,6 +1,6 @@
 # Prime Atlas
 
-**Alazar Hailemeskel** · [allprimes.com](https://allprimes.com/) · [Explore 939 prime patterns](https://allprimes.com/#prime-patterns) · [Open the 3D atlas](https://allprimes.com/atlas/#view=54)
+**Alazar Hailemeskel** · [allprimes.com](https://allprimes.com/) · [Research Engine](https://allprimes.com/engine/) · [Explore 939 prime patterns](https://allprimes.com/#prime-patterns) · [Open the 3D atlas](https://allprimes.com/atlas/#view=54)
 
 I started Prime Atlas to see whether primes far apart on the number line could become neighbors on a map. This repository contains my research papers, proof files and interactive examples.
 
@@ -89,6 +89,14 @@ Two enumeration programs rule out 6,911 on 16 vertices. A separate checker count
 
 - [Two-page paper](research/sun-8-1/Sun81.pdf), [proof package](https://allprimes.com/sun-8-1/Sun81-proofs.zip) and [reproduction instructions](research/sun-8-1/).
 - [Class count and contradiction](research/sun-8-1/lean/Sun128.lean), [infinite family](research/sun-8-1/lean/SunFamily.lean) and [replay log](research/sun-8-1/lean/replay.txt). Lean 4.24.0 replayed all 130 declarations in two modules. The [guide](research/sun-8-1/#what-the-formal-proof-covers) explains the input from Table 4 and the separate deduction from Sun’s theorem.
+
+## Research Engine
+
+[Explore the dashboard](https://allprimes.com/engine/) · [Check the examples](research/engine/) · [Download the verification package](https://allprimes.com/engine/Engine-checks.zip)
+
+I recorded a snapshot of nine experiments on 21 December 2026. The [16-bit prime cube](https://allprimes.com/engine/#cube/2048) contains 41,998 distinct words. The checker tests the 101 positions in each window. Of 16,384 shorter histories, 2,994 have witnesses for all four endings at +90 and +100.
+
+The [45-vertex graph](https://allprimes.com/engine/#graph) and the [minimum prime for the diagonal forms](https://allprimes.com/engine/#minimum) have separate Lean certificates. The [experiment counts](https://allprimes.com/engine/#labs) and [forecast comparisons](https://allprimes.com/engine/#learning) describe a particular run.
 
 ## Prime maps and the 14-bit covering proof
 

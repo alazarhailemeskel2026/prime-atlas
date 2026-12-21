@@ -1,0 +1,41 @@
+$ lean --version
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+$ lean -j1 -M384 GraphSparse45.lean
+'Atlas45.upper45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas45.shape' depends on axioms: [propext]
+'Atlas45.counted' depends on axioms: [propext, Quot.sound]
+'Atlas45.output_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas45.exact_signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas45.union_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas45.graph_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -j1 -M384 Threshold17737.lean
+AtlasThreshold17737.covered_bound {q p a b x y T : Nat} (hq : IsPrime q) (hp : IsPrime p) (hab : a * b = q) (hx : 0 < x)
+  (hy : 0 < y) (hf : p = a * x ^ 2 + 2 * b * y ^ 2) (hcover : Covered q T) : min (q + 2 * T ^ 2) (2 * q + 1) ≤ p
+AtlasThreshold17737.all_44 (z : Nat) (hz : 0 < z) (hlt : z < 45) :
+  ∃ d, d ∈ divisors ∧ 1 < d ∧ d < 17737 + 2 * z ^ 2 ∧ d ∣ 17737 + 2 * z ^ 2
+AtlasThreshold17737.prime_floor {p a b x y : Nat} (hab : a * b = 17737) (hx : 0 < x) (hy : 0 < y)
+  (hf : p = a * x ^ 2 + 2 * b * y ^ 2) (hp : IsPrime p) : 21787 ≤ p
+AtlasThreshold17737.attained :
+  IsPrime 17737 ∧ IsPrime 21787 ∧ 17737 * 1 = 17737 ∧ 0 < 1 ∧ 0 < 45 ∧ 21787 = 17737 * 1 ^ 2 + 2 * 1 * 45 ^ 2
+AtlasThreshold17737.equality_iff {p a b x y : Nat} (hab : a * b = 17737) (hx : 0 < x) (hy : 0 < y)
+  (hf : p = a * x ^ 2 + 2 * b * y ^ 2) : p = 21787 ↔ a = 17737 ∧ b = 1 ∧ x = 1 ∧ y = 45
+'AtlasThreshold17737.prime_17737' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.prime_21787' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.reduced' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.covered_bound' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.all_44' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.covered_45' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.prime_floor' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.attained' depends on axioms: [propext, Quot.sound]
+'AtlasThreshold17737.equality_iff' depends on axioms: [propext, Quot.sound]
+
+$ python -I -B verify.py
+The least represented prime is 21,787, attained at (17737, 1, 1, 45).
+45 vertices, 54 edges, 1,000,003 maximal independent sets.
+41,998 distinct patterns. 4,241,798 integer positions checked.
+9,230 histories of length 15 have both endings.
+2,994 histories of length 14 have all four endings.
+PASS. Finite examples and aggregate bookkeeping checked.
+The experiment logs and forecasting scores are descriptive snapshot data.
