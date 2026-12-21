@@ -16,4 +16,4 @@ This archive contains my paper, its typesetting sources and the formal proof of 
 3. Read [GJDensityIntervals.lean](lean/GJDensityIntervals.lean) for GJ.conjectureC and GJ.linear_interval_density_zero. The proof covers all ambient dimensions.
 4. Extract the archive and run the verification from lean/ with the toolchain in VERIFY.md. The replay uses 12 project modules and checks all 130 declarations, including generated auxiliaries.
 
-I used AI assistance for the argument, literature search, formal proof and writing. Independent review and assessment of priority remain open.
+I used AI assistance.

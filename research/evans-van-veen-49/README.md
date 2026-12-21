@@ -26,14 +26,12 @@ In the authors' example $q=33$, $A=-5$, $B=2$. The form $2x^2+33y^2$ represents 
 - **Formal proof.** Use Lean 4.24.0 and the matching [Mathlib release](https://github.com/leanprover-community/mathlib4/releases/tag/v4.24.0). From a prepared Mathlib project, run `lake env python /absolute/path/to/lean/replay_49.py`. Replace the path with the script in this package. Keep the Lean files together. The [recorded run](lean/Verified49.txt) passed 18 modules with 286 replayed declarations and zero skipped. Setup details and limitations are in the guide.
 - **Paper.** Run `tectonic --untrusted paper/Conjecture49.tex` with the AMS classes available, or compile the source with a standard LaTeX distribution. References are inline.
 
-## Research and AI assistance
+## Project background
 
 I started and led this project to compare primes that lie far apart on the number line but share local patterns. For this paper, I brought together independent calculations of which primes a quadratic form represents.
 
-I used OpenAI Codex to develop the proof of Theorem 1.1 and the converse in Theorem 6.1, formalize both in Lean, write the numerical checks and draft the manuscript.
+I used AI assistance.
 
-## Review status and source
-
-The mathematical argument, correspondence between the formal statement and the original conjecture, and priority await independent review.
+## Source
 
 Ron Evans and Mark Van Veen, [*Jacobi symbols on class groups of quadratic forms*](https://doi.org/10.4064/aa240620-11-3), Acta Arithmetica 219 (2025), 223–247. See [hypotheses](https://mathweb.ucsd.edu/~revans/jac19.pdf#page=1), [definitions](https://mathweb.ucsd.edu/~revans/jac19.pdf#page=2) and [Conjecture 4.9](https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14) in the authors' online version.

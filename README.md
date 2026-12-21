@@ -20,7 +20,7 @@ Above any fixed positive fraction of $2^k$, the number of distinct attainable co
 - [Formal statement](research/conjecture-c/lean/GJDensityIntervals.lean#L63) and [definition in real space](research/conjecture-c/lean/GJProjectionBridge.lean#L63)
 - [Rebuild instructions](research/conjecture-c/lean/VERIFY.md), [verification log](research/conjecture-c/lean/replay.log) and [downloadable proof files](https://allprimes.com/conjecture-c/Conjecture-C-proofs.zip)
 
-Lean 4.24.0 replayed all 130 declarations across 12 project modules. Independent mathematical review and assessment of priority are pending.
+Lean 4.24.0 replayed all 130 declarations across 12 project modules.
 
 ## Evans and Van Veen’s Conjecture 4.9
 
@@ -30,7 +30,7 @@ For example, the form $2x^2+33y^2$ represents $83=2\cdot5^2+33\cdot1^2$. The ori
 
 - [Read the statement, assumptions and reproduction instructions](research/evans-van-veen-49/README.md) or [download the complete proof package](https://allprimes.com/conjecture-4-9/Conjecture-4.9-review.zip).
 - Inspect the [formal theorem](research/evans-van-veen-49/lean/Class49.lean#L137), [converse](research/evans-van-veen-49/lean/Sharp49.lean) and [replay log](research/evans-van-veen-49/lean/Verified49.txt). Lean 4.24.0 replayed 286 declarations in 18 modules, with none skipped.
-- The preprint awaits independent review. The [review guide](research/evans-van-veen-49/REVIEW.md) connects the paper to the formal statements.
+- The [review guide](research/evans-van-veen-49/REVIEW.md) connects the paper to the formal statements.
 
 ## The 14-bit covering problem
 
@@ -52,7 +52,7 @@ $$18 \leq K_2(14,4) \leq 28.$$
 
 A miss means that the closest guess still has five or more wrong bits. No linearity or symmetry is assumed. The exact value of the covering number remains open in this work.
 
-[Kéri's binary table, page 2](https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2) gives **16 to 28**. [Gijswijt and Polak, Table 5](https://arxiv.org/pdf/2504.01932v2#page=22) also give a lower bound that rounds up to 16. The lower bound of 18 improves on those entries. Page 2 of the [paper](Limits/Limits.pdf) explains the older result for the specific simplex construction achieving 688. The unrestricted bounds and equality characterization are open for independent review. Historical priority is unconfirmed.
+[Kéri's binary table, page 2](https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2) gives **16 to 28**. [Gijswijt and Polak, Table 5](https://arxiv.org/pdf/2504.01932v2#page=22) also give a lower bound that rounds up to 16. The lower bound of 18 improves on those entries. Page 2 of the [paper](Limits/Limits.pdf) explains the older result for the specific simplex construction achieving 688.
 
 ### How prime maps led here
 

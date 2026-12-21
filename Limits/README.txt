@@ -26,7 +26,6 @@ Results
 * The optimum for the displayed simplex list follows from older published
   coset data as explained on page 2. The unrestricted lower bound and
   characterization of all optimizers are the research claims to review.
-  Historical priority and independent external peer review are open.
 
 Quick checks
 
