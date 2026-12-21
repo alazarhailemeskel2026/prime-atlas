@@ -6,11 +6,21 @@ I started Prime Atlas to see whether primes far apart on the number line could b
 
 | Research | Paper | Check the result |
 | --- | --- | --- |
+| [Sun’s Conjecture 8.1](https://allprimes.com/sun-8-1/) | [Counterexample · 2 pages](research/sun-8-1/Sun81.pdf) | [Lean proof and instructions](research/sun-8-1/) |
 | [Dainiak’s conjecture](https://allprimes.com/dainiak/) | [Bipartite graphs · 4 pages](research/dainiak/Graphs.pdf) | [Lean proof and instructions](research/dainiak/) |
 | [Conjecture C on the hypercube](https://allprimes.com/conjecture-c/) | [Density zero for intersection sizes · 4 pages](research/conjecture-c/Density.pdf) | [Lean proof and instructions](research/conjecture-c/) |
 | [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
 | [Evans and Van Veen’s Conjecture 4.9](https://allprimes.com/conjecture-4-9/) | [Preprint v1 · 6 pages](research/evans-van-veen-49/paper/Conjecture49.pdf) | [Lean proof and review guide](research/evans-van-veen-49/) |
 | [The 14-bit covering problem](https://allprimes.com/covering.html) | [The limit of four bits · 14 pages](Limits/Limits.pdf) | [Lean proof and checks](Limits/README.txt) |
+
+## Sun’s Conjecture 8.1
+
+**Can a subset contain one eighth of four classes?** I give a counterexample to [Sun’s 2005 conjecture](https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=34) as printed. The triple $(6,4,2)$ gives discriminant $-128$. There are four proper classes, so the predicted count of $1/2$ is impossible. A Pell recurrence produces infinitely many admissible triples with the same discriminant.
+
+[Compare the four forms](https://allprimes.com/sun-8-1/#forms) or [step through the family](https://allprimes.com/sun-8-1/#family).
+
+- [Two-page paper](research/sun-8-1/Sun81.pdf), [proof package](https://allprimes.com/sun-8-1/Sun81-proofs.zip) and [reproduction instructions](research/sun-8-1/).
+- [Class count and contradiction](research/sun-8-1/lean/Sun128.lean), [infinite family](research/sun-8-1/lean/SunFamily.lean) and [replay log](research/sun-8-1/lean/replay.txt). Lean 4.24.0 replayed all 130 declarations in two modules. The [guide](research/sun-8-1/#what-the-formal-proof-covers) explains the input from Table 4 and the separate deduction from Sun’s theorem.
 
 ## Dainiak’s conjecture
 
@@ -112,12 +122,12 @@ Each of the 16,384 original patterns has two starting primes whose prime positio
 
 ## Run the website locally
 
-The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, all five research papers and their downloadable proof packages. From the repository root, run
+The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, all six research papers and their downloadable proof packages. From the repository root, run
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,046 website files.
+Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,054 website files.
 
 I welcome independent checks and references to earlier work. [Open a GitHub issue](https://github.com/alazarhailemeskel2026/prime-atlas/issues/new) with the relevant theorem, page or example.

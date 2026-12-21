@@ -1,0 +1,17 @@
+35817768cdf62fff451711ce69db1bfd66f857cd891dd1f79855b33dd046267e Sun128.lean
+38d1a5a119131c351e9bbae873069085d984a2b7414beff34cab5c3441296c97 SunFamily.lean
+f2da2df596dd87db6107a27371840c1bdffceced211de047fcd60036c101a734 Audit.lean
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'Sun128.Form.reduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.class_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.class_number_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.no_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.no_eighth_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.traces_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.family_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun128.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Sun128  109 declarations, shared #[], none skipped
+Replayed SunFamily  21 declarations, shared #[], none skipped
+Transitive axioms #[propext, Quot.sound, Classical.choice]
+PASS 2 modules, 130 replayed declarations.

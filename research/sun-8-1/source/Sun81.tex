@@ -1,0 +1,81 @@
+\def\TitleMeta{A counterexample to Sun's Conjecture 8.1}
+\input{common.tex}
+\linespread{1.103}
+\begin{document}
+\spacings
+\book{A counterexample to Sun's Conjecture 8.1}
+\kicker{Algebraic number theory}
+\titleLine{A counterexample to Sun's Conjecture 8.1}
+\byline
+\Thm{Abstract.} I give a counterexample to the class count in Conjecture 8.1 of Zhi-Hong Sun. At $(m,n,d)=(6,4,2)$ the class number is four, so its eighth cannot be the cardinality of a set. A Pell recurrence gives infinitely many admissible triples at the same discriminant.
+
+\head{1. The proposed count}
+Write $[a,B,c]$ for $aX^2+BXY+cY^2$. Let $H(D)$ consist of the proper equivalence classes of primitive positive definite integral binary quadratic forms of discriminant $D=B^2-4ac<0$. Proper changes of variables have determinant one. Write $h(D)=|H(D)|$.
+
+For integers $m,n,d$ with $m^2-dn^2=4$ and neither $2-m$ nor $2+m$ a square in $\Z$, Sun's Conjecture 8.1 \refn{1} predicts
+\[
+  |N_0(m,n,d)|=\tfrac18 h(D),\qquad D=-4\delta(n,d)^2d.
+\]
+Sun's Table 4 defines $\delta$. In Theorem 8.3(2), $N_0$ selects classes in $H(D)$ by a congruence and a quartic symbol. The only property needed here is that $N_0$ is a subset of $H(D)$.
+
+\Thm{Theorem.} The equality fails for $(6,4,2)$ and for infinitely many triples with $d=2$ and $D=-128$.
+
+\Thm{Proof.} We have $6^2-2\cdot4^2=4$. Neither $-4$ nor $8$ is an integer square. In particular, the first test is on $2-m$ itself. Sun also treats the negative of a nonzero square as a nonsquare in the proof of Theorem 6.2. Since $d\equiv2\pmod4$ and $4\mid n$ but $8\nmid n$, Table 4 gives $\delta(4,2)=4$. Hence $D=-4\cdot4^2\cdot2=-128$.
+
+\head{2. Representatives at discriminant $-128$}
+In each class choose a form with least positive leading coefficient $a$. Replacing $X$ by $X+tY$ puts $B$ in $(-a,a]$. The substitution $(X,Y)\mapsto(-Y,X)$ exchanges $a$ and $c$, so minimality gives $a\le c$. Thus
+\[
+  3a^2\le 4ac-B^2=128,\qquad 1\le a\le6,\qquad c=\frac{B^2+128}{4a}.
+\]
+Since $B^2\equiv 0\pmod 4$, the middle coefficient $B$ is even. The table tests every even $B$ in $(-a,a]$ and then discards the nonprimitive forms.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+\colh{$a$}&\colh{Pairs $(B,c)$ with $c\in\Z$ and $c\ge a$}&\colh{Pairs with $\gcd(a,B,c)=1$}\\
+\midrule
+1 & $(0,32)$ & $(0,32)$\\
+2 & $(0,16)$ & ---\\
+3 & $(-2,11),(2,11)$ & $(-2,11),(2,11)$\\
+4 & $(0,8),(4,9)$ & $(4,9)$\\
+5 & --- & ---\\
+6 & $(-4,6),(4,6)$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{Proper equivalence}{3. Four distinct classes}
+The four primitive forms that remain are
+\[
+      [1,0,32],\qquad [3,-2,11],\qquad [3,2,11],\qquad [4,4,9].
+\]
+Suppose a substitution with columns $(p,r)$ and $(q,s)$ and determinant $ps-qr=1$ carries one listed form to another, with coefficients $a',B',c'$. Since $a,a'\le4$,
+\[
+        64\ \ge\ 4aa'=(2ap+Br)^2+128r^2.
+\]
+It follows that $r=0$ and $ps=1$, so $a'=a$ and $B'=B+2apq$. Both middle coefficients lie in $(-a,a]$, hence $B'=B$. The discriminant forces $c'=c$. The four forms therefore represent distinct classes. The proposed equality would give
+\[
+       |N_0(6,4,2)|=\tfrac18 h(-128)=\tfrac48=\tfrac12,
+\]
+which is impossible for a subset of a four-element set.
+
+\head{4. An infinite family}
+Starting with $(m_0,n_0)=(6,4)$, define
+\[
+  \binom{m_{j+1}}{n_{j+1}}
+    =\begin{pmatrix}17&24\\12&17\end{pmatrix}\binom{m_j}{n_j}
+    \qquad (j\ge0).
+\]
+The next two pairs are $(198,140)$ and $(6726,4756)$. Multiplication by $17+12\sqrt2$ preserves $m_j^2-2n_j^2=4$ because $17^2-2\cdot12^2=1$. Substitution preserves $m_j\equiv6\pmod{16}$ and $n_j\equiv4\pmod8$. Thus $2+m_j\equiv8\pmod{16}$ cannot be a square, and $2-m_j<0$. Both entries stay positive and $m_j$ increases strictly. Table 4 gives $\delta=4$ and $D=-128$ at every step.\done
+
+\Thm{Scope.} The conjecture as printed imposes no fundamental-unit condition. Here $(m_j+n_j\sqrt2)/2=(1+\sqrt2)^{4j+2}$. A restriction to fundamental units would exclude this family.
+
+\Thm{The actual count.} By Sun's Theorem 8.3(2), $N_0$ has index four or eight. Its auxiliary prime may be taken as $p=3$ since $-2\equiv1\pmod3$ and $n_{j+1}\equiv-n_j\pmod3$ with $n_0=4$. A group of order four admits only the first of these indices. Thus $|N_0(m_j,n_j,2)|=1$.
+
+\head{5. Verification}
+The files \code{Sun128.lean} and \code{SunFamily.lean} verify the class count, the obstruction for arbitrary subsets and the unbounded family. The Lean proof assumes the stated row of Table 4 for $\delta$. Matching that row to the source and the separate deduction of $|N_0|=1$ from Sun's theorem are outside the formalization. The \href{https://allprimes.com/sun-8-1/}{project page} includes the proof files and replay instructions.
+
+\head{Reference}
+\reference{1}{Z.-H. Sun. \href{https://doi.org/10.1016/j.jnt.2004.11.003}{Quartic residues and binary quadratic forms}. \emph{Journal of Number Theory} \textbf{113} (2005), 10--52. See Table 4, p.~45, Theorem 8.3(2), p.~48 and Conjecture 8.1, p.~50. The author's manuscript has the \href{https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf\#page=29}{table on p.~29} and the \href{https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf\#page=34}{conjecture on p.~34}.}
+\end{document}

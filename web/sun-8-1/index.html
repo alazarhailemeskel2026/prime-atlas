@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Alazar Hailemeskel">
+<meta name="description" content="A counterexample to Sun’s Conjecture 8.1. Four classes at discriminant −128 make the predicted count of ½ impossible. Read the paper and check the Lean proof.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A counterexample to Sun’s Conjecture 8.1 · Prime Atlas">
+<meta property="og:description" content="At discriminant −128 there are four classes. The conjecture asks for a subset with half an element. Explore the forms and the infinite family.">
+<meta property="og:url" content="https://allprimes.com/sun-8-1/">
+<meta property="og:image" content="https://allprimes.com/sun-8-1/forms-preview.png">
+<meta property="og:image:alt" content="Four level curves of quadratic forms of discriminant −128">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://allprimes.com/sun-8-1/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Sun’s Conjecture 8.1 · Prime Atlas</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../research.css">
+<link rel="stylesheet" href="article.css">
+<script src="forms.js" defer></script>
+</head>
+<body>
+<a class="first" href="#result">Skip to the result</a>
+<div class="pa-top" role="banner"><div class="pa-inner">
+<a class="pa-brand" href="../" aria-label="Prime Atlas home"><img src="../mark.svg" width="33" height="33" alt="">Prime Atlas</a>
+<nav class="pa-nav" aria-label="Article">
+<a class="deep" href="#forms">Four forms</a><a class="deep" href="#family">Infinite family</a><a class="deep" href="#verification">Verification</a><a class="pa-browse" href="../#research">All research</a>
+</nav>
+<a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/sun-8-1" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
+</div></div>
+<main>
+<section class="opening" id="result" aria-labelledby="title">
+<div class="intro">
+<div class="byline"><span>Number theory</span><span>Alazar Hailemeskel</span><span>Lean verified</span></div>
+<h1 id="title">Sun’s <em>Conjecture 8.1</em></h1>
+<p>I disprove Zhi-Hong Sun’s 2005 conjecture with the triple <strong>(6, 4, 2)</strong>. At discriminant −128 there are four classes. The conjecture requires a subset of size <strong>½</strong>.</p>
+</div>
+<div class="files">
+<a class="major" href="Sun81.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.6-10-1v14c3.6-1.5 7-1 10 1 3-2 6.4-2.5 10-1V5c-4-1.6-7-1-10 1v14"/></svg>Read the paper <small>2 pages</small></a>
+<a href="Sun81-proofs.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download proof <small>ZIP</small></a>
+<a class="secondary" href="https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=34" target="_blank" rel="noopener noreferrer">Original conjecture <small>Sun, p. 34</small></a>
+</div>
+</section>
+<section class="exhibit" id="forms" aria-labelledby="forms-h">
+<h2 id="forms-h">Four forms, one discriminant</h2>
+<p>Each curve shows where a quadratic form equals 32. The colored dots mark its integer solutions. <span class="js-only">Select a form to see the pair.</span></p>
+<div class="explorer">
+<div class="visual">
+<div class="topline"><span>Q(x, y) = 32</span><span id="solutions">8 lattice points</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 342" fill="none" role="img" aria-label="Four ellipses at level 32, one for each proper form class of discriminant −128. The two middle curves are mirror images.">
+<defs><radialGradient id="gridGlow"><stop offset="0" stop-color="#264542" stop-opacity=".35"/><stop offset="1" stop-color="#152528" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="380" cy="171" rx="380" ry="171" fill="url(#gridGlow)"/>
+<g stroke="#8fb7ad" stroke-opacity=".13" stroke-width=".84">
+<path d="M75 21V321"/>
+<path d="M136 21V321"/>
+<path d="M197 21V321"/>
+<path d="M258 21V321"/>
+<path d="M319 21V321"/>
+<path d="M380 21V321"/>
+<path d="M441 21V321"/>
+<path d="M502 21V321"/>
+<path d="M563 21V321"/>
+<path d="M624 21V321"/>
+<path d="M685 21V321"/>
+<path d="M18 49H742"/>
+<path d="M18 110H742"/>
+<path d="M18 171H742"/>
+<path d="M18 232H742"/>
+<path d="M18 293H742"/>
+</g><path d="M14 171H746 M380 8V334" stroke="#b0d5ce" stroke-opacity=".38" stroke-dasharray="3 5"/>
+<circle cx="75" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="75" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="75" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="75" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="75" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="136" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="136" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="136" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="136" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="136" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="197" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="197" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="197" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="197" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="197" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="258" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="258" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="258" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="258" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="258" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="319" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="319" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="319" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="319" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="319" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="380" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="380" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="380" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="380" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="380" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="441" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="441" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="441" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="441" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="441" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="502" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="502" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="502" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="502" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="502" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="563" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="563" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="563" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="563" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="563" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="624" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="624" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="624" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="624" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="624" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="685" cy="49" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="685" cy="110" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="685" cy="171" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="685" cy="232" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<circle cx="685" cy="293" r="2.15" fill="#a9c9c7" fill-opacity=".53"/>
+<g data-curve="0" stroke="#84e9d6">
+<circle class="edge" r="1" transform="matrix(345.0681092 0 0.0000000 -61.0000000 380 171)" vector-effect="non-scaling-stroke" stroke-width="2.15" fill="#84e9d6" fill-opacity=".025"/>
+<circle cx="380" cy="232" r="10" fill="#84e9d6" fill-opacity=".20" stroke="none"/>
+<circle cx="380" cy="232" r="5.5" fill="#84e9d6" stroke="#071516" stroke-width="1.55"><title>(0, -1)</title></circle>
+<circle cx="380" cy="110" r="10" fill="#84e9d6" fill-opacity=".20" stroke="none"/>
+<circle cx="380" cy="110" r="5.5" fill="#84e9d6" stroke="#071516" stroke-width="1.55"><title>(0, 1)</title></circle>
+</g>
+<g data-curve="1" stroke="#ffbf75">
+<circle class="edge" r="1" transform="matrix(199.2251657 0 35.2183664 -105.6550993 380 171)" vector-effect="non-scaling-stroke" stroke-width="2.15" fill="#ffbf75" fill-opacity=".025"/>
+<circle cx="197" cy="232" r="10" fill="#ffbf75" fill-opacity=".20" stroke="none"/>
+<circle cx="197" cy="232" r="5.5" fill="#ffbf75" stroke="#071516" stroke-width="1.55"><title>(-3, -1)</title></circle>
+<circle cx="563" cy="110" r="10" fill="#ffbf75" fill-opacity=".20" stroke="none"/>
+<circle cx="563" cy="110" r="5.5" fill="#ffbf75" stroke="#071516" stroke-width="1.55"><title>(3, 1)</title></circle>
+</g>
+<g data-curve="2" stroke="#9fbbff">
+<circle class="edge" r="1" transform="matrix(199.2251657 0 -35.2183664 -105.6550993 380 171)" vector-effect="non-scaling-stroke" stroke-width="2.15" fill="#9fbbff" fill-opacity=".025"/>
+<circle cx="197" cy="110" r="10" fill="#9fbbff" fill-opacity=".20" stroke="none"/>
+<circle cx="197" cy="110" r="5.5" fill="#9fbbff" stroke="#071516" stroke-width="1.55"><title>(-3, 1)</title></circle>
+<circle cx="563" cy="232" r="10" fill="#9fbbff" fill-opacity=".20" stroke="none"/>
+<circle cx="563" cy="232" r="5.5" fill="#9fbbff" stroke="#071516" stroke-width="1.55"><title>(3, -1)</title></circle>
+</g>
+<g data-curve="3" stroke="#f099be">
+<circle class="edge" r="1" transform="matrix(172.5340546 0 -61.0000000 -122.0000000 380 171)" vector-effect="non-scaling-stroke" stroke-width="2.15" fill="#f099be" fill-opacity=".025"/>
+<circle cx="319" cy="49" r="10" fill="#f099be" fill-opacity=".20" stroke="none"/>
+<circle cx="319" cy="49" r="5.5" fill="#f099be" stroke="#071516" stroke-width="1.55"><title>(-1, 2)</title></circle>
+<circle cx="441" cy="293" r="10" fill="#f099be" fill-opacity=".20" stroke="none"/>
+<circle cx="441" cy="293" r="5.5" fill="#f099be" stroke="#071516" stroke-width="1.55"><title>(1, -2)</title></circle>
+</g>
+</svg>
+<div class="readout" aria-live="polite" aria-atomic="true"><span id="disc">B² − 4ac = −128</span><span id="current">All four forms</span></div>
+</div>
+<div class="legend" role="group" aria-label="Compare the four quadratic forms">
+<button type="button" data-select="0" aria-pressed="false"><span class="swatch"></span><span>x² + 32y²</span><small>[1, 0, 32]</small></button>
+<button type="button" data-select="1" aria-pressed="false"><span class="swatch"></span><span>3x² − 2xy + 11y²</span><small>[3, −2, 11]</small></button>
+<button type="button" data-select="2" aria-pressed="false"><span class="swatch"></span><span>3x² + 2xy + 11y²</span><small>[3, 2, 11]</small></button>
+<button type="button" data-select="3" aria-pressed="false"><span class="swatch"></span><span>4x² + 4xy + 9y²</span><small>[4, 4, 9]</small></button>
+<button type="button" data-select="all" class="showall js-only" aria-pressed="true">Show all four</button>
+</div>
+</div>
+<p class="caption">Each triple [a, B, c] gives the coefficients of ax² + Bxy + cy². The two forms with middle coefficients −2 and 2 are mirror images. Reflection has determinant −1, and proper equivalence requires determinant 1.</p>
+</section>
+<section class="row" id="proof" aria-labelledby="proof-h">
+<div><div class="label">The counterexample</div><h2 id="proof-h">Why the formula fails</h2></div>
+<div class="text">
+<p><a href="https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=34" target="_blank" rel="noopener noreferrer">Sun’s conjecture</a> predicts that a particular subset, N₀, contains one eighth of the classes of binary quadratic forms at discriminant <i>D</i>. Write <i>h</i>(<i>D</i>) for the number of classes.</p>
+<p>Take (<i>m</i>, <i>n</i>, <i>d</i>) = (6, 4, 2). The required equation holds because 6² − 2 · 4² = 4. Both 2 − 6 = −4 and 2 + 6 = 8 are nonsquares in the integers. <a href="https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=29" target="_blank" rel="noopener noreferrer">Table 4</a> gives δ(4, 2) = 4, so <i>D</i> = −4 · 4² · 2 = −128.</p>
+<p>Reducing the forms leaves the four distinct classes shown above. The predicted count is therefore</p>
+<div class="formula"><span>h(−128) / 8 = 4 / 8 = ½</span></div>
+<p>That rules out the formula for any subset. In fact, <a href="https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=32" target="_blank" rel="noopener noreferrer">Sun’s Theorem 8.3(2)</a> allows index 4 or 8. Only index 4 is possible in a group of order four, so N₀ has exactly <strong>one element</strong>.</p>
+<details><summary>How the four classes are counted</summary>
+<p>Choose the smallest positive leading coefficient <i>a</i> in a class. An integer change of variables puts −a &lt; B ≤ a, and minimality gives a ≤ c. Thus 3a² ≤ 4ac − B² = 128, so a ≤ 6. Keep even B for which c = (B² + 128)/(4a) is an integer at least a, then require gcd(a, B, c) = 1.</p>
+<table><caption>Primitive representatives after reduction</caption><thead><tr><th scope="col">a</th><th scope="col">Remaining pairs (B, c)</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>(0, 32)</td></tr><tr><th scope="row">2</th><td>None</td></tr><tr><th scope="row">3</th><td>(−2, 11) and (2, 11)</td></tr><tr><th scope="row">4</th><td>(4, 9)</td></tr><tr><th scope="row">5</th><td>None</td></tr><tr><th scope="row">6</th><td>None</td></tr></tbody></table>
+<p><a href="Sun81.pdf#page=2" target="_blank" rel="noopener noreferrer">Page 2 of the paper</a> proves that no two of these forms are properly equivalent.</p>
+</details>
+</div>
+</section>
+<section class="row" id="family" aria-labelledby="family-h">
+<div><div class="label">An infinite family</div><h2 id="family-h">The same obstruction at every step</h2></div>
+<div class="text">
+<p>Starting with (6, 4), replace the pair (<i>m</i>, <i>n</i>) by (17<i>m</i> + 24<i>n</i>, 12<i>m</i> + 17<i>n</i>). The first two new pairs are (198, 140) and (6726, 4756). The trace <i>m</i> keeps increasing while the discriminant stays at −128.</p>
+<div class="steps js-only">
+<div class="stepTitle"><span>Step <output id="stepno" for="step">0</output></span><span>d = 2</span></div>
+<div class="slider"><button id="previous" type="button" aria-label="Previous pair" disabled>−</button><input type="range" id="step" aria-label="Recurrence step" min="0" max="24" step="1" value="0"><button id="next" type="button" aria-label="Next pair">+</button></div>
+<div id="pair" aria-live="polite" aria-atomic="true"><div><i>m</i><span id="m">6</span></div><div><i>n</i><span id="n">4</span></div></div>
+<div id="tests">m² − 2n² = 4 &nbsp; · &nbsp; δ = 4 &nbsp; · &nbsp; D = −128</div>
+</div>
+<p>The recurrence preserves <i>m</i> ≡ 6 (mod 16) and <i>n</i> ≡ 4 (mod 8). That keeps 2 + <i>m</i> congruent to 8 modulo 16, which no square can be. The other integer, 2 − <i>m</i>, stays negative.</p>
+<p>The conjecture as printed imposes no fundamental-unit condition. The units in this family are powers of 1 + √2, starting at (1 + √2)². Restricting the question to fundamental units would exclude these examples.</p>
+</div>
+</section>
+<section class="row" id="verification" aria-labelledby="verify-h">
+<div><div class="label">Verification</div><h2 id="verify-h">Check the proof</h2></div>
+<div class="text">
+<p>Lean 4.24.0 checked the four proper classes, the contradiction for any subset and the infinite family. Its kernel replayed all 130 declarations across two modules, with none skipped.</p>
+<p>The formal proof takes the relevant row of Sun’s Table 4 as a hypothesis. I matched the row to the published table and used Sun’s theorem separately to determine the actual count. The contradiction needs only the four classes.</p>
+<div class="refs">
+<a href="Sun81.pdf" target="_blank" rel="noopener noreferrer">Research paper <span>PDF</span></a>
+<a href="Sun81-proofs.zip" download>Paper, Lean files and checks <span>ZIP</span></a>
+<a href="verification.txt" target="_blank" rel="noopener noreferrer">Kernel replay log <span>TXT</span></a>
+<a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/sun-8-1" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">Source and instructions <span>GitHub</span></a>
+</div>
+<p class="source">Zhi-Hong Sun, <a href="https://doi.org/10.1016/j.jnt.2004.11.003" target="_blank" rel="noopener noreferrer">Quartic residues and binary quadratic forms</a>, <i>Journal of Number Theory</i> 113 (2005), 10–52. The conjecture appears on printed page 50 and on <a href="https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=34" target="_blank" rel="noopener noreferrer">page 34 of the author’s manuscript</a>.</p>
+</div>
+</section>
+</main>
+<footer class="pa-end"><span>Alazar Hailemeskel &nbsp; · &nbsp; 21 December 2026</span><div><a href="../#research">All research</a><a href="../credits.html">Sources</a><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/sun-8-1" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a></div></footer>
+</body></html>
