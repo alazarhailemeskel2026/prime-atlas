@@ -170,14 +170,16 @@
 }
 @media(min-width:1050px) and (max-width:1280px){.studyfoot small{display:none}}
 @media(min-width:701px) and (max-width:1049px){
- .catalog .cube-roots{grid-column:1/-1;display:grid;grid-template-columns:39% minmax(0,1fr)}
- .cube-roots .art{aspect-ratio:auto;border:0;border-right:1px solid #414142}
- .cube-roots .art img{position:absolute;inset:0;object-position:82% center}
- .cube-roots .art:before,.cube-roots .art span{display:none}
- .cube-roots .studybody{padding-inline:clamp(1.4rem,3vw,2rem)}
- .cube-roots .studybody p{margin:.7rem 0 1.1rem}
- .cube-roots h2{font-size:clamp(2.1rem,4.5vw,2.9rem)}
- .study:not(.cube-roots) h2{font-size:clamp(1.62rem,3.82vw,2.2rem)}
+ .catalog .study:first-child{grid-column:1/-1;display:grid;grid-template-columns:39% minmax(0,1fr)}
+ .study:first-child .art{aspect-ratio:auto;border:0;border-right:1px solid #414142}
+ .study:first-child .art img{position:absolute;inset:0;object-position:82% center}
+ .study:first-child .art:before,.study:first-child .art span{display:none}
+ .study:first-child .studybody{padding-inline:clamp(1.4rem,3vw,2rem)}
+ .study:first-child .studybody p{margin:.7rem 0 1.1rem}
+ .study:first-child h2{font-size:clamp(2.1rem,4.5vw,2.9rem)}
+ .study:not(:first-child) h2{font-size:clamp(1.62rem,3.82vw,2.2rem)}
  .studyfoot small{display:none}
 }
 @media(max-width:700px){.cube-roots .art{aspect-ratio:3.14}.cube-roots .art img{object-fit:cover}}
+.sun-feature .art img{width:65%;margin-left:auto;object-fit:contain}
+.sun-feature .art:before{background:linear-gradient(90deg,#000 0%,transparent 43%)}

@@ -6,21 +6,12 @@ I started Prime Atlas to see whether primes far apart on the number line could b
 
 | Research | Paper | Check the result |
 | --- | --- | --- |
-| [Sun’s Conjecture 8.1](https://allprimes.com/sun-8-1/) | [Counterexample · 2 pages](research/sun-8-1/Sun81.pdf) | [Lean proof and instructions](research/sun-8-1/) |
 | [Dainiak’s conjecture](https://allprimes.com/dainiak/) | [Bipartite graphs · 4 pages](research/dainiak/Graphs.pdf) | [Lean proof and instructions](research/dainiak/) |
 | [Conjecture C on the hypercube](https://allprimes.com/conjecture-c/) | [Density zero for intersection sizes · 4 pages](research/conjecture-c/Density.pdf) | [Lean proof and instructions](research/conjecture-c/) |
-| [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
-| [Evans and Van Veen’s Conjecture 4.9](https://allprimes.com/conjecture-4-9/) | [Preprint v1 · 6 pages](research/evans-van-veen-49/paper/Conjecture49.pdf) | [Lean proof and review guide](research/evans-van-veen-49/) |
 | [The 14-bit covering problem](https://allprimes.com/covering.html) | [The limit of four bits · 14 pages](Limits/Limits.pdf) | [Lean proof and checks](Limits/README.txt) |
-
-## Sun’s Conjecture 8.1
-
-**Can a subset contain one eighth of four classes?** I give a counterexample to [Sun’s 2005 conjecture](https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=34) as printed. The triple $(6,4,2)$ gives discriminant $-128$. There are four proper classes, so the predicted count of $1/2$ is impossible. A Pell recurrence produces infinitely many admissible triples with the same discriminant.
-
-[Compare the four forms](https://allprimes.com/sun-8-1/#forms) or [step through the family](https://allprimes.com/sun-8-1/#family).
-
-- [Two-page paper](research/sun-8-1/Sun81.pdf), [proof package](https://allprimes.com/sun-8-1/Sun81-proofs.zip) and [reproduction instructions](research/sun-8-1/).
-- [Class count and contradiction](research/sun-8-1/lean/Sun128.lean), [infinite family](research/sun-8-1/lean/SunFamily.lean) and [replay log](research/sun-8-1/lean/replay.txt). Lean 4.24.0 replayed all 130 declarations in two modules. The [guide](research/sun-8-1/#what-the-formal-proof-covers) explains the input from Table 4 and the separate deduction from Sun’s theorem.
+| [Evans and Van Veen’s Conjecture 4.9](https://allprimes.com/conjecture-4-9/) | [Preprint v1 · 6 pages](research/evans-van-veen-49/paper/Conjecture49.pdf) | [Lean proof and review guide](research/evans-van-veen-49/) |
+| [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
+| [Sun’s Conjecture 8.1](https://allprimes.com/sun-8-1/) | [Counterexample · 2 pages](research/sun-8-1/Sun81.pdf) | [Lean proof and instructions](research/sun-8-1/) |
 
 ## Dainiak’s conjecture
 
@@ -42,16 +33,6 @@ Above any fixed positive fraction of $2^k$, the number of distinct attainable co
 - [Rebuild instructions](research/conjecture-c/lean/VERIFY.md), [verification log](research/conjecture-c/lean/replay.log) and [downloadable proof files](https://allprimes.com/conjecture-c/Conjecture-C-proofs.zip)
 
 Lean 4.24.0 replayed all 130 declarations across 12 project modules.
-
-## Evans and Van Veen’s Conjecture 4.9
-
-**Can you read a sign directly from a quadratic form?** Evans and Van Veen define the sign by choosing an integer the form represents. In [Conjecture 4.9](https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14), they predict that either coefficient gives the same answer for every admissible choice. My preprint gives an elementary proof and a converse that explains when the sign conventions are necessary.
-
-For example, the form $2x^2+33y^2$ represents $83=2\cdot5^2+33\cdot1^2$. The original calculation gives $(13/83)=-1$. The two coefficient tests give $(2/5)=(33/5)=-1$ as well. [Try all 39 examples](https://allprimes.com/conjecture-4-9/#examples).
-
-- [Read the statement, assumptions and reproduction instructions](research/evans-van-veen-49/README.md) or [download the complete proof package](https://allprimes.com/conjecture-4-9/Conjecture-4.9-review.zip).
-- Inspect the [formal theorem](research/evans-van-veen-49/lean/Class49.lean#L137), [converse](research/evans-van-veen-49/lean/Sharp49.lean) and [replay log](research/evans-van-veen-49/lean/Verified49.txt). Lean 4.24.0 replayed 286 declarations in 18 modules, with none skipped.
-- The [review guide](research/evans-van-veen-49/REVIEW.md) connects the paper to the formal statements.
 
 ## The 14-bit covering problem
 
@@ -75,7 +56,32 @@ A miss means that the closest guess still has five or more wrong bits. No linear
 
 [Kéri's binary table, page 2](https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2) gives **16 to 28**. [Gijswijt and Polak, Table 5](https://arxiv.org/pdf/2504.01932v2#page=22) also give a lower bound that rounds up to 16. The lower bound of 18 improves on those entries. Page 2 of the [paper](Limits/Limits.pdf) explains the older result for the specific simplex construction achieving 688.
 
-### How prime maps led here
+## Evans and Van Veen’s Conjecture 4.9
+
+**Can you read a sign directly from a quadratic form?** Evans and Van Veen define the sign by choosing an integer the form represents. In [Conjecture 4.9](https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14), they predict that either coefficient gives the same answer for every admissible choice. My preprint gives an elementary proof and a converse that explains when the sign conventions are necessary.
+
+For example, the form $2x^2+33y^2$ represents $83=2\cdot5^2+33\cdot1^2$. The original calculation gives $(13/83)=-1$. The two coefficient tests give $(2/5)=(33/5)=-1$ as well. [Try all 39 examples](https://allprimes.com/conjecture-4-9/#examples).
+
+- [Read the statement, assumptions and reproduction instructions](research/evans-van-veen-49/README.md) or [download the complete proof package](https://allprimes.com/conjecture-4-9/Conjecture-4.9-review.zip).
+- Inspect the [formal theorem](research/evans-van-veen-49/lean/Class49.lean#L137), [converse](research/evans-van-veen-49/lean/Sharp49.lean) and [replay log](research/evans-van-veen-49/lean/Verified49.txt). Lean 4.24.0 replayed 286 declarations in 18 modules, with none skipped.
+- The [review guide](research/evans-van-veen-49/REVIEW.md) connects the paper to the formal statements.
+
+## Cube roots in ring class fields
+
+**Which ring class fields contain a given real cube root?** I propose proofs of [Conjectures 7.4 and 7.7](https://mathweb.ucsd.edu/~revans/hasse8.pdf#page=14) using a single test modulo 27. Theorem C gives the smallest index and describes all the indices that work.
+
+[Try the test](https://allprimes.com/cube-roots/#explore) or [read the paper](web/cube-roots/CubicRoots.pdf). The [verification package](web/cube-roots/CubicRoots-proof-files.zip) includes 6,435 field membership checks and 1,143 discriminant calculations. [Lean checks](web/cube-roots/Lean-Verification.txt) cover the integer congruences. The field arguments are in the paper.
+
+## Sun’s Conjecture 8.1
+
+**Can a subset contain one eighth of four classes?** I give a counterexample to [Sun’s 2005 conjecture](https://maths.hytc.edu.cn/__local/0/B1/DF/12B6FB214E994C8DB41EB154E60_48555FE1_5C8A8.pdf#page=34) as printed. The triple $(6,4,2)$ gives discriminant $-128$. There are four proper classes, so the predicted count of $1/2$ is impossible. A Pell recurrence produces infinitely many admissible triples with the same discriminant.
+
+[Compare the four forms](https://allprimes.com/sun-8-1/#forms) or [step through the family](https://allprimes.com/sun-8-1/#family).
+
+- [Two-page paper](research/sun-8-1/Sun81.pdf), [proof package](https://allprimes.com/sun-8-1/Sun81-proofs.zip) and [reproduction instructions](research/sun-8-1/).
+- [Class count and contradiction](research/sun-8-1/lean/Sun128.lean), [infinite family](research/sun-8-1/lean/SunFamily.lean) and [replay log](research/sun-8-1/lean/replay.txt). Lean 4.24.0 replayed all 130 declarations in two modules. The [guide](research/sun-8-1/#what-the-formal-proof-covers) explains the input from Table 4 and the separate deduction from Sun’s theorem.
+
+## Prime maps and the 14-bit covering proof
 
 The 3D atlas groups **252,252,704,148,404 primes below 2⁵³ into 4,096 regions**. Each region has an exact count. A separate experiment asks what can happen at 14 fixed offsets from a prime $p$.
 
