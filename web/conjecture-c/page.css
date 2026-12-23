@@ -14,8 +14,6 @@
 .say p{text-wrap:pretty}
 main i{line-height:0}                                                     /* a line with an italic letter is as high as every other line */
 
-/* ---- The two words of the title stand on one line when the text is beside the picture */
-@media (min-aspect-ratio:1/1){.result .open h1 b{font-size:min(8.6vw,15.4vh,10.2rem);white-space:nowrap}}
 
 /* ---- Two sliders for the plane */
 .tilt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem 1.1rem;align-items:center;width:100%;max-width:32rem}

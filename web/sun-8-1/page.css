@@ -9,8 +9,6 @@ main sub i,main sup i{font-size:1em}
 .dot{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:#ffffff59;vertical-align:.22em;margin:0 .35em}
 .root{border-top:1px solid;padding-top:.02em}
 
-/* ---- The two words of the title stand on one line when the text is beside the picture */
-@media (min-aspect-ratio:1/1){.result .open h1 b{font-size:min(8.6vw,15.4vh,10.2rem);white-space:nowrap}}
 .field input[type=range]{height:32px;padding:0;border:0;border-radius:0;background:none}
 @media (pointer:coarse){.field input[type=range]{height:44px}}
 

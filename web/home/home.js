@@ -18,7 +18,7 @@ function words() {
   $('.numeral').classList.toggle('five', number > 9999);
   $('[data-cube]').href = `cube/index.html#w=${number}`;
   const steps = list.map(el => () => write(el, say[el.dataset.fact](number)));
-  if (!rows.children.length) rows.append(...Object.keys(facts.CARD).map(k => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = k.replace('-', ' '); d.append(t, v); return d; }));
+  if (!rows.children.length) rows.append(...Object.keys(facts.CARD).map(k => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = facts.TITLES[k]; d.append(t, v); return d; }));
   steps.push(...Object.keys(facts.CARD).map((k, i) => () => write(rows.children[i].lastChild, facts.CARD[k](number))));
   const next = () => { if (job !== jobs) return; const f = steps.shift(); if (!f) return; f(); (window.requestIdleCallback ?? setTimeout)(next); };
   next();

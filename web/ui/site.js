@@ -128,14 +128,14 @@
 
   // ---- Search across results, pages, the 939 views and numbers
   const PAGES = [
-    ['always', 'Erdős–Ulam problem 1183, Part I', 'Extremal set theory · Lean verified', 'erdos-1183/', 'monochromatic sublattice boolean lattice two colors coloring closed family union intersection subsets sets'],
-    ['every', 'Dainiak’s conjecture', 'Graph theory · Lean verified', 'dainiak/', 'graph bipartite maximal independent sets minimum vertices graphs'],
-    ['almost none', 'Conjecture C on the hypercube', 'Discrete geometry · Lean verified', 'conjecture-c/index.html', 'cube vertices subspace dimension groenland johnston intersection'],
-    ['at least', 'The 14-bit covering problem', 'Coding theory · Lean verified', 'covering.html', 'code binary covering radius guesses k2(14,4) 688 128 strings errors hamming'],
-    ['either', 'Evans and Van Veen’s Conjecture 4.9', 'Number theory · Lean verified · Preprint v1', 'conjecture-4-9/index.html', 'jacobi symbol quadratic form representation sign coefficient'],
-    ['exactly when', 'Cube roots in ring class fields', 'Number theory · Preprint v1 · Congruences checked in Lean', 'cube-roots/', 'conjecture 7.4 7.7 evans modulo 27 cubic discriminant'],
-    ['the first', 'The first gap on 16 points', 'Graphs and topology · Computer-assisted proof', 'first-gap/', '6911 cliques open sets topology ideals order'],
-    ['not every', 'Sun’s Conjecture 8.1', 'Number theory · Lean verified', 'sun-8-1/', 'counterexample discriminant -128 class number quadratic forms'],
+    ['', 'Erdős–Ulam problem 1183, Part I', 'Extremal set theory · Lean verified', 'erdos-1183/', 'monochromatic sublattice boolean lattice two colors coloring closed family union intersection subsets sets'],
+    ['', 'Dainiak’s conjecture', 'Graph theory · Lean verified', 'dainiak/', 'graph bipartite maximal independent sets minimum vertices graphs'],
+    ['', 'Conjecture C on the hypercube', 'Discrete geometry · Lean verified', 'conjecture-c/index.html', 'cube vertices subspace dimension groenland johnston intersection'],
+    ['', 'The 14-bit covering problem', 'Coding theory · Lean verified', 'covering.html', 'code binary covering radius guesses k2(14,4) 688 128 strings errors hamming'],
+    ['', 'Evans and Van Veen’s Conjecture 4.9', 'Number theory · Lean verified · Preprint v1', 'conjecture-4-9/index.html', 'jacobi symbol quadratic form representation sign coefficient'],
+    ['', 'Conjectures 7.4 and 7.7 on cube roots', 'Number theory · Preprint v1 · Congruences checked in Lean', 'cube-roots/', 'conjecture 7.4 7.7 ring class fields evans lemmermeyer sun van veen modulo 27 cubic discriminant'],
+    ['', 'The first gap on 16 points', 'Graphs and topology · Computer-assisted proof', 'first-gap/', '6911 cliques open sets topology ideals order'],
+    ['', 'Sun’s Conjecture 8.1', 'Number theory · Lean verified', 'sun-8-1/', 'counterexample discriminant -128 class number quadratic forms'],
     ['', 'All results, papers and proofs', 'Every PDF and proof archive', 'index.html#research', 'research papers proofs lean download pdf zip conjectures'],
     ['', 'Research Engine', 'Nine searches at one dated checkpoint', 'engine/', 'engine labs cube graph minimum learning'],
     ['', 'Prime views', '939 pictures of the primes', 'views/index.html', 'gallery patterns explore atlas pictures'],
@@ -208,10 +208,10 @@
     tabs.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) centre(e.target); });
   }
 
-  // ---- The big word travels between the homepage and a result page, in browsers that can do it.
+  // ---- The research title travels between the homepage and a result page, in browsers that can do it.
   const mine = new URL('.', location.href).href, wordFor = url => {
     const here = document.querySelector('[data-pa-word]');
-    if (here && here.dataset.paWord === '') return here;                    // a result page has one word
+    if (here && here.dataset.paWord === '') return here;                    // a result page has one title
     if (!url) return null; const u = new URL(url);
     for (const w of document.querySelectorAll('[data-pa-word]')) if (plain(new URL(w.dataset.paWord, base)) === plain(u)) return w;
     return null;

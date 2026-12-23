@@ -1,6 +1,6 @@
 // Prime Atlas · a picture of your number with its eight sentences, drawn and saved in the browser.
 // Behind the number stands the drum of the first chapter, seen from above: 210 numbers to a turn, the primes in gold, yours in white.
-import {CARD, itself} from '../world/facts.js';
+import {CARD, TITLES, itself} from '../world/facts.js';
 import {COUNT, fmt, prime} from '../world/math.js';
 import {STEP} from '../world/forms.js';
 
@@ -40,7 +40,15 @@ export async function draw(n) {
   g.font = '300 52px Newsreader'; g.fillStyle = '#c8d0d3'; g.fillText('in eight results', m, 694); g.font = '450 28px "DM Sans", "PA Raised Sans"'; g.fillText(itself(n), m, 750);
   let down = 856; const left = m + 330;                                                       // at most 16 lines for the eight sentences: the last one ends 100 pixels above the name
   for (const [k, f] of Object.entries(CARD)) {
-    g.font = '300 50px Newsreader'; g.fillStyle = '#91e3da'; g.fillText(k.replace('-', ' '), m, down);
+    let points = 36, name;
+    do {
+      g.font = '300 ' + points + 'px Newsreader';
+      name = lines(g, TITLES[k], left - m - 26);
+      if (name.length <= 2 && name.every(s => g.measureText(s).width <= left - m - 26)) break;
+      points--;
+    } while (points >= 22);
+    g.fillStyle = '#91e3da';
+    name.forEach((s, i) => g.fillText(s, m, down - 3 + i * (points + 2)));
     g.font = '450 28px "DM Sans"'; g.fillStyle = '#eef3f4'; const L = lines(g, f(n), W - m - left); L.forEach((t, i) => g.fillText(t, left, down - 4 + i * 40)); down += L.length * 40 + 50;
   }
   g.font = '650 30px "DM Sans"'; g.fillStyle = '#fff'; g.fillText('Prime Atlas', m, H - 90); g.font = '450 28px "DM Sans"'; g.fillStyle = '#98a4a9'; g.fillText('Research by Alazar Hailemeskel', m + 190, H - 90); g.textAlign = 'right'; g.fillText('allprimes.com', W - m, H - 90);

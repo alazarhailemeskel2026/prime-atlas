@@ -7,19 +7,19 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Cube roots in ring class fields · Prime Atlas</title>
+<title>Conjectures 7.4 and 7.7 · Cube roots in ring class fields · Prime Atlas</title>
 <meta name="description" content="Explore my proposed proofs of Conjectures 7.4 and 7.7. Try the test modulo 27 on 1,143 quadratic integers and compare it with field calculations.">
 <meta name="author" content="Alazar Hailemeskel">
 <link rel="canonical" href="https://allprimes.com/cube-roots/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Prime Atlas">
 <meta property="og:url" content="https://allprimes.com/cube-roots/">
-<meta property="og:title" content="Cube roots in ring class fields · Prime Atlas">
+<meta property="og:title" content="Conjectures 7.4 and 7.7 · Cube roots in ring class fields · Prime Atlas">
 <meta property="og:description" content="Explore my proposed proofs of Conjectures 7.4 and 7.7. Try the test modulo 27 on 1,143 quadratic integers and compare it with field calculations.">
 <meta property="og:image" content="https://allprimes.com/share/exactly-when.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Exactly when a path reaches zero, the cube root is there. Paths between two rings of 27 places.">
+<meta property="og:image:alt" content="Conjectures 7.4 and 7.7 on cube roots. Paths between two rings of 27 places.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="A criterion modulo 27 for cube roots in ring class fields">
 <meta name="citation_author" content="Hailemeskel, Alazar">
@@ -53,7 +53,7 @@
 <header class="pa-bar pa-clear">
  <a class="pa-home" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a>
  <nav class="pa-nav" id="pa-nav" aria-label="Main">
-  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="../dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="../conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="../covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="../conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="../cube-roots/" aria-current="page"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="../first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="../sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/"><b>Erdős–Ulam problem 1183, Part I</b></a><a href="../dainiak/"><b>Dainiak’s conjecture</b></a><a href="../conjecture-c/index.html"><b>Conjecture C on the hypercube</b></a><a href="../covering.html"><b>The 14-bit covering problem</b></a><a href="../conjecture-4-9/index.html"><b>Evans and Van Veen’s Conjecture 4.9</b></a><a href="../cube-roots/" aria-current="page"><b>Conjectures 7.4 and 7.7 on cube roots</b></a><a href="../first-gap/"><b>The first gap on 16 points</b></a><a href="../sun-8-1/"><b>Sun’s Conjecture 8.1</b></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
   <a href="../engine/">Research Engine</a>
   <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="../views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="../atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="../cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="../index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="../new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
   <a href="../credits.html">Sources</a>
@@ -69,7 +69,7 @@
   <div class="view" tabindex="0" role="img" aria-label="A dial with 27 places. Paths run from each place T on the outer ring to the remainder of g(T) modulo 27 on the inner ring. Gold paths end at zero. Arrow keys turn the dial."><img src="stills/result.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Algebraic number theory</span><span>Alazar Hailemeskel</span><span>20 December 2026</span><a href="#checks">Preprint v1 · congruences checked in Lean</a></p>
-   <h1><b data-pa-word="">Exactly when</b> <span>Cube roots in ring class fields</span></h1>
+   <h1><b data-pa-word="">Conjectures 7.4 and 7.7</b> <span>Cube roots in ring class fields</span></h1>
    <p>I propose proofs of Conjectures 7.4 and 7.7 using one test modulo 27. After dividing out the largest rational cube, I combine the test with the coefficients that are left to find every field in the family that contains the real cube root.</p>
    <p class="key">Start at <i>T</i> on the outer ring and follow it to the remainder of a cubic <i>g</i>(<i>T</i>) modulo 27 on the inner ring. Gold paths end at zero.</p>
    <div class="live js-only"><p class="read small"><output id="open-out"></output></p></div>
@@ -174,7 +174,7 @@
  </div>
 </section>
 
-<nav class="words js-only" aria-label="On this page"><a href="#result">exactly when</a><a href="#explore">turn the dial</a><i></i><a href="#why-27">why 27</a><a class="more" href="#past-27">after 27</a><a href="#every-field">every field</a><a href="#discriminant">discriminant</a><i></i><a href="#checks">every check</a><a href="#statement">the theorems</a><a href="#verification">files</a><a href="#references">earlier work</a></nav>
+<nav class="words js-only" aria-label="On this page"><a href="#result" aria-label="Conjectures 7.4 and 7.7 on cube roots" title="Conjectures 7.4 and 7.7 on cube roots">Conjectures 7.4 and 7.7</a><a href="#explore">turn the dial</a><i></i><a href="#why-27">why 27</a><a class="more" href="#past-27">after 27</a><a href="#every-field">every field</a><a href="#discriminant">discriminant</a><i></i><a href="#checks">every check</a><a href="#statement">the theorems</a><a href="#verification">files</a><a href="#references">earlier work</a></nav>
 
 <div class="ground">
 <section class="theorem" id="statement" aria-labelledby="statement-title">
@@ -260,12 +260,12 @@
 </div>
 </main>
 <!-- shell:next -->
-<nav class="pa-next" aria-label="More results"><a href="../conjecture-4-9/index.html"><span>Previous result</span><b>either</b><i>Evans and Van Veen’s Conjecture 4.9</i></a><a href="../first-gap/"><span>Next result</span><b>the first</b><i>The first gap on 16 points</i></a></nav>
+<nav class="pa-next" aria-label="More results"><a href="../conjecture-4-9/index.html"><span>Previous result</span><b>Evans and Van Veen’s Conjecture 4.9</b></a><a href="../first-gap/"><span>Next result</span><b>The first gap on 16 points</b></a></nav>
 <!-- /shell:next -->
 <!-- shell:footer -->
 <footer class="pa-foot">
  <div><a class="pa-home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
- <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Cube roots in ring class fields</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Conjectures 7.4 and 7.7 on cube roots</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
  <div><h2>Primes</h2><ul><li><a href="../views/index.html">Prime views</a></li><li><a href="../atlas/index.html#view=54">3D atlas</a></li><li><a href="../cube/index.html">Prime cube</a></li><li><a href="../index.html#prime-map">Prime map</a></li><li><a href="../new-maps/index.html">One more prime</a></li><li><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
  <div><h2>About</h2><ul><li><a href="../index.html#research">All papers and proofs</a></li><li><a href="../engine/">Research Engine</a></li><li><a href="../credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
 </footer>

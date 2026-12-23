@@ -48,7 +48,7 @@
 <header class="pa-bar pa-clear">
  <a class="pa-home" href="index.html" aria-label="Prime Atlas home"><img src="mark.svg" width="29" height="29" alt="">Prime Atlas</a>
  <nav class="pa-nav" id="pa-nav" aria-label="Main">
-  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="#research">All results, papers and proofs</a></div></details>
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="erdos-1183/"><b>Erdős–Ulam problem 1183, Part I</b></a><a href="dainiak/"><b>Dainiak’s conjecture</b></a><a href="conjecture-c/index.html"><b>Conjecture C on the hypercube</b></a><a href="covering.html"><b>The 14-bit covering problem</b></a><a href="conjecture-4-9/index.html"><b>Evans and Van Veen’s Conjecture 4.9</b></a><a href="cube-roots/"><b>Conjectures 7.4 and 7.7 on cube roots</b></a><a href="first-gap/"><b>The first gap on 16 points</b></a><a href="sun-8-1/"><b>Sun’s Conjecture 8.1</b></a><a class="pa-every" href="#research">All results, papers and proofs</a></div></details>
   <a href="engine/">Research Engine</a>
   <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
   <a href="credits.html">Sources</a>
@@ -67,22 +67,22 @@
   <div class="say">
    <p class="meta">Mathematics research by Alazar Hailemeskel</p>
    <h1>Which numbers can happen?</h1>
-   <p class="lead">Eight results in mathematics, each resting on one small word. Follow your number through all of them.</p>
+   <p class="lead">Follow your number through eight results in graph theory, geometry and number theory.</p>
    <p class="numeral" data-pa="number">6,911</p>
    <p class="arrive js-only"><span data-arrive>This is your number.</span> <span data-fact="itself"></span> <span class="gl-only">Yours is the white light. Turn the drum to choose another.</span></p>
-   <div class="row"><a class="pa-btn solid" href="#always">Begin</a><a class="pa-btn" href="#research">All results</a><button type="button" class="pa-btn js-only" data-do="number">Type a number</button></div>
+   <div class="row"><a class="pa-btn solid" href="#erdos-1183-part-i">Begin</a><a class="pa-btn" href="#research">All results</a><button type="button" class="pa-btn js-only" data-do="number">Type a number</button></div>
   </div>
   <p class="origin">I started Prime Atlas to see whether primes far apart on the number line could become neighbors on a map. Here 210 numbers make one turn, and every prime above 7 falls into one of 48 columns.</p>
  </div>
 </section>
 
-<section class="act long" id="always" data-scene="lantern">
- <div class="hold">
+<section class="act long" id="erdos-1183-part-i" data-scene="lantern">
+ <div class="hold" id="always">
   <div class="view" tabindex="0" role="img" aria-label="Fifteen discs of lights above one another, like a lantern, with one light for each of the 16,384 subsets of 14 elements. One size after another changes from amber to mint, and the bright family of one color shrinks from 16,384 sets to 8."><img src="home/stills/lantern.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Extremal set theory</span><a href="erdos-1183/#verify">Lean verified</a></p>
-   <h2><a href="erdos-1183/"><b data-pa-word="erdos-1183/">Always</b> <span>a closed family in one color, however you color the sets.</span></a></h2>
-   <p>This is Part I of Erdős–Ulam problem 1183. How large a family of sets can two colors force? I prove that the largest guaranteed family of one color closed under both union and intersection grows linearly with the size of the ground set.</p>
+   <h2><a href="erdos-1183/"><b data-pa-word="erdos-1183/">Erdős–Ulam problem 1183, Part I</b></a></h2>
+   <p>How large a family of sets can two colors force? I prove that the largest guaranteed family of one color closed under both union and intersection grows linearly with the size of the ground set.</p>
    <p class="key">Each light is one of the 16,384 subsets of 14 elements, as high as its number of elements. Here all sets of one size share a color, and the brightest lights are a largest closed family.</p>
    <div class="live gl-only js-only">
     <p class="read"><output id="always-out">Largest closed family: 16,384 sets</output></p>
@@ -95,12 +95,12 @@
  </div>
 </section>
 
-<section class="act" id="every" data-scene="graph">
- <div class="hold">
+<section class="act" id="dainiak" data-scene="graph">
+ <div class="hold" id="every">
   <div class="view" tabindex="0" role="img" aria-label="Two rings of vertices joined by lines. Gold marks one maximal independent set. Exactly one end of every upright line is gold."><img src="home/stills/graph.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Graph theory</span><a href="dainiak/#verification">Lean verified</a></p>
-   <h2><a href="dainiak/"><b data-pa-word="dainiak/">Every</b> <span>number has a graph that counts exactly that far.</span></a></h2>
+   <h2><a href="dainiak/"><b data-pa-word="dainiak/">Dainiak’s conjecture</b></a></h2>
    <p>I prove that the minimum number of vertices in a bipartite graph with exactly <i>k</i> maximal independent sets is asymptotic to <span class="nb">2 log<sub>2</sub> <i>k</i></span>.</p>
    <p class="key">No two gold vertices are joined, and no other vertex can turn gold. That is one maximal independent set. The graph shown is an example, and a smaller one may work.</p>
    <div class="live gl-only js-only">
@@ -114,12 +114,12 @@
  </div>
 </section>
 
-<section class="act" id="almost-none" data-scene="seats">
- <div class="hold">
+<section class="act" id="conjecture-c" data-scene="seats">
+ <div class="hold" id="almost-none">
   <div class="view" tabindex="0" role="img" aria-label="An amphitheater with one seat for each count from 1 to 16,384. Only 115 seats are lit."><img src="home/stills/seats.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Discrete geometry</span><a href="conjecture-c/index.html#verification">Lean verified</a></p>
-   <h2><a href="conjecture-c/index.html"><b data-pa-word="conjecture-c/">Almost none</b> <span>of these counts can happen.</span></a></h2>
+   <h2><a href="conjecture-c/index.html"><b data-pa-word="conjecture-c/">Conjecture C on the hypercube</b></a></h2>
    <p>How many vertices of a cube can lie on a subspace? I prove that the fraction of possible counts tends to zero as the subspace dimension grows.</p>
    <p class="key">One seat for each count, one band of seats for each dimension. Lit seats can happen in that dimension, by Groenland and Johnston’s theorem. Dark ones need a larger dimension.</p>
    <div class="live gl-only js-only">
@@ -132,12 +132,12 @@
  </div>
 </section>
 
-<section class="act long" id="at-least" data-scene="tower">
- <div class="hold">
+<section class="act long" id="covering-14-bit" data-scene="tower">
+ <div class="hold" id="at-least">
   <div class="view" tabindex="0" role="img" aria-label="A tower at night with one window for each of the 16,384 strings of 14 bits. With the best 16 guesses, 688 windows stay dark."><img src="home/stills/tower.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Coding theory</span><a href="covering.html#verify">Lean verified</a></p>
-   <h2><a href="covering.html"><b data-pa-word="covering.html">At least</b> <span>128 strings are missed, whatever 17 guesses you make.</span></a></h2>
+   <h2><a href="covering.html"><b data-pa-word="covering.html">The 14-bit covering problem</b></a></h2>
    <p>Even with four bit errors allowed, any 17 guesses miss at least 128 of the 16,384 possible strings. I raise the lower bound for K<sub>2</sub>(14, 4) from 16 to 18 and show exactly when 16 guesses achieve the fewest misses.</p>
    <p class="key">One window for each 14-bit string. A guess lights every window within four errors.</p>
    <div class="live gl-only js-only">
@@ -151,12 +151,12 @@
  </div>
 </section>
 
-<section class="act" id="either" data-scene="bowls">
- <div class="hold">
+<section class="act" id="conjecture-4-9" data-scene="bowls">
+ <div class="hold" id="either">
   <div class="view" tabindex="0" role="img" aria-label="Four bowls of lattice points, one for each form. All admissible points of a bowl share one color."><img src="home/stills/bowls.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Number theory</span><a href="conjecture-4-9/index.html#files">Lean verified</a><span>Preprint v1</span></p>
-   <h2><a href="conjecture-4-9/index.html"><b data-pa-word="conjecture-4-9/">Either</b> <span>coefficient already gives the sign.</span></a></h2>
+   <h2><a href="conjecture-4-9/index.html"><b data-pa-word="conjecture-4-9/">Evans and Van Veen’s Conjecture 4.9</b></a></h2>
    <p>Evans and Van Veen attach a sign to certain forms <span class="nb"><i>rx</i>² + <i>cy</i>².</span> I prove that either coefficient gives it, for every admissible representation.</p>
    <p class="key">Four forms for <span class="nb"><i>q</i> = 33 = (−5)² + 2 · 2²,</span> where the sign is <span class="nb">(<i>r</i>/5) = (<i>c</i>/5).</span> Height is the value at a lattice point. Color is the sign, teal for +1 and gold for −1. Gray points are not admissible.</p>
    <div class="live js-only"><p class="read"><output id="either-out"></output></p></div>
@@ -166,12 +166,12 @@
  </div>
 </section>
 
-<section class="act" id="exactly-when" data-scene="dial">
- <div class="hold">
+<section class="act" id="cube-roots" data-scene="dial">
+ <div class="hold" id="exactly-when">
   <div class="view" tabindex="0" role="img" aria-label="A dial with 27 places. Paths run from each place T on the outer ring to the value of T cubed plus 24T minus 218, modulo 27, on the inner ring. Gold paths end at zero."><img src="home/stills/dial.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Number theory</span><span>Preprint v1</span><a href="cube-roots/#checks">Congruences checked in Lean</a></p>
-   <h2><a href="cube-roots/"><b data-pa-word="cube-roots/">Exactly when</b> <span>a path reaches zero, the cube root is there.</span></a></h2>
+   <h2><a href="cube-roots/"><b data-pa-word="cube-roots/">Conjectures 7.4 and 7.7</b> <span>Cube roots in ring class fields</span></a></h2>
    <p>After removing rational cube factors, I use one test modulo 27 to decide when a real cube root lies in a ring class field. The test addresses Conjectures 7.4 and 7.7 on field membership and discriminants.</p>
    <p class="key">Start at <i>T</i> on the outer ring and follow it to <span class="nb"><i>T</i>³ + 24<i>T</i> − <span id="when-s">218</span></span> modulo 27 on the inner ring. <span id="when-key">Gold paths end at zero.</span></p>
    <div class="live gl-only js-only">
@@ -184,12 +184,12 @@
  </div>
 </section>
 
-<section class="act long" id="the-first" data-scene="harp">
- <div class="hold">
+<section class="act long" id="first-gap" data-scene="harp">
+ <div class="hold" id="the-first">
   <div class="view" tabindex="0" role="img" aria-label="A harp with one string for each count from 1 to 6,910. The string for 6,911 is missing."><img src="home/stills/harp.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Graphs and topology</span><a href="first-gap/#verification">Computer-assisted proof</a></p>
-   <h2><a href="first-gap/"><b data-pa-word="first-gap/">The first</b> <span>gap on 16 points is 6,911.</span></a></h2>
+   <h2><a href="first-gap/"><b data-pa-word="first-gap/">The first gap on 16 points</b></a></h2>
    <p>Count the cliques in a graph or the open sets of a topology. I prove that both lists first skip 6,911 on 16 points.</p>
    <p class="key">One string for each count, as tall as the number of points in an example with exactly that many open sets. Nothing is drawn beyond 6,911.</p>
    <div class="live gl-only js-only">
@@ -202,12 +202,12 @@
  </div>
 </section>
 
-<section class="act" id="not-every" data-scene="forms">
- <div class="hold">
+<section class="act" id="sun-8-1" data-scene="forms">
+ <div class="hold" id="not-every">
   <div class="view" tabindex="0" role="img" aria-label="A disc of 16,384 quadratic forms of discriminant −128 in four colors, one for each class. Then the lights gather in four coins, one for each class. Lines cut the coins into eight equal parts, and one part holds half a coin."><img src="home/stills/forms.webp" width="1400" height="1000" alt="" loading="lazy"></div>
   <div class="say">
    <p class="meta"><span>Number theory</span><a href="sun-8-1/#verification">Lean verified</a></p>
-   <h2><a href="sun-8-1/"><b data-pa-word="sun-8-1/">Not every</b> <span>discriminant obeys the formula.</span></a></h2>
+   <h2><a href="sun-8-1/"><b data-pa-word="sun-8-1/">Sun’s Conjecture 8.1</b></a></h2>
    <p>Sun’s formula would give half a class at discriminant −128. I give infinitely many counterexamples at that discriminant.</p>
    <p class="key">Each light is a quadratic form of discriminant −128. Its color is its class: <span class="c gold">[1, 0, 32]</span>, <span class="c violet">[3, −2, 11]</span>, <span class="c blue">[3, 2, 11]</span> or <span class="c teal">[4, 4, 9]</span>. The formula needs one eighth of the classes, and no subset has half a class.</p>
    <div class="live gl-only js-only">
@@ -280,20 +280,20 @@
  </div>
 </section>
 
-<nav class="words js-only" aria-label="Chapters"><a href="#always">always</a><a href="#every">every</a><a href="#almost-none">almost none</a><a href="#at-least">at least</a><a href="#either">either</a><a href="#exactly-when">exactly when</a><a href="#the-first">the first</a><a href="#not-every">not every</a><i></i><a href="#prime-map">map</a><a href="#prime-cube">cube</a><a href="#prime-patterns">views</a><i></i><a href="#card">your number</a><a href="#research">all results</a></nav>
+<nav class="words js-only" aria-label="Chapters"><a href="#erdos-1183-part-i" aria-label="Erdős–Ulam problem 1183, Part I" title="Erdős–Ulam problem 1183, Part I">Erdős–Ulam<span class="extend"> 1183, Part I</span></a><a href="#dainiak" aria-label="Dainiak’s conjecture" title="Dainiak’s conjecture">Dainiak</a><a href="#conjecture-c" aria-label="Conjecture C on the hypercube" title="Conjecture C on the hypercube">Conjecture C</a><a href="#covering-14-bit" aria-label="The 14-bit covering problem" title="The 14-bit covering problem">14-bit covering</a><a href="#conjecture-4-9" aria-label="Evans and Van Veen’s Conjecture 4.9" title="Evans and Van Veen’s Conjecture 4.9"><span class="extend">Conjecture </span>4.9</a><a href="#cube-roots" aria-label="Conjectures 7.4 and 7.7 on cube roots" title="Conjectures 7.4 and 7.7 on cube roots"><span class="extend">Conjectures </span>7.4 and 7.7</a><a href="#first-gap" aria-label="The first gap on 16 points" title="The first gap on 16 points">16-point gap</a><a href="#sun-8-1" aria-label="Sun’s Conjecture 8.1" title="Sun’s Conjecture 8.1">Sun 8.1</a><i></i><a href="#prime-map">map</a><a href="#prime-cube">cube</a><a href="#prime-patterns">views</a><i></i><a href="#card"><span class="extend">your </span>number</a><a href="#research"><span class="extend">all </span>results</a></nav>
 
 <div class="ground">
 <section class="index" id="research" aria-labelledby="research-title">
  <h2 id="research-title">All eight results</h2>
  <ol class="results">
-  <li><a class="name" href="erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><p>How large a family of sets can two colors force? I prove that the largest guaranteed family of one color closed under both union and intersection grows linearly with the size of the ground set.</p><p class="state">Extremal set theory<br>Lean verified</p><p class="files"><a href="erdos-1183/Erdos1183Linear.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Erdős–Ulam problem 1183, Part I, PDF">Paper <small>PDF</small></a><a href="erdos-1183/Erdos1183-Part-I.zip" download aria-label="Proof files for Erdős–Ulam problem 1183, Part I, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><p>I prove that the minimum number of vertices in a bipartite graph with exactly <i>k</i> maximal independent sets is asymptotic to <span class="nb">2 log<sub>2</sub> <i>k</i></span>.</p><p class="state">Graph theory<br>Lean verified</p><p class="files"><a href="dainiak/Graphs.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Dainiak’s conjecture, PDF">Paper <small>PDF</small></a><a href="dainiak/Dainiak-proofs.zip" download aria-label="Proof files for Dainiak’s conjecture, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><p>How many vertices of a cube can lie on a subspace? I prove that the fraction of possible counts tends to zero as the subspace dimension grows.</p><p class="state">Discrete geometry<br>Lean verified</p><p class="files"><a href="conjecture-c/Conjecture-C.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Conjecture C, PDF">Paper <small>PDF</small></a><a href="conjecture-c/Conjecture-C-proofs.zip" download aria-label="Proof files for Conjecture C, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><p>Even with four bit errors allowed, any 17 guesses miss at least 128 of the 16,384 possible strings. I raise the lower bound for K<sub>2</sub>(14, 4) from 16 to 18 and show exactly when 16 guesses achieve the fewest misses.</p><p class="state">Coding theory<br>Lean verified</p><p class="files"><a href="Prime%20Atlas%20-%20Limits.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on the 14-bit covering problem, PDF">Paper <small>PDF</small></a><a href="Prime%20Atlas%20-%20Limits%20proofs.zip" download aria-label="Proof files for the 14-bit covering problem, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><p>Evans and Van Veen attach a sign to certain forms <span class="nb"><i>rx</i>² + <i>cy</i>²</span> and conjectured that either coefficient gives it. I prove this for every admissible representation.</p><p class="state">Number theory<br>Lean verified · Preprint v1</p><p class="files"><a href="conjecture-4-9/Conjecture49.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Conjecture 4.9, PDF">Paper <small>PDF</small></a><a href="conjecture-4-9/Conjecture-4.9-review.zip" download aria-label="Proof files for Conjecture 4.9, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><p>I use one test modulo 27 to address Conjectures 7.4 and 7.7 on field membership and discriminants.</p><p class="state">Number theory<br>Preprint v1 · Congruences checked in Lean</p><p class="files"><a href="cube-roots/CubicRoots.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Conjectures 7.4 and 7.7, PDF">Paper <small>PDF</small></a><a href="cube-roots/CubicRoots-proof-files.zip" download aria-label="Proof files for Conjectures 7.4 and 7.7, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><p>Count the cliques in a graph or the open sets of a topology. I prove that both lists first skip 6,911 on 16 points.</p><p class="state">Graphs and topology<br>Computer-assisted proof</p><p class="files"><a href="first-gap/FirstGap.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on the first gap on 16 points, PDF">Paper <small>PDF</small></a><a href="first-gap/FirstGap-proofs.zip" download aria-label="Proof files for the first gap on 16 points, ZIP">Proof files <small>ZIP</small></a></p></li>
-  <li><a class="name" href="sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><p>Sun’s formula would give half a class at discriminant −128. I give infinitely many counterexamples at that discriminant.</p><p class="state">Number theory<br>Lean verified</p><p class="files"><a href="sun-8-1/Sun81.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Sun’s Conjecture 8.1, PDF">Paper <small>PDF</small></a><a href="sun-8-1/Sun81-proofs.zip" download aria-label="Proof files for Sun’s Conjecture 8.1, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="erdos-1183/"><b>Erdős–Ulam problem 1183, Part I</b></a><p>How large a family of sets can two colors force? I prove that the largest guaranteed family of one color closed under both union and intersection grows linearly with the size of the ground set.</p><p class="state">Extremal set theory<br>Lean verified</p><p class="files"><a href="erdos-1183/Erdos1183Linear.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Erdős–Ulam problem 1183, Part I, PDF">Paper <small>PDF</small></a><a href="erdos-1183/Erdos1183-Part-I.zip" download aria-label="Proof files for Erdős–Ulam problem 1183, Part I, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="dainiak/"><b>Dainiak’s conjecture</b></a><p>I prove that the minimum number of vertices in a bipartite graph with exactly <i>k</i> maximal independent sets is asymptotic to <span class="nb">2 log<sub>2</sub> <i>k</i></span>.</p><p class="state">Graph theory<br>Lean verified</p><p class="files"><a href="dainiak/Graphs.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Dainiak’s conjecture, PDF">Paper <small>PDF</small></a><a href="dainiak/Dainiak-proofs.zip" download aria-label="Proof files for Dainiak’s conjecture, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="conjecture-c/index.html"><b>Conjecture C on the hypercube</b></a><p>How many vertices of a cube can lie on a subspace? I prove that the fraction of possible counts tends to zero as the subspace dimension grows.</p><p class="state">Discrete geometry<br>Lean verified</p><p class="files"><a href="conjecture-c/Conjecture-C.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Conjecture C, PDF">Paper <small>PDF</small></a><a href="conjecture-c/Conjecture-C-proofs.zip" download aria-label="Proof files for Conjecture C, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="covering.html"><b>The 14-bit covering problem</b></a><p>Even with four bit errors allowed, any 17 guesses miss at least 128 of the 16,384 possible strings. I raise the lower bound for K<sub>2</sub>(14, 4) from 16 to 18 and show exactly when 16 guesses achieve the fewest misses.</p><p class="state">Coding theory<br>Lean verified</p><p class="files"><a href="Prime%20Atlas%20-%20Limits.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on the 14-bit covering problem, PDF">Paper <small>PDF</small></a><a href="Prime%20Atlas%20-%20Limits%20proofs.zip" download aria-label="Proof files for the 14-bit covering problem, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="conjecture-4-9/index.html"><b>Evans and Van Veen’s Conjecture 4.9</b></a><p>Evans and Van Veen attach a sign to certain forms <span class="nb"><i>rx</i>² + <i>cy</i>²</span> and conjectured that either coefficient gives it. I prove this for every admissible representation.</p><p class="state">Number theory<br>Lean verified · Preprint v1</p><p class="files"><a href="conjecture-4-9/Conjecture49.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Conjecture 4.9, PDF">Paper <small>PDF</small></a><a href="conjecture-4-9/Conjecture-4.9-review.zip" download aria-label="Proof files for Conjecture 4.9, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="cube-roots/"><b>Conjectures 7.4 and 7.7 on cube roots</b></a><p>I use one test modulo 27 to address Conjectures 7.4 and 7.7 on field membership and discriminants.</p><p class="state">Number theory<br>Preprint v1 · Congruences checked in Lean</p><p class="files"><a href="cube-roots/CubicRoots.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Conjectures 7.4 and 7.7, PDF">Paper <small>PDF</small></a><a href="cube-roots/CubicRoots-proof-files.zip" download aria-label="Proof files for Conjectures 7.4 and 7.7, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="first-gap/"><b>The first gap on 16 points</b></a><p>Count the cliques in a graph or the open sets of a topology. I prove that both lists first skip 6,911 on 16 points.</p><p class="state">Graphs and topology<br>Computer-assisted proof</p><p class="files"><a href="first-gap/FirstGap.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on the first gap on 16 points, PDF">Paper <small>PDF</small></a><a href="first-gap/FirstGap-proofs.zip" download aria-label="Proof files for the first gap on 16 points, ZIP">Proof files <small>ZIP</small></a></p></li>
+  <li><a class="name" href="sun-8-1/"><b>Sun’s Conjecture 8.1</b></a><p>Sun’s formula would give half a class at discriminant −128. I give infinitely many counterexamples at that discriminant.</p><p class="state">Number theory<br>Lean verified</p><p class="files"><a href="sun-8-1/Sun81.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper on Sun’s Conjecture 8.1, PDF">Paper <small>PDF</small></a><a href="sun-8-1/Sun81-proofs.zip" download aria-label="Proof files for Sun’s Conjecture 8.1, ZIP">Proof files <small>ZIP</small></a></p></li>
  </ol>
 </section>
 
@@ -323,7 +323,7 @@
 <!-- shell:footer -->
 <footer class="pa-foot">
  <div><a class="pa-home" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
- <div><h2>Results</h2><ul><li><a href="erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="dainiak/">Dainiak’s conjecture</a></li><li><a href="conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="covering.html">The 14-bit covering problem</a></li><li><a href="conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="cube-roots/">Cube roots in ring class fields</a></li><li><a href="first-gap/">The first gap on 16 points</a></li><li><a href="sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Results</h2><ul><li><a href="erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="dainiak/">Dainiak’s conjecture</a></li><li><a href="conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="covering.html">The 14-bit covering problem</a></li><li><a href="conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="cube-roots/">Conjectures 7.4 and 7.7 on cube roots</a></li><li><a href="first-gap/">The first gap on 16 points</a></li><li><a href="sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
  <div><h2>Primes</h2><ul><li><a href="views/index.html">Prime views</a></li><li><a href="atlas/index.html#view=54">3D atlas</a></li><li><a href="cube/index.html">Prime cube</a></li><li><a href="#prime-map">Prime map</a></li><li><a href="new-maps/index.html">One more prime</a></li><li><a href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
  <div><h2>About</h2><ul><li><a href="#research">All papers and proofs</a></li><li><a href="engine/">Research Engine</a></li><li><a href="credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
 </footer>

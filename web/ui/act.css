@@ -171,3 +171,15 @@ html:not(.js) :is(#world,#over,#lens){display:none}
   .say,.origin{position:static!important;width:auto!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;visibility:visible!important;translate:none!important;text-align:left!important}
   .act :is(h1,h2) b{font-size:3.4rem!important;line-height:1!important}
 }
+/* Named research chapters share their title with the article itself. */
+@media screen {
+  .act :is(h1,h2) b[data-pa-word]{width:fit-content;max-width:100%;font-size:clamp(2.35rem,min(5.22vw,9.9vh),6.15rem);line-height:1.01;letter-spacing:-.044em;font-weight:260;text-wrap:balance;margin:0;overflow-wrap:break-word}
+  .act :is(h1,h2) b[data-pa-word]+span{margin-top:.24em}
+  .act h2 a:hover b[data-pa-word],.act h2 a:focus-visible b[data-pa-word]{color:var(--pa-teal)}
+  .words{gap:clamp(.72rem,1.1vw,1.75rem);font-size:1rem}
+  .words i{flex-shrink:0}
+}
+@media screen and (max-aspect-ratio:1/1){
+  .act :is(h1,h2) b[data-pa-word]{font-size:clamp(2rem,10.3vw,4.3rem)}
+}
+@media print{.act :is(h1,h2) b[data-pa-word]{font-size:2.35rem!important;line-height:1.1!important;width:auto}}

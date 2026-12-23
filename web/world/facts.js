@@ -106,3 +106,15 @@ export const CARD = {
   need(admissible(83)?.sign === -1 && admissible(83).r === 2 && admissible(83).x === 5 && admissible(83).y === 1, '83 = 2 · 5² + 33');
   need(counterexample(1).join() === '198,140' && counterexample(2).join() === '6726,4756', 'counterexamples');
 }
+
+// Stable chapter keys also keep previously shared links working.
+export const TITLES = Object.freeze({
+  "always": "Erdős–Ulam problem 1183, Part I",
+  "every": "Dainiak’s conjecture",
+  "almost-none": "Conjecture C on the hypercube",
+  "at-least": "The 14-bit covering problem",
+  "either": "Evans and Van Veen’s Conjecture 4.9",
+  "exactly-when": "Conjectures 7.4 and 7.7 on cube roots",
+  "the-first": "The first gap on 16 points",
+  "not-every": "Sun’s Conjecture 8.1"
+});
