@@ -1,0 +1,491 @@
+\section{Geometric labels and incidence bounds}\label{sec:geometry}
+
+A slow letter must have few possible continuations along a progression.
+For the enlarged letters we also need a bound on multiplicity.  The
+arithmetic dilation, the mesh close to the cut and the squared norm
+adapt ideas of \cite[Sections~2--6]{vdw}.  We give the details for
+the common rounding at the different indices.  In particular, a
+repeat on one side of a rounding boundary will constrain the words
+on the other side.
+
+Throughout this section write \(n_j=x+jd\), \(0\le j<k\), with
+\(2^{m-1}<d\le 2^m\) and \(k\le Tm\), where in this section
+\(T=4B_0\) is fixed.
+All estimates are for sufficiently large \(m\).  In a count
+through a letter, the position carrying that letter may
+vary.  We allow all starts, steps and lengths in the stated range,
+counting identical records only once.  We measure the cost of a choice
+by the logarithm of the number of possibilities, in bits.  Constants
+in the estimates can depend on the fixed parameters.  We will specify
+when a leading constant is independent of \(T\).
+
+\subsection{Counting the visible coordinates}
+
+At a single geometric index \(\ell\), write \(D,q_\ell,\lambda,g,W,a\)
+as in \eqref{eq:geo}.  For coordinate \(t\), \(1\le t\le D\), put
+\[
+  b_t=\frac{H}{gq_\ell^t},\qquad c_t=\lambda b_t.
+\]
+Bounding the least common multiple by a factorial gives
+\(\log\lambda=O(\ell^{.965}\log\ell)\).  We will use
+\begin{equation}\label{geometry:precision}
+ \begin{aligned}
+  3\ell &\le D\log q_\ell\le 3\ell+D,
+       &\log q_\ell&=O(\ell^{.995}),\\
+  b_t&\le 2^{-4\ell}=o(W),
+       &c_t&=o(a\ell^{-12}).
+ \end{aligned}
+\end{equation}
+The estimates are uniform in \(t\).  Take the first geometric index
+large enough that \(b_t\le W\) at every index in use.  A cell of the \(Y_t\) mesh
+containing \(y\) has width at most
+\[
+  \ell^{-12}\bigl(\operatorname{dist}(y,1/2+\mathbb Z)+a\bigr).
+\]
+The distance from the cut plus \(a\) grows by a factor
+\(1+\ell^{-12}\) at each full step, so there are \(O(\ell^{13})\)
+cells.
+
+At any index, put \(r=\{x/H+1/2\}\), \(v=\{d/H\}\), and set
+\begin{equation}\label{geometry:carry-samples}
+ z_j=\lfloor r+jv\rfloor,\qquad
+ R_j=r+jv-z_j-1/2,\qquad n'_j=n_j-HR_j .
+\end{equation}
+Thus \(-1/2\le R_j<1/2\), and \(n'_j/H\) is an integer affine
+function of \(j\) plus \(z_j\).  Comparing \(r+jv\) with the integers
+between \(0\) and \(k+1\) gives \(m^{O(1)}\) carry words by
+Lemma~\ref{lem:matrix-affine}.  Two parity bits then give the entire
+word of rounding parities.  Given the carries, each coordinate
+\(X_t\) or \(Y_t\) has the form
+\begin{equation}\label{geometry:phase}
+                B_1+jB_2+b' z_j\pmod 1,
+ \qquad B_1,B_2\in[0,1),
+\end{equation}
+where \(b'\) is \(b_t\) or \(c_t\), respectively.  Since the lift in
+\eqref{geometry:phase} has size \(O(m)\), a mesh with \(F\) endpoints
+can be read using \(O(m^2 F)\) affine comparisons in \(B_1,B_2\).
+This includes all relevant integer translates of each endpoint and
+allows equality at the endpoints.
+
+For \(2\le u\le m^{1.001}\), the cost of all the visible geometric
+words at indices up to \(u\), without any prescriptions, is at most
+\begin{equation}\label{geometry:visible-cost}
+ O\left(\sum_{\ell\le u}D_\ell(\log m+\log\lambda_\ell)\right)
+    = O\bigl(u^{.005}\log m+u^{.970}\log(2u)\bigr)
+\end{equation}
+with the sum over geometric indices only.  Here \(D_\ell,\lambda_\ell\)
+denote the geometric dimension and dilation at \(\ell\).  The estimate
+uses geometric growth of the indices and \(F=1/W\) for the uniform
+mesh.  At \(u=m^{1.001}\) this costs
+\(O(m^{.97097}\log m)=o(m^{.975})\).
+The parity words at all the matrix, geometric and dyadic indices
+through this cutoff cost \(O(m^{.25025}\log m)\) bits.
+
+We next refine the estimate for \(X_t\).  Suppose its cells are
+specified at two positions a distance \(h>0\) apart.  Denote their
+left endpoints in order by \(u_1,u_2\).  Undoing the rounding at
+these positions gives
+\begin{equation}\label{geometry:diff}
+ \frac{hd}{gq_\ell^t}=u_2-u_1+N_t+e_t,\qquad
+ N_t\in\mathbb Z,\qquad |e_t|\le 2W .
+\end{equation}
+The difference of the two within-cell offsets has absolute value
+at most \(W\), and the two rounding errors together cost at most
+\(b_t\le W\) by \eqref{geometry:precision}.  If the two cells are
+only known to agree, \eqref{geometry:diff} still holds with
+\(u_2-u_1=0\), without specifying either cell.
+
+Now suppose a cell with left endpoint \(u_0\) is given at an anchor
+\(j_0\).  This may be one of the two positions, or it may be elsewhere.
+Choose \(N_t\bmod h\) in at most \(h\) ways.  At each \(j\) the rounded
+coordinate is within circle distance \(O((1+m/h)W)\) of
+\[
+                 u_0+(j-j_0)(u_2-u_1+N_t)/h .
+\]
+This follows by applying \eqref{geometry:diff} to the unrounded
+increment and restoring the two rounding errors.  Only \(O(m+1)\)
+cells per position can meet the resulting arc, even if the arc
+covers the circle.  Use just their endpoints in \eqref{geometry:phase}.
+The polynomial number of comparisons gives \(m^{O(1)}\) possible
+whole coordinate words.  For \(Y_t\) the entire mesh already gives
+this bound.  Thus a given pair of cells at two positions, or a repeat
+together with an arbitrary anchor, reduces the cost at that coordinate
+to \(O(\log m)\) bits.  In the repeat case we may retain any consecutive
+segment containing the anchor, even if the pair lies outside it.
+
+\subsection{Slow words and restricted segments}
+
+\begin{lemma}[Slow records]\label{lem:slow}
+For \(3\le k\le Tm\), the following estimates hold for ordinary
+slow records, including the matrix marks and omissions.
+\begin{enumerate}
+\item Through one letter the count is at most \(2^{1.02cm+o(m^{.975})}\).
+In a specified matrix class with \(B=A_{\mathcal D}\), the count
+through a letter at a nonomitted position is at most \(2^{B+o(m^{.975})}\).
+Through letters at two distinct positions the count is at most
+\(2^{.02cm+o(m^{.975})}\).
+\item If some \(V_{m/L}\) repeats, the count through any letter is
+at most \(2^{1.02cm/L+o(m^{.975})}\).  For a full slow repeat the count
+is \(2^{o(m)}\).
+\item Consider an internal segment of an ordinary word with a repeated
+\(V_{m^{.8}}\).  Retain just the segment and the information that such
+an extension exists.  The number of these slow segment records through
+any letter of the segment is at most \(2^{O(m^{.8})}\).
+\end{enumerate}
+In addition, a single prescribed \(V_u\), \(1\le u\le m\), can be
+completed to a slow letter at a cost of at most
+\[
+       1.01cu+O\bigl(1+u^{.970}\log(2u)\bigr)
+\]
+bits.
+\end{lemma}
+
+\begin{proof}
+At indices above \(m^{1.001}\) all the slow data on an ordinary
+word are fixed by any anchor.  At the other indices add the visible
+cost \eqref{geometry:visible-cost} and the parity cost to the matrix
+estimates of Lemma~\ref{lem:matrix}.  For the first assertion use,
+in order, the unrestricted anchor, the nonomitted anchor and the
+two-position estimates.  Choices of positions and length cost
+\(O(\log m)\) bits, and the total cost of the matrix classes is
+\(O(m^{1/4}\log m)\) when we allow them to vary.  For the second
+assertion use the repeated-pair matrix estimate starting at
+\(u=m/L\) or at \(u=1\), respectively.  Its leading term is
+\(1.02cu\) and the remaining cost is \(o(m^{.975})\).
+The unrestricted one-letter and two-position counts for words
+without matrix marks apply also to \(k=1,2\) whenever there are
+enough positions, by the same matrix and geometric estimates.
+
+For a segment, choose its endpoints and the two positions of a
+repeated pair in the extension, at logarithmic cost.  At indices
+above \(U_m\) the segment is internal, so the anchor fixes all
+its slow entries there.  Through \(U_m\), Lemma~\ref{lem:matrix}
+applies with \(u=m^{.8}\) and the anchor anywhere in the segment.
+This costs \(O(m^{.8})\) bits.  The repeat fixes the matrix slope
+up to polynomially many choices at each repeated index, and the
+equality of the two matrix output cells restricts the remaining
+linear coefficient there.  Both restrictions use the positions
+in the extension.  The given anchor supplies the bin of the
+constant coefficient in \eqref{matrix:quadratic}.
+The geometric indices below \(u\) cost \(O(m^{.8})\) by
+\eqref{geometry:visible-cost}.  At indices from \(u\) through
+\(U_m\), use \eqref{geometry:diff} with equal cells and the same
+segment anchor.  The cost is
+\(O(\sum_{\ell\le U_m}D_\ell\log m)=O(m^{.005}\log m)\)
+over these geometric indices.  This proves the segment bound
+without recording any opposite future label.
+
+Finally, filling the matrix entries below \(u\) at a single site
+costs at most
+\[
+ \sum_{\substack{\ell\in\mathcal I\\ \ell<u}}
+    s(\log Q_\ell^{\rm mat}+\log F_\ell)
+        \le 1.01cu+O(1+u^{3/4})
+\]
+by the matrix alphabet and \eqref{matrix:scale-sums}.  Each
+geometric coordinate at a single site costs
+\(O(\log\lambda_\ell+\log(2\ell))\) bits, giving
+\(O(1+u^{.970}\log(2u))\) bits overall.  The parities fit the
+same error term.
+\end{proof}
+
+\subsection{Four prescribed sites}
+
+At stage \(i\) a record includes the word of \(K_i\)'s, the matrix
+class and the divisor classes through \(i\).  For a restricted segment
+we use the same convention as in Lemma~\ref{lem:slow}, adjoining the
+cubic data only on the segment, with the divisor classes through \(i\).
+For future reference, the entries of \(K\) at indices above
+\(m^{1.001}\) agree throughout an ordinary record.  The same holds
+for \(K^+\), since each auxiliary entry at such an index only uses
+its own rounded argument and slow entries at least that high.
+At fixed \(m\) the conclusion extends to any collection of such
+records with a common anchor of the respective type.
+
+\begin{lemma}[Four prescribed sites]\label{lem:four}
+Fix \(0\le i\le\log m\).  Four prescribed \(K_i\) letters at
+distinct positions leave at most
+\[
+             2^{O(m^{1/4}\log m+\log^2 m)}
+\]
+possible records at scale \(m\).  This holds for ordinary words and
+for the internal segments above, and permits prescriptions at omitted
+positions.  In particular, through four distinct \(K_i\) variables the
+number of individual rows obtained from these records is at most
+\(2^{O(m^{.30})}\), provided each record gives polynomially many
+rows once the preceding history is fixed.
+
+For \(i\le .76\log m\), prescribing just \(V_{m^{.8}}\) at each
+of the four positions gives the bound \(2^{O(m^{.8})}\) for records.
+\end{lemma}
+
+\begin{proof}
+Specify the length and the four positions at cost \(O(\log m)\).
+The first three prescribed matrix letters give the matrix record
+at cost \(O(m^{1/4}\log m)\) by Lemma~\ref{lem:matrix}.
+This uses the three-position estimate even if the prescriptions
+all lie to one side of a future crossing.  In that case the single
+rounding step at the crossed index allows only boundedly many
+opposite matrix letters.  The canonical marking choice incurs no
+additional witness multiplicity.
+
+For the visible geometry through \(U_m\) use two prescriptions
+in \eqref{geometry:diff}.  This costs \(O(m^{.005}\log m)\)
+bits as in the segment proof.  Rounding parities through \(U_m\)
+cost \(O(m^{1/4}\log m)\) bits.  If there is a future crossing,
+specify its index and the split position at logarithmic cost.
+At the crossed index the two rounded arguments differ by \(H\).
+Thus, given an anchor on either side, each opposite \(X_t\) has
+boundedly many possible cells since \(b_t\le W\).  The entire
+\(Y_t\) mesh has polynomial size, and the parity changes.  This
+costs \(O(m^{.005005}\log m)\) bits even at the highest allowed
+geometric crossing.  When two types of label share the index, we
+use both estimates at the same split.  All other future entries
+are fixed by the anchor.
+
+The four prescriptions now give the cubic data, including all
+divisor classes, at a total cost of \(O(\log^2 m)\) by
+Lemma~\ref{lem:cubic}.  This is where four positions are useful.
+At each cubic index \(l\), lifting the four cell constraints leaves
+polynomially many possibilities for the leading coefficient in units
+of the mesh.  By \eqref{cubic:coefficients} it is \(d^3\bmod Q_l\)
+after reduction.  Squarefreeness gives
+\(\gcd(d^3,Q_l)=\gcd(d,Q_l)\), so it determines \(L_l\).
+
+For a restricted segment apply the same estimates to the segment
+itself, reindexing from its first site.  Its future entries are fixed.
+The length and location of the segment in a longer word cost at most
+\(O(\log m)\) bits.  We count an extendible segment once, independently
+of the number of extensions.  The estimates permit the additional
+choice of a matrix class of the longer word if required, since the
+whole set of classes costs \(O(m^{1/4}\log m)\) bits.
+
+A row of distinct variables picked from the word or segment has
+four distinct positions whenever it contains the four given variables.
+With the preceding history fixed, each \(K_i\) determines all its
+earlier letters and hence their earlier assignments and the current
+eligibility.  Thus restricting to eligible entries adds no choices.
+Selecting a row of a deterministic partition of the positions, a
+target sign, a type of gain and an anchor or pivot costs \(O(\log m)\)
+bits.  Even if one records an orientation at each dyadic level through
+\(2m^{1.001}\), this adds only \(O(\log m)\) bits.  This proves the
+individual row estimate.  It makes no assertion for lists of words.
+
+Finally complete each projected prescription using Lemma~\ref{lem:slow}
+at \(u=m^{.8}\), and append the cubic letters at a cost of
+\(O(2^i)\) per position by Lemma~\ref{lem:cubic}.  As \(2^i\le m^{.76}\)
+in this case, the total additional cost is \(O(m^{.8})\).
+\end{proof}
+
+\subsection{Multiplicity and the enlarged words}
+
+At an index \(\ell\), use \(Y_t(n)\) for its representative in
+\([-1/2,1/2)\) and \(Y(n)=(Y_t(n))_{t=1}^D\).  Call
+\(\lfloor q_\ell^2\|Y(n)\|_2^2\rfloor\) the norm label at this
+index.  On a word or segment a slow letter is \emph{heavy} if it
+occurs more than \(m^{.04}\) times there.  Its occurrences are
+called heavy sites.
+
+\begin{lemma}[Norm labels and enlarged words]\label{lem:norm}
+For every fixed choice of the frequencies in \eqref{eq:aux} the
+following hold.
+\begin{enumerate}
+\item On any word with \(k\le Tm\) a single \(K^+\) occurs at most
+eight times.  The bound holds even for the restriction of \(K^+\)
+to indices at least \(m^{.9}\).
+\item Through any prescribed \(K^+\), the number of ordinary enlarged
+words is at most \(\exp(C_{\mathrm{inc}}m)\).  One can take
+\(C_{\mathrm{inc}}=2C+40\) for every fixed \(T\), increasing the
+initial threshold depending on \(T\).
+\item On internal words with a repeated slow letter at distance
+\(O(m^{.96})\), the words of all norm labels through one prescribed
+\(K^+\) cost \(o(m)\) bits.  On internal words having heavy sites,
+the number of records comprising the slow word and the enlarged
+letters just at heavy sites, through a prescribed enlarged letter
+at a heavy site, is at most \(\exp(o(m))\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Separation by a norm label.}
+Choose a geometric index with
+\(5\ell\le\log d\le7\ell\).  Taking the largest index at most
+\((\log d)/5\) works for large \(m\), since the ratio of consecutive
+indices tends to \(6/5<7/5\).  In particular \(\ell\asymp m\)
+and \(\ell\ge m^{.9}\).  For \(1\le h\le Tm\),
+\[
+       1\le \lambda hd/g\le 2^{2\ell+o(\ell)}
+                     \le q_\ell^{D-1}/2 .
+\]
+The last inequality uses \eqref{geometry:precision}.  For
+\(z=\lambda hd/g\) let \(t\) be the smallest positive integer
+with \(z<q_\ell^t\).  Then \(t\le D-1\) and
+\(1/q_\ell\le z/q_\ell^t<1\).  If this ratio exceeds \(1/2\),
+use \(t+1\) instead.  Thus some coordinate satisfies
+\begin{equation}\label{geometry:separation}
+              \left\|\frac{\lambda hd}{gq_\ell^t}\right\|_{\mathbb T}
+                      \ge \frac{1}{2q_\ell}.
+\end{equation}
+
+Let \(J\) be the positions carrying the same prescribed upper part
+of \(K^+\).  For \(j\in J\) set
+\[
+                Z_j=(Y_t(n_j)+c_t R_j)_{t=1}^D ,
+\]
+using \eqref{geometry:carry-samples} at this index.  These real
+vectors represent the unrounded affine circle progression
+\((\lambda n_j/(gq_\ell^t))_{t=1}^D\).  Each coordinate has range at
+most \(2\ell^{-12}\) by the common cell and \eqref{geometry:precision}.
+At any \(j_1<j_2<j_3\) in \(J\), the vector
+\[
+ (j_3-j_2)(Z_{j_2}-Z_{j_1})-(j_2-j_1)(Z_{j_3}-Z_{j_2})
+\]
+is integral, and its entries have absolute value at most
+\(2Tm\ell^{-12}<1\).  It vanishes.  If there are at least two
+positions, all \(q_\ell Z_j\) therefore lie on a common line, with
+mutual distances at least \(1/2\) by \eqref{geometry:separation}.
+
+The squared norms of these vectors differ from
+\(q_\ell^2\|Y(n_j)\|_2^2\) by \(O(q_\ell^2D\max_t c_t)=o(1)\).
+They belong to an interval of length at most two since the norm
+labels agree.  On the line write the squared norm as \(r_0^2+y^2\),
+where \(y\) is signed distance from the point nearest the origin
+and \(r_0\) is its norm.  On each side of this point such an
+interval cuts out length at most \(\sqrt{2}\).  At separation
+\(1/2\) there are at most four points on either side, proving
+the first assertion.
+
+\medskip
+\noindent\emph{Unrestricted incidence for ordinary words.}
+First choose the slow word at cost \(1.02cm+o(m)\) by
+Lemma~\ref{lem:slow}.  At a geometric index a period of the
+norm label is \(gq_\ell^D\), since this is a multiple of \(H\)
+and translation by it shifts the rounded argument by the same
+amount.  All these periods are powers of two.  For indices
+\(\ell\le u\) their maximum is at most
+\begin{equation}\label{geometry:period}
+                         2^{8u+O(u^{.005})}
+\end{equation}
+by \eqref{geometry:precision}.  In particular, through \(U_m\)
+they all divide \(2^{CU_m}\).  The slow word fixes each \(V_\ell\)
+and hence the frequency at every site of \eqref{eq:aux}.  For
+dyadic \(\ell\le U_m\), the rounded argument modulo \(2^{C\ell}\)
+suffices for the bin once this frequency is known.  As \(H\)
+divides \(2^{C\ell}\), this residue is determined by the original
+argument modulo \(2^{C\ell}\).  Thus the residues of \(x,d\)
+modulo \(2^{CU_m}\) determine both sets of extra labels through
+\(U_m\), at cost \(2CU_m\).
+
+For the remaining indices choose the possible future crossing and
+its location.  If the crossed index is geometric, choosing the norm
+label on the opposite side costs
+\[
+            O(\log D+\log q_\ell)
+                       =O(m^{.995995}+\log m)=o(m).
+\]
+At a future dyadic index the argument of a bin can stay fixed
+while \(V_\ell\) changes.  To cover this, allow a second bin at
+\emph{every} dyadic index above \(U_m\) up to and including the
+crossed index.  There are at most two values per index because
+all the arguments and slow projections are constant on each side.
+The total additional cost is at most
+\[
+              \sum_{\substack{\ell\le m^{1.001}\\
+                              \ell\ \mathrm{dyadic}}}
+                 \log P_\ell=O(m^{.02002}).
+\]
+All other future entries are fixed by the enlarged anchor.
+Since \(U_m=m+O(\log m)\), the entire cost is at most
+\((2C+1.02c)m+o(m)\) bits, proving the second assertion with
+the stated constant.
+
+\medskip
+\noindent\emph{Norm labels in the presence of a short gap.}
+Suppose two positions at distance \(h=O(m^{.96})\) have equal
+slow letters on an internal word.  Its future norm labels are
+fixed by one enlarged anchor.  At all geometric indices below
+\(m^{.997}\), \eqref{geometry:period} gives the norm words at cost
+\(O(m^{.997})\) by choosing start and step residues.  For the
+remaining indices \(m^{.997}\le\ell\le U_m\) we have
+\(h\le\lfloor\ell^{.965}\rfloor\) for large \(m\), since
+\(.997\cdot .965=.962105>.96\).  Thus \(h\mid\lambda\).
+Apply \eqref{geometry:diff} with equal cells at this pair
+in each coordinate.  Multiplication by \(\lambda/h\) removes
+the term \(N_t\) modulo one.  Before centering, the samples
+for \(Y_t(n_j)\) have the real lifts
+\begin{equation}\label{geometry:lift}
+ \theta_t+jw_t-c_tR_j,\qquad
+ \theta_t=\frac{\lambda x}{gq_\ell^t},\qquad
+ w_t=\frac{\lambda e_t}{h},\qquad |w_t|\le 2\ell^{-12}.
+\end{equation}
+Their range has length at most \(Tm|w_t|+c_t<1/4\).
+
+Suppose the centering integers for \eqref{geometry:lift} vary
+with \(j\).  All lifts then lie within \(Tm|w_t|+c_t\) of one
+half-integer.  If \(|w_t|\ge a\), every cell meeting the samples
+at that coordinate has width at most
+\[
+             \ell^{-12}(Tm|w_t|+c_t+a)< |w_t|-c_t .
+\]
+Here \(m\ell^{-12}=o(1)\) and \(c_t=o(a\ell^{-12})\).  Samples
+at different positions would have separation at least
+\(|w_t|-c_t\) even on the circle, contradicting equality of the
+two \(Y_t\) cells.  Hence
+\(|w_t|<a\), and taking \(j=0\) shows that \(\theta_t\) is within
+\(O_T(ma)\) of a half-integer.
+
+There can be at most one such coordinate.  If both \(t<t'\) have
+varying centering integers, then \(\theta_{t'}\) is within \(O_T(ma)\)
+of a half-integer.  The exact relation
+\(\theta_t=q_\ell^{t'-t}\theta_{t'}\) and evenness of \(q_\ell\)
+put \(\theta_t\) within \(O_T(mq_\ell^Da)=o(1)\) of an integer.
+The last estimate follows from
+\(q_\ell^Da\le 2^{-\ell/2+D}\).  This contradicts proximity of
+\(\theta_t\) to a half-integer.
+
+Fix the carries of \eqref{geometry:carry-samples}.  Each lift
+in \eqref{geometry:lift} is affine in the pair \((j,z_j)\).
+For the one possible exceptional coordinate there are two
+centering choices separated by a single half-integer.  The word
+of choices is read by one affine threshold on \((j,z_j)\).
+Lemma~\ref{lem:matrix-affine}, applied to its three coefficients,
+gives polynomially many such words.  On each of the resulting
+two sets of positions every centered coordinate is affine in
+\((j,z_j)\), so
+\(q_\ell^2\|Y(n_j)\|_2^2\) is a quadratic in this pair on that
+set.  Its floor is determined by comparisons in the six coefficients
+with integer levels from \(0\) to \(Dq_\ell^2\) at all the positions.
+This use of only six parameters per set is independent of \(D\).
+Including the carries and the possible exceptional index, the cost
+is \(O(\log m+\log q_\ell)\) bits at this scale.  Summing over
+the geometric indices through \(U_m\) gives
+\(O(\log^2m+m^{.995})\) bits.  Together with the smaller indices
+this proves the asserted \(o(m)\) norm cost.
+
+\medskip
+\noindent\emph{Enlarged letters on heavy sites.}
+A letter occurring more than \(m^{.04}\) times has two successive
+occurrences a distance \(O_T(m^{.96})\) apart, by summing the gaps.
+Choose the slow word through the given anchor at cost \(o(m)\) by
+the full repeat estimate of Lemma~\ref{lem:slow}.  It determines
+all heavy sites.  The preceding argument gives even the whole
+word of norm labels at an additional cost of \(o(m)\).
+
+There are at most \(Tm^{.96}\) distinct heavy slow letters,
+hence at most that many different \(V_\ell\)'s among the heavy
+sites at each dyadic index.  For each represented \(V_\ell\)
+the frequency \(\theta=\theta_{\ell,V_\ell}\) in \eqref{eq:aux}
+is fixed.  On the indicated positions its phase has the form
+\eqref{geometry:phase} with \(b'=\theta H\le 1/P_\ell\).
+The positions need not be consecutive.  After choosing the carry
+word there are \(O(m^2P_\ell)\) comparisons in two parameters,
+so Lemma~\ref{lem:matrix-affine} gives a cost of
+\(2\log P_\ell+O(\log m)\) bits.  Summing over all represented
+values and all dyadic indices through \(U_m\) costs
+\[
+                 O(m^{.98}+m^{.96}\log^2m)=o(m)
+\]
+bits.  Future auxiliary labels are fixed by the enlarged anchor
+since the word is internal.  This proves the last assertion.
+\end{proof}
+

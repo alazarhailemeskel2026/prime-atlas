@@ -1,0 +1,645 @@
+\section{Pilot weights and the cost of exceptional levels}\label{sec:weights}
+
+We now work under the assumptions of Theorem~\ref{thm:transfer}, for
+one prescribed color. A product decomposition can require the same color
+at several translates of each rank. We call a nonempty finite set
+\(T\subset\mathbb Z\) of such shifts a \emph{mask}. Put \(s=|T|\) and
+\[
+ Y_T=\{u\in\mathbb Z:X_{u+t}=1\text{ for every }t\in T\},
+ \qquad P_T(u)=\prod_{t\in T}P(u+t).
+\]
+Conditionally on the pilot, \(P_T(u)\) is the probability that \(u\in Y_T\).
+For an integer interval \(I\) of \(n\ge1\) ranks, let \(M(T,I)\) be
+the maximum of \(|J(P)|\) over posets with positive integer weights
+and an integer shift placing all their ideal ranks in \(Y_T\cap I\).
+We allow the value zero if there is no candidate. Each candidate
+has \(a(P)\le n-1\) by its extreme ranks, so there are only finitely
+many possibilities up to relabeling. A candidate attaining the maximum
+can be chosen after observing the signs. We impose no bound on the
+location or diameter of \(T\).
+
+Keep \(\nu=10^{-10}\) and the choices of \(\epsilon_0,A_0\) from
+Lemma~\ref{lem:local}, in particular
+\(\epsilon_0<10^{-8}\) and \(A_0>100\). Write
+\[
+ \xi=\log(1/q),\qquad \rho=\xi/1000,\qquad
+ \sigma=\rho/100,\qquad f_s=2^{-\sigma s}.
+\]
+Use \(0<\alpha<\sigma/100\) in \eqref{eq:stability} and put
+\(\omega=10^{-12}\xi\). An integer \(M\) without arguments will
+be sufficiently large compared to \(1/\sigma\). We will choose
+an integer threshold \(K>10M\) sufficiently large for the
+requirements below.
+Write \(D_0=\max(d,d_0)\) for a step \(d\ge1\), with \(d_0\) a
+sufficiently large fixed integer. All size thresholds hereafter may
+depend on the pilot constants. Bounds are uniform in the mask,
+interval and realized pilot unless a dependence is indicated.
+
+\subsection{A weight for the pilot}
+
+A failure of a pilot inequality near a particular rank can influence
+many later choices of translated intervals. We first assign a cost
+to such failures on the original integer line. We will then control
+the sum of the costs over intervals chosen by the product decompositions.
+
+Fix a sufficiently large dyadic lower cutoff \(B_\circ\). For dyadic
+\(B\ge B_\circ\) there is an \emph{elementary defect} at \(x\) and scale
+\(B\) if one of the following tests fails with origin at distance at
+most \(B^{100}\) from \(x\). The origin is the start for
+\eqref{eq:long} and the left endpoint of the window of starts for
+\eqref{eq:window}.
+\begin{itemize}
+\item Test \eqref{eq:long} at every step \(1\le d\le B^{50}\)
+and length \(k\) satisfying both \(k\ge\epsilon_0\log(2d)+C_0\)
+and \(k\ge(\epsilon_0/2)\log B\).
+\item Test \eqref{eq:window} at every step \(B^{.1}\le d\le B^{50}\)
+and length \(1\le k<\epsilon_0\log(2d)+C_0\).
+\end{itemize}
+An \emph{enlarged defect} uses the same tests with radius \(2B^{100}\).
+Call an interval \emph{clean at \(d\)} if there is no elementary defect
+at any of its sites at any tested dyadic scale \(B\ge d\).
+For dyadic \(L\ge B_\circ\) call \((L,x)\) \emph{bad} if some site
+within distance \(L^{10}\) of \(x\) has an enlarged defect at a tested
+dyadic scale \(B\ge L^{.01}\). Define
+\[
+ F(x)=1+\sum_{\substack{L\ge B_\circ\\ L\ {\rm dyadic}}}
+ L^{1000}\mathbf 1_{\{(L,x)\ {\rm bad}\}} .
+\]
+In particular an enlarged defect at \(x\) and scale \(B\) gives
+\(F(x)\ge B^{1000}\) by taking \(L=B\).
+The function \(F(x)\) is separate from the persistent set \(F\) of a
+cell.
+
+Let \(\Pr_{\rm pil},\mathbb E_{\rm pil}\) refer to the pilot law.
+For any \(A,A'>0\) the failure bounds in Theorem~\ref{thm:transfer}
+are \(O_A(2^{-Ak})\) and \(O_{A'}(d^{-A'})\), respectively.
+There are \(O(B^{150})\) origin and step pairs for an enlarged
+defect. For each pair sum a geometric tail over long lengths and
+use \(O(\log B)\) short lengths. The enlarged defect probability is
+at most
+\[
+ C_{A,A'} B^{152-\min(A\epsilon_0/2,A'/10)} .
+\]
+Summing over dyadic \(B\ge L^{.01}\) and \(O(L^{10})\) sites
+gives \(\Pr_{\rm pil}((L,x)\text{ bad})=O_N(L^{-N})\) for every
+\(N>0\). For \(m\ge1\), the \(L^m\) triangle inequality now gives
+\[
+ \|F(x)\|_m\le 1+
+ \sum_{L\ {\rm tested}} L^{1000}
+        \Pr_{\rm pil}((L,x)\text{ bad})^{1/m}<\infty .
+\]
+Stationarity holds for \(F\) since every definition commutes with
+integer translation.
+
+For an integer \(r_0\ge2\), to be fixed after the packing estimate,
+set
+\[
+ \mathcal M H(x)=\sup_{J\ni x}\frac1{|J|}\sum_{y\in J}H(y),
+ \qquad G(x)=\big(\mathcal M(F^{2r_0})(x)\big)^{1/(2r_0)},
+ \qquad G(J)=\sum_{x\in J}G(x).
+\]
+The supremum is over finite nonempty integer intervals.
+Then \(G\) is stationary, \(G\ge F\ge1\),
+\(\mathbb E_{\rm pil}G(0)<\infty\), and almost surely on every such
+interval
+\begin{equation}\label{eq:regular}
+ \frac1{|J|}\sum_{x\in J}G(x)^{r_0}\le C\inf_{x\in J}G(x)^{r_0}
+\end{equation}
+with an absolute constant.
+
+We first show that a nonnegative finitely supported input \(H\)
+satisfies
+\[
+ |\{x:\mathcal M H(x)>t\}|\le \frac3t\sum_x H(x)
+ \qquad(t>0).
+\]
+From the finite collection of intervals with average exceeding \(t\)
+choose a longest one, discard all meeting it, and repeat. The chosen
+intervals are disjoint, and their concentric triples cover the union.
+Here \(3J\) adds \(|J|\) sites to either end of \(J\).
+For \(H=F^{2r_0}\), truncate the averaging lengths at \(N\) and
+count sites in \([-m,m]\), restricting the input to
+\([-m-N,m+N]\). Taking expectations and dividing by \(2m+1\),
+stationarity bounds the probability at the origin by
+\[
+ \frac{3(2m+2N+1)}{(2m+1)t}\mathbb E_{\rm pil}H(0).
+\]
+First let \(m\) and then \(N\) tend to infinity. The resulting
+\(O(1/t)\) tail makes \(G(0)\) integrable and gives finiteness at
+every site almost surely.
+
+For \eqref{eq:regular} let \(m_J=\inf_{x\in J}\mathcal M H(x)\).
+An averaging interval through a site of \(J\) reaching outside \(3J\)
+can be enlarged to contain \(J\), at most doubling its length.
+Its average is at most \(2m_J\). For all other intervals use the
+restricted input \(H\mathbf 1_{3J}\), whose mass is at most
+\(3|J|m_J\). The preceding finite estimate bounds the number of
+sites in \(J\) where
+\((\mathcal M(H\mathbf 1_{3J}))^{1/2}>t\) by
+\(\min(|J|,9|J|m_J/t^2)\). Integrating in \(t>0\) gives at most
+\(6|J|\sqrt{m_J}\). Including the first class of intervals proves
+\eqref{eq:regular} since \(G^{r_0}=(\mathcal M H)^{1/2}\).
+
+\subsection{The two conditional estimates}
+
+Fix a pilot for which the preceding finiteness and regularity assertions
+hold. Until we average over the pilot, \(\Pr\) and \(\mathbb E\) refer
+only to the independent final signs, with all site probabilities fixed.
+For each mask select a reference shift \(a\in T\). We use \(a(V)\)
+with an argument for the total weight of a set of atoms as before.
+
+We state the targets of the next three sections. First suppose that
+\(a+d[0,k-1]\subseteq T\) for some \(k\ge K\), and put
+\(w=2^{-k-\rho(s-k)}\). We will prove
+\begin{equation}\label{eq:progression}
+ \mathbb E M(T,I)\le C w \max(1,d/n)
+ \begin{cases}
+   n &\text{if } n\le d^{41}\text{ and }I+a\text{ is clean at }d,\\
+   G(I+a) &\text{in general}.
+ \end{cases}
+\end{equation}
+The reference here is the specified first term of the progression.
+
+The second estimate applies to every mask containing zero. It
+keeps track of the cost at \emph{all} translates, including the
+first term of any progression that may be found inside \(T\).
+Put \(\mathcal G(T,I)=\sum_{a\in T}G(I+a)\). We will show
+\begin{equation}\label{eq:masks}
+          \mathbb E M(T,I)\le C_s f_s\,\mathcal G(T,I),
+          \qquad \sup_{s\ge1} C_s<\infty .
+\end{equation}
+This choice is compatible with adding shifts. For finite
+\(U\ne\varnothing\),
+\[
+       \mathcal G(T+U,I)
+            \le \sum_{a\in T}\sum_{u\in U}G(I+a+u).
+\]
+The number of original shifts does not enter the induction
+constant when we sum a packing estimate separately for each \(a\).
+
+Section~\ref{sec:moderate} proves \eqref{eq:progression}
+up to length \(D_0^{41}\), Section~\ref{sec:large} extends it
+to all lengths and Section~\ref{sec:masks} proves \eqref{eq:masks}.
+
+For both arguments we give elementary bounds. In
+\eqref{eq:progression}, for any real \(B\ge d\),
+\begin{equation}\label{eq:cost}
+                 P_T(u)\le Cw^8 B^{8\epsilon_0}F(u+a)^{.1}.
+\end{equation}
+The \(s-k\) sites outside the specified progression contribute at most
+\(q^{s-k}\le 2^{-8\rho(s-k)}\).
+Below the length cutoff, \(2^{8k}\le C B^{8\epsilon_0}\).
+At or above it, \eqref{eq:long} suffices whenever it holds.
+If that test fails, take the first dyadic scale at least
+\(\max(B_\circ,d,2^{k/\epsilon_0})\). For sufficiently large \(k\)
+this scale \(B'\) is \(O(2^{k/\epsilon_0})\) by the length cutoff.
+Thus \(k\ge(\epsilon_0/2)\log B'\), and there is an elementary defect
+at \(u+a\). Then \(F(u+a)^{.1}\ge (B')^{100}\ge2^{8k}\).
+Bounded \(k\) is covered by increasing \(C\).
+This proof also shows that for \(u\in I\) and \(I+a\) clean at \(d\)
+we may omit \(F(u+a)^{.1}\). For the second estimate we use
+\(w=f_s\) and the second bound
+\[
+                  P_T(u)\le q^s\le f_s^8
+\]
+at any reference shift. In particular \eqref{eq:cost} then holds
+for every \(B\ge1\), with no step restriction.
+
+\subsection{Tests simultaneous in the added mask}
+
+Let \(M_{\le D}(W,J)\) denote the same maximum as \(M(W,J)\)
+restricted to lattices of width at most \(D\).
+
+\begin{lemma}\label{lem:concentration}
+For sufficiently large real \(B\), fix \(T\) with \(|T|\le B^{2\nu}\)
+and a site \(u\). Except with probability at most \(\exp(-B^{.04})\),
+the inequality
+\begin{equation}\label{weights:deviation}
+ M_{\le B^{.001}}(W,J)
+       \le \mathbb E M(W,J)+r B^{-.01}
+\end{equation}
+holds simultaneously for all \(W=T+U\) with
+\(\varnothing\ne U\subseteq[0,B^{50}]\cap\mathbb Z\),
+\(|U|\le B^{2\nu}\), and all intervals \(J\) of \(r\) starts
+with \(B^{.09}\le r\le B^{50}\) and distance at most \(B^{50}\)
+from \(u\). This conclusion holds for any pilot.
+\end{lemma}
+
+\begin{proof}
+For fixed \(W,J\) at most \(r|W|\) independent signs enter the
+capped maximum. Changing one sign affects at most \(|W|\) ranks.
+Apply Lemma~\ref{lem:deletion} successively to those ranks in
+an optimizer, in either direction of the change. The capped maximum
+changes by at most \(4|W|B^{.005}\). McDiarmid's bounded differences
+inequality \cite{mcdiarmid} gives
+\[
+ \Pr(Z>\mathbb E Z+t)\le \exp\left(-\frac{2t^2}{\sum_i c_i^2}\right)
+ \qquad (t>0)
+\]
+for a function \(Z\) of independent variables with coordinate
+changes bounded by \(c_i\). The capped mean is at most the
+uncapped one. With \(t=rB^{-.01}\) the failure probability in
+\eqref{weights:deviation} is thus at most
+\[
+       \exp\big(-rB^{-.03}/(8|W|^3)\big)
+                      \le\exp(-B^{.057}/8),
+\]
+using \(|W|\le B^{4\nu}\le B^{.001}\).
+There are \(B^{O(1)}\) intervals and the logarithm of the number of
+sets \(U\) is \(O(B^{2\nu}\log B)\) by listing their elements.
+The union bound proves the claim.
+\end{proof}
+
+Each mean in \eqref{weights:deviation} is for fixed \(W,J\).
+After the test holds we may choose both using the signs.
+When \(0\in U\), the reference \(a\) still belongs to \(T+U\).
+Thus a single application of Lemma~\ref{lem:local} to the signs
+at that translate can supply the width cap for a whole family of
+these tests.
+
+\subsection{Local scales and exceptional costs}
+
+For a candidate on \(Y_T\), use \(u_t=w_P(A_t)\) at ordinary level
+\(t\). If \(U_t\ne\varnothing\), let \(L\ge1\) be the dyadic number
+for which the largest active weight at \(t\) belongs to \([L,2L)\).
+We assign the level to \((u_t,L)\). Its cost is the number of ideals
+at that level.
+
+For each site \(u\) and tested dyadic scale \(B\) use the window
+\[
+                 \mathcal I_B(u)=[u-10B^3,u+10B^3].
+\]
+The structural test at \(u\) is \eqref{eq:local} on this window using
+the signs at the reference translate \(a\). In the absence of an
+elementary defect at \(u+a\) and scale \(B\), its failure probability
+is \(O(B^{-200})\). To check this application of Lemma~\ref{lem:local},
+the translated window has length at most \(B^{50}\), and its sites
+are within \(B^{100}\) of \(u+a\). The required progression length
+\(\lceil cX\rceil\), with \(X=\lceil50\log B\rceil+1\) and
+\(c>4\epsilon_0\) from that lemma, exceeds the two lower cutoffs
+in the elementary test even for steps up to \(B^{50}\).
+
+Define \(V(u,L)\) to be the least dyadic \(V\ge\max(B_\circ,L)\)
+such that at every dyadic \(B\ge V\) the reference site \(u+a\)
+is free of elementary defects at scale \(B\) and the structural
+test at \(u\) passes. We suppress the fixed reference in this
+notation. For any dyadic \(B\ge\max(B_\circ,L)\) with no such
+defects at any dyadic scale from \(B\) onward, a union bound gives
+\begin{equation}\label{weights:tail}
+                  \Pr(V(u,L)>B)\le C B^{-200}.
+\end{equation}
+This applies in particular for \(B>F(u+a)^{1/1000}\). Thus \(V(u,L)\)
+is finite almost surely. For \(0<m\le10\),
+\begin{equation}\label{weights:moments}
+             \mathbb E V(u,L)^m
+             \le C_m\big(L+F(u+a)^{1/1000}\big)^m .
+\end{equation}
+For this bound, take the first dyadic \(B\) strictly above
+\(\max(B_\circ,L,F(u+a)^{1/1000})\). Beyond \(B\) sum
+\((2B')^m\Pr(V(u,L)>B')\) over dyadic \(B'\ge B\).
+When \(L\ge B_\circ\) and \((L,u+a)\) is not bad,
+\eqref{weights:tail} applies from \(B=L\), giving \(O_m(L^m)\)
+in \eqref{weights:moments}.
+
+For any level assigned to \((u,L)\) we claim
+\begin{equation}\label{eq:active}
+            |J(U_t)|\le V(u,L)^\nu,\qquad
+            a(U_t)\le 2L V(u,L)^\nu .
+\end{equation}
+Start at \(V=V(u,L)\) and increase dyadically to the first scale
+\(V'\) at which the entire rank interval
+\([u,u+a(U_t)]\) fits in \(\mathcal I_{V'}(u)\).
+The lattice between \(A_t\) and \(B_t\) is a shifted copy of
+\(J(U_t)\), and all its ideals are available. At its ordinary level
+\(t-|A_t|\) the variable set is all of \(U_t\), since this level
+contains the restrictions of all the original ideals of size \(t\).
+Hence the structural test gives \(|J(U_t)|\le(V')^\nu\).
+A maximal chain in \(J(U_t)\) has \(|U_t|+1\) members, so
+\(a(U_t)\le 2L(V')^\nu\). If \(V'>V\), this is at most
+\(10(V'/2)^3\) since \(L\le V'/2\) and the initial cutoff is large.
+This contradicts the choice of \(V'\), proving \eqref{eq:active}.
+
+All levels with the same \(u_t=u\) have identical \(A_t\) by
+nesting and positivity. For a level assigned to \((u,L)\),
+\(0\le t-|A_t|\le |U_t|\le V(u,L)^\nu\), and its ideals inject
+into \(J(U_t)\). Since \(A_t\) itself has to be available,
+the total cost at this pair for any one candidate is at most
+\begin{equation}\label{weights:pair}
+             2 V(u,L)^{2\nu}\mathbf 1_{\{u\in Y_T\}} .
+\end{equation}
+The bound is simultaneous over candidates.
+
+At sufficiently large \(L\) for which \(w\ge L^{-.001}\) and
+\((L,u+a)\) is not bad, mark the pair \((u,L)\) if \(V(u,L)>L\)
+or any test of Lemma~\ref{lem:concentration} fails with \(B=L\)
+at \(u\). These tests are available because \(w\le f_s\) gives
+\(s\le .001\sigma^{-1}\log L\le L^{2\nu}\).
+An unmarked pair in this range has \eqref{eq:active} with \(V=L\)
+and both structural and concentration estimates on
+\(\mathcal I_L(u)\). In particular tests of lengths from \(L^{.2}\)
+to \(2L^2\) inside this interval are covered.
+
+\begin{lemma}\label{lem:costs}
+Use either \(w=2^{-k-\rho(s-k)}\) with reference \(a\) as in
+\eqref{eq:progression}, or \(w=f_s\) with any fixed \(a\in T\).
+Costs below may be taken in a candidate chosen from the signs.
+\begin{enumerate}
+\item[(i)] For sufficiently large \(L\), requiring also \(L\ge d\)
+in the progression case, the expected cost at \((u,L)\) is at most
+\begin{equation}\label{weights:pair-cost}
+ C\big(L+F(u+a)^{1/1000}\big)^{2\nu}
+       w^4 L^{4\epsilon_0} F(u+a)^{.05}.
+\end{equation}
+If \(w<L^{-.001}\) or \((L,u+a)\) is bad, it is at most
+\(Cw L^{-.002} G(u+a)\). The total expected cost of these pairs
+over \(u\in I\) and the indicated scales is \(O(wG(I+a))\).
+At the remaining pairs marked levels have total expected cost
+\(O(wn)\). For \(w=f_s\) all levels assigned to bounded \(L\)
+also cost \(O(wG(I+a))\) in expectation, with a constant depending
+on the fixed bound.
+\item[(ii)] For \(L<D_0^{25}\), the expected cost at \((u,L)\) from
+levels with \(a(U_t)>D_0^{40}\) is at most
+\(CwD_0^{-10}G(u+a)\).
+\item[(iii)] Suppose \(d\) is sufficiently large and \(n\le d^{41}\).
+Write \(\mathcal W(I)\) for the largest width of a candidate in
+\(I\) on \(Y_T\), taking zero when necessary. For every \(u\in I\),
+\[
+      \mathbb E\mathcal W(I)^2
+                \le C\big(d+F(u+a)^{1/1000}\big)^{2\nu}.
+\]
+If \(w<d^{-.001}\) or \(I+a\) is not clean at \(d\), then
+\(\mathbb E M(T,I)\le CwG(I+a)\).
+When \(I+a\) is clean at \(d\), the second moment bound improves
+to \(Cd^{2\nu}\), and for \(w<d^{-.001}\) we have
+\(\mathbb E M(T,I)\le Cwn\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part (i) put \(F_u=F(u+a)\) and \(V=V(u,L)\). By
+\eqref{weights:pair}, Cauchy--Schwarz and \eqref{weights:moments},
+the expected cost at the pair is at most
+\[
+   2(\mathbb E V^{4\nu})^{1/2}P_T(u)^{1/2}
+       \le C(L+F_u^{1/1000})^{2\nu}P_T(u)^{1/2}.
+\]
+Using \eqref{eq:cost} at \(B=L\) gives \eqref{weights:pair-cost}.
+The latter is at most
+\[
+         C w^4 L^{2\nu+4\epsilon_0}F_u^{.05+.002\nu}.
+\]
+If \(w<L^{-.001}\), use \(2\nu+4\epsilon_0-.003<-.002\)
+and \(F_u\le G(u+a)\). If \((L,u+a)\) is bad, then
+\(F_u\ge L^{1000}\), so
+\(L^{.002+2\nu+4\epsilon_0}F_u^{.05+.002\nu}\le F_u\).
+Summing \(L^{-.002}\) dyadically proves the first total bound.
+With \(w=f_s\) the same moment argument for bounded \(L\) uses
+\(P_T(u)^{1/2}\le w^4\), giving \(O(w G(u+a))\) per pair.
+
+At a remaining pair, \eqref{weights:tail} and
+Lemma~\ref{lem:concentration} give mark probability \(O(L^{-200})\).
+By Cauchy--Schwarz with the mark indicator the expected cost of
+marked levels at the pair is \(O(L^{2\nu-100})\), using
+\(\mathbb E V^{4\nu}=O(L^{4\nu})\). As \(w\ge L^{-.001}\), this
+is summable with total \(O(w)\) per site.
+
+For part (ii) put \(D_*=D_0^{30}\). The levels in question require
+\(V>D_*\) by \eqref{eq:active}, since
+\(2D_0^{25+30\nu}<D_0^{40}\).
+Suppose first that \(u+a\) has no elementary defect at scales above
+\(D_*/2\). The largest dyadic scale at most \(D_*\) is strictly above
+\(D_*/2\) and at least \(\max(B_\circ,L)\). Summing
+\eqref{weights:tail} from there gives
+\[
+       \mathbb E\big[V^{4\nu}\mathbf 1_{\{V>D_*\}}\big]
+                            \le C D_*^{4\nu-200}.
+\]
+Apply Cauchy--Schwarz as in part (i), now retaining the tail
+indicator in the moment. By \eqref{eq:cost} with \(B=D_0^{25}\)
+the result is at most
+\[
+       C D_*^{2\nu-100} w^4 D_0^{100\epsilon_0} F_u^{.05}
+                          \le CwD_0^{-10}G(u+a).
+\]
+If there is such a defect, then
+\(F_u\ge (D_*/2)^{1000}\). The unrestricted moment bound with the
+same \(B=D_0^{25}\) gives at most
+\[
+       C w^4 D_0^{50\nu+100\epsilon_0} F_u^{.05+.002\nu}
+                         \le CwD_0^{-10}G(u+a).
+\]
+The bound in (ii) thus also sums to \(O(wG(I+a))\) over the
+\(O(1+\log D_0)\) scales and all possible sites.
+
+For part (iii), fix \(u\in I\). At every dyadic \(B\ge d\) without
+an elementary defect at \(u+a\), apply Lemma~\ref{lem:local} to
+the whole interval \(I\) with reference \(a\). Its length is at
+most \(B^{41}\), so all required starts in \(I+a\) are within
+\(B^{100}\) of \(u+a\). Thus
+\(\Pr(\mathcal W(I)>B^\nu)\le C B^{-200}\).
+Starting with the first dyadic scale above
+\(\max(d,F_u^{1/1000})\) and summing the dyadic tails as in
+\eqref{weights:moments} gives the stated second moment.
+If \(I+a\) is clean at \(d\) we may start at the first dyadic
+scale at least \(d\).
+
+A fiber of the weighted rank map is an antichain by positivity.
+It follows that \(M(T,I)\le\mathcal W(I)|I\cap Y_T|\), whence
+\[
+ \mathbb E M(T,I)\le \sum_{u\in I}
+        \big(\mathbb E\mathcal W(I)^2\big)^{1/2}P_T(u)^{1/2}.
+\]
+With \eqref{eq:cost} at \(B=d\) each summand is at most
+\(C w^4 d^{\nu+4\epsilon_0}F_u^{.05+.001\nu}\).
+For \(w<d^{-.001}\) this is \(O(wG(u+a))\), and in the clean
+case we can drop the factor involving \(F_u\), giving \(O(w)\).
+Finally if \(I+a\) is not clean, a failed test at a scale \(B\ge d\)
+within \(B^{100}\) of some \(v+a\), \(v\in I\), lies within
+\(B^{100}+d^{41}\le2B^{100}\) of every \(u+a\), \(u\in I\).
+This is the reason for the enlarged radius. It gives
+\(F_u\ge d^{1000}\) at every summand, so the bound
+\(O(wG(u+a))\) holds for all \(w\).
+\end{proof}
+
+\subsection{Packing the translated intervals}
+
+A recursive estimate may change the reference by the weight of a
+persistent ideal. Widely separated ordinary levels can then use the
+same physical interval of ranks. We control this overlap by the number
+of persistent atoms whose weights cannot be included in the length of
+the moving interval.
+
+For a terminal piece \(\tau=[l,j]\) of Lemma~\ref{lem:partition},
+write \(H_\tau=H\), \(Q_\tau=Q\) for its persistent and moving factors
+and put
+\[
+     v_\tau=w_P(A_l),\qquad h_\tau=|J(H_\tau)|,\qquad
+     R_\tau=1+a(Q_\tau).
+\]
+Choose any \(C_\tau\in J(H_\tau)\) and take
+\[
+     J_\tau=[v_\tau+a(C_\tau),v_\tau+a(C_\tau)+R_\tau-1].
+\]
+Both ends are ranks of the original candidate by the full product,
+so \(J_\tau\subseteq I\). Also
+\begin{equation}\label{weights:endpoints}
+       0\le w_P(A_j)-v_\tau\le R_\tau-1
+\end{equation}
+because \(A_j\setminus A_l\subseteq Q_\tau\).
+
+\begin{lemma}\label{weights:packing}
+Take a collection of terminal pieces of one candidate, possibly
+from several partitions, with \(R_\tau\ge2\).
+Suppose for an integer \(b\ge1\) that each ordinary level belongs to
+at most \(b+1\) of the pieces, and that in each \(H_\tau\) one can set
+aside at most \(b\) atoms leaving total weight at most \(R_\tau\).
+Then for every integer interval \(J\),
+\begin{equation}\label{eq:carleson}
+   \sum_\tau R_\tau\le 4(b+1)n,\qquad
+   \sum_{\tau:\,J_\tau\subseteq J}R_\tau
+                               \le 196\cdot 2^{3b}|J|.
+\end{equation}
+For any integer \(a\) and any individual integer translations
+\(|\eta_\tau|\le R_\tau\),
+\begin{equation}\label{eq:packing}
+   \sum_\tau G(J_\tau+a+\eta_\tau)
+                      \le C(b+1)2^{3b/r_0}G(I+a),
+\end{equation}
+where \(C\) is absolute.
+\end{lemma}
+
+\begin{proof}
+Each atom of \(Q_\tau\) has a switch in the piece. There are at most
+two switches per atom, giving at most \(2(b+1)\) occurrences in
+moving factors. Since \(R_\tau\le 2a(Q_\tau)\) and \(a(P)\le n-1\),
+this gives the global length bound in \eqref{eq:carleson}.
+
+Fix \(J\) of length \(r\) and keep just the pieces with
+\(J_\tau\subseteq J\), so \(R_\tau\le r\).
+Call an atom heavy here if its weight exceeds \(r\). In every
+\(H_\tau\) at most \(b\) atoms are heavy and all the other atoms together
+weigh at most \((b+1)r\). The latter bound includes up to \(b\) atoms
+of weight at most \(r\) among those set aside.
+
+First take a sequence of the pieces with successive \(v_\tau\)
+increasing by at least \(10(b+1)r\). They are disjoint and ordered
+in ordinary levels by \eqref{weights:endpoints} and nesting of \(A_t\).
+We claim that the sequence has at most \(4\cdot 2^b-3\) members.
+
+For the claim we allow a common set of previously removed heavy
+atoms, each persistent on every surviving piece. On each piece keep
+a list \(C'_\tau\) consisting of the unremoved members of \(C_\tau\).
+We maintain a common translate \(J'\) of \(J\) and a bound \(i\)
+such that on every surviving piece
+\[
+ v_\tau+a(C'_\tau)\in J',\qquad
+ \#\{\text{unremoved heavy atoms in }H_\tau\}\le i .
+\]
+Initially \(J'=J\) and \(i=b\). Throughout this argument we keep
+\(A_t,B_t\) unchanged. The lists after removals need no ideal property.
+If \(i=0\), the remaining mass in each list is at most \((b+1)r\),
+so the separation permits at most one piece.
+
+Let \(i>0\) and suppose there are at least four pieces. Write
+\(\tau_1\) for the first and \(l_-\) for the left ordinary endpoint
+of the penultimate piece. Some heavy atom \(x\) in \(C'_{\tau_1}\)
+must lie outside \(A_{l_-}\). Otherwise \(A_{l_-}\) contains the
+intersection at the first left endpoint and also all the heavy atoms
+in the first list, disjoint from that intersection. This would give
+\[
+                 w_P(A_{l_-})\ge\min J'-(b+1)r.
+\]
+One more increase of \(10(b+1)r\) would place the last \(v_\tau\)
+above \(\max J'\), contradicting the nonnegativity of the last
+list's weight.
+
+Set aside the first and the last two pieces. The atom \(x\) is
+persistent on every intervening piece. For such a piece
+\([l_i,j_i]\), monotonicity gives \(x\in B_{l_i}\) and
+\(x\notin A_{j_i}\) since \(j_i<l_-\). Thus \(x\in H_i\)
+regardless of which assignment was chosen.
+Split the intervening pieces according as \(x\) belongs to their
+lists or is absent. Remove \(x\) in both parts, replacing \(J'\)
+by \(J'-a_x\) in the inclusion part. The heavy atom count decreases
+by one in both parts because it counts all eligible persistent atoms.
+Both invariants now hold with \(i-1\). Thus a bound \(N(i)\) for the
+sequence length can be taken with \(N(0)=1\) and
+\(N(i)=3+2N(i-1)\), proving the claim.
+
+Starting at the smallest remaining \(v_\tau\), group with it all
+values less than \(10(b+1)r\) above it and repeat. The first values
+of the groups form a separated sequence, so there are at most
+\(4\cdot 2^b\) groups. In one group choose a piece \(\tau_*\) with
+latest left ordinary endpoint \(l_*\). The pieces containing
+\(l_*\) have total length at most \((b+1)r\). All other pieces
+of the group end before \(l_*\). Each of their moving atoms is
+possible at \(l_*\), and was outside the intersection at the earliest
+left endpoint of the group. Those now in \(A_{l_*}\) have total
+distinct weight at most \(10(b+1)r\) by the spread of the \(v_\tau\)'s.
+The others belong to \(U_{l_*}\subseteq H_{\tau_*}\cup Q_{\tau_*}\).
+Their weight in \(Q_{\tau_*}\) is at most \(r\). Those in
+\(H_{\tau_*}\) each weigh at most \(r\), by their earlier occurrence
+in a moving factor, so together they weigh at most \((b+1)r\).
+The total distinct weight is at most \(12(b+1)r\). Counting the
+\(2(b+1)\) possible occurrences per atom and using
+\(R_\tau\le2a(Q_\tau)\) bounds the entire group's length by
+\[
+      (b+1)r+48(b+1)^2r\le49(b+1)^2r .
+\]
+This proves the local bound in \eqref{eq:carleson} since
+\(196(b+1)^2 2^b\le 196\cdot2^{3b}\).
+
+For \eqref{eq:packing} first put \(\eta_\tau=0\) and
+\(g(x)=G(x)^{r_0}\). By \eqref{eq:regular},
+\[
+ \sum_\tau\sum_{x\in J_\tau+a}g(x)
+       \le C\sum_\tau R_\tau\inf_{J_\tau+a}g
+       = C\int_0^\infty
+             \sum_{\tau:\,\inf_{J_\tau+a}g>t}R_\tau\,dt .
+\]
+Each interval in the inner sum lies in a single component of
+\(\{x\in I+a:g(x)>t\}\). Apply the local length bound to each
+component translated by \(-a\) and integrate. This gives at most
+\(C2^{3b}\sum_{x\in I+a}g(x)\).
+H\"older's inequality over the incidences \((\tau,x)\), using
+the global length bound for their number, yields
+\[
+ \begin{aligned}
+ \sum_\tau G(J_\tau+a)
+   &\le (4(b+1)n)^{1-1/r_0}
+       \left(C2^{3b}\sum_{x\in I+a}g(x)\right)^{1/r_0}\\
+   &\le C(b+1)2^{3b/r_0}n\inf_{I+a}G
+    \le C(b+1)2^{3b/r_0}G(I+a)
+ \end{aligned}
+\]
+by \eqref{eq:regular}. Finally, for any interval \(J_0\),
+H\"older's inequality and \eqref{eq:regular} give
+\[
+     G(3J_0)\le 3|J_0|C^{1/r_0}\inf_{3J_0}G
+                       \le 3C^{1/r_0}G(J_0).
+\]
+The allowed individual translates lie in these triples with
+\(J_0=J_\tau+a\), proving \eqref{eq:packing}.
+\end{proof}
+
+Fix \(r_0=\lceil 3\cdot10^7/\sigma\rceil\). Then
+\(3/r_0\le \sigma/10^7\), so even after \eqref{eq:packing}
+a saving \(2^{-\sigma b/10^6}\) makes the sum over \(b\) converge.
+This choice depends only on the single-site bound \(q\).
+
+In fact, the pilot argument uses just
+\(\mathbb E_{\rm pil}F(0)^{2r_0}<\infty\). To see how much decay
+suffices, suppose the long and short failure bounds are
+\(O(2^{-Ak})\) and \(O(d^{-A'})\) with
+\(\min(A\epsilon_0,A')\ge10^8 r_0\).
+Put \(U_0=\min(A\epsilon_0/2,A'/10)\).
+The enlarged defect bound and the sum over its possible centers
+and scales give
+\[
+       \Pr_{\rm pil}((L,x)\text{ bad})
+                 \le C L^{10+.01(152-U_0)}.
+\]
+In the triangle inequality for \(\|F(x)\|_{2r_0}\) the exponent
+of each dyadic summand is at most
+\(1000+(11.52-.01U_0)/(2r_0)<0\), as required.
+

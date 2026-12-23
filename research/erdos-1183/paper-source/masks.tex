@@ -1,0 +1,629 @@
+\section{Removing the progression from the mask}\label{sec:masks}
+
+We prove \eqref{eq:masks} by induction on the interval length
+\(n=|I|\), simultaneously for all finite masks \(T\) containing
+zero. Write \(s=|T|\) and \(f_s=2^{-\sigma s}\). We take
+\(C_s\) nonincreasing in \(s\) and specify it at the end. Recall
+that \(\mathcal G(T,I)=\sum_{a\in T}G(I+a)\ge G(I)\ge n\).
+For bounded \(n\), there are at most \(2^{n-1}\) ideals in any
+candidate, and the probability of even one available rank is at
+most \(nq^s\le n f_s\).
+
+Suppose \(a_*+d[0,K-1]\subseteq T\). If \(n\ge d\), apply
+\eqref{eq:progression} with first term \(a_*\) to obtain
+\[
+ \mathbb E M(T,I)\le C 2^{-K-\rho(s-K)}G(I+a_*)
+                    \le C f_s\mathcal G(T,I).
+\]
+If \(n<d\), the \(K\ge N_0\) progression shifts are separated
+by at least \(n\). Lemma~\ref{moderate:expose} then bounds the
+mean by \(C n 2^{\omega s}q^s\le C n f_s\) since
+\(\xi-\omega\ge\sigma\). Both bounds are uniform in \(a_*\).
+
+Henceforth \(T\) contains no \(K\)-term progression. For any
+integer \(x>0\), break \(T\) into maximal runs of step \(x\).
+Each has length less than \(K\) and contributes a new point at
+its right end, so
+\begin{equation}\label{masks:runs}
+                 |T+\{0,x\}|-s\ge s/K.
+\end{equation}
+This growth will pay for the only recursive use of \eqref{eq:masks}.
+We use reference zero for the local tests.
+
+\subsection{The levels and the available products}
+
+Take a maximizing candidate on \(Y_T\) in \(I\) whenever the maximum
+is positive.  All counts below are upper bounds for any such candidate.
+Along a maximal chain there is one ideal of each ordinary size and
+their weighted ranks are distinct.  The levels with fewer than \(K\)
+active atoms therefore contribute at most \(2^K|I\cap Y_T|\), of
+expectation at most \(2^K n q^s\).
+
+At each remaining level \(t\), write \(L\) for the dyadic lower
+endpoint of the band containing the largest active weight.  Apply
+Lemma~\ref{lem:costs} with \(w=f_s\) and reference zero.  At cost
+\(O(f_sG(I))\) in expectation we remove bounded \(L\), pairs with
+\(f_s<L^{-.001}\), bad pilot pairs and marked levels.  The lower
+cutoff for \(L\) may depend on all fixed parameters of the proof.
+From now on we count only the remaining levels.  At each of them
+\begin{equation}\label{masks:local}
+ \begin{aligned}
+    |J(U_t)|&\le L^\nu, & a(U_t)&\le 2L^{1+\nu},\\
+    f_s&\ge L^{-.001}, & s&\le L^{2\nu}.
+ \end{aligned}
+\end{equation}
+Here we used \eqref{eq:active} and \(s\le .001\sigma^{-1}\log L\).
+The estimates of Lemma~\ref{lem:concentration} are available
+simultaneously near \(u_t=w_P(A_t)\).  All later applications use
+the conditional means for fixed masks and intervals.  The
+simultaneous bounds allow the choice of a product and its test
+intervals to depend on the final signs.
+
+For dyadic \(g\ge1\), let \(c_g\) count the atoms of \(U_t\) with
+weight in \([g,2g)\), let \(j_g\) count those of weight at least
+\(2g\), and put \(m_g=c_g+j_g\).  Use the constants
+\(\kappa\le 10^{-14}\xi\) and \(1/K\le\kappa\) from the moderate
+range.  Set \(K_1=2^{K+2}\) and choose a dyadic \(0<\delta<1/2\)
+for this section with \(200\sqrt{\delta}/(\sqrt{2}-1)<\kappa\).
+For each \(g\) cut the ordinary levels just before the switches of
+atoms of weight at least \(\delta g\).  We use only cells in which
+\(c_g>0\).  On such a cell \(L,c_g,j_g,m_g\) are constant and every
+active atom of weight at least \(\delta g\) belongs to the initial
+persistent factor \(F\).  In particular \(F\) contains an atom of
+weight at least \(L\).  There are at most
+\(1+2|\{x\in P\mid a_x\ge\delta g\}|\) cells at \(g\), and a used
+band has at least one such atom.  Summing \(g\) geometrically
+for each atom gives
+\begin{equation}\label{masks:cells}
+  \sum_{\text{used cells over all }g}g
+      \le C_\delta a(P)\le C_\delta n .
+\end{equation}
+
+Apply Lemma~\ref{lem:partition} to these cells.  At \(t\) the
+terminal piece for a proposed band \(g\) has product
+\(J(H)\times J(Q)\) and cost \(\Psi\).  There is also the central
+product \(J(F)\times J(Q_0)\) on the whole cell.
+Write
+\[
+   h=|J(H)|,\qquad z=|S_H|,\qquad \Delta=z-\log h,\qquad
+   r=\lfloor g/\Psi\rfloor .
+\]
+Write \(l\) for the longest progression length in \(S_H\), with
+\(D\) the positive step of one such progression.  The inclusion
+\(F\subseteq H\subseteq U_t\) gives
+\[
+       |H|+1\le z\le h\le L^\nu,\qquad \Psi\le L^{8\nu}
+\]
+by restriction of ideals and \eqref{eq:psi}.  Here restriction to
+an induced subposet is onto, by downward extension.
+Fix the partitions and break ties in choosing progressions for
+each factor.  The difficulty in choosing \(g\) is the loss
+\(\max(1,D/|J|)\) in \eqref{eq:progression} on a short moving
+interval \(J\).  Padding to length \(r\) for a terminal piece or
+\(4g\) for a central product will have summable cost by
+\eqref{eq:psi} and \eqref{masks:cells}.  We must still bound
+\(D/r\) when \(D>r\).  This matters most when \(\Delta\) is small
+compared with \(z\), since then the saving in \eqref{large:saving}
+may be small as well.
+
+\subsection{Choosing the band}
+
+Let \(g_0\) be the band of the \(K\)-th largest active weight, counting
+multiplicities.  For any proposed terminal factor we have
+\begin{equation}\label{masks:step}
+                  l\ge K_1\quad\Longrightarrow\quad D\le 2g_0 z .
+\end{equation}
+There are at most \(K-1\) atoms of weight at least \(2g_0\) in \(H\).
+Fixing their membership leaves a range of weights of diameter
+less than \(2g_0 z\).  If \(D>2g_0 z\), each of the at most \(2^{K-1}\)
+decisions could account for at most one term of the progression.
+
+If \(g_0<L^{.98}\), choose \(g=L\) and use the terminal product for
+all assignments.  Here \(j_g=0\), \(r\ge L^{.99}\) and
+\eqref{masks:step} gives \(D\le r\) when \(l\ge K_1\).
+
+Suppose now that \(g_0\ge L^{.98}\).  Start at \(g=g_0\) and
+maintain the conditions
+\begin{equation}\label{masks:rule}
+  c_g>0,\qquad m_g\ge K,\qquad
+  c_y\le\max(K,c_g)\quad\text{for all bands }y>g .
+\end{equation}
+Initially fewer than \(K\) active atoms are in the higher bands.
+At each visit to a band first require
+\begin{equation}\label{masks:light}
+       \sum_{\substack{x\in U_t\\a_x<\delta g}}a_x
+                       \le \kappa g m_g .
+\end{equation}
+If this fails, some \(y<\delta g\) has \(c_y\ge100m_g\sqrt{g/y}\).
+Otherwise the sum would be bounded by
+\(200m_g\sqrt g\sum_{y<\delta g}\sqrt y
+ \le 200m_g g\sqrt\delta/(\sqrt2-1)\).
+Move to a band \(g'\) maximizing \(c_{g'}\) among bands at least
+\(y\).  By \eqref{masks:rule}, \(g'<g\).  The same conditions hold
+at \(g'\), and
+\begin{equation}\label{masks:light-move}
+       m_{g'}\ge100m_g,\qquad
+       \log(g/g')\le 2\log(m_{g'}/m_g).
+\end{equation}
+Resume with the test \eqref{masks:light}.
+
+Once \eqref{masks:light} holds, inspect the terminal factor \(H\).
+The \(m_g\) active atoms of weight at least \(g\) all lie in \(F\).
+Taking partial sums along a linear extension of \(F\) gives at
+least \(m_g\) points in \(S_F\) separated by at least \(g\).
+Every atom of \(H\setminus F\) is lighter than \(\delta g\).  Thus
+\(a(V_*)\le\kappa g m_g\) and \eqref{eq:spaced} with the singleton
+mask \(\{0\}\), followed by \eqref{eq:psi}, gives
+\begin{equation}\label{masks:psi}
+       |V_*|\le 2\kappa z,\qquad
+       \log\Psi\le 4\log(1+z)+8\kappa z .
+\end{equation}
+We used \(1/m_g\le1/K\le\kappa\).
+
+Fix \(z_{\rm c}=100K_1\).  Call a terminal factor critical if
+\(z>z_{\rm c}\) and \(\Delta<.001z\).  For a noncritical factor
+stop and use the terminal product.  For a critical one,
+Lemma~\ref{lem:equal} supplies an antichain of size
+\(m\ge z-12\Delta\ge .988z\) of a single weight.  Its progression
+of length \(m+1\) in \(S_H\) forces that weight to be \(D\) by
+the overlap assertion of the same lemma.  In particular
+\(l\ge K_1\).  If \(D\ge 2g\), then \(c_g\le z-m\) while the band
+of \(D\) contains at least \(m\) active atoms.  This contradicts
+\eqref{masks:rule}, since \(m>\max(K,z-m)\).  There are three
+possibilities left.
+\begin{enumerate}
+\item If \(\delta g\le D<2g\), stop.  Use the central product on the
+      initial cell for central assignments and the terminal product
+      only for noncentral assignments.
+\item If \(D<\delta g\) and \(D<g/z^6\), stop and use the terminal
+      product for all assignments.
+\item If \(g/z^6\le D<\delta g\), let \(y\) be the band of \(D\)
+      and move to a band \(g'\) maximizing \(c_{g'}\) among all
+      bands at least \(y\).  Resume with \eqref{masks:light}.
+\end{enumerate}
+In the last case \(m_g\le z-m\le .012z\) and \(c_{g'}\ge m\).
+The move preserves \eqref{masks:rule} and satisfies
+\begin{equation}\label{masks:critical-move}
+        g'<g,\qquad m_{g'}\ge80m_g,\qquad
+        \log(g/g')\le 6\log z+1 ,
+\end{equation}
+where the last bound follows from \(g'\ge y>D/2\).
+All moves strictly decrease the band, so this procedure terminates.
+
+At the final band in the case \(g_0\ge L^{.98}\) we have
+\begin{equation}\label{masks:loss}
+       \log(g_0/g)=O\big(\log^2(2+z)\big),\qquad
+       g\ge L^{.96},\qquad r\ge L^{.95}.
+\end{equation}
+To check the first bound, the total logarithmic loss in
+\eqref{masks:light-move} is at most \(2\log m_g\) by monotonicity.
+There are \(O(1+\log m_g)\) moves in all, and at every earlier
+critical move the support size was at most \(m_g/.988\).
+Now use \(m_g\le |H|<z\) at the final band.
+For the second bound, at each critical move the then current
+support size \(z'\) and ideal count \(h'\) satisfy
+\(.999z'<\log h'\le\nu\log L\).
+Between successive critical moves the support sizes increase by
+a factor at least \(.988/.012>80\), since the new active count
+\(m_{g'}\) is at least \(.988\) times the previous critical size
+and can only increase during intervening moves.  Thus the total
+logarithmic loss in \eqref{masks:critical-move} is
+\(O(\log^2(2+\log L))=o(\log L)\).  Adding at most \(2\nu\log L\)
+from the other moves and using \(g_0\ge L^{.98}\) proves
+\(g\ge L^{.96}\).  The bound on \(r\) follows from
+\(\Psi\le L^{8\nu}\), allowing for the floor.  These last two
+bounds also hold when \(g_0<L^{.98}\) and \(g=L\).
+
+\subsection{Test windows and mask growth}
+
+Pool all selected ideals assigned to a given terminal product,
+and all those assigned to a given initial central product, separately.
+We count each product just once.  In particular the central
+assignments from different terminal pieces of the same cell can
+use a single family of windows.  The two starting cases of the
+band rule cannot impose different restrictions on a terminal
+piece.  The first case uses \(g=L\) with \(c_L<K\), whereas any
+selection of \(g=L\) by the second case requires \(c_L\ge K\).
+Within the second case the type of assignment is determined by
+the terminal factor and \(g\).
+
+For the terminal product write
+\[
+      W=T+S_H,\qquad Z=|W|\ge s+z-1,\qquad R=1+a(Q).
+\]
+The cardinality bound follows by adding the least member of one
+set to the other set and then continuing from the largest sum so
+obtained.  The moving factor is available on \(Y_W\), since
+every persistent assignment is possible throughout the product.
+This remains true when we count just the noncentral assignments.
+The central product has the same description with \(F,Q_0\)
+in place of \(H,Q\) and with the fixed predecessors included
+in its base rank.
+
+When \(l\ge K_1\), let \(b_H\) start a longest progression
+in \(S_H\). Since \(0\in T\), that progression also lies in \(W\).
+Its coefficient in \eqref{eq:progression} satisfies
+\begin{equation}\label{large:saving}
+               h\,2^{-l-\rho(Z-l)}\le C f_s\,2^{-\rho\Delta/2}.
+\end{equation}
+To see this, use \(Z\ge s+z-1\) and
+\(z-l\le(\Delta+C_\alpha)/(1-\alpha)\) by \eqref{eq:stability}.
+The logarithm of the ratio of the left side to \(f_s\) is at most
+\[
+ \begin{aligned}
+  (1-\rho)(z-l)-\Delta-(\rho-\sigma)s+\rho
+    &\le C_{\alpha,\rho}
+          -\frac{\rho-\alpha}{1-\alpha}\Delta \\
+    &\le C_{\alpha,\rho}-\rho\Delta/2
+ \end{aligned}
+\]
+since \(\alpha<\sigma/100\). The same estimate holds for \(F\)
+with its own parameters.
+
+When \(l<K_1\), the nonempty factor \(H\) has two support points
+differing by an atom weight \(x>0\), by a linear extension.
+Therefore \eqref{masks:runs} gives
+\(Z-s\ge\max(z-1,s/K)>0\).  By \eqref{eq:stability},
+\begin{equation}\label{masks:growth}
+ \begin{aligned}
+      h f_Z/f_s
+      &\le 2^{K_1+C_\alpha+\alpha z-\sigma\max(z-1,s/K)}\\
+      &\le C\,2^{-\sigma z/4-\sigma s/(4K)} .
+ \end{aligned}
+\end{equation}
+Here we used half the sum of the two lower bounds for the maximum.
+In this case we will use \eqref{eq:masks} on the larger mask
+\(W\), which still contains zero.
+
+For each product to be tested use Lemma~\ref{lem:windows}
+on its assigned ideals.
+For \(R>L^2\) we use its windows of length \(L^2\) and bounded
+overlap inside the moving interval.  For \(R\le L^2\) test the
+entire moving factor, with the padding specified below.
+Only windows of length at least \(L^{.2}\) will be tested.
+The added supports contain zero and, by \eqref{masks:local}, have
+size at most \(L^\nu\) and lie in \([0,2L^{1+\nu}]\).
+Each window and its translates by an added support point lie
+within \(10L^3\) of a contributing \(u_t\).  In particular the
+width cap is witnessed at the original reference zero.
+After multiplication by the number of allowed persistent
+assignments, at most \(L^\nu\), the error in \eqref{large:tests}
+is at most
+\begin{equation}\label{masks:error}
+               C f_s L^{-.008}\,|J|
+\end{equation}
+for each tested interval \(J\), since
+\(L^\nu L^{-.01}\le f_s L^{-.008}\).
+We first bound the mean terms of these tests.
+
+\subsection{Windows with a large step}
+
+Consider \(l\ge K_1\) and \(D\ge L^{.06}\).
+For terminal products use padding parameter \(r\), and for the
+initial central products use \(4g\), both at most \(4L\).
+The latter occur only when \(\delta g\le D<2g\), and we verify
+below that their own longest progression has the same step.
+Both types of window have length at most \(2L^2\le D^{41}\).
+The translated interval \(J+b_H\) lies within \(L^{10}\) of a
+contributing \(u_t\).  Since \((L,u_t)\) is not bad, there is
+no elementary defect at any of these translated sites at any
+dyadic scale at least \(D\ge L^{.01}\).  The clean estimate in
+\eqref{eq:progression} thus applies, including when \(|J|<D\).
+For \(R>L^2\) the window length \(L^2\) is at least both padding
+parameters. For \(R\le L^2\) the single window has length at least
+the chosen padding parameter.
+It also applies with \(b_F\) in place of \(b_H\) for the
+central product.  The mean cost per site of \(J\) for a terminal
+product, with all \(h\) assignments, is at most
+\begin{equation}\label{masks:padded}
+       C f_s\,2^{-\rho\Delta/2}\max(1,D/r)
+\end{equation}
+by \eqref{large:saving}.  We show that the mean cost per site
+for the assignments actually used is always at most
+\(C f_s2^{-c j_g}\) for some fixed \(c>0\).
+
+If \(g_0<L^{.98}\) this follows from \(j_g=0\) and \(D\le r\).
+For the remainder of this estimate assume \(g_0\ge L^{.98}\).
+
+\paragraph{Noncritical factors.}
+By \eqref{masks:step}, \eqref{masks:psi}, \eqref{masks:loss} and
+\(r\ge g/(2\Psi)\),
+\[
+    \log\max(1,D/r)
+         \le O\big(\log^2(2+z)\big)+8\kappa z .
+\]
+For \(z>z_{\rm c}\) we have \(\Delta\ge .001z\).  As
+\(8\kappa<.001\rho/2\), the expression in \eqref{masks:padded}
+is at most \(C f_s2^{-cz}\) for a fixed \(c>0\).
+Bounded \(z\) changes only \(C\), and \(j_g\le |H|<z\).
+
+\paragraph{Critical factors with a small antichain span.}
+Suppose \(D<\delta g\) and \(D<g/z^6\).
+The progression of length \(m+1\) supplied by the antichain
+has diameter \(mD<g\).  Choose \(m_g\) points in \(S_F\)
+separated by at least \(g\).  Add each \(v\in S_{V_*}\) to
+these points, together with the common translation placing
+\(S_F+S_{V_*}\) in \(S_H\) from Lemma~\ref{lem:partition}.
+For each \(v\) at most one of the resulting points belongs to
+the antichain progression.  A sum has at most \(1+\kappa m_g\)
+representations since \(a(V_*)\le\kappa g m_g\).
+Counting sums outside the progression yields
+\[
+ \begin{aligned}
+       |V_*|+1
+         &\le |S_{V_*}|
+          \le \frac{1+\kappa m_g}{m_g-1}\,(z-m-1) \\
+         &\le 4\kappa(z-m)\le48\kappa\Delta ,
+ \end{aligned}
+\]
+using \(m_g\ge K\ge1/\kappa\).
+By \eqref{eq:psi},
+\[
+      D/r \le 2z^{-6}(1+z)^4\,2^{192\kappa\Delta}.
+\]
+The polynomial factor is bounded, and \(192\kappa<\rho/2\).
+All the \(j_g\) atoms in higher bands lie outside the antichain,
+so \(j_g\le z-m\le12\Delta\).  This proves the desired decay.
+
+\paragraph{Central and noncentral assignments for critical factors.}
+Suppose \(\delta g\le D<2g\).
+Here \(D\ge\delta L^{.96}\ge L^{.06}\) for large \(L\), so all
+uses of the initial central product and all restrictions to
+noncentral assignments occur in the present large-step estimate.
+The antichain of size \(m\) is in \(F\).  Write \(h_F,z_F,\Delta_F\)
+for the parameters of \(F\).  Its support lies in a translate of
+\(S_H\) and contains its own progression of length \(m+1\) and
+step \(D\).  Thus \(m\ge .988z_F\), the longest progression of
+\(S_F\) has length at least \(K_1\) and its step is \(D\) by
+Lemma~\ref{lem:equal}.  This also shows that the same step works
+for the different contributing pieces of this cell.  Since each
+subset of the antichain gives a distinct ideal by downward closure,
+\[
+        \Delta_F\le z_F-m\le .013z_F .
+\]
+Apply Lemma~\ref{lem:equal} again inside \(F\).  It gives an
+equal-weight antichain of size at least
+\(z_F-12\Delta_F\ge .844z_F\).  Its progression and the original
+one both have length greater than \(5z_F/6\), so its weight
+is also \(D\).  All atoms in bands above \(g\) lie in \(F\)
+and have weight at least \(2g>D\).  Hence \(j_g\le12\Delta_F\).
+For the central product \eqref{large:saving} with \(F\) and
+padding \(4g>D\) now give the desired mean bound.
+
+For a noncentral assignment, Lemma~\ref{lem:partition} gives
+an exceptional decision on an atom in \(H\setminus F\) comparable
+to \(F\).  Its weight is less than \(\delta g\le D\), so by
+Lemma~\ref{lem:equal} it is incomparable to at most \(z-m-1\)
+members of the original antichain.  All comparisons with \(F\)
+have the same direction by order convexity.  Omission of a
+predecessor forces the comparable members out, and inclusion of
+a successor forces them in.  There are fewer than \(z\) choices
+of the exceptional atom and at most \(2(z-m)\) free decisions
+after these forced choices.  We may therefore replace the
+multiplier \(h\) by at most
+\[
+               z\,2^{2(z-m)}\le 2^{.05z}.
+\]
+The mask is still the full \(T+S_H\).  Compared with
+\eqref{masks:padded} this saves a factor of at least \(2^{.949z}\)
+since \(\log h>.999z\).  As \(D/r\le4\Psi\), \eqref{masks:psi}
+bounds the padding loss by \(4(1+z)^4 2^{8\kappa z}\).
+This leaves the required exponential decay in \(j_g\le z\).
+
+\subsection{Unpadded windows and weighted costs}
+
+There remain terminal products with \(l\ge K_1,\ D<L^{.06}\),
+and those with \(l<K_1\).  For these products we use the weighted
+estimates without any padding.  First discard the pieces with
+\(R<L^{.2}\) in these two classes.  At fixed \(L,g\) the number
+of used cells is \(O_\delta(n/g)\).  By \eqref{eq:part} at most
+\(4L^{8\nu}\) terminal pieces per cell contribute, since each
+such piece has \(h\le L^\nu\).  A piece spans at most
+\(1+|H|+|Q|\le |H|+R\) ordinary levels by its hull.  Each assigned
+level has at most \(L^\nu\) ideals by \eqref{masks:local}, so a
+discarded piece costs \(O(L^{.2+2\nu})\).
+As \(g\ge L^{.96}\) and \(f_s\ge L^{-.001}\), this costs at most
+\[
+               C n f_s L^{-.759+10\nu}
+\]
+per pair \(L,g\), summable over the \(O(1+\log L)\) possibilities
+for \(g\) and all dyadic \(L\).
+
+For every remaining piece \(\tau\) use padding parameter \(1\)
+in Lemma~\ref{lem:windows}.  Its test intervals \(J\) have
+length at least \(L^{.2}\) and bounded overlap inside the moving
+interval \([v_\tau,v_\tau+R-1]\), where \(v_\tau\) is the base
+rank of the product.  In particular
+\[
+         |J|\le R\le n-a(H)\le n-L<n .
+\]
+Both extreme ranks of the full product lie in \(I\), which proves
+the second inequality.  This strict decrease permits induction on
+\(n\) for all recursive calls.
+
+If \(l\ge K_1\) and \(D<L^{.06}\), apply \eqref{eq:progression}
+to \(W\) with anchor \(b_H\).  We have \(D\le |J|\), so the mean
+contribution, summing the tests and using \eqref{large:saving},
+is at most
+\begin{equation}\label{masks:weighted}
+        C f_s 2^{-\rho\Delta/2}\,G(J_\tau),\qquad
+        J_\tau=[v_\tau+b_H,v_\tau+b_H+R-1].
+\end{equation}
+This is a projected interval in \eqref{eq:packing}, obtained with
+an ideal of \(H\) of weight \(b_H\).
+
+If \(l<K_1\), apply \eqref{eq:masks} inductively to \(W\).
+We have \(0\in W\) and \(Z>s\), so \(C_Z\le C_{s+1}\).
+Write \(I_\tau=[v_\tau,v_\tau+R-1]\). By \eqref{masks:growth},
+bounded overlap and \(W=T+S_H\), the mean cost is at most
+\begin{equation}\label{masks:recursive}
+ C C_{s+1} f_s\,2^{-\sigma z/4-\sigma s/(4K)}
+       \sum_{a\in T}\sum_{e\in S_H} G(I_\tau+a+e).
+\end{equation}
+Repeated representations of a shift only enlarge this bound.
+
+We verify the hypotheses of \eqref{eq:packing} for these two sums
+separately.  Group the pieces in \eqref{masks:recursive} by
+\(b=z\).  In \eqref{masks:weighted} take a separate group with
+\(b=z_{\rm c}\) for \(z\le z_{\rm c}\), and group the remaining
+pieces by \(b=\lceil2000\Delta\rceil\).
+When \(b\ge z\) we can set aside all atoms of \(H\), and
+\(j_g\le b\).  This includes every noncritical factor.
+For a critical factor with \(b<z\) the equal-weight antichain
+has weight \(D<L^{.06}<g\) per atom and total weight at most
+\[
+           z D\le L^{.07}<R .
+\]
+The other atoms number at most \(12\Delta\le b\) and include all
+the \(j_g\) atoms of higher bands.
+
+For a fixed \(b\), an ordinary level belongs to at most \(b+1\)
+pieces in the group.  At each band the cells and then the terminal
+pieces partition the levels.  Every charged cell has an active
+atom in its band at every level of the cell, and the count \(j_g\)
+is constant there.  At a level common to several pieces, the
+lowest of their bands thus has at least as many atoms above it
+as there are other pieces.  This proves the multiplicity bound
+even at levels to which no estimate was assigned.  Also \(R\ge 2\)
+for all these pieces.
+
+For \eqref{masks:weighted} the sum of \(G(J_\tau)\) in each
+group is at most \(C(b+1)2^{3b/r_0}G(I)\) by \eqref{eq:packing}.
+The group \(z\le z_{\rm c}\) has bounded cost. In the others
+\(2^{-\rho\Delta/2}\le2^{-\rho(b-1)/4000}\), so their contributions
+sum to \(O(f_s G(I))\) since \(3/r_0<\rho/4000\).
+
+For \eqref{masks:recursive} fix \(a\in T\) and \(1\le i\le z\)
+in the group \(b=z\). For each piece \(\tau\) in the group take
+\(e_{\tau,i}\) to be the \(i\)-th smallest point of its \(S_H\).
+It is the weight of some ideal in that persistent factor. Thus
+\(I_\tau+e_{\tau,i}\) is a projected interval in \eqref{eq:packing}.
+With common translation \(a\) that estimate gives
+\[
+     \sum_{\tau}G(I_\tau+a+e_{\tau,i})
+             \le C(z+1)2^{3z/r_0}G(I+a).
+\]
+Sum over \(i\) and \(a\). The double sums in
+\eqref{masks:recursive} now cost at most
+\(C z(z+1)2^{3z/r_0}\mathcal G(T,I)\) in this group.
+As \(3/r_0<\sigma/4\), summing with the factor \(2^{-\sigma z/4}\)
+gives a total recursive cost at most
+\begin{equation}\label{masks:total-recursive}
+         C C_{s+1} 2^{-\sigma s/(4K)} f_s\,\mathcal G(T,I).
+\end{equation}
+The constant is independent of the sequence of coefficients.
+
+\subsection{Summation and closing the induction}
+
+For the large-step estimates the mean cost on a terminal product
+is at most \(C f_s 2^{-c j_g}(R+r)\), by the total window length
+in Lemma~\ref{lem:windows}.  For the central product use
+\(R=1+a(Q_0)\) and \(4g\) in place of \(r\).  In each cell
+\(\sum r\le 4g\) by \eqref{eq:psi}, and there is at most one
+central contribution with padding \(4g\).  Since \(r\ge1\),
+the unit terms of \(R\) can be included in these charges.
+By \eqref{masks:cells} the total from padding and unit terms is
+\(O(nf_s)\).
+
+For the remaining moving weights, charge each occurrence of an
+atom to a switch in its piece for \(Q\), or in its initial cell
+for \(Q_0\).  Such a switch lies strictly after the left endpoint
+and at or before the right endpoint by Lemma~\ref{lem:partition}.
+At a given switch and a given band there is at most one terminal
+and one central charge.  List the distinct charged bands at this
+switch in decreasing order.  At the switch level all those bands
+are occupied, so \(j_g\) is at least the number of preceding bands
+in the list.  The weights \(2^{-c j_g}\) therefore sum to a bounded
+amount per switch, even allowing both types of charge.  Since
+each atom has at most two switches and \(a(P)\le n-1\), the
+large-step mean terms cost \(O(nf_s)\) in total.
+
+The errors \eqref{masks:error} for all products, with or without
+padding, also sum to \(O(nf_s)\).  To see this directly, at fixed
+\(L,g\) the terminal pieces have disjoint ordinary levels, and
+the same holds for the initial cells.  Separately for each type,
+the unit terms sum to at most \(|P|+1\le n\) and the moving weights
+to at most \(2a(P)\) by the switch count.  The padding terms have
+already been bounded in total over all bands.  For the rest use
+\(\sum_{L\ {\rm dyadic}}(1+\log L)L^{-.008}<\infty\).
+This calculation involves no inductive coefficient.
+
+Combining the bounds, using \(G(I)\le\mathcal G(T,I)\) and
+taking conditional expectations of the discarded costs gives
+\[
+     \mathbb E M(T,I)
+       \le \big(C'+C'' 2^{-\sigma s/(4K)} C_{s+1}\big)
+                        f_s\,\mathcal G(T,I).
+\]
+Here \(C',C''\ge1\) are independent of the inductive coefficients.
+Include the bounded lengths and the masks with a \(K\)-term
+progression in \(C'\). Choose an integer \(s_0\) large enough that
+\(C'' 2^{-\sigma s_0/(4K)}\le1/2\) and put
+\[
+               C_s=2C'(1+C'')^{\max(0,s_0-s)} .
+\]
+For \(s\ge s_0\), the recursive term in the coefficient is at
+most \(C_s/2\). For \(s<s_0\) use \(C'\le C_{s+1}\) and
+\(C_s=(1+C'')C_{s+1}\). Thus the coefficient is at most \(C_s\)
+in both cases. This proves \eqref{eq:masks} by induction on \(n\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:transfer}]
+At \(T=\{0\}\) we have \(\mathcal G(T,I)=G(I)\).
+Averaging \eqref{eq:masks} over the pilot
+uses stationarity and the integrability of \(G(0)\), which give
+\(\mathbb E_{\rm pil}G(I)=n\mathbb E_{\rm pil}G(0)<\infty\).
+Thus the unconditional expected maximum for the prescribed color
+is \(O(n)\).  When the hypotheses hold for both colors, applying
+the argument separately and adding gives the same bound for
+the sum of the two maxima.
+\end{proof}
+
+\subsection{A finite version of the transfer}
+
+We record a form that only asks for finitely many probability tests
+at each length. Fix the parameters in Theorem~\ref{thm:transfer}.
+For each integer \(a\ge1\) fix upper bounds on the long failure
+probability times \(2^{ak}\) and the window failure probability
+times \(d^a\). These bounds may depend on \(a\). A test fits in \([-R,R]\) when all the coordinates it reads
+lie there. A long test reads a span of \((k-1)d+1\) sites, and a
+window test a span of \(kd\) sites. Since a long test has \(k\ge2\),
+there are only finitely many fitting tests.
+
+\begin{corollary}\label{finite:transfer}
+There is a constant \(C\) such that for each \(n\ge1\) one can
+choose \(R\ge n\) with the following property. For every stationary
+law of \(P\) in \([p,1-p]^{\mathbb Z}\) satisfying the stated bounds
+on the fitting tests for the prescribed color, the unconditional
+expected maximum on \([0,n-1]\) is at most \(Cn\).
+\end{corollary}
+
+\begin{proof}
+Take \(C\) strictly larger than the uniform coefficient in the
+transfer just proved. If the assertion fails for some \(n\), take a sequence
+of violating laws with \(R\to\infty\). There is a weakly convergent
+subsequence, since the profile space is compact metrizable. Its
+limit is stationary. Each failure is a strict inequality on a
+continuous function of finitely many coordinates. Thus the limiting
+failure probability is at most the lower limit of those along the
+subsequence. For example, if failure means \(g>0\), apply convergence
+to \(\min(1,j\max(g,0))\) and then let \(j\to\infty\). Every fixed
+test eventually fits. Hence the limit satisfies both estimates
+for all tests, also at real positive exponents by rounding up.
+
+The conditional expected maximum on these \(n\) sites is a bounded
+continuous function of the profile. It is a finite sum over sign
+words, with the maximum for a word multiplied by the product of its
+site probabilities. Its limiting integral is at least \(Cn\), a
+contradiction.
+\end{proof}
+
+The same conclusion holds if the tests at radius \(R\) are required
+only for integer exponents from \(1\) to \(2R+1\). Each fixed exponent
+is eventually included. In particular the result applies to a finite
+law obtained from a random periodic word with a uniform random origin.
+For a fixed \(R\), one may periodize a sufficiently long experiment
+from Part B. Only a fraction at most \((2R+1)/N\) of origins per
+test can meet a join between periods of length \(N\). Allowing an
+additional constant of two in each scaled failure bound before choosing
+\(C\) and \(R\) covers the limiting error and these joins for all
+the finitely many tests at once.

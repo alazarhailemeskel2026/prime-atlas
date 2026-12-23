@@ -1,0 +1,256 @@
+\section{Forcing both signs on repeated and long words}\label{sec:forced}
+
+The stage assignments will control words with many distinct slow
+letters.  A slow letter of high multiplicity presents a different
+problem, since a single decision could determine many signs.  We use
+the enlarged letters to force a few occurrences of each sign in this
+case.  We also force both signs on sufficiently long internal words,
+so that the stages need only control lengths \(O(m)\) at scale
+\(m\).  The upper bound on the number of forced sites preserves
+the balance obtained from the stages.
+
+\begin{lemma}\label{lem:forced}
+There are constants \(0<p<2^{-100}\) and \(B_0>1\), with \(B_0\)
+an integer, for which the following holds for sufficiently large
+\(m_0\).  In each finite experiment use the frequencies of
+Lemma~\ref{lem:aux}.  There is a joint law of sentinel symbols
+\(\xi_v\in\{-1,*,+1\}\), one for each enlarged letter \(v=K^+(n)\),
+with
+\[
+   \Pr(\xi_v=+1)=\Pr(\xi_v=-1)=p,\qquad
+   \Pr(\xi_v=*)=1-2p .
+\]
+The site \(n\) is free if \(\xi_{K^+(n)}=*\) and is forced to the
+indicated sign otherwise.  Almost surely, for
+all scales \(m\ge m_0\) and words in the experiment, the following
+three tests hold.
+\begin{enumerate}
+\item On each ordinary main word of length \(k\) at most \(\delta k\)
+      sites are forced.
+\item On each internal word of length \(bcm/2\le h\le 2\alpha m\)
+      on which at least half the sites are heavy, each sign is forced
+      at least \(p^2h/256\) times on heavy sites.  Here a site is heavy
+      if its slow letter occurs more than \(m^{.04}\) times on this
+      word.
+\item On each internal word of length \(h_m=\lceil B_0m\rceil\)
+      each sign is forced at least \(p^2h_m/256\) times.
+\end{enumerate}
+The law can be sampled independently of all stage assignments.  For
+each \(m\ge m_0\), let \(T\) be any set of enlarged letters in
+distinct upper sentinel classes at this \(m\).  For nonnegative
+functions of their individual symbols we have, with fixed
+\(\kappa>0\),
+\begin{equation}\label{forced:projection}
+ \mathbb E\prod_{v\in T} f_v(\xi_v)
+ \le \exp\!\left(C_p |T| e^{-\kappa m^{.8}}\right)
+                 \prod_{v\in T}\mathbb E f_v(\xi_v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use uniform symbols in the cyclic group of order \(N\), with
+\(p=1/N\) to be fixed. Interpret symbols \(0,1\) as forcing
+\(-1,+1\) respectively and all other symbols as leaving the site free.
+Strengthen the first test to the same upper bound on occurrences
+of \emph{each} pair of adjacent symbols \(\{j,j+1\}\), and
+each lower test to the same lower bound on occurrences of
+\emph{each} individual symbol. For each tested word and type,
+forbid the failure of the strengthened test in one event, taking
+the union over the symbols. This event is translation invariant.
+The tests count occurrences
+with multiplicity.  The support \(S_A\) of a forbidden event
+\(A\) consists of the distinct enlarged letters on the tested sites,
+which in the second test means just the heavy sites.  For fixed
+scale, length and test we retain each list of tested letters only
+once, keeping the order of the sites.
+
+Let \(C_{\mathrm{inc}}\) be the constant in Lemma~\ref{lem:norm}.
+At fixed \(m\), the numbers of events whose support contains a given
+enlarged letter are at most
+\[
+   \exp(C_{\mathrm{inc}}m),\qquad
+   \exp(o(m)),\qquad
+   \exp(C_{\mathrm{inc}}m)
+\]
+for the three tests respectively, increasing \(C_{\mathrm{inc}}\)
+if necessary to include the \(O(m)\) choices of main length.
+For the middle count the slow word specifies the entire heavy
+subset, so the restricted incidence bound in that lemma applies
+without a choice of subset.  The last count uses that internal words
+are ordinary.  The same \(C_{\mathrm{inc}}\) works for each fixed
+\(B_0\) once \(m_0\) is large enough depending on \(B_0\).
+
+For the first test consider \(D_A\) of
+Lemma~\ref{lem:calibration} under two independent copies.
+A letter can take a value in a specified adjacent pair in at least one copy
+with probability at most \(4p\). The multiplicity bound eight
+in Lemma~\ref{lem:norm} therefore gives
+\[
+ \Pr(D_A)\le N\,2^k(4p)^{\delta k/8}.
+\]
+Take \(N\) so large that \(p<2^{-100}\) and
+\[
+   \ln 2+(\delta/8)\ln(4p)
+       \le -128(C_{\mathrm{inc}}+1)/(bc).
+\]
+Since \(k\ge bcm\), for large \(m_0\) the result is at most
+\(e^{-w_A}\) with \(w_A=64(C_{\mathrm{inc}}+1)m\).
+
+In either lower test there are at least \(h/16\) distinct tested
+letters. For a specified symbol, count the letters giving it in
+both copies. Each contributes an occurrence in every mixture.
+The count is a sum of independent indicators with mean
+\(\mu\ge p^2h/16\). A violation requires a count below
+\(p^2h/256\le\mu/2\). The multiplicative Chernoff bound for
+the half-mean event gives, for sufficiently large \(m_0\),
+\[
+   \Pr(D_A)\le N e^{-p^2 h/128}
+     \le e^{-w_A},\qquad
+     w_A=c_*p^2h,\qquad c_*=1/1024 .
+\]
+Here \(h\ge bcm/2\). Take \(B_0>1\) with
+\(c_* p^2 B_0>64(C_{\mathrm{inc}}+1)\). This fixes the multiplier
+in the length bounds and allows the choice of \(C'\) in \(U_m\).
+
+In all three tests \(w_A\ge c_s|S_A|\) with \(c_s=c_*p^2\), and
+\(w_A\ge32(1+\ln(2/p))\) for large \(m_0\).  For each enlarged
+letter \(v\) the preceding counts give
+\[
+ \sum_{A:\,v\in S_A} e^{-w_A/16}
+ \le \sum_{m\ge m_0}
+ \left( 2 e^{C_{\mathrm{inc}}m-4(C_{\mathrm{inc}}+1)m}
+        +e^{o(m)-c_s bcm/32}\right).
+\]
+The right side tends to zero uniformly in the interval.  Thus
+\eqref{sentinels:hypotheses} holds with any
+sufficiently small fixed \(\tau>0\).  Lemma~\ref{lem:calibration}
+gives uniform marginals and simultaneous avoidance. Mapping
+the symbols to their three possible effects gives exactly the
+asserted marginals, and a product of functions of the effects
+is a product of functions of the original symbols.  The
+construction used only the fixed labels, so we can take the joint
+law with the stages to be a product of their two laws.
+
+For \eqref{forced:projection} fix \(m\) and partition by the entries
+of \(K^+\) at indices at least \(m^{.9}\).  A test at scale
+\(m'\le m^{.8}\) has \(U_{m'}<(m')^{1.001}<m^{.9}\) for large
+\(m_0\).  Its word is ordinary, so it has no rounding change at any
+index at least \(m^{.9}\).  All slow entries there are constant, as
+are the geometric norms and the auxiliary entries, since the latter
+use only the rounded site and \(V_\ell\) at their index \(\ell\).
+The support therefore lies in one class.  Every event meeting two
+classes has weight at least \((c_sbc/2)m^{.8}\), since its own
+scale exceeds \(m^{.8}\).  Apply \eqref{sentinels:projection} with
+this lower bound for \(W\).  This works for every \(m\) with the
+same conditioned law.
+\end{proof}
+
+\subsection{From stage balance to progression bounds}
+
+Choose \(q\) after \(p,B_0\) so that
+\begin{equation}\label{forced:q}
+       0<q<p,\qquad
+       \frac{p^2}{4096}\log(1/q)>10A_0 .
+\end{equation}
+Suppose the stages assign a sign \(s(n)\in\{-1,+1\}\) to every
+site.  Let the favored sign \(F(n)\) be the forced sign if present
+and \(s(n)\) otherwise.  The pilot probability \(P_\sigma(n)\) of
+the target \(\sigma\in\{-1,+1\}\) is \(1-q\) if \(F(n)=\sigma\)
+and \(q\) otherwise.  Thus the bounds \([p,q]\) used in
+Part A are \([q,1-q]\) in the notation of this part.  Given all the stage assignments,
+\(\Pr_\xi(F(n)\ne s(n))=p\).  Since
+\(2P_\sigma(n)=1+\sigma(1-2q)F(n)\), we get
+\begin{equation}\label{forced:mean}
+   \mathbb E_\xi[2P_\sigma(n)]
+      =1+\sigma(1-2p')s(n),\qquad
+      p'=p+q-2pq<2^{-99}.
+\end{equation}
+Here the expectation is over the sentinel law alone.
+
+Fix \(m\ge m_0\) and a list \(n_1,\ldots,n_N\)
+of sites, allowing repetitions.  Suppose deleting the indices in
+\(R\subseteq\{1,\ldots,N\}\) leaves sites in distinct upper sentinel
+classes.  Given the stages, take the list and \(R\) to be fixed
+before sampling the sentinels.  Then
+\begin{equation}\label{forced:erase}
+ \mathbb E_\xi\prod_{j=1}^N 2P_\sigma(n_j)
+ \le \exp\!\left(C_pN e^{-\kappa m^{.8}}\right)(p')^{-|R|}
+        \prod_{j=1}^N \bigl[1+\sigma(1-2p')s(n_j)\bigr].
+\end{equation}
+To see this, bound each deleted factor by two and apply
+\eqref{forced:projection} to the rest.  By \eqref{forced:mean}
+each deleted mean is at least \(2p'\), so including all the means
+on the right costs at most \(2^{|R|}(2p')^{-|R|}\) in total.
+
+\begin{corollary}\label{forced:balance}
+Assume the three tests of Lemma~\ref{lem:forced} hold.  For any
+assignment \(s\), the following conclusions hold deterministically.
+\begin{enumerate}
+\item On a main word of length \(k\) at scale \(m\ge m_0\), each
+      sign is favored at least \(p^2k/512\) times if either of the
+      following conditions holds.
+      \begin{itemize}
+      \item The word is ordinary and each stage sign occurs at least
+            \(k/40\) times in the assignment \(s\) on the word.
+      \item The word has an internal segment of length at least
+            \(k/2\) on which at least half the sites are heavy,
+            with multiplicities taken on the segment.
+      \end{itemize}
+\item Put \(t_m=\lfloor\alpha m\rfloor\).  For any word at scale
+      \(m\ge m_0\) of length \(2t_m\le k<2h_m\), divide it from
+      the beginning into full blocks of \(2t_m\) terms, ignoring
+      the remainder.  In each block one can select an internal
+      half using only the sites and scales.  If each selected half
+      satisfies either condition in the first assertion, each sign
+      is favored at least \(p^2k/2048\) times on the word.
+\item On every word at scale \(m\ge m_0\) of length \(k\ge2h_m\),
+      each sign is favored at least \(p^2k/1024\) times.  The same
+      bound holds for all steps \(1\le d\le 2^{m_0-1}\) and
+      \(k\ge C_0\), for some fixed \(C_0\).
+\end{enumerate}
+In all three assertions the product in \eqref{eq:long} is at most
+\(2^{-A_0k}\) for either target.
+\end{corollary}
+
+\begin{proof}
+For the first assertion the upper test leaves at least
+\((1/40-\delta)k\) sites favoring each sign under the first
+condition.  Under the second condition the segment has length
+\(h\in[bcm/2,2\alpha m]\), so the heavy-site test forces each sign
+at least \(p^2h/256\ge p^2k/512\) times.
+
+For a block of length \(2u\), with \(u=t_m\) or \(u=h_m\), the
+length is at most \(4B_0m\).  Thus at most one boundary at an index
+above \(U_m\) is crossed.  At least one of the two consecutive
+halves is internal, and we choose the first if both are internal.
+For \(k\ge 2u\) the full blocks cover at least half of the word,
+so their selected halves cover at least \(k/4\) sites.  For
+\(u=t_m\) we have \(bcm\le t_m\le2\alpha m\) for large \(m_0\).
+Applying the first assertion on the selected halves gives the
+second.  For \(u=h_m\) the last sentinel test gives the claimed
+fraction \(p^2/1024\) without any hypothesis on stage signs.
+Neither argument requires the entire word to be ordinary.
+
+For a step \(d\le 2^{m_0-1}\) set
+\[
+     r_d=1+\lfloor 2^{m_0-1}/d\rfloor,\qquad
+     C_0=2h_{m_0}(2^{m_0-1}+1).
+\]
+Then \(2^{m_0-1}<r_d d\le2^{m_0}\).  Split the indices of the
+progression into residue classes modulo \(r_d\).  If \(k\ge C_0\),
+each resulting progression has step \(r_d d\) and length at least
+\(\lfloor k/r_d\rfloor\ge2h_{m_0}\).  Summing the bound just proved
+over these progressions proves the small-step assertion.
+
+For either target there are at least \(p^2k/2048\) sites favoring
+the opposite sign in every case.  The product is bounded by
+\(q^{p^2k/2048}\), which suffices by \eqref{forced:q}.
+\end{proof}
+
+For \(m\ge m_0\) the cutoff \(\epsilon_0\log(2d)+C_0\) exceeds
+\(2t_m\), since \(\log(2d)>m\) and \(\alpha<\epsilon_0/10\).
+Thus only the selected halves for \(2t_m\le k<2h_m\) can require
+stage information to establish \eqref{eq:long}.  Their lengths
+are at least \(\alpha m/4\) for large \(m_0\).
+
+

@@ -1,0 +1,343 @@
+\section{Cubic refinements of the slow key}\label{sec:cubic}
+
+At each signing stage we append a pair of coordinates to the slow
+key.  Two different counts govern the choice of these coordinates.
+In extending a record through a given letter we have to allow the
+step to vary.  In estimating the frequency of three prescribed
+letters we can fix the step.  Cubing the step modulo many primes
+reduces the first count.  An additional affine coordinate preserves
+a saving even after we sum over the possible common divisors of
+the step and the modulus.
+
+\subsection{The coordinates and their costs}
+
+Choose pairwise coprime squarefree integers \(Q_i\), \(i\ge 1\),
+all of whose prime factors are \(1\bmod 3\).  These moduli are
+indexed by signing stage, independently of the matrix scales.
+Writing \(\omega(N)\) for the number of distinct prime factors of
+\(N\), we require
+\begin{equation}\label{cubic:primes}
+  \log Q_i=2^i+O(i),\qquad t_i=\omega(Q_i)\asymp 2^i/i .
+\end{equation}
+We give an elementary supply argument. For large \(R=2^{2i}\)
+put \(N=R^{16}\) and factor \(\prod_{n=1}^N(n^2+n+1)\).
+Its logarithm is at least \(2\log(N!)\ge N\log(N/2)\).
+Every prime divisor \(p\ne3\) is \(1\bmod 3\), since \(n\)
+has order three modulo \(p\) when \(p\mid n^2+n+1\).
+There are at most two roots modulo each power of \(p\). The roots
+modulo \(p\) are simple, so at each lift from \(p^j\) to \(p^{j+1}\)
+substituting \(n+hp^j\) determines \(h\bmod p\) uniquely.
+For \(p=3\) only \(n\equiv1\bmod 3\) contributes and the
+valuation is one. Thus each prime contributes at most
+\[
+ \sum_{1\le j\le \log(3N^2)/\log p}
+ 2(N/p^j+1)\log p\ \le\ \frac{2N\log p}{p-1}+2\log(3N^2).
+\]
+Since \(\lfloor R/p\rfloor\ge R/(2p)\) for \(p\le R\), factoring
+\(R!\) gives \(\sum_{p\le R}(\log p)/p\le2\log R\).
+The contribution for \(p\le R\) is at most
+\(8N\log R+O(R\log N)\). Each larger prime contributes
+\(O((N/R)\log N)\), so there are \(\gg R\) distinct prime divisors
+in \((R,3N^2]\).
+
+Choose one distinct prime \(1\bmod 3\) for each of finitely
+many initial indices. For every subsequent \(i\), use fresh
+primes from the preceding argument until \(\log Q_i\) first
+reaches \(2^i\). The logarithm of each new prime is between \(2i\)
+and \(64i+2\), so we need at most \(1+2^i/(2i)\) of them.
+Only \(O(2^i)\) primes have been used earlier. Taking the initial
+range sufficiently long guarantees the required supply, and the
+overshoot is \(O(i)\). This proves \eqref{cubic:primes}.
+
+At stage \(i\) abbreviate \(Q=Q_i\) and put
+\(P=\lceil 2^{23t_i/20}\rceil\).  We use the integer site \(n\)
+itself in
+\[
+  f_i(n)=\frac{n^3}{Q}+\frac{n^2}{Q^2}+\frac{n}{Q^3},\qquad
+  \mathcal A_i(n)=\lfloor Q\{f_i(n)\}\rfloor,\qquad
+  \mathcal T_i(n)=\lfloor P\{n/Q\}\rfloor .
+\]
+Both coordinates have period \(Q^3\), since translating by \(Q^3\)
+changes each argument of a fractional part by an integer.  Define
+\[
+  K_0=K,\qquad K_i=(K_{i-1},\mathcal A_i,\mathcal T_i),\qquad
+  \mathcal Q_i=\prod_{l=1}^i Q_l^3,\qquad \mathcal Q_0=1 .
+\]
+For a word on \(x+jd\), \(0\le j<k\), let
+\[
+  g_i=\gcd(d,Q_i),\qquad L_i=Q_i/g_i,\qquad r_i=\omega(L_i).
+\]
+The record at stage \(i\) consists of the slow record, all pairs of
+coordinate words through stage \(i\), and \(L_1,\ldots,L_i\).
+This includes the coordinates at every position, regardless of
+which stages will be used there.  We count identical records only
+once.
+
+For each divisor \(L_i\mid Q_i\), using \(g_i=Q_i/L_i\) and the
+local \(P\) above, set
+\begin{align*}
+  W_i(L_i)&=Q_i L_i^2\min\{1,g_i P/3^{r_i}\},\\
+  M_i(L_i)&=Q_i L_i^2\min\{P,g_i\},\\
+  s_i&=\sum_{a\mid Q_i}\frac{W_i(a)}{M_i(a)},\qquad
+  H_i(L_i)=M_i(L_i)s_i .
+\end{align*}
+We suppress the argument when the divisor is understood.  Put
+\[
+  D_{-1}=D_0=0,\qquad D_i=\sum_{l=1}^i\log H_l(L_l),\qquad
+  i_1=i_1(m)=\max\{i\ge 0\mid\mathcal Q_i\le 2^{.01m}\}.
+\]
+
+\subsection{Incidence and frequency estimates}
+
+\begin{lemma}[Cubic refinements]\label{lem:cubic}
+For sufficiently large \(m\), the following estimates hold
+uniformly for \(1\le k\le 4B_0m\).  Prescribed positions may
+include omissions, and their prescribed letters may coincide.
+\begin{enumerate}
+\item
+Given a preceding record, an anchor \(K_i\) at a specified
+position and a divisor \(L_i\), there are at most
+\(m^{O(1)}W_i(L_i)\) extensions at stage \(i\).  The start and step
+may vary.  With no anchor or divisor specified, appending all
+cubic words and divisor data through \(i\) to a slow record costs
+at most \(6\sum_{l=1}^i\log Q_l=O(2^i)\) bits.  This bound also
+applies to the cubic part of a single \(K_i\).
+
+\item
+Fix \(d\) and three distinct positions.  Prescribe the cubic pairs
+through \(i\) at those positions.  The set \(\mathcal R_i\) of
+compatible starting residues modulo \(\mathcal Q_i\) satisfies
+\begin{equation}\label{cubic:residues}
+  \frac{|\mathcal R_i|}{\mathcal Q_i}
+    \le 2^{O(i\log m)}\prod_{l=1}^i M_l(L_l)^{-1}.
+\end{equation}
+In particular, let \(2^{m-1}<d\le 2^m\), \(i\le i_1\), and take
+\(x\) uniform on any interval of \(d\) consecutive starts.  For a
+given matrix class with \(B=A_{\mathcal D}\), the probability of
+the joint event that the word belongs to this class and has three
+specified \(K_i\) letters at the given positions is at most
+\begin{equation}\label{cubic:mass}
+  2^{-B-\sum_{l=1}^i\log M_l(L_l)+O(m^{.75}+\log^2 m)} .
+\end{equation}
+
+\item
+Four prescribed cubic pairs at distinct positions at one stage
+allow at most \(m^{O(1)}\) possibilities for the pair of words
+and the divisor at that stage, even with varying step and start.
+Through any \(i\le\log m\) this gives \(2^{O(\log^2 m)}\) possibilities
+for all cubic data together, allowing the four positions and the
+length to vary as well.
+
+\item
+We have \(Q_i\le M_i\le Q_i^3\) and
+\begin{equation}\label{eq:gap}
+\begin{aligned}
+   &\sum_{a\mid Q_i}\frac{W_i(a)}{H_i(a)}=1,\qquad
+     H_i\ge W_i\ge1,\qquad 0\le D_i=O(2^i),\\
+   &s_i\le 2^{-\Omega(2^i/i)},\qquad
+     D_i-\sum_{l=1}^i\log M_l(L_l)\le -\Omega(2^i/i).
+\end{aligned}
+\end{equation}
+The second line holds for all sufficiently large \(i\), uniformly
+in the divisor data.  For sufficiently large \(m\),
+\begin{equation}\label{cubic:horizon}
+   i_1=\log m+O(1),\qquad
+   m^{.994}<2^{i_1}\le m,\qquad
+   \sum_{l=1}^{i_1}\log M_l(L_l)>.001m .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first work at one stage, writing \(g=g_i\), \(r=r_i\) and
+\(a=L_i=Q/g\).  Translate the position index so that a prescribed
+site \(n\) is at zero.  All indices \(j\) now have
+\(|j|=O(m)\), and may be negative.  In units of the
+\(\mathcal A_i\) mesh the expansion is
+\begin{equation}\label{cubic:coefficients}
+\begin{aligned}
+ Qf_i(n+jd)&=C_0+jC_1+j^2C_2+j^3C_3,\\
+ C_0&=n^3+n^2/Q+n/Q^2,\qquad C_3=d^3,\\
+ C_1&=3n^2d+2nd/Q+d/Q^2,\qquad C_2=3nd^2+d^2/Q .
+\end{aligned}
+\end{equation}
+We may reduce each real coefficient to \([0,Q)\), as we read the
+floor of the polynomial modulo \(Q\).  In the same way
+\(\mathcal T_i\) reads the floor of an affine function with
+coefficients \(Pn/Q,Pd/Q\), reduced modulo \(P\).
+
+We detail two facts about these representations.  First, given the
+integer parts of the reduced coefficients, polynomially many words
+remain.  The residual polynomial in their fractional parts has
+size \(O(1+m^3)\) at each site.  All floors follow from comparing
+these affine forms in at most four variables with polynomially
+many integers, separately for each coordinate.
+Lemma~\ref{lem:matrix-affine} bounds the number of joint patterns
+by a polynomial in \(m\), including all equality cases.
+
+Second, given values of \(\mathcal A_i\) at four distinct indices,
+the integer parts themselves have polynomially many joint choices.
+For each such index \(j\), call its given value \(A_j\) and write
+with the reduced coefficients
+\[
+  C_0+jC_1+j^2 C_2+j^3 C_3=A_j+Q z_j+\theta_j,\qquad
+  z_j\in\mathbb Z,\quad 0\le\theta_j<1 .
+\]
+There are \(O(1+m^3)\) possible lifts \(z_j\) at each index.
+The Vandermonde determinant is the product of all differences
+\(j'-j\) over pairs \(j<j'\) of the given indices.  It is a
+nonzero integer, and the cofactors have polynomial size.  Hence
+for fixed lifts the inverse matrix has entries of size
+\(m^{O(1)}\).  Thus
+varying the \(\theta_j\)'s confines each coefficient to an
+interval of polynomial length.  The same conclusion holds for
+\(C_0,C_1,C_2\) from three values if \(C_3\) is fixed, and for
+the two affine coefficients of \(\mathcal T_i\) from two values
+by the degree-one calculation modulo \(P\).  These inversions
+are over the reals and require no coprimality of the index
+differences with the moduli.
+
+In particular four prescribed pairs give only polynomially many
+words at one stage.  Each option for the integer part of \(C_3\)
+specifies \(d^3\bmod Q\) exactly.  Since \(Q\) is squarefree,
+\(\gcd(d^3,Q)=\gcd(d,Q)\), so the same count includes the
+divisor.  Multiplication over stages and the polynomial cost of
+choosing the length and four positions prove the four-site
+assertion for all \(i\le\log m\).
+
+\medskip
+\noindent\textit{Extensions through one anchor.}
+The given pair at zero specifies the integer parts of both
+constant coefficients.  At every prime \(p\mid a\), the step
+is a unit and its cube has \((p-1)/3\) possible values.
+In fact \(X^3-1\) divides \(X^{p-1}-1\), which splits into
+distinct linear factors modulo \(p\) by Fermat's theorem.
+The cubing homomorphism on the units thus has kernel of order
+three.  At every prime of \(g\) the cube is zero.  By the
+Chinese remainder theorem, residues for pairwise coprime moduli
+determine one residue modulo their product, and every tuple is
+attained.  Thus there are at most \(\varphi(a)/3^r\le a/3^r\)
+choices for \(C_3\).  Allow \(Q^2\) choices for the integer
+parts of \(C_1,C_2\) and \(P\) for the affine slope bin.
+The first counting fact gives at most
+\[
+             m^{O(1)}Q^2 aP/3^r
+\]
+extensions.
+
+Alternatively, specify \(u=d\bmod Q\) in at most \(a\) ways.
+This fixes \(C_3\) and the affine slope modulo \(P\).
+Writing \(d=u+Qv\), we have
+\[
+          C_2\equiv 3nu^2+2uv+u^2/Q\pmod Q .
+\]
+The variable integer part before adding \(u^2/Q\) is a multiple
+of \(g\), so there are at most \(a\) bins for \(C_2\).
+Allowing \(Q\) bins for \(C_1\) gives at most
+\(m^{O(1)}Qa^2\) extensions.  The smaller of the two bounds is
+\(m^{O(1)}W_i\).
+
+For the unrestricted count, at a given length the residues of
+the start and step modulo \(Q^3\) specify both coordinate words
+and the divisor.  This costs at most \(6\log Q\) bits at a stage.
+Summing over the stages gives \(O(2^i)\) by \eqref{cubic:primes},
+also for length one.  The divisor lists alone have at most
+\(2^{\sum_{l\le i} t_l}=2^{O(2^i/i)}\) possibilities, by splitting
+the sum at \(i/2\) and using \eqref{cubic:primes}.
+
+\medskip
+\noindent\textit{Three prescribed sites at fixed step.}
+Take one of the prescribed sites as \(n\).  Translation from \(x\)
+to \(n\) permutes the residues modulo \(Q^3\).  The three cubic
+values give polynomially many choices of the integer parts of
+\(C_0,C_1,C_2\), as \(C_3\) is now known.  Fix one such choice
+and write
+\[
+        n\equiv u+Qv+Q^2w\pmod{Q^3},\qquad 0\le u,v,w<Q .
+\]
+By \eqref{cubic:coefficients}, the bin of \(C_2\) fixes
+\(3d^2u\bmod Q\) after subtracting \(\lfloor d^2/Q\rfloor\).
+Since \(\gcd(3d^2,Q)=g\), this fixes \(u\bmod a\) if compatible.
+The prescribed \(\mathcal T_i(n)\) also confines \(u\) to an
+interval of length \(Q/P\), giving at most \(1+g/P\) choices.
+For the remaining digits the expansions are
+\begin{align*}
+ C_1&\equiv 3u^2d+2ud/Q+2vd+d/Q^2\pmod Q,\\
+ C_0&\equiv u^3+u^2/Q+2uv+u/Q^2+v/Q+w\pmod Q .
+\end{align*}
+With \(u\) fixed the bin of \(C_1\) leaves at most \(g\) choices
+for \(v\), as \(\gcd(2d,Q)=g\).  The bin of \(C_0\) then
+determines \(w\).  Both gcd identities use squarefreeness and
+the exclusion of \(2,3\).  For the fixed bins the fraction of
+residues is therefore bounded by
+\[
+  \frac{(1+g/P)g}{Q^3}
+     =\frac{1}{Qa^2}\left(\frac1g+\frac1P\right)
+     \le\frac{2}{M_i}.
+\]
+Summing over the bins gives \(m^{O(1)}/M_i\).  Only the affine
+value at the anchor was needed.
+
+The moduli \(Q_l^3\) are pairwise coprime, so the Chinese remainder
+theorem multiplies these residue fractions and gives
+\eqref{cubic:residues}.  For \(i\le i_1\) apply
+\eqref{matrix:pair} of Lemma~\ref{lem:matrix} with \(u=1\) at any
+two of the three positions with modulus
+\(\mathcal Q_i\le 2^{.01m}\).
+For each compatible residue of \(x\), the fraction of the full
+window in the given matrix class satisfying that residue and
+those two matrix prescriptions is at most
+\(\mathcal Q_i^{-1}2^{-B+O(m^{.75})}\).  Summing this over
+\(\mathcal R_i\) proves \eqref{cubic:mass} using
+\(i_1=O(\log m)\).  This summation requires no independence
+between the cubic and matrix coordinates.
+
+\medskip
+\noindent\textit{Summing over divisors.}
+The definitions give \(Q_i\le M_i\le Q_i^3\) and
+\(1\le W_i\le M_i\), using \(a\ge 3^r\).
+Write \(t=t_i\).  When \(g\ge P\) each ratio \(W_i/M_i\) is at
+most \(1/P\), so all such divisors contribute at most
+\(2^t/P\le 2^{-3t/20}\).  When \(g<P\) the ratio is at most
+\(P/3^r\).  For sufficiently large \(i\) every prime factor
+of \(Q_i\) exceeds \(2^{2i}\).  Thus \(h=\omega(g)\) satisfies
+\(h\le (\log P)/(2i)=O(t/i)=o(t)\), uniformly in this case.
+The number of these divisors is \(2^{o(t)}\), since for
+\(h_0=\lfloor(\log P)/(2i)\rfloor\) and large \(i\)
+\[
+   \sum_{h=0}^{h_0}\binom th
+      \le (h_0+1)(et/h_0)^{h_0}=2^{o(t)}.
+\]
+Here \(r=t-h=t-o(t)\).  Combining the cases gives
+\[
+       s_i\le 2^{-3t/20}
+               +2^{-(\log 3-23/20-o(1))t}
+            \le 2^{-\Omega(2^i/i)}.
+\]
+In particular this last bound also applies to every individual
+ratio \(W_i/M_i\).
+
+By definition \(H_i\ge W_i\) and the sum of \(W_i/H_i\) over
+all divisors is one.  Also \(\log H_i=O(2^i)\), since
+\(s_i\le 2^{t_i}\).  Hence \(0\le D_i=O(2^i)\), and
+\[
+       D_i-\sum_{l=1}^i\log M_l(L_l)=\sum_{l=1}^i\log s_l .
+\]
+The last summand gives the required saving, as the total of the
+positive summands is bounded independently of \(i\).  This proves
+\eqref{eq:gap}.
+
+Finally \eqref{cubic:primes} gives
+\(\log\mathcal Q_i=6\cdot 2^i+O(i^2)\).  By the maximality of
+\(i_1\), we have
+\[
+  \log\mathcal Q_{i_1}\le .01m<\log\mathcal Q_{i_1+1}
+       =(2+o(1))\log\mathcal Q_{i_1}.
+\]
+Thus \(2^{i_1}\asymp m\) and \(2^{i_1}\le m\) for large \(m\).
+Moreover
+\(\sum_{l\le i_1}\log M_l\ge \tfrac13\log\mathcal Q_{i_1}
+  > .001m\).
+This proves \eqref{cubic:horizon} and completes the proof.
+\end{proof}
+

@@ -1,0 +1,383 @@
+\section{Light rows and initial stages}\label{sec:markers}
+
+Each slow letter \(v\) will have an initial stage \(J(v)\) at which it
+first becomes eligible for a sign.  We want most sites to be eligible
+immediately.  We also need a supply of sites that first become eligible
+at a particular late stage, so that earlier decisions leave us room to
+control the gains on a word.  We allow an exception to the supply
+condition and bound the number of exceptions through each letter.
+
+Throughout this section the tests are on ordinary main words, of lengths
+\(bcm\le k\le 2\alpha m\), and on rows constructed from such words.
+Write
+\[
+ i_{\rm bal}=i_{\rm bal}(m)=\lfloor .90\log m\rfloor,\qquad
+ i_*=i_*(m)=\lfloor .994\log m\rfloor .
+\]
+These are the last stage used to deduce balance and the stage used for the
+late supply, respectively.  For large \(m\) we have
+\(i_{\rm bal}<i_*<i_1(m)\) by \eqref{cubic:horizon}.
+Call a word \emph{regular} if its projections \(V_{m/L}\) are pairwise
+distinct.  We use this definition also for shorter words when estimating
+frequencies.  We take \(m_0\) large enough that
+\(m/L>m^{.9}>m^{.8}\) throughout.
+
+\subsection{Selecting the light rows}
+
+First consider a word with some repeated \(V_{m^{.8}}\).  If it is
+internal, take the whole word as the segment \(I\).  Otherwise split it
+at its unique future crossing and take the longer side, choosing the
+first side in a tie.  Thus \(I\) is internal and \(|I|\ge k/2\).
+Keep the segment record with the information that an extension of the
+required kind exists.  We keep neither the opposite labels nor any
+multiplicity from the choices of extension.  The repeated pair need
+not lie in \(I\).
+
+On \(I\) a slow letter is heavy if it occurs more than \(m^{.04}\)
+times, and light otherwise.  A site has the type of its letter.
+If fewer than half the sites are light, we leave this segment to the
+forced signs.  Otherwise let \(I_{\rm light}\) be the light sites and
+let \(M\) be the largest multiplicity of a light letter on \(I\).
+Group the light sites by equal slow letter, ordering the groups by first
+occurrence and the positions within each group in increasing order.
+Concatenate the groups and distribute the resulting list cyclically
+into \(M\) rows, starting in the first row and continuing across each
+group boundary.
+
+\begin{lemma}[Light rows]\label{lem:light}
+The rows partition \(I_{\rm light}\).  Each row has distinct slow
+letters and its size \(u\) satisfies
+\[
+ u\ge \left\lfloor\frac{k}{4M}\right\rfloor
+       \gg_{b,c} m^{.96}.
+\]
+At scale \(m\) the number of such rows through any given slow letter is
+at most \(2^{O(m^{.8})}\).  At stage \(0\le i\le i_{\rm bal}\) the
+number through any given \(K_i\) after including cubic labels and
+divisor classes through \(i\) is at most \(2^{O(m^{.8}+2^i)}\).
+Through four distinct prescribed \(K_i\)'s it is at most
+\(2^{O(m^{.30})}\).
+\end{lemma}
+
+\begin{proof}
+The sites of any one letter occupy at most \(M\) consecutive places
+in the list and hence have different row numbers.  The cyclic
+distribution gives each row at least
+\(\lfloor |I_{\rm light}|/M\rfloor\) sites.  Now
+\(|I_{\rm light}|\ge |I|/2\ge k/4\) and \(M\le m^{.04}\).
+
+Lemma~\ref{lem:slow} bounds the number of slow segment records through
+one letter by \(2^{O(m^{.8})}\), using the repeat in the extension
+even if both positions of the pair were discarded.  Choosing the
+lengths, the segment location in the word and one of the prescribed
+rows costs only \(O(\log m)\) bits.  At a cubic index \(j\), residues
+of the segment start and step modulo \(Q_j^3\) determine its entire
+cubic word and the divisor class.  The additional cost up to stage
+\(i\) is at most \(6\sum_{j=1}^i\log Q_j=O(2^i)\) bits by
+\eqref{cubic:primes}.  With four prescribed letters, apply
+Lemma~\ref{lem:four} directly to the segment.  The choice of row
+again costs only \(O(\log m)\) bits.
+\end{proof}
+
+\subsection{A local lemma estimate}
+
+We recall the finite asymmetric Lov\'asz local lemma in the form
+used here, including the cost of dropping some constraints.
+
+\begin{lemma}[Local lemma and deletion]\label{markers:local}
+Let \(\mathcal E\) be a finite family of events on independent random
+variables, each event \(E\) determined by the variables in a support
+\(S_E\).  Join distinct events \(E,F\) when \(S_E\cap S_F\ne\varnothing\).
+Suppose that \(0\le x_E<1\) and
+\[
+ \mathbb P(E)\le x_E\prod_{F\sim E}(1-x_F)
+ \qquad(E\in\mathcal E).
+\]
+For \(\mathcal A\subseteq\mathcal E\) let
+\(C(\mathcal A)=\bigcap_{F\in\mathcal A}F^c\).
+Then \(C(\mathcal A)\) has positive probability and
+\(\mathbb P(E\mid C(\mathcal A))\le x_E\) for \(E\notin\mathcal A\).
+For every nonnegative random variable \(Y\),
+\[
+ \mathbb E[Y\mid C(\mathcal E)]\le
+ \mathbb E[Y\mid C(\mathcal A)]
+       \prod_{F\in\mathcal E\setminus\mathcal A}(1-x_F)^{-1}.
+\]
+If all \(x_F\le 1/2\), the last product is at most
+\(\exp(2\sum_{F\in\mathcal E\setminus\mathcal A}x_F)\).
+\end{lemma}
+
+\begin{proof}
+Induct on \(|\mathcal A|\), the empty family being immediate.
+The preceding conditional bounds give positivity at the next size by
+adjoining one event to avoid.  Write \(\mathcal A=\mathcal N\cup
+\mathcal R\), where \(\mathcal N\) consists of the neighbors of \(E\)
+in \(\mathcal A\) and \(\mathcal R\) of the remaining events.  The
+event \(E\) is independent of \(C(\mathcal R)\) by disjointness of the
+underlying variables.  Adding the events of \(\mathcal N\) one by one
+and using the induction hypothesis gives
+\[
+ \mathbb P(E\mid C(\mathcal A))
+ \le \frac{\mathbb P(E)}{\mathbb P(C(\mathcal N)\mid C(\mathcal R))}
+ \le \frac{\mathbb P(E)}{\prod_{F\in\mathcal N}(1-x_F)}
+ \le x_E .
+\]
+For the expectation, retain the indicator of \(C(\mathcal A)\) in
+the numerator and drop the other restrictions.  The same product
+bound applied to \(\mathbb P(C(\mathcal E)\mid C(\mathcal A))\)
+gives the claim.  Finally \(1-x\ge\exp(-2x)\) on \([0,1/2]\).
+\end{proof}
+
+\subsection{The initial markers}
+
+In a finite experiment let \(i_{\max}\) be the largest \(i_*(m)\)
+among the scales under consideration, or zero if there are none.
+For an assignment of initial stages \(J(v)\) to the slow letters,
+call a regular main word \emph{marker-poor} if fewer than
+\(m^{.998}\) of its positions have \(J=i_*(m)\).  This count includes
+the positions omitted by the matrix class.
+
+\begin{lemma}[Initial markers]\label{lem:markers}
+For all sufficiently large \(m_0\) there is one assignment
+\(0\le J(v)\le i_{\max}\) of integers satisfying both of the following
+conditions simultaneously over the finite experiment.
+\begin{enumerate}
+\item In every ordinary main word with all slow letters distinct and
+in every light row of Lemma~\ref{lem:light}, at most a fraction
+\(\beta\) of the sites have \(J>0\).
+\item Fix a scale \(m\), a matrix class with \(B=A_{\mathcal D}\), and
+a slow letter.  The number of marker-poor slow records of ordinary regular
+main words in this class with that letter at a nonomitted position
+is at most
+\begin{equation}\label{markers:poor}
+                         2^{B-m^{.997}} .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix \(0<\tau<10^{-4}\) and take \(\eta>0\) sufficiently small,
+independently of the interval and the number of scales.  For each
+letter \(v\) and \(1\le i\le i_{\max}\), take mutually independent
+Bernoulli proposals.  Locally in this proof write \(r_i\) for their
+success probabilities and put
+\[
+ r_i=\eta\,2^{-i/1000}, \qquad R=\sum_{i\ge 1} r_i .
+\]
+Here and below the definition of \(r_i\) extends to all positive
+indices for use in upper bounds.  Take \(J(v)\) to be the largest
+successful index at \(v\), or zero in the absence of a success.
+
+For an event \(E\) on a specified support \(S_E\) of proposals define
+its charge by
+\[
+ x_E=\mathbb P(E)\exp\left(2\tau\sum_{(v,i)\in S_E}r_i\right).
+\]
+We shall specify forbidden events with nonempty supports and show
+\begin{equation}\label{markers:charge}
+           \sum_{E:\,(v,i)\in S_E}x_E\le\tau r_i
+           \qquad\text{for every }(v,i).
+\end{equation}
+This gives \(x_E\le 1/2\) and
+\[
+ \prod_{F\sim E}(1-x_F)
+ \ge \exp\left(-2\sum_{F\sim E}x_F\right)
+ \ge \exp\left(-2\tau\sum_{(v,i)\in S_E}r_i\right),
+\]
+as required by Lemma~\ref{markers:local}.  The factor \(r_i\) in
+\eqref{markers:charge} keeps the penalty small even when an event
+examines a rare proposal on a whole word.
+
+\medskip
+\noindent\emph{Upper bound on the number of positive markers.}
+View each distinct-letter word in the first assertion as one row.
+On any of the rows of size \(u\), forbid every choice of
+\(h=\lfloor\beta u\rfloor+1\) positions with one specified successful
+positive proposal at each.  The positions have distinct letters.
+The sum of charges on this row is at most
+\[
+ \binom{u}{h}(e^{2\tau}R)^h
+ \le \left(e^{1+2\tau}R/\beta\right)^h .
+\]
+For the sum through a specified proposal \((v,i)\), the same upper
+bound acquires a factor \(r_i/R\).  We must use the unique position
+of \(v\) if present, and the sum over its indices is replaced by
+\(r_i\).  Choose \(D'>0\) with \(D'b>10\) and then \(\eta\) so small
+that the last displayed bound is at most \(2^{-D'u}\) for every \(u\).
+This is possible since \(h\ge\beta u\) and \(R\) is proportional to
+\(\eta\).
+
+Through \(v\) the number of whole words at scale \(m\) is at most
+\(2^{1.02cm+o(m)}\) by Lemma~\ref{lem:slow}, and their lengths are at
+least \(bcm\).  Lemma~\ref{lem:light} gives the two corresponding
+bounds for the light rows.  Thus the combined charge through \((v,i)\)
+for these events is at most
+\[
+ \frac{r_i}{R}\sum_{m\ge m_0}
+ \left(2^{1.02cm+o(m)-D'bcm}
+       +2^{O(m^{.8})-\Omega_{b,c}(D'm^{.96})}\right)
+ \le \frac{\tau r_i}{2}
+\]
+on increasing \(m_0\).  Avoidance gives the first assertion.
+
+\medskip
+\noindent\emph{Witnesses for insufficient supply.}
+Fix \(m\), a matrix class, and a slow letter \(v_0\).  Consider the
+slow records of ordinary regular main words in this class in which \(v_0\)
+occurs at a nonomitted position.  Use this unique occurrence as the
+anchor.  By Lemma~\ref{lem:slow} there are at most
+\(2^{B+o(m^{.975})}\), including the possible choices of anchor
+position.  Join two records when they have some other slow letter
+in common.  The bound through two distinct letters in the same lemma
+gives maximum degree at most \(m\,2^{.02cm+o(m)}\), since the other
+letter can be any of the at most \(m-1\) remaining letters in the
+first record.  This includes even a shared letter at an omitted
+position.  Greedy coloring therefore gives at most \(2^{.03cm}\)
+colors for large \(m\).  Within a color class \(\mathcal H\), the
+sets of letters off the anchor are pairwise disjoint.
+
+For a record in \(\mathcal H\) use just the \(u=k-1\) positions
+off the anchor and write \(r=r_{i_*}\), \(\mu=ru\).  Uniformly,
+\[
+ \mu\gg_{\eta,b,c}m^{1-.994/1000}=m^{.999006},
+ \qquad \mu/4>m^{.998}
+\]
+for large \(m\).  Consider the following two types of witness on
+this record.  We compute their charges by the same formula as for
+events, reserving the choice of forbidden events for the next step.
+
+\begin{enumerate}
+\item Fewer than \(\mu/2\) proposals at index \(i_*\) succeed.
+The support consists of all \(u\) proposals at this index.  For their
+sum \(X\), independence gives
+\[
+ \mathbb P(X<\mu/2)
+ \le 2^{\mu/2}\mathbb E[2^{-X}]
+ = 2^{\mu/2}(1-r/2)^u
+ \le \exp(-\mu/8).
+\]
+Multiplying by \(\exp(2\tau\mu)\) gives charge at most
+\(\exp(-\mu/9)\).
+
+\item At \(h=\lceil\mu/4\rceil\) specified positions the proposal at
+\(i_*\) and one specified higher proposal both succeed.  Only these
+\(2h\) proposals enter the support.  Put
+\(R_+=\sum_{j>i_*}r_j\), using the entire infinite tail.  The sum of
+charges over the choices of positions and higher indices is at most
+\[
+ \binom{u}{h}\big(e^{4\tau}r R_+\big)^h
+ \le \big(4e^{1+4\tau}R_+\big)^h
+ \le \exp(-\mu/9).
+\]
+The last inequality follows from \(R_+=O(r)=o(1)\).
+If \(i_*=i_{\max}\) there are no such witnesses.
+\end{enumerate}
+
+If neither type occurs, at least \(\mu/2\) proposals at \(i_*\)
+succeed and fewer than \(\mu/4\) of these successes are superseded
+by any larger index.  Thus every marker-poor record has a witness
+even when the anchor is ignored.
+
+For a fixed proposal \((v,i)\), the sum of witness charges on this
+record through that proposal is at most
+\[
+            m^{O(1)}r_i\, 2\exp(-\mu/9).
+\]
+For \(i=i_*\) this follows from \(1/r=m^{O(1)}\).
+For \(i>i_*\) only the second type contributes, and fixing one higher
+proposal replaces one factor \(R_+\) by \(r_i\).  Since
+\(R_+\asymp r\), the same polynomial factor suffices.  This argument
+uses the infinite tail in the majorant even if only a few higher
+indices are available.  No smaller index occurs in either support.
+
+\medskip
+\noindent\emph{Excluding many deficient records at one anchor.}
+For each nonempty color class \(\mathcal H\) of size \(N\), put
+\[
+ t=\left\lceil 2^{m^{.25}}\right\rceil+
+      \left\lceil N 2^{-2m^{.997}}\right\rceil .
+\]
+Forbid every simultaneous occurrence of one specified witness on
+each of \(t\) distinct records of \(\mathcal H\).  We take unordered
+sets of records, so if \(t>N\) there is no event.  The supports in
+each event are disjoint because the anchor has been excluded.
+Independence and additivity of the exponent in the charge show that
+the event charge is the product of the witness charges.
+
+For a constant \(a_1>0\) the witness charge sum on each record is at
+most \(2\exp(-a_1m^{.999006})\).  When \(t\le N\), the total charge
+in this class is at most
+\[
+ \binom Nt\big(2\exp(-a_1m^{.999006})\big)^t
+ \le \exp(-a_2 t m^{.999006})
+\]
+for some \(a_2>0\), since
+\(\binom Nt\le(eN/t)^t\) and \(N/t\le 2^{2m^{.997}}\).
+The same last bound times \(m^{O(1)}r_i\) applies through any fixed
+\((v,i)\).  At most one record of the class contains \(v\) off the
+anchor, so for a nonzero contribution we must include that record.
+We use its restricted charge bound and
+\(\binom{N-1}{t-1}\le\binom Nt\) for the count of choices.
+
+For a given \(v\) the number of choices of anchor, matrix class and
+color class that can contribute at scale \(m\) is at most \(2^{O(m)}\).
+To see this, first choose a record through \(v\) by the unrestricted
+one-letter estimate of Lemma~\ref{lem:slow}, then an anchor in that
+record.  The matrix class is part of the record, and we fix a single
+graph coloring for each family.  The total charge through \((v,i)\)
+from this second family of events is therefore bounded by
+\[
+ r_i\sum_{m\ge m_0} 2^{O(m)}m^{O(1)}
+       \exp\big(-a_2\,2^{m^{.25}}m^{.999006}\big)
+ \le \frac{\tau r_i}{2}
+\]
+for sufficiently large \(m_0\).  This completes
+\eqref{markers:charge}, so we can avoid all forbidden events.
+
+Each color class now contains at most \(t-1\) marker-poor records.
+Sum this bound over the colors for the original anchor and matrix
+class.  Using \(\lceil y\rceil-1\le y\) in the term involving \(N\)
+gives at most
+\[
+ 2^{.03cm}\left\lceil 2^{m^{.25}}\right\rceil
+     + 2^{B+o(m^{.975})-2m^{.997}}
+ \le 2^{B-m^{.997}} .
+\]
+For the first term we used \(B\ge E(m)\ge cm-O(m^{.75})\) from
+\eqref{matrix:exponents} and \eqref{matrix:scale-sums}.
+Each term is \(o(2^{B-m^{.997}})\), uniformly over the classes.
+This proves \eqref{markers:poor}.
+\end{proof}
+
+\subsection{Incidence after fixing the markers}
+
+Fix the assignment from Lemma~\ref{lem:markers} before making any
+sign choices.  In a regular record outside the marker-poor class,
+at least \(m^{.998}-O(m^{.25})\) nonomitted positions first become
+eligible at \(i_*\), since each marked matrix index omits at most
+one position.  On any row in the first assertion of that lemma, at
+most a fraction \(\beta\) can have initial stage above \(i_{\rm bal}\).
+
+For later use, assign an exponent \(B'\) to each of the following
+classes of ordinary main records, retaining the matrix class in the
+regular cases.
+\[
+ B'=
+ \begin{cases}
+ B-m^{.997} & \text{regular and marker-poor},\\
+ B & \text{regular with the required supply},\\
+ 1.02cm/L & \text{some repeated } V_{m/L}
+                \text{ and all } V_{m^{.8}} \text{ distinct}.
+ \end{cases}
+\]
+Use nonomitted anchors in the first two cases and all anchors in the
+third.  By \eqref{markers:poor} and Lemma~\ref{lem:slow}, the number of
+slow records in each class through a given allowed anchor is at most
+\begin{equation}\label{markers:initial}
+                         2^{B'+o(m^{.975})}.
+\end{equation}
+All three cases have distinct slow letters, so the first assertion
+of Lemma~\ref{lem:markers} applies to the entire word.  The remaining
+words have a repeated \(V_{m^{.8}}\) and use the internal segment
+selected above.
+

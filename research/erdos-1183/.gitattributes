@@ -1,0 +1,3 @@
+# Verification checks the exact bytes of all files in SHA256SUMS.txt.
+# Keep the author's LF and CRLF endings unchanged on every checkout.
+* -text

@@ -1,0 +1,671 @@
+\section{Matrix labels and frequencies in a full window}\label{sec:matrix}
+
+We construct the matrix part of the slow key.  The aim is to match
+the number of possible words through one letter to the reciprocal of
+the frequency of a prescribed pair of letters.  A hidden matrix produces
+a quadratic expression along a progression.  Its two nonconstant
+coefficients account for two extra factors in the word count.  Two
+observations of the quadratic will give the same factors in the
+frequency estimate, except at scales where an approximate relation
+already reduces the word count.
+
+\subsection{Scales and classes}
+
+Take an even integer \(s\ge 10\) with \(sc\rho>512\).  The matrix
+indices form the set \(\mathcal I\) of fourth powers \(\ell=j^4\)
+starting at a sufficiently large fixed \(j\).  At each index use a
+prime \(Q=Q_\ell^{\rm mat}\) and integers \(P,F\) satisfying
+\[
+ 2^{4c\ell^{3/4}/s}\le Q\le 2^{1+4c\ell^{3/4}/s},
+ \qquad P=\lfloor Q^{1/4}\rfloor,\qquad F=F_\ell=\lfloor Q^{1/100}\rfloor .
+\]
+Bertrand's postulate gives a prime strictly between \(a\) and \(2a\)
+for every integer \(a>1\), so we may use the floor of the lower
+endpoint for \(a\).  The symbols \(Q,P,F\) below are local to a
+matrix scale.  Write \(\mathcal I_t=\{\ell\in\mathcal I:\ell\le t\}\).
+For \(t\ge1\) we have
+\begin{equation}\label{matrix:scale-sums}
+\begin{aligned}
+ \sum_{\ell\in\mathcal I_t}s\log Q_\ell^{\rm mat}
+     &=ct+O(t^{3/4}),\\
+ \sum_{\ell\in\mathcal I_t}s\log F_\ell
+     &=.01ct+O(t^{3/4}).
+\end{aligned}
+\end{equation}
+The first sum uses \(4\sum_{j\le t^{1/4}} j^3=t+O(t^{3/4})\),
+and the floors in the second cost \(O_s(1)\) per index.
+
+Independently at each index choose a column \(\xi\) of \(s\) frequencies
+and an \(s\) by \(s\) array \(\zeta\), with independent entries uniform
+on \([0,1/(HQ)]\) and \([0,1/(HP)]\) respectively.  Here \(H=2^\ell\)
+and \(n'\) is the common rounded argument.  Form
+\begin{equation}\label{matrix:letter}
+ x(n)=\lfloor Q\{\xi n'\}\rfloor,\qquad
+ Y(n)=\lfloor P\{\zeta n'\}\rfloor,\qquad
+ z(n)=\left\lfloor F\left\{\frac{Y(n)x(n)}{Q}\right\}\right\rfloor .
+\end{equation}
+Braces and floors act entrywise.  The letter at the scale consists of
+\(x,z\) and the parity of \(n'/H\).  The matrix letter is the tuple over
+all matrix scales.  For each \(n\) its entries eventually vanish.
+
+Let \(2^{m-1}<d\le 2^m\), \(3\le k\le 4B_0m\), and put
+\(T=\lceil 4B_0m\rceil\).  At an index in \(\mathcal I_{U_m}\) let
+\(x_0\) be the initial \(x\) of the word and put
+\(h=\lfloor Q\{\xi d\}\rfloor\).  Mark the index when integers
+\(a_0,a_1\), not both zero, satisfy
+\begin{equation}\label{matrix:mark}
+ |a_0|,|a_1|\le 4TF,\qquad
+ \max_{1\le l\le s}
+ \left\|\frac{a_0(x_0)_l+a_1h_l}{Q}\right\|_{\mathbb T}
+ \le P^{-1/2},
+\end{equation}
+where \(\|\cdot\|_{\mathbb T}\) is distance to the nearest integer.
+Use the lexicographically first witness and omit the position
+\(j\in\{0,\ldots,k-1\}\) satisfying \(a_1-ja_0=0\) if it exists.
+Each mark omits at most one position.  A position is nonomitted if no
+mark omits it.  The matrix class records the set \(\mathcal D\) of
+marked indices and the omissions at those indices.  A matrix record
+comprises the entire word with its class.  We count a record once
+regardless of how many choices of the start and step give it.
+
+Put \(\Lambda_m=m^{1/4}\log m\) and define
+\begin{equation}\label{matrix:exponents}
+\begin{aligned}
+ E(m)&=\sum_{\ell\in\mathcal I_{U_m}}s\log Q_\ell^{\rm mat},
+ &B_{\mathcal D}&=\sum_{\ell\in\mathcal D}s\log Q_\ell^{\rm mat},\\
+ B=A_{\mathcal D}
+   &=E(m)+2\sum_{\ell\in\mathcal I_{U_m}\setminus\mathcal D}s\log F_\ell,
+ &A(m)&=A_{\varnothing}.
+\end{aligned}
+\end{equation}
+Thus \(E(m)=cm+O(m^{3/4})\) and \(A(m)=1.02cm+O(m^{3/4})\).
+We say that a choice costs at most \(a\) bits when there are at most
+\(2^a\) possibilities.
+
+\begin{lemma}[Matrix labels]\label{lem:matrix}
+One choice of the frequencies gives all the following estimates for
+all sufficiently large \(m\).  There are at most \(2^{O(\Lambda_m)}\)
+matrix classes.
+
+\begin{enumerate}
+\item
+For ordinary words the costs in bits of matrix records through prescribed
+matrix letters are bounded by
+\[
+\begin{array}{ll}
+ \text{one position} & A(m)+O(\Lambda_m),\\
+ \text{one nonomitted position in a fixed class}
+       & B-.09B_{\mathcal D}+O(\Lambda_m),\\
+ \text{two positions} & A(m)-E(m)+O(\Lambda_m),\\
+ \text{three positions} & O(\Lambda_m).
+\end{array}
+\]
+Positions are distinct, with no requirement that their prescribed
+letters differ.  The positions, start, step and length may all vary.
+For three positions prescribed only on indices \(\ell\ge u\), with
+\(1\le u\le m\), the additional cost is \(O(u+1)\).
+
+\item
+If two positions agree on the matrix indices \(\ell\ge u\), an
+ordinary record through any one prescribed letter costs at most
+\[
+  1.02cu+O(u^{3/4}+\Lambda_m),\qquad 1\le u\le m .
+\]
+The same bound holds for the record restricted to an internal segment
+through that letter when the repeated pair is only known to occur in
+an extension of the segment within a word of the indicated size.
+The extension can be arbitrary at future scales, and we retain no
+letters off the segment.
+
+\item
+Fix \(d,k\), a matrix class and two distinct positions.  Prescribe
+their matrix letters on indices \(\ell\ge u\), with \(1\le u\le m\).
+For \(1\le D\le 2^{.01m}\) and any one residue modulo \(D\), the
+fraction of a full interval of \(d\) consecutive starts that are in
+that residue and give a word of this class with the prescriptions is
+at most
+\begin{equation}\label{matrix:pair}
+             D^{-1}2^{-B+O(m^{3/4}+u)} .
+\end{equation}
+For just the \(x\)'s at one position the corresponding bound is
+\(D^{-1}2^{-E(m)+O(m^{3/4}+u)}\), without a class restriction.
+These bounds allow omitted positions and arbitrary future crossings.
+
+\item
+For fixed \(d,k\), the fraction in any such full window with two
+positions agreeing on the matrix letters throughout the band
+\(\rho m/4\le\ell\le\rho m/2\) is at most \(2^{-\chi m}\), where
+\(\chi=c\rho/3200>bc\).
+\end{enumerate}
+\end{lemma}
+
+The class count follows from \(|\mathcal I_{U_m}|=O(m^{1/4})\) and
+at most \(k+2\) choices at each index.  The rest of the section proves
+the estimates in Lemma~\ref{lem:matrix}.  The ordinary word counts
+through one or two positions without class constraints also apply to
+shorter lengths whenever the indicated positions exist.
+
+\subsection{Rounding and affine comparisons}
+
+\begin{lemma}[Affine comparisons]\label{lem:matrix-affine}
+The joint signs of \(N\) real affine functions of \(r\) real parameters,
+including zeros, have at most
+\(\sum_{i=0}^r 2^i\binom Ni\) possible patterns.
+\end{lemma}
+
+\begin{proof}
+Every pattern for the first \(N-1\) functions defines a convex set.
+Adding a nonconstant last function can increase the count by at most
+two for each such set meeting its zero hyperplane.  The number of sets
+meeting that hyperplane is at most the pattern count in dimension
+\(r-1\) for the restrictions of the first \(N-1\) functions.  A constant
+last function gives no increase.  Induction from \(N=0\) or \(r=0\)
+now gives the displayed bound by Pascal's identity.
+\end{proof}
+
+At one scale choose any anchor \(n\) on the word, using signed offsets
+\(j\) from it.  Write \(x=x(n)\), \(Y=Y(n)\),
+\(V=\lfloor P\{\zeta d\}\rfloor\) and use superscripts for offsets.
+We have
+\begin{equation}\label{matrix:rounded}
+ x^{(j)}\equiv x+jh+e_j\pmod Q,\qquad
+ Y^{(j)}=Y+jV+E_j-PW_j .
+\end{equation}
+The integer arrays \(e_j,E_j,W_j\) are \(O(T)\) entrywise and vanish
+at zero.  Their complete words, together with the parity word, have
+\(m^{O_s(1)}\) choices per scale.
+
+To see this, let \(a=\{n/H+1/2\}\), \(v=\{d/H\}\) and
+\(p_j=\lfloor a+jv\rfloor\).  Then
+\[
+ (n+jd)'=n'+H(j\lfloor d/H\rfloor+p_j).
+\]
+Comparing \(a+jv\) with the \(O(T)\) possible integer thresholds at
+each \(j\) gives polynomially many carry words by
+Lemma~\ref{lem:matrix-affine}.  Two parity bits now suffice for the
+parity word.  For a scalar frequency \(\theta\) at resolution
+\(R=Q\) or \(P\), the integer error before reduction modulo \(R\) is
+\[
+ \left\lfloor
+ \{R\theta n'\}+j\{R\theta d\}+R\theta H(p_j-jv)
+ \right\rfloor .
+\]
+Here \(R\theta H\le1\) and \(|p_j-jv|\le1\).  With the carries
+fixed these floors use polynomially many affine comparisons in a fixed
+number of parameters.  For matrix entries the final reduction quotients
+\(W_j=\lfloor (Y+jV+E_j)/P\rfloor\) use another polynomial number
+of comparisons, now in \(Y,V\) with the errors fixed.  This proves the
+claim, including all equality cases in the floor convention.
+
+\subsection{Counting through prescribed letters}
+
+Fix an index through \(U_m\) and the preceding error records.  Given
+the anchor \(x\) and a choice of \(h\), the \(x\)-word is determined,
+including its initial value.  Hence \eqref{matrix:mark} determines the
+mark, its canonical witness and any omitted position.  In particular
+the witness contributes no additional multiplicity.
+
+For a nonomitted anchor at original position \(i\), a marked scale
+has few possible slopes \(h\).  At \(Q>m^{100}\), the witness gives
+\[
+ \max_l\left\|
+ \frac{a_0 x_l+(a_1-ia_0)h_l}{Q}
+ \right\|_{\mathbb T}
+ \le P^{-1/2}+O(T^2F/Q)\le 2P^{-1/2}
+\]
+by \eqref{matrix:rounded} at offset \(-i\).  The multiplier
+\(a_1-ia_0\) is nonzero and smaller than \(Q\) in absolute value.
+It is invertible modulo \(Q\).  Summing over candidate witnesses,
+the number of slopes is at most
+\[
+ O(T^2 F^2)\bigl(O(QP^{-1/2})\bigr)^s
+       \le m^{O_s(1)}Q^{.89s},
+\]
+since \(1-1/8+.02/s<.89\).  At \(Q\le m^{100}\) even the full set
+of slopes has polynomial size.
+
+It remains to encode the \(z\)-word.  Reduce the vectors
+\(Yx,Yh+Vx,Vh\) modulo \(Q\) into \([0,Q)^s\), calling the results
+\(C_0,C_1,C_2\).  With \(D_j=(E_j-PW_j)x^{(j)}\) known,
+\eqref{matrix:rounded} yields
+\begin{equation}\label{matrix:quadratic}
+ Y^{(j)}x^{(j)}
+  \equiv D_j+C_0+jC_1+j^2C_2+(Y+jV)e_j\pmod Q .
+\end{equation}
+The last vector has entries \(O_s(T^2 P)=O_s(T^2 Q/F)\).
+Use \(F\) bins of width \(Q/F\) on \([0,Q)\).  The anchor \(z\)
+gives the bins of \(C_0\) and the other coefficients cost at most
+\(F^{2s}\) choices.  Once the bins are fixed, the expression on the
+right, in units \(Q/F\), is known to within \(O_s(T^2)\) at every
+position.  Its floor reduced modulo \(F\) gives the desired \(z\).
+Only \(O_s(1+T^2)\) integer thresholds per entry and position can
+affect the floor.  Each comparison is affine in the within-bin errors
+of the three vectors and the entries of \(Y,V\).  Treating all these
+parameters as independent for an upper bound gives \(m^{O_s(1)}\)
+exact words by Lemma~\ref{lem:matrix-affine}.
+
+Thus the number of choices through one letter at this scale is at most
+\(m^{O_s(1)}Q^sF^{2s}\).  At a marked scale through a nonomitted
+anchor we may replace \(Q^sF^{2s}\) by \(Q^{.91s}\).
+For two prescribed positions at gap \(r>0\), the difference of their
+\(x\)'s in \eqref{matrix:rounded} determines \(rh\bmod Q\).  This
+leaves at most \(\gcd(r,Q)^s\le T^s\) choices for \(h\), hence a cost
+of \(m^{O_s(1)}F^{2s}\) choices through the two letters.
+
+For three positions \(j_1,j_2,j_3\) the prescribed \(z\)'s give
+\(C_0+j_aC_1+j_a^2C_2\) modulo \(Q\) to within \(O_s(T^2 Q/F)\)
+for each \(a\), after subtracting \(D_{j_a}\).  Reduce the known
+centers into \([0,Q)\).  Since the coefficients lie in \([0,Q)\)
+entrywise, at most \(O_s(1+T^2)\) integer multiples of \(Q\) are
+needed to lift each constraint to the reals.  The Vandermonde matrix
+with rows \((1,j_a,j_a^2)\) has nonzero integer determinant and
+cofactors of polynomial size in \(T\).  Inverting it leaves each
+coefficient in an interval of length \(m^{O_s(1)}Q/F\) for each
+choice of lifts.  Polynomially many choices of bins and the same
+affine comparisons therefore suffice for the whole word.
+
+\subsection{Repetitions and future scales}
+
+Suppose the letters at offsets \(i,i+r\), \(r>0\), agree at the
+given scale, with the anchor anywhere on the word.  As before \(h\)
+has at most \(T^s\) choices.  Write
+\[
+ h=\frac{Qw}{r}+v,\qquad
+ v=\frac{e_i-e_{i+r}}{r},\qquad w\in\mathbb Z^s .
+\]
+Here \(w\) is determined by the choice of \(h\), and \(v=O(T)\)
+entrywise.  Record \(Y,V\) modulo \(r\) at a cost of \(m^{O_s(1)}\)
+choices.  This fixes
+\[
+ D'_j=D_j+\frac{jQ}{r}(Y+jV)w\pmod Q.
+\]
+Modulo \(Q\) the expression in \eqref{matrix:quadratic} now reads
+\[
+       D'_j+Yx+jVx+(Y+jV)(e_j+jv).
+\]
+The final term is \(O_s(T^3P)\).  Equality of the two \(z\)'s
+confines \(rVx\) modulo \(Q\) to within \(O_s(T^3 Q/F)\) of
+\(D'_i-D'_{i+r}\) in each coordinate.  The representative of
+\(Vx\bmod Q\) in \([0,Q)^s\) thus has only polynomially many possible
+bins, by lifting the constraints with \(O_s(1+T^3)\) multiples of
+\(Q\) and dividing by \(r\).  The anchor still gives the bins of
+\(Yx\bmod Q\).  The comparisons for the exact floors are again affine
+in the bin errors and \(Y,V\), so all choices at this scale cost only
+\(O_s(\log m)\) bits.  This argument never requires the value of the
+repeated letter.
+
+At indices above \(U_m\) an ordinary word has at most one crossing.
+Its index through \(m^{1.001}\) and its position cost \(O(\log m)\)
+bits.  All entries at other future indices are fixed by one anchor.
+At the crossed index the rounded argument changes by one grid step
+of magnitude \(H\).  From the anchor side to the other side, write
+\(\Delta x\) for the change modulo \(Q\) with entries of magnitude at
+most one, and \(\Delta Y\) for the ordinary integer change.  Its
+entries belong to \(\{-1,0,1\}+\{-P,0,P\}\), accounting for wraps.
+After these boundedly many choices,
+\[
+       \Delta(Yx)\equiv \Delta Y\,x+(Y+\Delta Y)\Delta x\pmod Q .
+\]
+The first term is known and the second is \(O_s(P)\) entrywise.
+As \(PF\le Q\), the anchor bin determines the opposite bin up to
+\(O_s(1)\) choices.  This also works backwards across the cut, and
+the parity changes deterministically.  In particular the three-letter
+estimate retains its precision even at a future crossing.
+
+Summing the preceding costs through \(U_m\) proves the first assertion
+of Lemma~\ref{lem:matrix}, including the saving of
+\(.09B_{\mathcal D}\) at marked indices.  All polynomial factors per
+index together cost \(O(\Lambda_m)\) bits, which also covers the
+choice of length and the bounded number of distinguished positions.
+To complete a projected letter below \(u\), the number of choices per
+missing scale is at most \(2Q^sF^s\), so \eqref{matrix:scale-sums}
+gives the asserted \(O(u+1)\) bits for three completions.
+For the second assertion use the unrestricted one-letter cost below
+\(u\) and the repetition argument at all remaining indices through
+\(U_m\).  By \eqref{matrix:scale-sums} the former costs at most
+\(1.02cu+O(u^{3/4}+\Lambda_m)\) bits.  On an internal segment one
+may use the error records of the whole extension through \(U_m\),
+placing the anchor on the segment and the repeated pair anywhere.
+The choice of the segment endpoints costs \(O(\log m)\) more bits.
+All future entries on the segment itself are fixed by the anchor.
+
+\subsection{Fourier tests for two prescribed positions}
+
+Fix \(d\) and original positions \(i<i'\), and write \(t\) for the
+site at position \(i\).  Translating the interval of starts by \(id\)
+gives another interval of \(d\) integers and translates any specified
+residue.  At a scale through \(U_m\) with \(Q>m^{100}\), denote the
+prescribed \(x\)'s by \(w,w'\).  On an unmarked scale any realizable
+prescription satisfies
+\begin{equation}\label{matrix:separation}
+ \max_l\left\|\frac{a w_l+b' w'_l}{Q}\right\|_{\mathbb T}
+       \ge \tfrac12 P^{-1/2}
+ \quad (|a|,|b'|<F,\ (a,b')\in\mathbb Z^2\setminus\{(0,0)\}).
+\end{equation}
+In fact the pair \((a+b',ia+i'b')\) is nonzero and within the
+ranges in \eqref{matrix:mark}.  Substitution from
+\eqref{matrix:rounded}, now anchored at the initial site, incurs an
+error \(O(TF/Q)=o(P^{-1/2})\) in each coordinate.  A violation
+of \eqref{matrix:separation} would supply a marking witness.
+
+We give a finite list of nonnegative trigonometric polynomials on
+the circle coordinates \(\xi t,\zeta t\).  The list will be fixed
+before choosing any frequencies.  Each prescription is bounded by
+a sum of \(O_s(1)\) tests from it at the scale, with tests allowed to
+depend on the frequencies once they have been chosen.
+
+Write \(e(v)=\exp(2\pi\mathrm i v)\).  For an integer \(R\ge1\) put
+\[
+ \Phi_R(v)=R^{-2}\left|\sum_{j=0}^{R-1} e(jv)\right|^2 .
+\]
+Its coefficients are \((R-|h|)/R^2\) for \(|h|<R\) and zero
+otherwise.  Its mean is \(1/R\), its sum of absolute Fourier
+coefficients is one, and it is at least \(4/\pi^2\) when
+\(\|v\|_{\mathbb T}\le1/(2R)\), by the sine formula for the
+geometric sum.  A bounded sum of translates multiplied by
+\(\pi^2/4\) therefore majorizes the indicator of any arc of length
+\(O(1/R)\).  For \(x(t)=w\), each coordinate of \(\xi t\) lies
+in an arc of length \(2/Q\) determined by \(w\), since rounding
+moves the phase by at most \(1/(2Q)\).  Taking the product of these
+majorants with \(R=Q\) gives an \(x\)-test of mean \(O_s(Q^{-s})\)
+and bounded absolute coefficient sum.  This alone will be used at a
+marked scale.
+
+For unmarked scales form \(Z=\lfloor P\{\zeta t\}\rfloor\) with the
+unrounded \(t\).  The two actual matrices differ from \(Z\) by a
+pair of matrices having \(O_s(1)\) possibilities as \(t\) varies.
+Entrywise, add the known scaled phase displacement, zero or
+\(P\{\zeta_{ab}(i'-i)d\}\), to \(P\{\zeta_{ab}t\}\).  Before the
+final reduction the sum lies in \([0,2P)\) and rounding perturbs
+it by at most \(1/2\) in these units.  Thus the integer increment
+is determined up to a bounded floor error and subtraction of \(aP\)
+with \(a\in\{-1,0,1,2\}\).
+For each such pair of differences, a row \(y\) of \(Z\) must satisfy
+two arc constraints of length \(1/F\) on
+\[
+                    y\cdot w/Q,\qquad y\cdot w'/Q\pmod 1.
+\]
+The arcs come from the two prescribed \(z\)-entries after subtracting
+the known row shifts.  Enlarge them to arcs of length \(3/F\) with
+centers on the \(1/F\) grid.  For each grid center use a fixed
+majorant as above with \(R=F\).  Their product on this row is
+\[
+ G(y)=\sum_{|a|,|b'|<F}c_{a,b'}\,
+       e\bigl(y\cdot(aw+b'w')/Q\bigr),\qquad
+ \sum_{a,b'}|c_{a,b'}|=O(1),\quad |c_{0,0}|=O(F^{-2}).
+\]
+For each nonconstant term, \eqref{matrix:separation} gives a
+coordinate in which the normalized geometric sum over
+\(\{0,\ldots,P-1\}\) is \(O(P^{-1/2})\).  Thus for
+\(\mathcal Y=\{0,\ldots,P-1\}^s\),
+\[
+             P^{-s}\sum_{y\in\mathcal Y}G(y)
+             \ll F^{-2}+P^{-1/2}\ll F^{-2}.
+\]
+
+To pass to continuous phases \(\theta=(\theta_1,\ldots,\theta_s)\)
+in a row of \(\zeta t\), use
+\[
+ \mathcal G(\theta)=
+ \left(\frac{\pi^2}{4}\right)^s
+ \sum_{y\in\mathcal Y}G(y)
+       \prod_{l=1}^s \Phi_P\left(\theta_l-\frac{y_l+1/2}{P}\right).
+\]
+This majorizes \(G(\lfloor P\{\theta\}\rfloor)\) by the contribution
+of its cell.  Its mean is \(O_s(F^{-2})\).  To estimate its absolute
+coefficient sum, expand \(G\) first.  For a scalar frequency \(v\)
+in one term the corresponding one-coordinate sum is bounded up to
+an absolute factor by
+\[
+  P^{-1}\sum_{|h|<P}
+     \left|\sum_{y=0}^{P-1} e\bigl(y(v-h/P)\bigr)\right|
+      \ll 1+\log P.
+\]
+In each distance interval \([l/P,(l+1)/P)\) from the nearest
+integer there are \(O(1)\) possible \(v-h/P\).  Use the bound \(P\)
+in the first interval and \(O(P/l)\) thereafter.  Multiplication
+over coordinates followed by the absolute coefficient sum of \(G\)
+gives \(O_s((1+\log P)^s)\) for the row.
+
+The pair test is the product of the \(x\)-test with one such
+\(\mathcal G\) for each row.  The list contains all \(x\)-tests,
+all pair tests for \(w,w'\) satisfying \eqref{matrix:separation}
+and all grid choices, and the constant one for omitting the scale.
+Thus the list has size at most \(C_s Q^{2s}F^{2s}\).  The choices
+of row shifts only select members of this list.  Frequencies in the
+individual circle variables have magnitudes below \(Q\) in the
+\(\xi\)-coordinates and below \(P\) in the \(\zeta\)-coordinates.
+The respective mean upper bounds for the three types of tests are
+\begin{equation}\label{matrix:means}
+       C_s Q^{-s},\qquad C_s Q^{-s}F^{-2s},\qquad 1,
+\end{equation}
+where \(C_s\ge1\) is sufficiently large.  The sum of absolute
+Fourier coefficients in any product with one test per scale through
+\(U_m\) is at most \(2^{O_s(\Lambda_m)}\), by multiplying the
+preceding row bounds.
+
+\subsection{Simultaneous control of residue classes}
+
+For a sufficiently large fixed \(C_{\rm cut}\) use the scales
+\[
+ \mathcal J_m=\{\ell\in\mathcal I:\ell\le m-C_{\rm cut}m^{3/4},
+                                      \ Q_\ell^{\rm mat}>m^{100}\}.
+\]
+For any product of listed tests on these scales let \(M_\ell\) be
+its mean upper bound at \(\ell\) from \eqref{matrix:means}.
+We show that almost surely, for all large \(m\), the average of
+every such product on any residue class modulo \(D\le 2^{.01m}\)
+in any interval of \(d\) consecutive sites is at most
+\begin{equation}\label{matrix:product}
+                     2\prod_{\ell\in\mathcal J_m}M_\ell .
+\end{equation}
+Here the average is normalized by the size of the residue class
+within the interval.
+
+In the Fourier expansion before substituting the random frequencies,
+group the nonzero multi-indices by the smallest scale \(\ell\)
+with a nonzero coordinate.  Put \(v=m-\ell\).  Earlier scales
+contribute precisely their constant coefficients.  Let \(N_\ell\)
+count the possible products on scales \(\lambda\ge\ell\) in
+\(\mathcal J_m\).  The list size and \eqref{matrix:scale-sums} give
+\begin{equation}\label{matrix:suffix}
+\begin{aligned}
+ \log N_\ell
+    &\le 2.02cv+O_s(m^{3/4})\le v/10,\\
+ -\log\prod_{\lambda\ge\ell}M_\lambda
+    &\le 1.02cv+O_s(m^{3/4})\le v/3.
+\end{aligned}
+\end{equation}
+For these upper bounds one can sum the costs over the entire range
+\([\ell,m]\).  Thus the implicit constants are independent of \(C_{\rm cut}\),
+which we take large enough for the last inequalities, using
+\(v\ge C_{\rm cut}m^{3/4}\).
+
+After substitution a term becomes a scalar character \(e(t\omega)\)
+with \(\omega\) an integer combination of the random frequencies.
+There are at least \(d/(2D)\) sites in the selected residue class
+for large \(m\).  By the geometric sum the absolute average of the
+character is at most
+\[
+           \min\left(1,\frac{4D\,2^{-m}}{\|D\omega\|_{\mathbb T}}\right),
+\]
+with value one at zero denominator.  This bound is independent of the
+interval origin, the residue and the particular \(d\) at this \(m\).
+Condition on all frequencies except one with a nonzero multiplier at
+\(\ell\).  Then \(\omega\) is uniform on an interval of length at least
+\(1/(HQ)\), where \(H,Q\) are from that scale.
+
+If \(\ell<m/2\), the conditional interval for \(D\omega\) has
+length at least \(D/(HQ)\).  The integral of
+\(\min(1,\eta/\|t\|_{\mathbb T})\) over one period is
+\(O(\eta(1+\log(1/\eta)))\) for \(0<\eta<1/2\), by splitting
+the integral at distance \(\eta\).  An interval of length \(a\)
+is covered by at most \(a+2\) periods.  With \(\eta=4D\,2^{-m}\)
+this bounds the conditional expectation by
+\[
+           O\bigl((1+m)2^{-m}(D+HQ)\bigr)\le 2^{-.9v}.
+\]
+Here \(v>m/2\), \(D\le 2^{.01m}\) and \(\log Q=O_s(m^{3/4})\).
+
+If \(\ell\ge m/2\), the degree bounds in the individual coordinates
+give
+\[
+        |\omega|\le (s+s^2)\sum_{\lambda\ge\ell}2^{-\lambda}
+                         \ll_s 2^{-\ell}.
+\]
+Hence \(D|\omega|<1/2\) simultaneously for every allowed \(D\), and
+we can use the common bound
+\(\min(1,4\,2^{-m}/|\omega|)\).
+Its integral over \([-1/2,1/2]\) is \(O((1+m)2^{-m})\).
+The conditional expectation is therefore at most
+\[
+                O\bigl((1+m)2^{-m}HQ\bigr)\le 2^{-.9v}
+\]
+after increasing \(C_{\rm cut}\) if necessary.
+
+For each product on scales at least \(\ell\), sum these character
+bounds times the absolute coefficients over its multi-indices with
+first active scale \(\ell\).  The expected sum is at most
+\(2^{-.9v+O_s(\Lambda_m)}\le 2^{-.85v}\).  Markov's inequality
+gives probability at most \(2^{-.35v}\) that it exceeds
+\(2^{-v/2}\).  We sum this probability over at most \(2^{v/10}\)
+products by \eqref{matrix:suffix}.  When \(\ell<m/2\) the additional
+union over moduli costs at most \(2^{.01m}\le 2^{.02v}\).
+For the remaining scales the common bound already covers all moduli.
+The total failure probabilities are summable over \(m,\ell\) since
+\(v\ge C_{\rm cut}m^{3/4}\).  Almost surely only finitely many failures occur.
+
+Restore the lower-scale constant coefficients, bounded by the product
+of their \(M_\lambda\)'s.  By the second inequality in
+\eqref{matrix:suffix}, the terms with first active scale \(\ell\)
+contribute at most \(2^{-v/6}\prod_{\lambda\in\mathcal J_m}M_\lambda\)
+in absolute value.  Summing over \(\ell\) gives less than one full
+product for large \(m\).  The zero multi-index gives at most another,
+proving \eqref{matrix:product}.
+
+The fraction of the full interval in one residue class is at most
+\(2/D\).  For \eqref{matrix:pair} use the pair test at unmarked
+scales and the \(x\)-test at marked scales in \(\mathcal J_m\) above
+or equal to \(u\).  The choices of row shifts and all factors \(C_s\)
+cost \(O_s(m^{1/4})\) bits in total.  Scales through \(U_m\) beyond
+the cutoff cost \(O(m^{3/4})\) bits by \eqref{matrix:scale-sums},
+the small \(Q\)'s cost \(O_s(\Lambda_m)\), and indices below \(u\)
+cost \(O(u+1)\).  This proves \eqref{matrix:pair}.  The same proof
+using only \(x\)-tests gives the one-position assertion.  In
+particular, at any specified site of the word and for any
+\(\mathcal J\subseteq\mathcal J_m\), the fraction of the full window
+with prescribed \(x\)'s on \(\mathcal J\) is at most
+\begin{equation}\label{matrix:atoms}
+                  2\prod_{\ell\in\mathcal J}
+                     \bigl(C_s(Q_\ell^{\rm mat})^{-s}\bigr).
+\end{equation}
+This follows directly from \eqref{matrix:product} with \(D=1\)
+and the constant test off \(\mathcal J\).
+
+\subsection{The frequency of repetitions}
+
+Let \(\mathcal B=\mathcal I\cap[\rho m/4,\rho m/2]\).  For large
+\(m\) this band is contained in \(\mathcal J_m\), and
+\begin{equation}\label{matrix:band}
+       \sum_{\ell\in\mathcal B}s\log Q_\ell^{\rm mat}
+                      =c\rho m/4+O_s(m^{3/4}).
+\end{equation}
+Fix \(d\) and a gap \(1\le r\le T\).  For each \(\ell\in\mathcal B\)
+all possible differences \(Y(t+rd)-Y(t)\) belong to the list
+\[
+      \lfloor P\{\zeta rd\}\rfloor+\Delta,\qquad
+      \Delta_{ab}\in\{-3,-2,\ldots,3\}+\{-2P,-P,0,P\}.
+\]
+To verify this for a scalar frequency \(\theta\), put
+\(u=P\{\theta t'\}\), \(v=P\{\theta rd\}\).
+The second scaled phase is represented modulo \(P\) by
+\(u+v+\varepsilon\), with \(|\varepsilon|\le 1\) from rounding the
+two sites.  Hence the difference of the two bins is exactly
+\[
+ \lfloor v\rfloor+\lfloor\{u\}+\{v\}+\varepsilon\rfloor
+      -P\left\lfloor\frac{u+v+\varepsilon}{P}\right\rfloor .
+\]
+The last quotient can be \(-1,0,1\) or \(2\).  The entries of
+\(\lfloor P\{\zeta rd\}\rfloor\) are independent with atom
+probabilities \(O(1/P)\), since \(rd/(HP)\to\infty\) uniformly
+on the band.  In detail, each unwrapped phase is uniform on an
+interval of this length and each unit interval contributes length at
+most \(1/P\) to the preimage of a bin.
+
+Call the scale good for \(d,r\) if every matrix on this list has rank
+at least \(s/2\) over \(\mathbb F_Q\).  The probability of a bad scale
+is \(O_s(P^{-s^2/4})\).  To prove this, fix \(\Delta\), a rank
+\(a<s/2\) and an invertible \(a\) by \(a\) minor.  Reveal the rows
+and columns of that minor.  Rank \(a\) forces each remaining row to
+be the combination of the selected rows determined by its entries
+in the selected columns.  Thus each of the \((s-a)^2\) unseen entries
+is forced modulo \(Q\), giving at most one possible underlying bin
+since \(P<Q\).  At rank zero all entries are forced.  Independence
+and the bounded number of choices of rank, minor and \(\Delta\)
+give the claimed probability.
+
+Bad-scale events at different indices are independent for fixed
+\(d,r\).  For any specified set \(\mathcal S\) of bad indices the
+probability that all are bad is at most
+\[
+  2^{-(s/16)\sum_{\ell\in\mathcal S}s\log Q_\ell^{\rm mat}
+          +O_s(|\mathcal S|)},
+\]
+using \(\log P\ge \frac14\log Q-1\).  By \eqref{matrix:band}
+and the union over subsets, the probability that bad indices carry
+at least half the weight in that display is at most
+\[
+                  2^{-sc\rho m/128+O_s(m^{3/4})}.
+\]
+Since \(sc\rho>512\), the sum over \(m\), all steps and even all
+gaps \(1\le r\le m^2\) is finite.  Almost surely for all sufficiently
+large \(m\) at least half the weight is good for each \(d,r\).
+Fix frequencies satisfying this conclusion and \eqref{matrix:product}
+simultaneously. Equivalently, in a finite construction we may
+choose a common cutoff such that the two failure sums above that
+cutoff total less than one. A union bound gives a simultaneous
+choice up to any finite horizon. That cutoff is independent of
+the horizon and the location of the interval.
+
+For a pair at gap \(r\) agreeing on the band, at any good scale
+the common \(x\)-value satisfies
+\[
+           \max_a\|(V'x)_a/Q\|_{\mathbb T}\le 1/F
+\]
+for some listed difference \(V'\), by equality of the \(z\)'s.
+For a uniform \(x\in\mathbb F_Q^s\), any \(s/2\) independent rows
+of \(V'\) give independent uniform field elements.  There are at
+most \(2Q/F+1\) admissible values for each such element.  Hence
+the fraction of possible \(x\)'s allowed by the whole list is at
+most \(C'_s F^{-s/2}\).  Apply \eqref{matrix:atoms} on the good
+scales and sum over those allowed vectors independently at each
+scale.  The negative logarithm of the resulting upper bound is at
+least
+\[
+ \frac{s}{2}\sum_{\ell\ {\rm good}}\log F_\ell-O_s(m^{1/4})
+  \ \ge\ \frac{1}{200}\sum_{\ell\ {\rm good}}s\log Q_\ell^{\rm mat}
+           -O_s(m^{1/4})
+  \ \ge\ \frac{c\rho m}{1600}-O_s(m^{3/4}).
+\]
+The polynomial number of position pairs leaves the claimed
+\(\chi=c\rho/3200\).  This finishes the proof of
+Lemma~\ref{lem:matrix}.
+
+\begin{remark}[Remote rounding boundaries]
+For later use, take the union of the hulls of the words in a window
+of \(d\) starts at a common step and length \(k\le 4B_0m\).  It lies
+in an interval of \(O_{B_0}(md)\) integers.  At any index
+\(\ell>m^{1.001}\) a rounding boundary is an odd multiple of
+\(2^{\ell-1}\), hence a multiple of \(2^{\lfloor m^{1.001}\rfloor}\).
+There are at most \(O_{B_0}(md)\) residues of the window origin
+modulo this last power of two for which the interval can meet such
+a boundary.  The upper limiting fraction of integer translations
+giving a nonordinary word anywhere in the window is therefore
+\begin{equation}\label{matrix:remote}
+          O_{B_0}\bigl(md\,2^{-m^{1.001}}\bigr)=o(d^{-A})
+                    \qquad\text{for every fixed } A>0.
+\end{equation}
+This estimate applies to every family of indices using the common
+rounding rule.
+\end{remark}
+

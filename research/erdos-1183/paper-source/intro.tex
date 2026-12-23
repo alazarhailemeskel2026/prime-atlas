@@ -1,0 +1,347 @@
+\pdfbookmark[0]{A linear bound for monochromatic sublattices}{cover}
+\begingroup
+\centering
+{\LARGE A linear bound for monochromatic\\[.12em]sublattices of the Boolean lattice\par}
+\vspace{13pt}
+{\large Alazar Hailemeskel\par}
+\vspace{6pt}
+{23 December 2026\par}
+\endgroup
+\vspace{15pt}
+{\centering\small\bfseries Abstract\par}
+\vspace{3pt}
+\begingroup
+\small
+\leftskip=0.38in
+\rightskip=0.38in
+\noindent
+We prove that a single red--blue coloring by cardinality bounds
+the size of every monochromatic sublattice of \(2^{[n]}\) by
+\(Cn\) for an absolute \(C\) and all \(n\ge1\). This matches
+the order of the lower bound \(\lceil(n+1)/2\rceil\) from a
+maximal chain. We represent sublattices by
+weighted ideals and bound the expected maximum number of ideals
+under two estimates on arithmetic progressions. We construct a
+stationary sequence of probabilities satisfying the estimates by
+matching incidence counts to frequencies in intervals of starts.
+A sign decision near a prescribed product bound is deferred to a
+finer partition of the positions.\par
+\endgroup
+
+\section{The result}\label{sec:intro}
+
+For a coloring \(\chi:2^{[n]}\to\{-1,+1\}\), let \(M_\sigma(\chi)\)
+be the largest size of a family all of whose members have color
+\(\sigma\) and which is closed under pairwise unions and intersections.
+A missing color contributes zero. The endpoints of the family need
+not be \(\varnothing\) and \([n]\). Put
+\[
+             f(n)=\min_\chi \max_{\sigma=\pm 1}M_\sigma(\chi).
+\]
+Erd\H os and Ulam asked for an estimate of \(f\) in 1978
+\cite[p.~39]{erdos}. This is the two-operation part of
+Problem~1183. The function for closure under unions alone is different.
+
+\begin{theorem}\label{thm:main}
+There are an absolute constant \(C\) and a word
+\(w:\mathbb Z_{\ge0}\to\{-1,+1\}\) such that, for every \(n\ge1\),
+the coloring \(\chi_w(A)=w(|A|)\) satisfies
+\[
+       M_{+1}(\chi_w)+M_{-1}(\chi_w)\le C(n+1).
+\]
+In particular \(\lceil(n+1)/2\rceil\le f(n)\le C(n+1)\), so
+\(f(n)=\Theta(n)\).
+\end{theorem}
+
+A maximal chain gives the lower bound. Its majority color can
+be trimmed to any smaller size, so the same order holds for
+a guarantee of exactly a prescribed number of sets. The upper
+bound answers the first part of \cite[Question~9.3]{bmb}.
+Our constant is large. We leave open the convergence of
+\(f(n)/n\) and its possible limit.
+
+\medskip
+\noindent\textbf{Formal proof.}
+The companion Lean 4 development proves Theorem~\ref{thm:main}
+using the finite formulation on page~4.
+The declaration \texttt{Erdos1183.part\_I} gives the estimate
+in the notation of
+\href{https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/1183.lean\#L33-L76}{Part I of the Formal Conjectures statement}.
+The declaration \texttt{Erdos1183.sublattices} spells out both
+bounds using finite sets.
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\subsection{Background and the difficulty with ranks}
+
+Bhattacharjee, Mandal and Bhattacharya \cite{bmb} resolved two
+growth questions of Erd\H os and Ulam for families closed under
+unions alone. They gave an upper bound of order \(n(\log n)^2\)
+for sublattices. Yu \cite{yu} obtained the upper estimate
+\(n\log n+O(n\log\log n)\) by coloring the sets independently.
+His analysis also gives a matching first order lower bound for
+that random model. Throughout, \(\log\) denotes the logarithm to
+base two and \(\ln\) the natural logarithm.
+
+The exact chain formula proposed in the original version of
+\cite[Question~9.3]{bmb} already fails at \(n=11\) \cite{ceiling}.
+The revised question \cite{bmb2} asks whether \(f(n)/n\) converges
+and, if so, to what limit. Those questions remain beyond our result.
+Uyar \cite{uyar} proved the lower bound \(53n/88-O(1)\) and
+showed that linear growth is equivalent to linear growth in the
+problem restricted to colorings by rank. His paired formulation
+will also explain why one infinite rank word suffices here.
+
+The difficulty with ranks is that one occurrence of a color at a
+rank can support many members of a sublattice. For example, if
+the ranks \(a,a+d,\ldots,a+kd\) have one color, take a base set
+of size \(a\) and \(k\) disjoint additional blocks of size \(d\).
+All \(2^k\) choices of blocks give a monochromatic sublattice.
+The same construction works with unequal block sizes whenever
+all the corresponding subset sums added to \(a\) have one color.
+Even a long list of small lattices can be placed in series, so
+one must also bound the cost of many copies.
+
+Here is a useful example of the latter constraint. Fix \(d,k\ge1\)
+and a window of \(d\) successive starts. Suppose \(r\) of these
+starts give \(k\) terms of a fixed color at step \(d\). A chain
+realizes the \(r\) starts, while \(k-1\) separate blocks of size
+\(d\) realize every increment. Their product has \(r2^{k-1}\)
+members in an interval of \(kd\) ranks. This explains why the
+factor \(2^{-k}\) will be important even for lengths well below
+\(\log d\). An error exponential in \(k\) in this factor could
+make the induction fail.
+
+\subsection{Two estimates for a random sequence}
+
+We call the initial random sequence of probabilities a \emph{pilot}.
+Given the pilot, the final signs at different ranks are independent.
+We state the hypotheses for a specified color. For a stationary
+pilot \(P:\mathbb Z\to[p,1-p]\), \(0<p<1/2\), the conditional
+probability of this color at \(x\) is \(P(x)\). All estimates are
+uniform in the stated choices of starts and positive integers \(d,k\).
+Write \(D(d)=\epsilon_0\log(2d)+C_0\) and put
+\[
+        P_{d,k}(x)=\prod_{j=0}^{k-1} P(x+jd).
+\]
+We allow a different exceptional event for every test. There
+are constants \(C_0,C_1\ge1\) such that the following hold.
+\begin{enumerate}
+\item For \(k\ge D(d)\) and any fixed \(x\in\mathbb Z\), the inequality
+\begin{equation}\label{eq:long}
+                     P_{d,k}(x)\le 2^{-A_0 k}
+\end{equation}
+fails with probability \(O_a(2^{-ak})\) for every fixed \(a>0\).
+\item For \(1\le k<D(d)\) and any fixed interval \(I\) of exactly
+\(d\) integer starts, the inequality
+\begin{equation}\label{eq:window}
+                \sum_{x\in I}P_{d,k}(x)\le C_1d\,2^{-k}
+\end{equation}
+fails with probability \(O_a(d^{-a})\) for every fixed \(a>0\).
+\end{enumerate}
+The probability of failure here is over the pilot. No independence
+of its coordinates or of the exceptional events is assumed.
+There is also no hypothesis for a window shorter than \(d\).
+\begin{theorem}[Transfer]\label{thm:transfer}
+For all sufficiently small absolute \(\epsilon_0>0\) and
+sufficiently large absolute \(A_0\), suppose a pilot satisfies
+the two estimates above. In any interval of \(n\) integer ranks
+the expected largest size of a lattice of ideals with positive
+integer weights whose shifted ideal weights all lie in that
+interval and have the specified color is \(O(n)\).
+The expectation is over both draws and the implied constant may
+depend on the pilot parameters, including the constants in both
+failure probability estimates for the exponents used in the proof.
+\end{theorem}
+
+An ideal is a downward closed set in a finite poset. Its weight
+is the sum of the weights of its elements. A single integer shift
+is added to every ideal weight in a candidate. Even if many ideals
+have equal weight, we count every ideal. Section~\ref{sec:posets}
+explains this model and its equivalence to rank colorings.
+
+\begin{theorem}[Construction]\label{thm:pilot}
+For every \(0<\epsilon_0<1\) and \(A_0>100\) there is a stationary
+pilot taking two complementary values strictly between zero and one
+such that both \(P\) and \(1-P\) satisfy \eqref{eq:long} and
+\eqref{eq:window} with the stated failure bounds.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the two theorems]
+For a finite word \(u\) let \(H(u)\) be the sum of the largest
+two single-color lattice sizes, one per color, for the corresponding
+rank coloring. If \(u,v\) are nonempty words, then
+\[
+                   H(uv)\ge H(u)+H(v).
+\]
+To see this, use disjoint coordinate sets for the two lattices
+and an extra coordinate between them. Adjoin the first coordinate
+set and the extra point to every member of the second family.
+The rank intervals are disjoint. Cross pairs of the same color
+are comparable, so both closure requirements hold.
+
+Choose the parameters in Theorem~\ref{thm:transfer}, then take
+the pilot of Theorem~\ref{thm:pilot}. Apply the transfer in each
+color, on the same experiment. By the representation in
+Section~\ref{sec:posets} there is some \(C_*\) such that for each
+positive \(N\) there is a word of length \(N\) with \(H\le C_*N\).
+Take \(C>C_*\). If there were no infinite word all of whose
+nonempty prefixes \(u\) have \(H(u)\le C|u|\), the finitely
+branching tree of words satisfying the prefix requirement would
+have bounded height. Then some \(s\) would guarantee a violating
+prefix of length at most \(s\) in every word of length at least
+\(s\). Removing such prefixes successively and using the displayed
+inequality gives \(H>C(N-s)\) for every word of length \(N\ge s\).
+For large \(N\) this contradicts the choice of \(C_*\).
+\end{proof}
+
+
+\medskip
+\noindent\textbf{A finite formulation.}
+The argument also works when the tests are imposed only in a
+finite box. The order of choices matters. First choose the constants
+for the two tests, then a uniform linear coefficient. Only after
+fixing the word length may we choose a box large enough for that
+length. At the end of Part A we show why such a box suffices.
+Part B supplies the two colors on the same experiment for each
+box. One may thus obtain the finite words above without first
+constructing a stationary law satisfying infinitely many tests.
+
+\clearpage
+\subsection{A word attaining the paired rate}
+
+One can specify the slope of the single word more precisely. Let
+\(p(n)\) and \(p_{\rm rk}(n)\) minimize the sum of the two
+single-color maxima over all colorings and over rank colorings,
+respectively. Use \(H\) as above. Uyar's extended limit theorem
+\cite[Theorem~2]{uyar} gives a common limit for the normalized
+paired minima. Our bound makes the limit finite. The following
+version gives a single word attaining the optimal uniform slope
+over all prefixes.
+
+\begin{corollary}\label{cor:paired}
+There is a finite \(\eta\ge1\) such that
+\[
+        \lim_{n\to\infty}\frac{p(n)}n
+       =\lim_{n\to\infty}\frac{p_{\rm rk}(n)}n
+       =\eta
+       =\min_{w}\ \sup_{n\ge1}
+            \frac{H(w_0w_1\cdots w_n)-1}{n},
+\]
+where \(w\) ranges over infinite binary words and the inner
+supremum may be \(+\infty\). An optimal word satisfies \(H(w_0w_1\cdots w_n)\le\eta n+1\) for
+every \(n\ge0\).
+\end{corollary}
+
+\begin{proof}
+Let \(a_m\) be the smallest, over words of length \(m+1\), of
+the largest ratio in the display for \(1\le n\le m\).
+Every maximal chain contributes \(n+1\) sets to the two maxima
+together, so \(a_m\ge1\). The sequence is nondecreasing and
+Theorem~\ref{thm:main} bounds it. Put \(\eta=\sup_{m\ge1}a_m\).
+Prefixes satisfying all bounds with slope \(\eta\) form a finitely
+branching tree of unbounded height. An infinite branch attains
+this slope. This proves the minimum assertion and gives the
+required upper bound on \(p_{\rm rk}(n)\). At \(n=0\) the paired
+size is one.
+
+For completeness use the shared-endpoint argument from \cite{uyar}.
+Fix \(m\). By applying finite Ramsey successively at the subset
+sizes \(1,\ldots,m\), some \(N_m\) unused coordinates suffice to
+find an \(m\)-set \(Y\) on which the coloring above the current
+base \(A\) depends only on size. Here the color at \(X\subseteq Y\)
+is that of \(A\cup X\). Choose a prefix of length \(d+1\), with
+\(1\le d\le m\), attaining ratio at least \(a_m\). On any \(d\)
+of these coordinates take the two optimizing families. Adjoin all
+\(d\) coordinates to the base and repeat while possible.
+Families of one color in successive intervals join by comparability,
+and only the shared endpoint can be counted twice, in one color.
+Each step thus adds at least \(d a_m\) sets in total. Hence
+\(a_m(n-N_m)\le p(n)\le p_{\rm rk}(n)\). Dividing by \(n\) and
+then taking the supremum over \(m\) proves the limit assertion.
+\end{proof}
+
+Two further formulas follow from the finite optima,
+\[
+   \eta=\sup_{n\ge1}\frac{p_{\rm rk}(n)-1}{n}
+       =\sup_{n\ge1}\frac{p(n)-1}{n}.
+\]
+The infinite word bounds every term of both suprema from above,
+and the two limits show equality. The subtraction of one takes
+account of the shared endpoint in the preceding proof.
+
+\medskip
+\noindent\textbf{What remains for the original function.}
+For every coloring the larger maximum is between half the sum
+and the full sum. Taking minima gives
+\[
+       \frac{\eta}{2}\ \le\ \liminf_{n\to\infty}\frac{f(n)}{n}
+       \ \le\ \limsup_{n\to\infty}\frac{f(n)}{n}\ \le\ \eta .
+\]
+For convergence to the left endpoint it suffices to find
+colorings whose paired size is \(\eta n+o(n)\) and whose two
+maxima differ by \(o(n)\). Conversely, if \(f(n)/n\to\eta/2\),
+any sequence of colorings attaining \(f(n)\) has both properties.
+The sum then lies between \(p(n)\) and \(2f(n)\), and the
+absolute difference is at most \(2f(n)-p(n)\).
+
+\clearpage
+\subsection{Guide to the proof}
+
+Part A proves the transfer. A set of shifts \(T\) prescribes that
+every translate of a rank by an element of \(T\) has the target
+color. Splitting a lattice into two factors converts one factor
+into such a constraint for the other. We treat a mask containing
+a long progression before treating an arbitrary mask.
+\begin{itemize}
+\item Intervals of levels track which poset elements can vary within
+a level, and how much padding a short interval needs.
+\item When there are many ideals per weight, a large antichain
+of one weight can force a long arithmetic progression. Its length
+pays for this multiplicity.
+\item A packing estimate controls the cost of exceptions even
+for shifts chosen after seeing the colors.
+\end{itemize}
+
+Part B constructs the pilot, adapting geometric coordinates
+from \cite{vdw}. The matrix labels match the exponents in a count
+through one label and a frequency bound at two positions.
+The cubic labels give a strict saving at three positions.
+Sections~\ref{sec:geometry}--\ref{sec:forced} handle repeated labels
+and reserve sites for later decisions.
+
+Sections~\ref{sec:law}--\ref{sec:moments} bound a product on
+each word and a sum through each label. In the window moment we
+remove factors through the last stage at which three positions
+collide. Collision frequencies pay for the removed factors.
+We integrate the remaining sites in reverse stage order.
+
+\subsection{Notation in Part A}
+
+The two parts share only \eqref{eq:long} and \eqref{eq:window}.
+They have separate notation for constants and scales.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.24\linewidth}p{.70\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning in Part A} \\
+\midrule
+\(n,\ I\) & Number of ranks and the interval of those ranks.
+The Boolean lattice on \(N\) points uses \(n=N+1\).\\[3pt]
+\(P,\ J(P)\) & A weighted poset and its lattice of ideals.
+The scalar \(P(x)\) is a pilot probability.\\[3pt]
+\(t,\ A_t,\ B_t,\ U_t\) & Ordinary level, intersection, union
+and varying atoms at that level. A level counts atoms. A rank
+adds their weights and a shift.\\[3pt]
+\(H,\ Q,\ S_H\) & Persistent factor, moving factor and distinct
+ideal weights of \(H\) before translation.\\[3pt]
+\(h,\ z,\ l,\ \Delta\) & Ideal count of \(H\), size of \(S_H\),
+longest progression length there, and \(z-\log h\).\\[3pt]
+\(T,\ s,\ Y_T\) & Set of shifts, number of shifts and starts where
+every shift has the specified color.\\[3pt]
+\(F(x),\ G(x)\) & Cost of nearby exceptions and its regularization.
+A set \(F\) without an argument is the persistent set of a cell.\\
+\bottomrule
+\end{tabular}

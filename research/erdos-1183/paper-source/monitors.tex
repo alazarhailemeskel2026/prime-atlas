@@ -1,0 +1,359 @@
+\section{Individual bounds and weighted sums}\label{sec:monitors}
+
+The previous section permits simultaneous product bounds subject
+to incidence estimates. We now choose the rows. A word that has
+already accumulated a large product will have a smaller budget for
+future gains. To keep the total cost of such rows low at every
+variable, we also bound a sum of their products at each anchor
+letter. Enforcing the sum by fixed lists is the main step here.
+
+\subsection{Stages and gains}
+
+Fix the matrix labels, slow letters, markers and frequencies. We
+draw signs in increasing order of the stage \(i\), with one
+potential site at that stage for each distinct \(K_i\) in the
+experiment. At a fixed stage the sites are partitioned by equality
+of \(V_u\) for dyadic \(u\) as in Section~\ref{sec:law}.
+The site for a position \(x\) first becomes eligible at
+\(J(K(x))\). If the output is nonzero, this locks the sign \(s(x)\)
+permanently. On a zero at stage \(i\) due to a row at scale \(s\),
+the next eligibility is at
+\begin{equation}\label{mon:promotion}
+             \max\{i+1,\lfloor .69\log s\rfloor\}.
+\end{equation}
+All positions having the same \(K_i\) have identical prefixes,
+hence their eligibility and earlier decisions agree.
+Set \(Z_i(x)=0\) for a position ineligible at stage \(i\), and
+otherwise take its output from Lemma~\ref{lem:stage}.
+
+In an interval of \(N\) positions use scales up to
+\(m_{\max}=1+\lceil\log(2N)\rceil\), allowing empty systems.
+Only stages \(i\le\log m\) have rows or tests from a scale \(m\).
+Before sampling, choose a terminal stage \(I\) at least
+\[
+ \max\left(\{0,i_{\max}\}\cup
+      \bigcup_{m_0\le m\le m_{\max}}
+            \{\lfloor\log m\rfloor+1,\lfloor .69\log m\rfloor\}\right).
+\]
+If there are no tested scales take all markers zero.
+Untested stages use independent fair signs. Every promotion is to
+a stage at most \(I\), and the last stage has no rows. Every position
+therefore has exactly one stage at which it is eligible and
+receives a nonzero output. The potentials and partitions also
+exist for stages at which no tests are needed.
+
+Put \(\lambda_{\rm main}=1-2p'\) with \(p'\) from
+\eqref{forced:mean}, and \(\lambda_{\rm bal}=1/2\).
+For either parameter \(\lambda\) and target \(\sigma\in\{-1,1\}\)
+the gain at \(x\) is
+\[
+              g_i(x)=\log(1+\sigma\lambda Z_i(x)).
+\]
+A given position contributes a nonzero gain at just one stage.
+The main parameter accounts for the sentinel average.
+The other parameter will ensure that enough signs of both kinds
+occur regardless of the orientation of the main gain.
+
+\subsection{The two bounds to maintain}
+
+All tests in this section concern ordinary main words. Fix a scale
+\(m\), length \(k\), class with exponent \(B'\) in
+Section~\ref{sec:markers}, parameter, and target. For a regular
+word use the main parameter and the balance parameter separately.
+Use only nonomitted positions in the gains and as anchors.
+For the third class in Section~\ref{sec:markers} use only the
+balance parameter, with all positions allowed. Impose these
+constraints through \(\lfloor\log m\rfloor\) for each parameter.
+The balance argument uses them only up to \(i_{\rm bal}\), and
+the frequency argument for the main gain uses them only up to
+\(i_1(m)\). The class with a repeated \(V_{m^{.8}}\) is handled
+separately below.
+
+A record through stage \(i\) is as in Section~\ref{sec:cubic}.
+Write \(G_i(w)\) for the sum of all gains through \(i\) over the
+allowed positions of the record \(w\). Put
+\[
+ G_{-1}=0,\quad D_{-1}=D_0=0,\quad r=m^{.975},\quad
+ \Gamma_{-1}=B'+r,\quad \Gamma_i=\Gamma_{i-1}+8r .
+\]
+Use \(D_i(w)\) as in \eqref{eq:gap}. We maintain, at the stated
+stages of each class and parameter,
+\begin{equation}\label{mon:bounds}
+ \begin{aligned}
+ Y_i(w):=2^{G_i(w)-D_i(w)}&\le 2^{\Gamma_{i-1}+3r},\\
+ \sum_{w\text{ through }v}Y_i(w)&\le2^{\Gamma_i}.
+ \end{aligned}
+\end{equation}
+The second line is for every possible \(K_i\) letter \(v\)
+at an allowed anchor, even when that letter is ineligible at
+this stage. We sum distinct records, including their divisor
+data through \(i\). No data from later stages occur in this sum.
+
+\subsection{Individual rows}
+
+Fix the earlier outcomes. A record through stage \(i\) projects
+to its prefix at the preceding stage. For each current record let
+\[
+                 a_w=2^{G_{i-1}(w)-D_i(w)}.
+\]
+Then for each possible anchor \(v\),
+\begin{equation}\label{mon:before}
+          \sum_{w\text{ through }v} a_w
+                       \le 2^{\Gamma_{i-1}+O(\log m)} .
+\end{equation}
+At zero this follows from \eqref{markers:initial}. At a later
+stage project the anchor as well. Each preceding record through
+the projected anchor has at most \(m^{O(1)}W_i(L_i)\) extensions
+at divisor \(L_i\) by Lemma~\ref{lem:cubic}. Its previous \(Y\)
+is divided by \(H_i(L_i)\) in forming \(a_w\). Thus the sum over
+the extensions costs at most a polynomial by
+\(\sum_{L_i\mid Q_i}W_i(L_i)/H_i(L_i)=1\). Allowing all anchor
+positions contributes another polynomial at most. Now use the
+preceding through sum in \eqref{mon:bounds}.
+
+For each record put a row on the currently eligible allowed
+positions, with coefficients \(\lambda\) and budget
+\[
+                    b_A=\Gamma_{i-1}+3r-\log a_w .
+\]
+This is positive by \eqref{mon:before}, since there is an allowed
+anchor in the record. An empty row passes automatically and may
+be omitted. Impose both orientations at the current stage, even
+though the earlier gains in \(a_w\) used a given target.
+The positions are distinct in \(V_{m^{.8}}\), so the row is
+separated. Its bound gives the first line of \eqref{mon:bounds}.
+
+At a given site, summing \(2^{-b_A}\) over all these rows for
+the given class costs at most \(2^{-3r+O(\log m)}\) by
+\eqref{mon:before}. There are at most
+\(2^{O(m^{.25}\log m)}\) choices for classes, lengths, targets
+and parameters by Lemma~\ref{lem:matrix}. This leaves ample room
+in the individual incidence of Lemma~\ref{lem:stage}. The count
+through four distinct sites follows from Lemma~\ref{lem:four}.
+The previous signs and eligibility are fixed for the present
+construction and introduce no additional multiplicity.
+
+\subsection{From a large sum to a list}
+
+For one anchor and \(N'\ge1\) records write \(P_w=Y_i(w)/a_w\),
+the current product. Take \(M=2^{\Gamma_{i-1}+r}\). By
+\eqref{mon:before}, \(\pi_w=a_w/M\) has total mass at most one.
+The individual bound gives \(\pi_wP_w\le 2^{2r}\).
+For \(0\le j<m\) put \(x_j=2^j\) and \(h_j=2^{6r}/x_j\).
+It suffices to enforce
+\[
+                  \sum_{P_w\ge x_j}\pi_w\le h_j
+                  \qquad (0\le j<m).
+\]
+Raising a cap on the products from \(x_j\) to \(2x_j\)
+adds at most \(x_j h_j\) to the weighted sum. The sum with cap one
+is at most one, and \(P_w\le 2^m\), so
+\[
+             \sum_w Y_i(w)\le M(1+m2^{6r})\le 2^{\Gamma_i}.
+\]
+Only \(j>6r\) needs a test. Every record in the indicated tail
+then has mass at most \(2^{2r-j}\). Our lists will detect any
+subset of mass at least \(h_j\) with these individual bounds,
+before the current signs are drawn.
+
+For every position define the class
+\begin{equation}\label{mon:classes}
+ C_i(x)=
+ \begin{cases}
+      V_{m^{.8}}(x) & i\le .76\log m,\\
+      K_i(x)        & i>.76\log m .
+ \end{cases}
+\end{equation}
+In forming the lists we count only eligible allowed positions.
+Different classes give separation in Lemma~\ref{lem:stage},
+using its singleton option in the second case. In the first case
+the dyadic index for \(\mathcal P_{m^{.80}/4}\) is at most \(m^{.8}\),
+so its projection determines \(V_{m^{.8}}\).
+In each record all these classes are distinct. Four prescribed
+classes at four positions leave at most \(2^{O(m^{.8})}\)
+possible records by Lemma~\ref{lem:four}. In the first case we
+may pay for the missing lower keys and phases at the four
+positions at costs \(O(m^{.8})\) and \(O(2^i)=O(m^{.76})\)
+bits respectively, then prescribe their full \(K_i\) letters.
+
+Put \(t=m^2\). A list of \(t\) different records is admissible if
+each has at most three eligible allowed positions with classes used
+by earlier members, counting earlier eligible allowed positions.
+After any prefix of such a list at most
+\[
+                 t+(m t)^4\,2^{O(m^{.8})}
+\]
+next records are disallowed. The first term excludes
+previous records. For the second, prescribe four previously used
+classes and apply the four-position bound, allowing the positions to
+vary. Thus in any candidate subset the disallowed
+mass is below \(h_j/2\), since its ratio to \(h_j\) is at most
+\(2^{-4r+O(m^{.8})}\).
+
+We construct lists greedily. Start with all the candidate subsets.
+At each step extend the current list by an admissible record that
+retains at least \(h_j/2\) of the subsets still containing its entire
+prefix. Such a record exists by summing the admissible mass in these
+subsets and using \(\sum_w\pi_w\le1\). A list of length \(t\) is then
+contained in at least a fraction \((h_j/2)^t\) of the candidates.
+Remove these candidates and start a new list. There are at most
+\(2^{N'}\) candidates initially. At most
+\(\lceil(N'+1)(2/h_j)^t\rceil\) lists suffice, since
+\(2^{N'}\exp(-(N'+1))<1\).
+
+In each list remove from each member the eligible allowed positions
+whose class was used earlier. The remaining positions are separated
+throughout the list. Impose a symmetric list row on them with
+coefficients \(\lambda\) and budget \(t(j-4)\). If every member
+were in the tail, the product after the removals in the target
+orientation would be at least \(2^{t(j-3)}\), since at most three
+factors, each at most two, were removed per member. This contradicts
+the row bound. Empty rows may be ignored by the same comparison.
+Thus, together with the individual rows, these rows imply the
+second line of \eqref{mon:bounds}.
+
+For a fixed sum and threshold, the total of \(2^{-b_A}\) over the list
+rows is bounded by
+\[
+        2(N'+1)(2/h_j)^t2^{-t(j-4)}
+        =2(N'+1)2^{(5-6r)t}\le 2^{-\Omega(m^{2.975})}.
+\]
+The bound \(N'\le2^{O(m)}\) follows from the one-letter bound of
+Lemma~\ref{lem:slow}, the unrestricted cubic cost of
+Lemma~\ref{lem:cubic}, and \(2^i\le m\). At most \(2^{O(m)}\)
+choices of sum and threshold can contribute rows through a fixed site.
+First choose a record containing that site, using the same one-letter
+and cubic costs. Then choose the anchor on the record, the target,
+parameter and threshold. Thus the list incidence in Lemma~\ref{lem:stage}
+holds. List supports have at most \(mt=m^3\) sites. The records
+of a list share a common anchor, and each record is ordinary,
+so the whole support lies in a single block of
+\(\mathcal P_{2m^{1.001}}\), even if the anchor itself is removed.
+
+\subsection{Light rows and the late balance test}
+
+For the class with a repeated \(V_{m^{.8}}\) use the segment and
+light rows of Lemma~\ref{lem:light} when at least half the segment
+is light. For \(0\le i\le i_{\rm bal}\), impose an unrestricted
+individual row on the eligible positions \(S_A\) of each light row,
+with coefficients \(1/2\) and budget
+\[
+                       m^{.94}+\gamma_i|S_A|.
+\]
+Ignore empty rows. The through count is
+\(2^{O(m^{.8}+m^{.90})}\), which the first term pays for.
+The positions have distinct letters and the four-site count holds
+by Lemma~\ref{lem:light}. Only the internal segment is recorded.
+All individual rows here and above have size at most \(m\) and
+satisfy the block condition.
+
+Put \(i_0=\lfloor .990\log m\rfloor\). At stage
+\(i_*=\lfloor .994\log m\rfloor\), for each ordinary regular main
+record with the required marker supply, check whether
+\begin{equation}\label{mon:trigger}
+        G_j>B-m^{.988}\quad\text{for some }0\le j\le i_0
+\end{equation}
+in the main parameter for either orientation. This uses only
+earlier assignments. If so, impose on the raw signs a test requiring
+at least one tenth of each sign on the \emph{entire} currently
+eligible group of nonomitted positions. This includes every
+nonomitted position promoted to this stage.
+
+To check incidence, fix a letter in this test and project it to
+stage \(j\). Each triggering prefix contributes more than
+\(2^{B-m^{.988}-O(m^{.990})}\) at that anchor to the sum in
+\eqref{mon:bounds}, since \(D_j=O(m^{.990})\).
+The sum is at most \(2^{B+O(m^{.975}\log m)}\).
+Thus at most \(2^{O(m^{.990})}\) prefixes at the projected anchor
+can trigger the test. The extensions through \(i_*\) cost
+\(O(m^{.994})\) bits by Lemma~\ref{lem:cubic}. Summing over
+classes, stages and orientations leaves at most \(2^{O(m^{.994})}\)
+tests through the letter.
+
+At least \(m^{.998}-O(m^{.25})\) nonomitted positions have this
+initial marker, and none could have been used earlier. They have
+distinct letters. For independent fair signs on \(u\) letters,
+the failure probability is at most \(2(2^{.1}\cdot3/4)^u\), by
+applying Markov's inequality to \(2^{-X}\) for each sign count \(X\). Thus the raw incidence condition holds. Also
+\(2^{i_*}\le m\le (2^{i_*})^{1.1}\) for all sufficiently large
+\(m\). If no site in the eligible group defers at this stage,
+the gain in either orientation satisfies
+\begin{equation}\label{mon:negative}
+                    G_{i_*}-G_{i_*-1}\le -m^{.992}.
+\end{equation}
+In fact the gain per matching sign is at most one and the gain
+per opposite sign is \(\log(2p')<-97\). The total is at most
+\((.9-9.7)u\).
+
+All these constraints are chosen conditionally on earlier stages.
+For each possible earlier history fix one successful collection
+of lists before sampling any signs at the current stage.
+The estimates used only \eqref{mon:bounds} for earlier outcomes.
+We can therefore apply Lemma~\ref{lem:stage} inductively and
+obtain \eqref{mon:bounds} for both parameters and orientations,
+simultaneously for all the indicated records.
+
+\subsection{Balance outside rare events}
+
+Fix \(m_0\le m\le m_{\max}\) and an array of at most \(2^{O(m)}\) positions.
+These positions are specified before drawing any stage signs.
+Let \(\mathcal E\) be the conjunction of two conditions on this
+array. No eligible site defers at \(i_*\), and every site with
+initial stage at most \(i_{\rm bal}\) locks by \(i_{\rm bal}\).
+Then
+\begin{equation}\label{mon:event}
+                     \Pr(\mathcal E^c)
+                         \le \exp(-\Omega(m^{1.05})).
+\end{equation}
+For the first condition use \eqref{law:stage} with
+\(n=2^{i_*}\asymp m^{.994}\). Failure of the second condition
+requires a promotion crossing \(i_{\rm bal}\). At a source stage
+\(i\ge .89\log m\), \eqref{law:stage} has exponent at least a
+constant times \(m^{1.068}\). At an earlier source, \eqref{mon:promotion}
+requires a scale \(s\gg m^{.90/.69}\). The sum of
+\eqref{law:scale} over these \(s\) has exponent at least a constant
+times \(m^{.89\cdot.90/.69}\). Both powers exceed \(1.05\).
+All bounds apply conditionally at each source stage. The union
+over \(O(\log m)\) possible stages per site and all sites in the
+array proves \eqref{mon:event}.
+
+On \(\mathcal E\) consider an ordinary main word in the array.
+If regular, assume for now that \(k\ge\alpha m/4\).
+For the balance parameter through \(i_{\rm bal}\), each orientation
+has total gain at most \(1.02cm+o(m)\), by \eqref{mon:bounds}
+and \(D_{i_{\rm bal}}=O(m^{.90})\). This includes at most
+\(O(m^{.25})\) omitted positions charged at one each. If the word
+has a repeated \(V_{m/L}\) but all \(V_{m^{.8}}\) distinct, the
+same argument gives \(1.02cm/L+o(m)\) throughout the main range.
+Both bounds are less than \(.1k\) by the choices of constants.
+
+In the light case take just the \(h\ge k/4\) light positions in the
+chosen segment. Sum over the at most \(m^{.04}\) rows and stages
+through \(i_{\rm bal}\). Since a position participates at most once
+at each stage and \(\sum_i\gamma_i<2\cdot10^{-8}\), the bound is
+\[
+              O(m^{.98}\log m)+2\cdot10^{-8}h<.1h .
+\]
+By Lemma~\ref{lem:markers}, on the set under consideration at most
+a fraction \(\beta\) is still unlocked at \(i_{\rm bal}\).
+If fewer than one tenth were locked to one sign, the gain per
+position for the other sign would be at least
+\(.8\log(3/2)-.1>.3\). This is impossible. Thus the final
+assignment on the whole word has at least \(k/40\) signs of each
+kind in all these cases.
+
+The remaining case has an internal segment with at least half
+its positions heavy. Thus for nonregular words in the main range,
+and for regular words there with \(k\ge\alpha m/4\), the first
+assertion of Corollary~\ref{forced:balance} applies on
+\(\mathcal E\). We use the sentinel law independently of the
+stages. Among \(2t_m\le k<2h_m\), select the internal halves in
+the second assertion of that corollary. Each has length
+\(t_m=\lfloor\alpha m\rfloor\) and so is covered by the argument
+above. Apply \eqref{mon:event} to an array containing the given
+word. A failure probability of \(\exp(-\Omega(m^{1.05}))\) is
+\(\exp(-\Omega(k^{1.05}))\) on this fixed-multiple range. Longer
+words and the small steps at sufficient lengths are handled
+deterministically in the third assertion. This proves the
+estimate \eqref{eq:long} with its required tail for every test
+within the finite experiment.

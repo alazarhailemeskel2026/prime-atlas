@@ -1,0 +1,322 @@
+\section{Progression estimates on long intervals}\label{sec:large}
+
+We prove \eqref{eq:progression} by induction on \(n=|I|\).
+At a large active weight we pass to the moving factor of a terminal
+product. Its new mask contains every
+translate forced by the persistent factor.  The gain from this
+enlargement must cover both the number of persistent assignments
+and the possible overlap of the translated moving intervals.
+
+Throughout this section write
+\(\mu(W,J)=\mathbb E M(W,J)\) for the conditional mean given the
+pilot, evaluated with \(W,J\) fixed.  After seeing the signs we
+can use these means for the masks and intervals we select, by the
+simultaneous estimates of Lemma~\ref{lem:concentration}.  We fix
+an order to resolve ties in all finite choices.
+
+\subsection{Windows for selected projections}
+
+The following lemma also applies to the central products and
+restricted collections of assignments in Section~\ref{sec:masks}.
+We retain the reference \(a\in T\) and use \(w\) for the weight in
+the estimate under consideration.
+
+\begin{lemma}\label{lem:windows}
+Consider a candidate on \(Y_T\) in \(I\) and a product
+\(J(H)\times J(Q)\) in it as in Lemma~\ref{lem:partition}.
+Let \(v\) be the rank with both factors empty, including all fixed
+decisions.  Put
+\[
+  R=1+a(Q),\qquad I_Q=[v,v+R-1],\qquad W=T+S_H,\qquad h=|J(H)|.
+\]
+Choose a nonempty collection of ideals in the product, with at
+most \(h'\le h\) choices of the persistent ideal for each moving
+ideal.  At every contributing ordinary level \(t\) suppose that
+\(H\subseteq U_t\), that the largest active weight belongs to
+\([L,2L)\) for the same sufficiently large dyadic \(L\), and that
+\((L,u_t+a)\) is good for the pilot and \((u_t,L)\) is unmarked
+for the final signs.  Assume
+\[
+     w\ge L^{-.001},\qquad |T|\le L^{2\nu}.
+\]
+Let \(1\le r\le 4L\) be an integer with \(\max(R,r)\ge L^{.2}\).
+There is a family \(\mathcal W\) of test intervals with the following
+properties.
+\begin{enumerate}
+\item If \(R\le L^2\), there is one interval of length
+\(\max(R,r)\) containing \(I_Q\).  If \(R>L^2\), the intervals have
+length \(L^2\) and lie in \(I_Q\) with bounded overlap.
+In particular
+\[
+ \begin{aligned}
+ \sum_{J\in\mathcal W}|J|&\le C(R+r),\\
+ \sum_{J\in\mathcal W}G(J+c)&\le C G(I_Q+c)
+             \qquad (r\le R,\ c\in\mathbb Z).
+ \end{aligned}
+\]
+\item For each \(J\in\mathcal W\) there is a contributing level
+\(t\) such that \(J+b_H\subseteq [u_t-10L^3,u_t+10L^3]\)
+for every \(b_H\in S_H\).
+\item The number of chosen ideals is at most
+\begin{equation}\label{large:tests}
+       h'\sum_{J\in\mathcal W}\mu(W,J)
+          +w L^{-.008}\sum_{J\in\mathcal W}|J|.
+\end{equation}
+\end{enumerate}
+Here the central product uses \(H=F\) and \(Q=Q_0\), with the
+required predecessors included in the base \(v\).
+\end{lemma}
+
+\begin{proof}
+At a contributing level \eqref{eq:active} gives
+\[
+ |J(U_t)|\le L^\nu,\qquad a(U_t)\le 2L^{1+\nu}.
+\]
+Thus \(h\le L^\nu\) by restriction of ideals, and
+\(S_H\subseteq [0,2L^{1+\nu}]\).  By \eqref{posets:mask} all moving
+ranks are available on \(Y_W\), since for every moving ideal all
+persistent choices occur in the full product.  This holds even if
+only a few of those choices are being counted.
+
+For a chosen ideal at level \(t\), let \(j\) be the ordinary level
+of its projection to \(Q\) and \(y\) the rank of that projection
+with base \(v\).  By \eqref{posets:active} its original rank belongs to
+\([u_t,u_t+a(U_t)]\) and differs from \(y\) by an element of
+\(S_H\).  Hence \(|y-u_t|\le 2L^{1+\nu}\).
+By \eqref{posets:projection},
+\(U_j(Q)\subseteq U_t\), so the moving active total at every
+contributing \(j\) is at most \(2L^{1+\nu}\).
+
+Use the construction of Lemma~\ref{moderate:windows} with
+\(B'=L^2\), since \(2L^{1+\nu}\le L^2/8\).
+If \(R\le L^2\), take the whole moving factor, extending its test
+interval on the right to length \(r\) if necessary.  Otherwise fix
+a maximal chain of \(J(Q)\).  Partition \(I_Q\) from the left into
+bands of length \(\lfloor L^2/3\rfloor\), allowing a shorter last
+band.  Group the contributing \(j\)'s by the band containing the
+rank at \(j\) on this chain.  For each nonempty group take the
+hull from the intersection at its first level to the union at its
+last.  The endpoint bound \eqref{posets:hull} puts its ranks in
+an interval of length at most
+\[
+          \lfloor L^2/3\rfloor+4L^{1+\nu}\le L^2 .
+\]
+This uses only the two contributing endpoints, irrespective of
+the levels between them.  Enlarge this interval to length \(L^2\)
+inside \(I_Q\). If \(x\) is in a window, its band meets
+\([x-L^2+1,x+L^2-1]\) at a chain rank. All bands except
+possibly the last have length at least \(L^2/4\), so at most
+ten windows can contain \(x\). This proves both sums in the
+first assertion.  Each window contains a contributing \(y\), so
+its length bound and the bounds on \(|y-u_t|\) and \(a(H)\) prove
+the second assertion.
+
+Each tested lattice, either the whole moving lattice or an endpoint
+hull, lies on \(Y_W\) in its window.  Since \(0\in S_H\), we have
+\(a\in W\).  Translating by \(a\) therefore puts the lattice on the
+original signs inside the structural test at \(u_t+a\).  Its width
+is at most \(L^\nu\) by \eqref{eq:local}, within the cap
+\(L^{.001}\).  The extra support \(S_H\) has at most \(L^\nu\)
+members, and the tested lengths lie between \(L^{.2}\) and
+\(L^2\).  Lemma~\ref{lem:concentration} at the unmarked pair bounds
+the number of moving ideals in each tested lattice by
+\(\mu(W,J)+L^{-.01}|J|\).  These lattices cover all chosen
+projections.  Multiply by \(h'\) and use
+\(h'L^{-.01}\le L^{\nu-.01}\le wL^{-.008}\).
+\end{proof}
+
+\subsection{Reduction to smaller windows}
+
+Fix the progression \(a+d[0,k-1]\subseteq T\) with \(k\ge K\).
+Write \(w=2^{-k-\rho(s-k)}\) and \(D_0=\max(d,d_0)\), where
+\(d_0\) is sufficiently large. Lemma~\ref{lem:moderate} covers
+\(n\le D_0^{41}\).
+Suppose \(n>D_0^{41}\), and choose a maximizing candidate whenever
+the maximum is positive.  All the counts below apply to any such
+choice, with empty sums if there is no candidate.
+
+We first count all levels with \(a(U_t)\le D_0^{40}\).  Divide \(I\)
+into consecutive bands of \(D_0^{40}\) ranks from its left endpoint,
+allowing a shorter last band.  Enlarge each band by \(D_0^{40}\)
+ranks on either side and intersect with \(I\).  The resulting
+intervals have bounded overlap and lengths between \(d\) and
+\(3D_0^{40}\le D_0^{41}\).  Use a maximal chain to assign each
+of these levels to the band of its chain rank.  By
+\eqref{posets:hull}, the hull of the assigned levels in any
+nonempty group lies in its enlarged interval.  Thus their total
+cost is bounded by the sum of the maxima on this fixed grid, even
+when the chain depends on the signs.  Lemma~\ref{lem:moderate}
+at the same reference shift gives an expected cost
+\(O(wG(I+a))\).
+
+At each remaining level let \([L,2L)\) be the dyadic band of its
+largest active weight.  By Lemma~\ref{lem:costs}, at further
+expected cost \(O(wG(I+a))\) we can discard \(L<D_0^{25}\),
+scales with \(w<L^{-.001}\), bad pilot pairs and marked levels.
+Hence at the levels still to be counted
+\begin{equation}\label{large:scales}
+  L\ge D_0^{25},\qquad w\ge L^{-.001},\qquad
+  s\le L^{2\nu},\qquad |J(U_t)|\le L^\nu .
+\end{equation}
+Here \(w\le 2^{-\sigma s}\) implies the size bound for large \(L\),
+and we used \eqref{eq:active}.
+
+For each such \(L\) cut the ordinary levels just before all
+switches of atoms of weight at least \(L\).  Keep a cell only if
+it has a remaining level assigned to \(L\).  The active atoms
+of weight at least \(L\) are constant on the cell, so the largest
+active weight belongs to \([L,2L)\) throughout.  In particular
+the cells used for distinct \(L\)'s are disjoint in ordinary
+levels.  At scale \(L\) there are at most
+\(1+2|\{x\in P\mid a_x\ge L\}|=O(n/L)\) cells when any are used.
+
+Apply Lemma~\ref{lem:partition} in each used cell.  Consider only
+terminal pieces \(\tau\) with a remaining level assigned to \(L\).
+Their persistent factors \(H\) contain an atom of weight at least
+\(L\).  Also \(H\subseteq U_t\) at a contributing level, so
+\[
+       |H|+1\le z=|S_H|\le h=|J(H)|\le L^\nu.
+\]
+By \eqref{eq:part} at most \(4L^{8\nu}\) such pieces occur per
+cell.  A piece has at most \(1+|H|+|Q|\le |H|+R_\tau\) ordinary
+levels, since they lie in its product hull, where
+\(R_\tau=1+a(Q)\).  If \(R_\tau<L^{.2}\), count just the assigned
+levels directly.  There are at most \(L^\nu\) ideals at each, so
+the piece costs \(O(L^{.2+2\nu})\).  Summing this cost gives at most
+\[
+  C n \sum_{\substack{L\ {\rm dyadic}\\ w\ge L^{-.001}}}
+       L^{-.8+10\nu}
+   \le C w n\sum_{L\ {\rm dyadic},\,L\ge1} L^{-.799+10\nu}
+   =O(wn).
+\]
+
+Denote the retained pieces by \(\mathcal T\).  For each one apply
+Lemma~\ref{lem:windows} with \(r=1\), \(h'=h_\tau=|J(H)|\),
+\(v=v_\tau\) and \(W_\tau=T+S_H\).  Write \(\mathcal W_\tau\)
+for its windows.  Every tested length satisfies
+\begin{equation}\label{large:length}
+       Md<L^{.2}\le |J|\le R_\tau\le n-L<n .
+\end{equation}
+The lower comparison uses \(d\le L^{.04}\) and the choice of
+\(d_0\).  The upper comparison follows from
+\(a(H)+a(Q)\le n-1\) and the heavy atom in \(H\).
+The disjoint pieces number at most \(|P|+1\le n\), and every
+moving atom has a switch in its piece, so
+\(\sum_{\tau\in\mathcal T}R_\tau\le n+2a(P)\le3n\).
+Thus the errors in \eqref{large:tests} sum to \(O(wn)\).
+Using \(G\ge1\) gives the common reduction
+\begin{equation}\label{large:reduction}
+ \mathbb E M(T,I)
+ \le C_{\rm init}wG(I+a)
+     +\mathbb E\sum_{\tau\in\mathcal T}h_\tau
+                 \sum_{J\in\mathcal W_\tau}\mu(W_\tau,J).
+\end{equation}
+Here \(C_{\rm init}\) can depend on the fixed cutoffs and the
+moderate estimate.  It is independent of the coefficient to be
+proved by induction.  We bound the sum inside the last expectation
+for each realization.
+
+\subsection{Summing translated moving intervals}
+
+Within a piece abbreviate \(h=h_\tau\), \(W=W_\tau\),
+\(Z=|W|\), \(G_1=Z-s\).  As before, \(l,D\) are the length and
+step of a longest progression in \(S_H\), and \(\Delta=z-\log h\).
+Use \(b\) for the parameter in \eqref{eq:packing}.  We shall assign
+each piece one of the following two values,
+\begin{equation}\label{large:groups}
+ \begin{aligned}
+   b&=z &&\text{without a step restriction},\\
+   b&=\lceil 2000\Delta\rceil &&\text{when }D\le Md.
+ \end{aligned}
+\end{equation}
+For either choice, after setting aside at most \(b\) persistent
+atoms the rest have total weight at most \(R_\tau\).  For \(b=z\)
+this follows from \(|H|<z\).  The second choice also covers all
+atoms when \(\Delta\ge .001z\).  Otherwise Lemma~\ref{lem:equal}
+gives an antichain of at least \(z-12\Delta\) atoms of a common
+weight.  Its progression has length greater than \(5z/6\), so by
+the same lemma this weight is \(D\).  Set aside the at most
+\(12\Delta\) atoms outside the antichain.  The remaining total
+is at most
+\[
+           zD\le L^\nu Md\le L^{.06}<R_\tau .
+\]
+
+For any assignment as in \eqref{large:groups}, write
+\(\mathcal T_b\) for the pieces with a given value of \(b\).
+For each piece choose \(b_H\in S_H\)
+and an integer \(\eta_\tau\) with \(|\eta_\tau|\le R_\tau\).
+An ideal of weight \(b_H\) gives the projected interval
+\(J_\tau=[v_\tau+b_H,v_\tau+b_H+R_\tau-1]\) in \eqref{eq:packing}.
+All the pieces are disjoint in ordinary levels, and \(R_\tau\ge2\).
+By the bounded overlap in Lemma~\ref{lem:windows} and the translated
+version of \eqref{eq:packing},
+\begin{equation}\label{large:packed}
+ \begin{aligned}
+ \sum_{\tau\in\mathcal T_b}
+       \sum_{J\in\mathcal W_\tau} G(J+a+b_H+\eta_\tau)
+   &\le C\sum_{\tau\in\mathcal T_b}G(J_\tau+a+\eta_\tau)\\
+   &\le C(b+1)2^{3b/r_0} G(I+a).
+ \end{aligned}
+\end{equation}
+The same bound holds for any subcollection.  We use
+\(\lambda=\sigma/400\), so the sum over \(b\ge1\) of
+\((b+1)2^{3b/r_0-\lambda b}\) is finite by the choice of \(r_0\).
+In particular the constants for summing \eqref{large:packed}
+against \(2^{-\lambda b}\) are independent of \(K\).
+We fix \(K\) using the giant-weight estimate and the contraction
+below, then increase \(d_0\) to cover the moderate interval and
+scale thresholds. The coefficients for the base cases and
+discarded costs may depend on these choices.
+
+\subsection{Induction with a specified first term}
+
+\begin{proposition}\label{large:progression}
+Estimate \eqref{eq:progression} holds for all \(n\ge1\).
+\end{proposition}
+
+\begin{proof}
+Use a common coefficient \(C_*\) for all steps, masks and
+specified progressions of length \(k\ge K\), assuming the bound
+at all lengths below \(n\).  The base from
+Lemma~\ref{lem:moderate} includes the clean assertion.  We may
+always use the bound with \(G\), since \(G(J)\ge |J|\).
+For \(n>D_0^{41}\) use \eqref{large:reduction}.  In each retained
+piece the hypotheses of Lemma~\ref{moderate:giant} follow from
+\eqref{large:scales} and the persistent atom of weight at least
+\(L\).  Choose its progression in \(W\) with first term \(a'\),
+length \(k'\ge k\) and step \(d'\le d\).  By
+\eqref{large:length} the inductive hypothesis gives
+\[
+        \mu(W,J)\le C_* 2^{-k'-\rho(Z-k')}G(J+a')
+               \qquad (J\in\mathcal W_\tau).
+\]
+
+In the first case of \eqref{eq:giant} keep \(a'=a\) and take
+\(b=z\), \(b_H=\eta_\tau=0\).  In the second case \(D\le Md\),
+so take \(b=\lceil2000\Delta\rceil\).  By
+\eqref{moderate:anchor} we have \(a'=a+b_H+\eta_\tau\) with
+\(b_H\in S_H\) and
+\[
+       0\le\eta_\tau= i d<kd\le L^{2\nu+.04}
+                                     \le L^{.05}<R_\tau .
+\]
+The two gains in \eqref{eq:giant} give in either case
+\[
+ h\,2^{-k'-\rho(Z-k')}
+    \le w\,2^{-\rho k/20}\,2^{-\lambda(b-1)} .
+\]
+For the second case this uses
+\(\rho\Delta/20\ge \sigma(b-1)/400\).
+Now \eqref{large:packed} bounds the last sum in
+\eqref{large:reduction} by
+\[
+            C_* C' 2^{-\rho k/20}wG(I+a)
+\]
+with \(C'\) independent of \(K\).  Choose \(K\) large enough
+that \(C'2^{-\rho K/20}\le1/2\), retaining its earlier lower
+bounds.  We may then take \(C_*\) at least the base coefficient
+and at least \(2C_{\rm init}\).  This closes the induction.
+\end{proof}
+
+

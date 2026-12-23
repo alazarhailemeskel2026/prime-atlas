@@ -1,0 +1,126 @@
+\section{The scales of the construction}\label{sec:scales}
+
+We now prove Theorem~\ref{thm:pilot}. We start afresh with the notation
+for constants. Here \(n\) will usually be an integer position.
+We specify the probability of a positive sign at each position.
+The probability for a negative sign is its complement.
+
+\subsection{Why use several labels?}
+
+There are two different counts behind the full-window test.
+Consider the word of labels along a progression, with the start
+and step allowed to vary. A decision at one label affects every word
+that contains it. We call the number of these words the
+\emph{incidence} at the label. On fixing the step, one can instead
+ask how many starts in a window give a particular pair or triple
+of labels. These frequencies govern high moments of the window
+sum. Our main labels match the exponents in these two counts.
+The auxiliary labels give extra savings at collisions. Other
+features of the labels control high multiplicities, which would
+otherwise invalidate the use of products of distinct random signs.
+
+All constructions are first made on a finite interval of
+nonnegative integers. We test words wholly in the interval and use
+bounds independent of the interval. We pass to the stationary limit
+only at the end. The integer scale \(m=\lceil\log d\rceil\) of the step \(d\) satisfies
+\(2^{m-1}<d\le 2^m\). We test only scales \(m\ge m_0\) for a positive integer \(m_0\).
+A word of length \(k\) reads positions \(x+jd\), \(0\le j<k\).
+Choose
+\[
+ 0<\alpha<\min(10^{-5},\epsilon_0/10),\qquad
+ 0<c<\alpha/1000,\qquad \rho=.8,
+\]
+\[
+ b=\rho/10^6,\qquad L=10^{12}/b,\qquad\beta=\delta=10^{-4}.
+\]
+The \emph{main} lengths are \(bcm\le k\le2\alpha m\). We also
+use lengths up to \(4B_0m\), for a large fixed integer \(B_0\)
+chosen in Section~\ref{sec:forced}. We fix the auxiliary grid
+parameter \(C\) first. The incidence exponent \(C_{\mathrm{inc}}\)
+can then be taken independently of the fixed length multiplier
+\(4B_0\). Only the threshold for its validity may depend on \(B_0\).
+This allows us to choose, in order, the forcing probability \(p\),
+the multiplier \(B_0\), the rounding constant \(C'\), the lower
+pilot value \(q\), and finally the scale cutoff \(m_0\).
+The test constants \(C_0,C_1\) can be increased at the end.
+Throughout we take \(m_0\) large enough that
+\(m^{.9}<m/L\) for all the tested scales.
+
+\subsection{Rounding and the slow letters}
+
+There are three sets of indices \(\ell\). They are fourth powers,
+the integers \(\lfloor(6/5)^j\rfloor\), and powers of two.
+We start each sequence sufficiently far out, retaining the
+same choice in the whole experiment. At every index use
+\[
+ H=2^\ell,\qquad n'=H\lfloor n/H+1/2\rfloor .
+\]
+When two sequences share an index they use the same rounding.
+Include the parity of \(n'/H\) at every index. Fix an integer \(C'\) and put
+\[
+ U_m=m+\lceil\log m\rceil+C',\qquad 2^{C'}>8B_0+4 .
+\]
+An index above \(U_m\) is called a future index for this word.
+The rounding boundaries at such indices are distinct multiples of
+\(2^{U_m}\), since the boundaries at \(\ell\) have exact
+\(2\)-adic valuation \(\ell-1\). A word of length \(k\le4B_0m\)
+spans less than \(2^{U_m}\), so it crosses at most one future
+boundary. A word is \emph{internal}
+if it crosses none, and \emph{ordinary} if it crosses none above
+\(m^{1.001}\). A crossing means that the rounded value changes.
+Subwords with the same \(d\) retain the original cutoff \(U_m\).
+
+At a geometric index \(\ell=\lfloor(6/5)^j\rfloor\), put
+\begin{equation}\label{eq:geo}
+\begin{aligned}
+ D&=\lceil\ell^{.005}\rceil,&
+ q_\ell&=2^{\lceil3\ell/D\rceil},&
+ \lambda&=\operatorname{lcm}(1,\ldots,\lfloor\ell^{.965}\rfloor),\\
+ g&=2^{5\ell},& W&=(\lambda\ell^{12})^{-1},&
+ a&=2^{-7\ell/2}.
+\end{aligned}
+\end{equation}
+For \(1\le t\le D\), let \(X_t=\{n'/(g q_\ell^t)\}\)
+and let \(Y_t=\lambda X_t\bmod 1\) be represented in \([-1/2,1/2)\).
+Record the cell of \(X_t\) in the mesh of width \(W\) on \([0,1)\).
+For \(Y_t\), start at the cut \(1/2\bmod 1\) and subdivide on
+each side toward the origin. At distance \(u\) from the cut take
+the next cell of length \(\ell^{-12}(u+a)\), clipping the last
+one at distance \(1/2\). Use left-closed and right-open intervals
+in the chosen representatives. Record the resulting cell of \(Y_t\).
+
+The \emph{slow letter} \(K(n)\) consists of the parities, these
+geometric cells, and the matrix labels of Section~\ref{sec:matrix}
+at the fourth powers. Write \(V_u(n)\) for its restriction to
+indices \(\ell\ge u\). A slow word records these letters together
+with the matrix marks and omitted positions of that section.
+Use a fixed ordering to settle any choices of marking witnesses and
+retain only the resulting marks and omissions. We count records
+without multiplicity. The same convention will apply when we
+append further data.
+
+\subsection{Two extensions of the slow letters}
+
+The first extension \(K_i(n)\) appends the first \(i\) cubic labels
+of Section~\ref{sec:cubic}, beginning with \(K_0=K\).
+It permits a sign choice to be deferred until we have more information
+about the position. The second extension \(K^+(n)\) is used for the
+auxiliary symbols called sentinels. It appends to \(K(n)\) the
+geometric norm labels
+\[
+                \left\lfloor q_\ell^2\sum_{t=1}^D Y_t(n)^2\right\rfloor
+\]
+and, at dyadic indices \(\ell\), the labels
+\begin{equation}\label{eq:aux}
+ A_\ell(n)=\big\lfloor P_\ell\{\theta_{\ell,V_\ell(n)} n'\}\big\rfloor,
+ \qquad P_\ell=2^{\lfloor\ell^{.02}\rfloor}.
+\end{equation}
+For an integer \(C\ge10^6L\), each frequency \(\theta_{\ell,V}\)
+is a multiple of \(2^{-C\ell}\) in \([0,1/(H P_\ell))\). We
+choose the frequencies after fixing the slow labels and before
+drawing any signs. The definition uses only data from the same or
+higher indices to decide which frequency to use. Thus if all
+rounded values are constant from some index on in a word, all
+the enlarged data at those indices are also constant. Even with
+all indices retained, there are only finitely many nonconstant
+rounded coordinates in a finite experiment.

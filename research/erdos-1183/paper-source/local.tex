@@ -1,0 +1,432 @@
+\section{Local bounds for the width of an ideal lattice}\label{sec:local}
+
+We seek a bound on the width of every lattice whose shifted weights
+belong to a given set of available sites. The bound must hold even if the
+lattice is selected after the sites are revealed. We first give three
+tests on the sites alone. Two tests control how many short chains can
+vary independently in the underlying poset. The third controls how far
+the cut on a single chain can move at a fixed ordinary level.
+
+Throughout this section a \emph{carrier} is a finite set \(A\) of \(n\ge1\)
+integers, and \(Y\subseteq A\) is the set of available sites. A weighted
+poset is available if \(u+S_P\subseteq Y\) for some integer \(u\).
+The parameter \(X\) is a large integer. A factor is a finite set of
+nonnegative integers containing zero. In this section set
+\(\alpha=1/50\) and consider sums
+\begin{equation}\label{local:factors}
+  S=E_1+\cdots+E_k,\qquad
+  1\le k\le X,\qquad 2\le h_i=|E_i|\le X^\alpha,\qquad m=|S|,
+\end{equation}
+where each \(E_i\) is a factor. We call \(S\) the support of the sum,
+counting a site just once even if it has many representations.
+
+\subsection{Short factors and their supports}
+
+\begin{lemma}[A progression from short factors]\label{local:short}
+Fix \(\eta>0\). For sufficiently large \(X\), if a sum
+\eqref{local:factors} satisfies
+\[
+   \sum_{i=1}^k(h_i-1)\ge\eta X,\qquad m\le X^{1+2\alpha},
+\]
+then \(S\) contains an arithmetic progression of length at least
+\(\eta X/2\) and positive integer step.
+\end{lemma}
+
+\begin{proof}
+The first step is to keep most of the sum of the \(h_i-1\) while
+restricting the factors to a small common set of values. Put
+\(t=\lceil X^{4\alpha}\rceil\). Repeatedly remove a group of \(t\)
+factors whenever they admit distinct positive representatives,
+one from each factor. A group contributes at least \(1+t(t+1)/2\)
+distinct sums. To see this, order its representatives as
+\(v_1<\cdots<v_t\) and form their subset sums in this order.
+At step \(j\), if \(M\) is the previous maximum, adding \(v_j\)
+to \(M\) and to each \(M-v_i\) for \(i<j\) gives \(j\) distinct
+sums above \(M\). These subset sums are available because every
+factor contains zero.
+
+For finite nonempty integer sets \(E,F\) we have
+\(|E+F|\ge |E|+|F|-1\), by taking \(E+\min F\) followed by
+\(\max E+F\). Applying this to the group sums shows that the
+number of removed factors is at most \(2m/t\). Among the remaining
+factors take a maximal matching to their positive entries, matching
+different factors to different values. Its size is less than \(t\).
+Remove the matched factors. Every positive entry still present is a
+matched value, since an unmatched value in an unmatched factor would
+extend the matching.
+
+Call a value frequent if it occurs as a positive entry in at least
+\(d_1=\lceil X^{1-6\alpha}\rceil\) of the factors now present.
+For each frequent value reserve
+\[
+   R=\left\lfloor\frac{d_1}{2t}\right\rfloor
+\]
+factors containing it. These reservations can be made disjoint by
+greedy choice, since their total size is at most \(tR\le d_1/2\).
+Put the reserved factors aside and discard every other factor
+containing an infrequent positive entry. There are at most \(td_1\)
+factors containing such an entry, even before reservation. Altogether
+the number removed or reserved is at most
+\[
+   2m/t+t+tR+td_1=O(X^{1-2\alpha}).
+\]
+The corresponding loss in \(\sum_i(h_i-1)\) is \(O(X^{1-\alpha})\).
+Thus the surviving factors have total at least \(\eta X-o(X)\)
+in this sum, and there is at least one frequent value.
+
+Let \(g\) be the greatest common divisor of the frequent values.
+Divide them by \(g\) to obtain a set \(V\) with maximum \(b\).
+In these units, the reserved factors supply all of
+\[
+   Q=\sum_{v\in V}\{0,v,2v,\ldots,Rv\}.
+\]
+In particular \(gQ=\{gq\mid q\in Q\}\subseteq S\) by using zeros in
+all other factors.
+Modulo \(b\), the set \(V\setminus\{b\}\) generates the whole group.
+The residues attainable by at most \(j\) summands from this set,
+with repetition allowed, increase in number at every step until all
+are attained. Otherwise the current nonempty set is invariant under
+translation by all the generators and hence is the whole group.
+This also covers \(b=1\), when zero alone suffices. At \(j=R\) we
+thus have at least \(\min(b,R+1)\) residues, with a representative of
+each using only the reservations for \(v<b\). The additional choices
+\(0,b,\ldots,Rb\) are independent of these representatives, so
+\[
+   m\ge |Q|\ge(R+1)\min(b,R+1).
+\]
+Since \(R\asymp X^{1-10\alpha}\) and \(2(1-10\alpha)>1+2\alpha\),
+we have \((R+1)^2>m\) for large \(X\). It follows that
+\(b\le m/(R+1)=O(X^{12\alpha})=o(R)\).
+
+Every residue now has a representative using at most \(b-1\)
+summands smaller than \(b\), of total value at most \(b^2\).
+Adding multiples of \(b\) gives every integer from \(b^2\) to \(Rb\)
+in \(Q\). This interval has at least \(b\) integers for large \(X\).
+Each surviving factor, in units of \(g\), has minimum zero and maximum
+between \(h_i-1\) and \(b\). Adding just its two endpoints extends
+the interval by that maximum, since the two translates overlap or are
+adjacent. Adding all surviving factors gives an interval with at least
+\(\eta X-o(X)\) integers. Multiplication by \(g\) proves the claim.
+\end{proof}
+
+\begin{lemma}[Counting supports on a carrier]\label{local:count}
+Let \(n\le2^X\). For each \(m\) the number of distinct translates
+\(u+S\subseteq A\) of supports in \eqref{local:factors} of size \(m\)
+is at most
+\[
+             2^{C X^{1+\alpha}\log(m+1)}
+\]
+for an absolute constant \(C\), uniformly in the gaps of \(A\).
+For \(m>X^{1+2\alpha}\) the exponent is \(o(m)\) uniformly.
+\end{lemma}
+
+\begin{proof}
+In a representation of such a translate, \(u\in A\) and every entry
+of every factor is in \(A-A\), by setting all other entries to zero.
+Hence one can record an entry using at most \(2X\) bits, regardless
+of the sizes of the integers.
+
+Start with \(T=\{0\}\). As long as an unused factor \(E\) contains
+an entry \(v\) with \(T\cap(T+v)=\varnothing\), replace \(T\) by
+\(T+E\) and mark \(E\) as used. Each step at least doubles \(|T|\)
+and \(T\subseteq S\) throughout. Record the at most \(\log m\)
+used factors explicitly in order of use, at a cost of at most
+\(2X^{1+\alpha}\log m\) bits for their entries. This determines the
+final \(T\). Each entry of any unused factor is in \(T-T\), so two
+indices in the sorted list of \(T\) determine it. All these entries
+together cost \(O(X^{1+\alpha}\log(m+1))\) bits. Recording the numbers
+of factors of each kind and their individual sizes costs
+\(O(X^{1+\alpha})\) bits even in unary. Finally specify \(u\) by
+its index in \(A\). The resulting description determines \(u+S\).
+For the last assertion use the decrease of \(\log(m+1)/m\) to bound
+the exponent divided by \(m\) by \(O(X^{-\alpha}\log X)\).
+\end{proof}
+
+\subsection{Projecting ordinary levels onto chains}
+
+Two chains are cross-incomparable if every element of one is
+incomparable with every element of the other. The following estimate
+uses only the order on \(P\). All sizes of ideals in its proof count
+poset elements, disregarding their weights.
+
+\begin{lemma}[Projection of a level]\label{local:projection}
+Let \(P\) be a nonempty finite poset of width \(w\). Suppose that for
+positive integers \(T,L,b\) we have
+\begin{equation}\label{local:truncation}
+          \sum_i\min(|C_i|,L)\le T
+\end{equation}
+for every family of nonempty pairwise cross-incomparable chains, and
+that no two cross-incomparable chains have \(b\) elements each. Put
+\[
+   N=1+w(b-1),\qquad s=\min\{w,\lceil 8T/L\rceil\}.
+\]
+For every ordinary level \(t\),
+\begin{equation}\label{local:level}
+  |U_t|\le w^2(b-1),\qquad
+  |\{I\in J(P)\mid |I|=t\}|
+      \le N^s\frac{\binom{2T+w}{w}}{\binom{2T+s}{s}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Applying \eqref{local:truncation} to singleton chains in an antichain
+gives \(w\le T\). By Dilworth's theorem \cite{dilworth} a finite poset of width \(w\)
+can be partitioned into \(w\) chains. Fix such a partition of \(P\).
+Record each ideal of size \(t\) by the \(w\) lengths of its initial
+segments in these chains. The record determines the ideal. Let
+\(\mathcal A\) be the set of records.
+
+For two ideals \(I,J\) of size \(t\) the differences
+\(I\setminus J\) and \(J\setminus I\) have equal size and every
+cross pair is incomparable, by downward closure. If their common
+size exceeded \(w(b-1)\), each difference would contain \(b\) points
+of a partition chain, contrary to the hypothesis. Thus in each
+coordinate the largest cut minus the smallest is at most \(w(b-1)\).
+The coordinate takes at most \(N\) values. On each chain, the points
+between the smallest and largest cuts are exactly its intersection
+with \(U_t\), proving the first bound of \eqref{local:level}.
+
+For \(S\subseteq\{1,\ldots,w\}\) write \(\mathcal A_S\) for the
+projection onto \(S\). Fix \(y\in\mathcal A_S\), with \(j=|S|\ge1\).
+For \(i\in S\), hold all other coordinates of \(S\) fixed as in \(y\).
+Let the largest and smallest possible cuts on chain \(i\) be
+\(y_i+u_i\) and \(y_i-v_i\), respectively. The number \(d_i=d_i(y)\)
+of possible cuts lies between \(1\) and \(1+u_i+v_i\).
+
+On each chain \(i\) consider the \(u_i\) points after the cut \(y_i\)
+through the largest possible cut. These segments, when nonempty, are
+pairwise cross-incomparable. For two indices \(i,i'\), an ideal
+witnessing the largest cut at \(i\) includes its entire segment and
+none of the segment at \(i'\). An ideal witnessing the largest cut at
+\(i'\) gives the reverse separation. Their differences have no
+comparable cross pair. Using the smallest cuts gives the same conclusion
+for the \(v_i\) points immediately preceding and including the cut at
+\(y_i\). This argument uses only the coordinates that remain in \(S\).
+Applying \eqref{local:truncation} to the two families gives
+\begin{equation}\label{local:fibers}
+  \sum_{i\in S}\min(d_i,L+1)
+    \le j+\sum_{i\in S}\min(u_i,L)+\sum_{i\in S}\min(v_i,L)
+    \le j+2T .
+\end{equation}
+
+Suppose \(j>s\) and put \(\mu=(j+2T)/j\). Since \(jL>8T\) and
+\(j\le T\), we have \(L+1>2\mu\). For each \(x>0\),
+\[
+          \frac1x\ge\frac2\mu-\frac{\min(x,L+1)}{\mu^2}.
+\]
+For \(x\le L+1\) this follows from \((x-\mu)^2\ge0\). For
+\(x>L+1\) the right hand side is negative. Summing and using
+\eqref{local:fibers} gives
+\(\sum_{i\in S}1/d_i(y)\ge j^2/(j+2T)\). Each fiber of the deletion
+of coordinate \(i\) contributes exactly one to the sum of \(1/d_i(y)\)
+over \(y\). We obtain
+\[
+   \sum_{i\in S}|\mathcal A_{S\setminus\{i\}}|
+    =\sum_{y\in\mathcal A_S}\sum_{i\in S}\frac1{d_i(y)}
+    \ge |\mathcal A_S|\frac{j^2}{j+2T}.
+\]
+Some deletion therefore preserves a fraction at least \(j/(j+2T)\)
+of the records. Iterate until \(s\) coordinates remain and use the
+range bound on these coordinates. This gives
+\[
+   |\mathcal A|\le N^s\prod_{j=s+1}^w\frac{j+2T}{j}
+         = N^s\frac{\binom{2T+w}{w}}{\binom{2T+s}{s}},
+\]
+including the case \(s=w\).
+\end{proof}
+
+\subsection{Three tests for the available sites}
+
+\begin{lemma}[Exclusion of three types of sets]\label{local:tests}
+Fix \(0<\eta<1\) and \(\lambda>0\), and put
+\(\ell=\lceil\eta X/2\rceil\), \(r=\lceil\lambda X\rceil\).
+Suppose \(Y\) contains none of the following sets.
+\begin{enumerate}
+\item An \(\ell\)-term arithmetic progression of positive step.
+\item A translate of a support as in \eqref{local:factors}
+      with \(m>X^{1+2\alpha}\).
+\item A translate of \(E+F\) for two factors with
+      \(|E|=|F|=r\) and \(|E+F|=r^2\).
+\end{enumerate}
+Then every available weighted poset \(P\) satisfies, as \(X\to\infty\),
+\begin{equation}\label{local:deterministic}
+ \operatorname{width}(J(P))\le D=\max_t |J(U_t)|
+       \le 2^{(\log(27/4)+o(1))\eta X}.
+\end{equation}
+The error is uniform in the carrier, the available sites and the
+poset for fixed \(\eta,\lambda\).
+\end{lemma}
+
+\begin{proof}
+For large \(X\), every support as in \eqref{local:factors} admitting
+a translate in \(Y\) must have
+\(\sum_i(h_i-1)<\eta X\). Otherwise Lemma~\ref{local:short} gives
+the first forbidden set when \(m\le X^{1+2\alpha}\), and larger \(m\)
+gives the second.
+
+For a family of pairwise cross-incomparable chains \(C_i\) in \(P\),
+Lemma~\ref{posets:chains} gives a translated sum of factors in \(Y\)
+of sizes \(1+|C_i|\), by varying the initial segments
+independently. We may truncate any factor to a smaller size while
+retaining zero. If the width \(w\) of \(P\) were at least \(X\),
+use \(X\) singleton chains in an antichain and keep two entries per
+factor. This contradicts the preceding strict bound. Thus every such
+family has at most \(w<X\) chains, since one point from each forms an
+antichain. Set
+\[
+       L=\lfloor X^\alpha\rfloor-1,\qquad T=\lfloor\eta X\rfloor.
+\]
+Keeping \(1+\min(|C_i|,L)\) entries per factor now proves
+\eqref{local:truncation}.
+
+There cannot be two cross-incomparable chains of size \(b=r^3\).
+Their factors would permit us to take \(r\) entries in the first,
+forming a set \(E'\), and greedily select \(r\) entries in the second
+whose translates of \(E'\) are disjoint. Each choice rules out at
+most \(|E'-E'|\le r^2\) entries, including itself, and
+\((r-1)r^2<r^3\). Subtracting each selected set's minimum and
+adjusting the translation gives the third forbidden set.
+
+Both chain restrictions pass to every induced subposet. The empty
+poset has one ideal, so assume \(w\ge1\). Lemma~\ref{local:projection}
+gives \(|U_t|\le w^2(b-1)=O_\lambda(X^5)\). Apply the same lemma
+to each nonempty \(U_t\), of width \(w'\le w\le T\). In its
+fixed-level bound, \(N=1+w'(b-1)=O_\lambda(X^4)\) and
+\(s\le 8T/L+1\), so \(s\log N=o(X)\). Also
+\[
+   \binom{2T+w'}{w'}\le\binom{3T}{T}\le(27/4)^T,
+\]
+where the last inequality follows from the term with \(T\) copies of
+\(1/3\) in \((1/3+2/3)^{3T}\). Summing the bound over the
+\(|U_t|+1\) ordinary levels of \(J(U_t)\) proves the upper bound on
+\(D\) in \eqref{local:deterministic}. The width comparison follows
+from Lemma~\ref{lem:width}.
+\end{proof}
+
+\subsection{Probability of failing the tests}
+
+We give the probability estimate in a form that also allows dependence
+among the decisions on \(Y\). The progression test will use its own
+probability bound.
+
+\begin{lemma}[Probability of a large variable interval]\label{local:probability}
+Let \(X\ge\log n\), and fix \(\eta,\lambda,\ell,r\) as in
+Lemma~\ref{local:tests}. Suppose \(Y\subseteq A\) is random and
+each \(\ell\)-term progression of positive step in \(A\) lies in
+\(Y\) with probability at most \(\pi\). Suppose also that for each
+set \(Z\subseteq A\) of either of the other two types in that lemma,
+\(\Pr(Z\subseteq Y)\le\theta^{|Z|}\) for a fixed \(0<\theta<1\).
+Let \(\mathcal E\) be the event that some available poset satisfies
+\(D>2^{3\eta X}\). For sufficiently large \(X\),
+\begin{equation}\label{local:prob}
+ \Pr(\mathcal E)\le n^2\pi+O_\theta(2^{-c_\theta X^{1+2\alpha}})
+                          +n^{4r+1}\theta^{r^2},
+\end{equation}
+where \(c_\theta>0\).
+\end{lemma}
+
+\begin{proof}
+Since \(\log(27/4)<3\), Lemma~\ref{local:tests} reduces the event to
+the presence of one of the three types of sets. For large \(X\) we
+have \(\ell\ge2\), so the first two sites specify the progression.
+This gives the first term. By Lemma~\ref{local:count}, the probability
+for the second type is at most
+\[
+ \sum_{m>X^{1+2\alpha}}2^{C X^{1+\alpha}\log(m+1)}\theta^m
+        \le\sum_{m>X^{1+2\alpha}}\theta^{m/2},
+\]
+giving the second term. For the last type, a translate \(u+E+F\)
+in \(A\) has \(u\in A\) and \(E,F\subseteq A-A\). There are at most
+\(n(n^2)^{2r}\) choices. The \(r^2\) sums in the test are all
+different, giving the final term.
+\end{proof}
+
+\begin{corollary}[Sparse sampling]\label{cor:local-sparse}
+For each \(0<\delta<1\) there exists \(p_{\mathrm{loc}}(\delta)>0\)
+with the following property. Retain the sites of any carrier of size
+\(n\) independently with probabilities at most
+\(p_{\mathrm{loc}}(\delta)\). For every sufficiently large integer
+\(X\ge\log n\), except with probability at most \(2^{-5X}\), all
+available weighted posets satisfy
+\[
+       \operatorname{width}(J(P))\le D=\max_t |J(U_t)|
+                       \le 2^{\delta X}.
+\]
+The lower threshold on \(X\) depends only on \(\delta\).
+\end{corollary}
+
+\begin{proof}
+Take \(\eta=\delta/4\), \(\lambda=100\) and
+\(p_{\mathrm{loc}}(\delta)=\theta=2^{-20/\eta}\).
+Independence gives the hypotheses of Lemma~\ref{local:probability}
+with \(\pi=\theta^\ell\). The first term of \eqref{local:prob} is at
+most \(2^{2X-10X}=2^{-8X}\). The last is at most
+\(2^{(4r+1)X-(20/\eta)r^2}\), which is at most \(2^{-8X}\) for
+large \(X\). The middle term is then also at most \(2^{-8X}\).
+Use \(3\eta<\delta\) and Lemma~\ref{lem:width}.
+\end{proof}
+
+We next apply the same tests to the final signs. Given the pilot, the
+indicators \(X_x\) of the target color at sites \(x\) are independent with probabilities
+\(P(x)\in[p,q]\), where \(q=1-p\) and \(0<p<1/2\).
+The upper bound \(q\) may be arbitrarily close to one. Only the
+progression term in \eqref{local:prob} requires an absolute
+exponential rate in its length.
+
+\begin{lemma}[Local width bound]\label{lem:local}
+Set
+\[
+    \nu=10^{-10},\qquad c=\nu/20000,\qquad
+    0<\epsilon_0<\min(10^{-8},c/4),\qquad
+    A_0>\max(100,20/c).
+\]
+For sufficiently large \(B\), put \(X=\lceil50\log B\rceil+1\)
+and \(\ell=\lceil cX\rceil\). Fix a nonempty interval \(I\) of at most
+\(B^{50}\) integer sites and a shift \(a\in\mathbb Z\). Condition on
+a pilot for which \eqref{eq:long} holds on every \(\ell\)-term
+progression of positive step contained in \(I+a\). With conditional
+probability at least \(1-O(B^{-200})\) over the final signs, every
+weighted poset available on
+\(\{u\in I\mid X_{u+a}=1\}\) satisfies
+\begin{equation}\label{eq:local}
+       \operatorname{width}(J(P))\le D=\max_t|J(U_t)|\le B^\nu .
+\end{equation}
+This conclusion holds simultaneously on every subset of those
+available sites. In particular it holds if we require \(X_{u+t}=1\)
+at every shift in any finite set containing \(a\), even when the set
+is chosen after observing the signs.
+\end{lemma}
+
+\begin{proof}
+For \(1\le d\le B^{50}\) and any \(B'\in[B,2B)\), we have
+\[
+    \ell\ge\epsilon_0\log(2d)+C_0,\qquad
+    \ell\ge(\epsilon_0/2)\log B'
+\]
+for sufficiently large \(B\), since \(c>4\epsilon_0\).
+Thus the assumed tests are in the long-progression range, including
+when we obtain them at the next dyadic scale. On the carrier \(I\)
+use Lemma~\ref{local:probability} with
+\[
+  \eta=2c,\qquad
+  \lambda=\frac{100}{\log(1/q)},\qquad
+  \theta=q,\qquad \pi=2^{-A_0\ell}.
+\]
+The conditional independence of the signs on \(I+a\) and the bound
+\(P(x)\le q\) give the inclusion probabilities for the last two tests.
+For the first, conditional independence gives the product in
+\eqref{eq:long}. As \(n=|I|\le2^X\), the first term of
+\eqref{local:prob} is at most \(2^{(2-A_0 c)X}\le2^{-18X}\).
+The last term has logarithm at most
+\[
+       (4r+1)X-r^2\log(1/q)\le(1-96r)X .
+\]
+Together with the middle term this gives \(O(B^{-200})\), allowing
+the starting scale to depend on \(q\). Finally
+\(3\eta X\le 6c(50\log B+2)\le\nu\log B\) for large \(B\), so
+Lemma~\ref{lem:width} gives \eqref{eq:local}. Restricting the
+available set can only remove candidates. This last observation
+handles all the additional shifts without any independence
+assumption on the resulting set of starts.
+\end{proof}
+

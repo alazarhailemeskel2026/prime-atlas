@@ -1,0 +1,520 @@
+\section{Weighted ideals and intervals of levels}\label{sec:posets}
+
+\subsection{Representing a sublattice}
+
+An ideal in a finite poset \(P\) is a subset closed under passage to
+smaller elements. We write \(J(P)\) for the lattice of all ideals,
+ordered by inclusion, with union and intersection as its operations.
+We use \(P\) for the poset locally, reserving \(P(x)\) for the pilot
+probabilities. A subset of a poset carries the induced order throughout.
+
+Give each \(x\in P\) a positive integer weight \(a_x\). We sometimes
+call \(x\) an atom, referring to a point of \(P\). For \(U\subseteq P\)
+and an integer shift \(s_P\), put
+\[
+ a(U)=\sum_{x\in U}a_x,\qquad
+ w_P(A)=s_P+a(A)\quad(A\in J(P)),\qquad
+ S_U=\{a(C)\mid C\in J(U)\}.
+\]
+Thus \(S_U\) is an unshifted support, with repetitions removed.
+The ranks of \(J(P)\) have support \(s_P+S_P\) and span \(a(P)\).
+The empty poset gives a singleton lattice with \(S_{\varnothing}=\{0\}\).
+
+To obtain this description for a nonempty sublattice of a finite power
+set, remove the coordinates present in every member and those present in
+none. Both the common intersection and the union are members. Group
+the remaining coordinates by identical membership across the family.
+Put \(x\le y\) on the groups when every member containing \(y\) contains
+\(x\). This is a partial order since mutual implication identifies
+the two groups. Each member gives an ideal. Intersecting the members
+containing \(y\) gives its principal ideal \(\downarrow y\), and unions
+of principal ideals give all nonempty ideals. The common intersection
+gives the empty ideal. Taking group sizes as weights and the size of the
+common intersection as shift now preserves ranks as well as both lattice
+operations.
+
+Conversely, suppose the ranks lie in an integer interval
+\([u,u+n-1]\). On \(n-1\) coordinates take disjoint groups of sizes
+\(a_x\) and a disjoint common set of size \(s_P-u\). There is room
+since \(s_P-u+a(P)\le n-1\). Adjoining the common set to the unions
+of groups indexed by ideals gives the required sublattice, with ranks
+translated by \(-u\). In particular, on \(n\) ranks there are at most
+\(n-1\) atoms.
+
+The \emph{ordinary level} of \(A\in J(P)\) is \(|A|\), counting atoms.
+A linear extension, obtained by successively choosing a minimal
+remaining atom, has ideal prefixes of every size from \(0\) to \(|P|\).
+Every maximal chain in \(J(P)\) arises in this way. It contains both
+endpoints, and a gap between ideals \(I\subsetneq K\) with
+\(|K\setminus I|>1\) could be filled by adding a minimal atom of
+\(K\setminus I\) to \(I\). The ranks of the prefixes strictly increase.
+Applying this also to induced orders gives
+\begin{equation}\label{posets:support}
+ |U|+1\le |S_U|\le |J(U)|\le 2^{|U|}.
+\end{equation}
+
+\subsection{Restrictions and products}
+
+Every ideal of \(U\subseteq P\) extends to an ideal of \(P\) by
+downward closure. Restricting back to \(U\) recovers the ideal.
+This gives an order embedding of \(J(U)\) in \(J(P)\), and in
+particular bounds both its size and its width by those of \(J(P)\).
+Here the width of a poset is its largest antichain size.
+
+For additive statements about ranks we will keep a fixed set of
+included atoms outside the varying ones. For ideals \(A\subseteq B\),
+the interval \([A,B]\) in \(J(P)\) is identified with \(J(B\setminus A)\)
+by adjoining \(A\). All predecessors of points of \(B\setminus A\)
+that lie outside this difference already belong to \(A\).
+Conversely, a set \(U\) is such a difference whenever it is order
+convex, meaning that \(x\le y\le z\) with \(x,z\in U\) implies
+\(y\in U\). Take \(B=\downarrow U\) and \(A=B\setminus U\).
+Convexity ensures that \(A\) is an ideal. Thus \(S_P\) contains
+\(a(A)+S_U\) for this choice of \(A\). In particular an antichain
+gives a translate of all its subset sums.
+
+Write \(H\parallel Q\) if each member of \(H\) is incomparable
+to each member of \(Q\). We then call these sets cross-incomparable.
+When \(B\setminus A=H\sqcup Q\) with \(H\parallel Q\), the interval
+is a full product \(J(H)\times J(Q)\), with rank support
+\(w_P(A)+S_H+S_Q\). We use the set sum
+\(S+T=\{s+t\mid s\in S,\ t\in T\}\).
+
+\begin{lemma}[Products of chains]\label{posets:chains}
+For pairwise cross-incomparable nonempty chains \(C_1,\ldots,C_k\)
+in \(P\), the lattice \(J(P)\) contains a product of chains of
+sizes \(1+|C_i|\). Its rank support is \(v+T_1+\cdots+T_k\), where
+\[
+ 0\in T_i\subseteq\mathbb Z_{\ge0},\qquad
+ |T_i|=1+|C_i|,\qquad
+ \sum_i\max T_i\le a(P).
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(V_i=[\min C_i,\max C_i]\) in \(P\).
+A comparison from \(V_i\) to \(V_j\) for \(i\ne j\) would give
+\(\min C_i\le\max C_j\). Thus these intervals are pairwise disjoint and
+cross-incomparable. Their union is order convex, so with a fixed
+included ideal of rank \(v\) we may choose ideals in the \(V_i\)
+independently. In \(V_i\) use the empty ideal and the nested ideals
+\(V_i\cap\downarrow x\) for \(x\in C_i\). They are distinct and
+their weights strictly increase, giving the set \(T_i\). Its maximum
+is \(a(V_i)\), which gives the span bound by disjointness.
+\end{proof}
+
+\subsection{Switches, centers and hulls}
+
+For \(0\le t\le |P|\) let \(A_t\) and \(B_t\) be the intersection
+and union of all ideals at ordinary level \(t\). Set
+\[
+ U_t=B_t\setminus A_t,\qquad D=\max_t |J(U_t)|.
+\]
+We also write \(A_t(P),B_t(P),U_t(P)\) to specify the poset.
+The \emph{active} atoms at \(t\) are the members of \(U_t\).
+For each \(x\in P\) set \(l_x=|\downarrow x|\) and
+\(r_x=|P|-|\uparrow x|\), using inclusive down-sets and up-sets.
+An ideal containing \(x\) can have any size from \(l_x\) up, by
+extending \(\downarrow x\) one atom at a time. An ideal omitting
+\(x\) can have any size through \(r_x\), by taking prefixes of a
+linear extension of \(P\setminus\uparrow x\). Hence
+\begin{equation}\label{posets:switches}
+ B_t=\{x\mid l_x\le t\},\qquad A_t=\{x\mid r_x<t\},\qquad
+ U_t=\{x\mid l_x\le t\le r_x\}.
+\end{equation}
+Both \(A_t\) and \(B_t\) increase weakly with \(t\).
+The switches of \(x\) are \(l_x\) and \(r_x+1\). They are ordered
+since \(\downarrow x\cap\uparrow x=\{x\}\), and may coincide,
+in which case membership changes directly from impossible to forced.
+If \(x<y\), then \(l_x<l_y\) and \(r_x<r_y\).
+When cutting the levels at a switch, we start a new interval at the
+switch level. Cutting at both switches of every atom in a specified
+set makes the status of each such atom constant on every interval.
+
+The interval \([A_t,B_t]\) is a shifted \(J(U_t)\). Its level
+\(t-|A_t|\) in \(J(U_t)\) corresponds to the entire original
+level \(t\), so every atom of \(U_t\) is active at that projected
+level. In particular \(|U_t|+1\le |J(U_t)|\) and level \(t\) has
+at most \(|J(U_t)|\) ideals. We use the lower endpoint rank \(u_t\)
+as a center for local tests. For every ideal \(C\) of size \(t\),
+\begin{equation}\label{posets:active}
+ u_t=w_P(A_t),\qquad
+ u_t\le w_P(C)\le w_P(B_t)=u_t+a(U_t).
+\end{equation}
+
+For a nonempty interval \([l,j]\) of ordinary levels define
+\[
+ V=B_j\setminus A_l,\qquad F=B_l\setminus A_j.
+\]
+The hull of the levels is \([A_l,B_j]\), the smallest lattice
+interval containing their ideals. The atoms of \(V\) vary on the
+whole collection of ideals in these levels, and the persistent
+atoms \(F=\bigcap_{t=l}^j U_t\) vary at each level separately.
+Shrinking the interval shrinks \(V\) and enlarges \(F\), weakly.
+We have \(|V|\le j-l+|U_l|+|U_j|\), since \(|A_l|\ge l-|U_l|\)
+and \(|B_j|\le j+|U_j|\). For any fixed maximal chain of ideals
+let \(c_t\) be its rank at level \(t\). These chain ranks give
+strictly increasing centers for grouping levels. The number of
+integer ranks from the bottom to the top of the hull satisfies
+\begin{equation}\label{posets:hull}
+ 1+a(V)=1+w_P(B_j)-w_P(A_l)
+ \le 1+c_j-c_l+a(U_l)+a(U_j)
+\end{equation}
+by \eqref{posets:active}. Only the two endpoint levels enter
+this bound.
+
+\subsection{Separating the persistent atoms}
+
+We will use two products. On the initial interval, fixing the decisions
+on atoms outside \(F\) comparable to members of \(F\) allows all the
+remaining choices to be treated together. To cover the exceptional
+decisions we partition the levels into pieces whose entire hulls are
+products. We call the factor paired with a persistent set the
+\emph{moving factor}.
+
+\begin{lemma}[Partition of levels]\label{lem:partition}
+Fix \([l,j]\) and its sets \(V,F\). Let
+\[
+ Q_0=\{x\in V\setminus F\mid \{x\}\parallel F\}.
+\]
+Among the atoms of \(V\setminus F\), include all strict predecessors
+of \(F\) and exclude all strict successors. This gives a shifted
+\emph{central product} \(J(F)\times J(Q_0)\) in the hull.
+
+There is a partition into consecutive terminal pieces
+\(\tau=[l',j']\). For each piece put
+\[
+ H=B_{l'}\setminus A_{j'},\qquad
+ Q=(B_{j'}\setminus A_{l'})\setminus H,\qquad h=|J(H)|.
+\]
+Then \(F\subseteq H\subseteq U_t\) for every \(t\in\tau\),
+\(H\parallel Q\), and the entire hull \([A_{l'},B_{j'}]\) is
+a shifted \(J(H)\times J(Q)\). In particular
+\[
+ 0\le w_P(A_{j'})-w_P(A_{l'})\le a(Q).
+\]
+Every ideal on these levels outside the initial central product
+has an exceptional decision on some atom of \(H\setminus F\) comparable
+to \(F\). It omits a predecessor or includes a successor, forcing
+the decisions on all members of \(F\) comparable to that atom.
+
+Each atom of \(Q\) has a switch in its piece, and each atom of
+\(Q_0\) has a switch in the initial interval. Across disjoint such
+intervals an atom occurs in the corresponding moving sets at most
+twice. If twice, it is active at the last level of the earlier
+interval and up to the level just before its second switch.
+
+The partition satisfies
+\begin{equation}\label{eq:part}
+ \sum_{\tau} h^{-8}\le 4.
+\end{equation}
+More precisely, let \(R_i\) be the newly persistent sets at successive
+splits on the path to \(\tau\), omitting the initial \(F\). Put
+\[
+ \Psi=\prod_i(1+|R_i|)^4,\qquad
+ V_*=\{x\in H\setminus F\mid \{x\}\parallel F\}.
+\]
+With \(h,\Psi,V_*\) evaluated on each piece, we have
+\begin{equation}\label{eq:psi}
+ \sum_\tau\Psi^{-1}\le4,\qquad
+ \Psi\le h^8,\qquad
+ \log\Psi\le4\log(1+|H|)+4|V_*|.
+\end{equation}
+Moreover \(S_H\) contains a translate of \(S_F+S_{V_*}\).
+If \(T\) is a finite set of integers, \(T+S_F\) has \(m\ge1\)
+points spaced at least \(g>0\) apart, and \(a(V_*)\le\theta gm\),
+then
+\begin{equation}\label{eq:spaced}
+ |V_*|+1\le |S_{V_*}|\le (1/m+\theta)|T+S_H|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The set \(F\) is order convex since it is the difference of two
+ideals. In \(V\setminus F\) let \(E^-\) and \(E^+\) consist of
+the strict predecessors and strict successors of \(F\), respectively.
+Convexity makes them disjoint and implies that \(E^-\) is an ideal
+of \(V\) and \(E^+\) an up-set of \(V\). Thus the interval from
+\(E^-\) to \(V\setminus E^+\) in \(J(V)\) has free sets
+\(F\) and \(Q_0\), which are cross-incomparable. Adjoining \(A_l\)
+gives the central product. Any exceptional omission of a predecessor
+forces omission of each member of \(F\) above it. Any exceptional
+inclusion of a successor forces inclusion of those below it. For
+each such atom all its comparisons to \(F\) have the same direction.
+
+Now recompute \(V,F,E^-,E^+\) at each node of a recursive partition,
+starting at \([l,j]\). Describe a single node with these same letters
+and endpoints. Set \(E=E^-\cup E^+\). If \(E\) is empty, the node
+is terminal. Otherwise, for \(x\in E^-\), choosing \(f\in F\) above
+\(x\) gives \(l_x<l_f\le l\). Also \(r_x\ge l\) by \(x\in V\)
+and \(r_x<j\) by \(x\notin F\). Thus \(x\) is active on a nonempty
+proper prefix and forced present afterwards. For \(x\in E^+\)
+we have \(r_x>r_f\ge j\) for some \(f\in F\) below \(x\), and
+\(l<l_x\le j\). It is active on a nonempty proper suffix and
+absent beforehand.
+
+Split into the maximal consecutive intervals on which \(E\cap U_t\)
+is constant. Each child is strictly shorter, and every atom of \(E\)
+is either fixed or persistent on that child. This property continues
+on all its descendants. In particular an exceptional decision for
+the initial central product requires that atom to be active at the
+level of the ideal, so the first split makes it persistent along
+the entire path. At termination the entire hull is the claimed
+product by the stopping rule. The endpoint rank inequality holds
+because \(A_{j'}\setminus A_{l'}\subseteq Q\).
+
+On any interval \([l,j]\), an atom in \(V\setminus F\) has
+\(l_x\le j,\ r_x\ge l\) and either \(l_x>l\) or \(r_x<j\).
+It therefore has a switch in \((l,j]\). This gives the switch
+claim for both products. Two occurrences on disjoint intervals
+must use the two different switches in order, which gives the
+assertion on activity by \eqref{posets:switches}.
+
+We estimate the cost of the splits. In a child let \(R\) be its
+new persistent set minus the parent's persistent set, so atoms
+outside \(E\) can also belong to \(R\). The counts of active
+prefixes and suffixes from \(E\) determine the child. The former
+count decreases weakly, the latter increases weakly, and at each
+cut at least one changes strictly. Thus at most \(i+1\) children
+have exactly \(i\) persistent atoms of \(E\). There are at most
+\(\sum_{i=0}^u(i+1)\le(u+1)^2\) children with \(|R|=u\).
+A child with \(R=\varnothing\) is terminal. Its persistent set
+is unchanged and all atoms of \(E\) are now fixed.
+There is at most one such child.
+
+Give the root mass one and each child the mass of its parent
+multiplied by \((1+|R|)^{-4}\). Children with nonempty \(R\)
+use a total fraction at most
+\[
+ \sum_{u\ge1}(1+u)^{-2}
+ \le \tfrac14+\int_2^\infty x^{-2}\,dx=\tfrac34.
+\]
+The mass of the root and all nodes entered by nonempty additions
+therefore sums to at most four, by summing over depths. Each such
+node pays for itself if terminal or for at most one terminal child
+with empty addition otherwise. This proves the first bound in
+\eqref{eq:psi}, since the mass of a leaf is \(\Psi^{-1}\).
+
+On a root-to-leaf path the sets \(R_i\) are disjoint subsets of
+\(H\), and \(R_i\parallel R_k\) for \(k\ge i+2\). In fact an
+atom of \(R_k\) was still varying and nonpersistent when \(R_i\)
+became persistent. A comparison with \(R_i\) would have made
+it fixed or persistent at the next split. For either parity of
+the indices the ideals on the corresponding \(R_i\)'s thus combine
+freely on their union, and each extends to \(H\). By
+\eqref{posets:support} this gives, for \(e=0,1\),
+\[
+ \prod_{i\equiv e\bmod 2}(1+|R_i|)
+ \le \prod_{i\equiv e\bmod 2} |J(R_i)|\le h.
+\]
+This proves \(\Psi\le h^8\) and hence \eqref{eq:part}. In
+particular at most \(4D^8\) pieces occur, since \(H\subseteq U_t\)
+on its piece. More generally at most \(4D_0^8\) pieces meet
+any set of levels on which \(|J(U_t)|\le D_0\).
+All additions after the first are incomparable to the original
+\(F\) by the first split. Bounding the first term in \(\log\Psi\)
+by \(4\log(1+|H|)\) and using \(\log(1+u)\le u\) for nonnegative
+integers on the remaining terms gives the last bound in
+\eqref{eq:psi}. All bounds include paths with no splits.
+
+Inside \(H\), the original \(F\) is still convex. The same central
+choices in \(H\) give a translate of \(S_F+S_{V_*}\) in \(S_H\).
+Add each of the \(m\) specified points of \(T+S_F\) to every
+member of \(S_{V_*}\). Up to the common translation all these sums
+lie in \(T+S_H\). For a given sum \(y\) before translation,
+the specified point must lie in \([y-a(V_*),y]\). There are at
+most \(1+a(V_*)/g\le 1+\theta m\) choices for it, each determining
+the other summand. Counting pairs and using \eqref{posets:support}
+gives \eqref{eq:spaced}.
+\end{proof}
+
+\subsection{Projection onto the moving factor}
+
+Consider either product of Lemma~\ref{lem:partition}, using \(H,Q\)
+for the two factors and \(A\) for the fixed included ideal.
+For the terminal product \(A=A_{l'}\). For the central one take
+\(H=F,\ Q=Q_0\), and include the required predecessors in \(A\).
+Put \(v=w_P(A)\). The whole product consists of ideals
+\[
+ A\sqcup C\sqcup E,\qquad C\in J(H),\quad E\in J(Q),
+ \qquad\text{of rank }v+a(C)+a(E).
+\]
+Some of these ideals can lie outside the selected ordinary levels.
+All belong to \(J(P)\), so all pass any rank tests imposed on that
+lattice.
+
+In particular suppose \(w_P(I)+T\subseteq Y\) for every \(I\in J(P)\),
+where \(Y\subseteq\mathbb Z\) and \(T\) is a finite nonempty set of
+shifts, called a mask. Then
+\begin{equation}\label{posets:mask}
+ v+a(E)+(T+S_H)\subseteq Y\qquad(E\in J(Q)).
+\end{equation}
+Even if we count only some assignments on \(H\), we may test the
+moving factor with this entire mask. For any \(b\in S_H\) we can
+equivalently take base \(v+b\) and mask \(T+S_H-b\).
+Both endpoints of \([v+b,v+b+a(Q)]\) are ranks of the original
+lattice, by taking \(E=\varnothing,Q\) respectively. Thus this
+interval lies in any rank interval containing the candidate.
+
+Fix one product ideal at level \(t\) and put \(j=|E|\). Varying
+\(E\) over level \(j\) of \(J(Q)\) while keeping \(C\) fixed
+stays in the original level \(t\). This proves
+\begin{equation}\label{posets:projection}
+ U_j(Q)\subseteq U_t(P)\cap Q.
+\end{equation}
+If \(t\) belongs to the piece in question, or to the initial
+interval for a central product, then \(H\subseteq U_t(P)\) as
+well. Hence \(H\sqcup U_j(Q)\subseteq U_t(P)\).
+Even changing \(C\) arbitrarily in \(J(H)\) at this point keeps
+the resulting ideals between \(A_t\) and \(B_t\), since it changes
+only active decisions. Thus their ranks are still in the interval
+of \eqref{posets:active}.
+
+These observations iterate. If \(E\) belongs to a second such
+product inside \(J(Q)\) and the projected level \(j=|E|\) is among
+the levels selected for that product, then \(H'\subseteq U_j(Q)\).
+Thus \(H\sqcup H'\subseteq U_t(P)\), with \(H\parallel H'\).
+The number of assignments multiplies, the support is
+\(S_H+S_{H'}\), and the fixed included set of the second product
+is added to \(A\). If \(Q'\) is the next moving factor and \(i\)
+the new projected level, two applications of \eqref{posets:projection}
+give \(U_i(Q')\subseteq U_j(Q)\subseteq U_t(P)\).
+
+\subsection{An antichain bound from the level intervals}
+
+\begin{lemma}[Width]\label{lem:width}
+Every antichain \(\mathcal A\) in \(J(P)\) satisfies
+\[
+ \sum_{I\in\mathcal A}\frac{1}{|J(U_{|I|})|}\le 1.
+\]
+In particular \(\operatorname{width}(J(P))\le D\). The same bound
+applies to the multiplicity of every weighted rank.
+\end{lemma}
+
+\begin{proof}
+We first compare uniform measures on two intervals of ideals.
+Suppose \(A\subseteq B,\ C\subseteq E\) are pairs of ideals and
+\(A\subseteq C,\ B\subseteq E\). For every upward closed subset
+of \(J(P)\) its uniform probability in \([A,B]\) is at most its
+uniform probability in \([C,E]\).
+
+To prove the comparison, take \((I,K)\in[A,B]\times[C,E]\).
+Form the graph on \(I\triangle K\) joining distinct comparable
+atoms. Its components each lie entirely on one side of the difference,
+since \(I\setminus K\) and \(K\setminus I\) are cross-incomparable
+by downward closure. Keep the memberships on components meeting
+\(C\cup(P\setminus B)\) unchanged. These components all lie in
+\(K\setminus I\). Interchange membership in \(I\) and \(K\)
+on each remaining component.
+
+The result \((I',K')\) is again a pair of ideals. Comparable
+atoms inside the difference lie in the same component. If a
+predecessor of an atom in the difference is outside the difference,
+it belongs to both ideals. All predecessors of common members also
+belong to both. The interval
+constraints persist, since membership on \(C\) and outside \(B\)
+is unchanged and \(A\subseteq C,\ B\subseteq E\).
+The symmetric difference and the rule for selecting components
+are unchanged, giving an involution. Also \(I\subseteq K'\),
+since every component in \(I\setminus K\) is interchanged.
+We have thus injected pairs with first ideal in the upward closed
+set into pairs with second ideal in it. Division by the total
+number of pairs proves the comparison.
+
+Let \(\mu_t\) be uniform on \([A_t,B_t]\). Define
+\(\mathcal E_{-1}=\varnothing\) and let \(\mathcal E_t\) be the
+upward closure in \(J(P)\) of the members of \(\mathcal A\) of
+size at most \(t\). These events are nested. Every member of
+\(\mathcal A\) of size \(t\) lies in \([A_t,B_t]\) and in
+\(\mathcal E_t\setminus\mathcal E_{t-1}\), by incomparability.
+The interval endpoints increase with \(t\), so the comparison gives
+\[
+ \mu_t(\mathcal E_t)
+ \ge \mu_{t-1}(\mathcal E_{t-1})
+       +\frac{|\{I\in\mathcal A\mid |I|=t\}|}{|J(U_t)|},
+\]
+where the first term is zero at \(t=0\).
+Summing over \(t\) proves the claim. Ideals of equal weighted rank
+form an antichain because every strict inclusion increases the weight.
+\end{proof}
+
+\subsection{Deleting an unavailable rank}
+
+Removing only the ideals at a lost rank can destroy closure under
+the lattice operations. We instead impose restrictions that preserve
+closure and control how many additional ideals are lost.
+
+\begin{lemma}[Single rank deletion]\label{lem:deletion}
+Let \(B\ge1\) be real and suppose \(\operatorname{width}(J(P))\le B\).
+For any specified weighted rank there is a sublattice avoiding that
+rank, with the empty family allowed, obtained by losing at most
+\(2B^3\) ideals. All surviving ranks are unchanged and the width
+does not increase. If nonempty, the new family has a weighted
+representation in which the sum over atoms of any nonnegative
+subadditive function of their weights does not increase.
+\end{lemma}
+
+\begin{proof}
+Put \(b=\lfloor B\rfloor\). There are at most \(b\) ideals of
+any one ordinary size \(t\). Join two such ideals if one can be
+obtained from the other by exchanging two atoms. This graph is
+connected. To move from \(I\) toward \(K\ne I\), remove a maximal
+atom of \(I\setminus K\) and add a minimal atom of \(K\setminus I\).
+The former atom is maximal in \(I\), and all strict predecessors
+of the latter belong to \(I\cap K\). The exchange preserves the
+ideal property and decreases \(|I\setminus K|\) by one.
+
+Start at one ideal and visit new vertices along a spanning tree.
+Each new ideal adds at most one atom to the union and removes
+at most one from the intersection. Thus
+\[
+             |B_t|\le t+b-1,\qquad |A_t|\ge t-b+1.
+\]
+
+First omit a specified ideal \(I\) of ordinary size \(t\).
+Put \(d=b-1\). When \(t>d\) choose
+\(x\in I\setminus B_{t-d-1}\), possible since that union has
+size at most \(t-1\). When \(|P|-t>d\) choose
+\(y\in A_{t+d+1}\setminus I\), possible since that intersection
+has size at least \(t+1\).
+If both exist, retain only ideals in which membership of \(x\)
+implies membership of \(y\). With only \(x\) require it absent,
+and with only \(y\) require it present. With neither, discard
+the whole family. Each restriction omits \(I\) and is preserved
+by both union and intersection. For the implication, a union
+containing \(x\) has a constituent containing it, and an intersection
+containing \(x\) has both constituents containing it.
+
+When \(x\) was chosen, no ideal of size at most \(t-d-1\)
+contains it, by monotonicity of the unions. When \(y\) was chosen,
+all ideals of size at least \(t+d+1\) contain it. A missing witness
+means there are no levels on the corresponding side beyond distance
+\(d\). Thus every lost ideal lies within \(d\) levels of \(t\).
+Each level is an antichain of size at most \(b\), giving a loss
+of at most \((2d+1)b\le 2B^2\).
+
+The ideals at the specified weighted rank form an antichain of
+size at most \(b\). Intersect the restrictions just constructed
+for them in the original lattice. The union of their losses has
+size at most \(2B^3\), and the survivors form a sublattice if
+nonempty. The induced order preserves the width bound. In the
+coordinate representation of the survivors, previous groups may
+become constant or merge, since identical memberships stay identical
+under restriction. Each new weight is thus a sum over a disjoint
+group of old weights, with the always included weights absorbed
+in the shift. This proves rank preservation and the assertion about
+nonnegative subadditive costs.
+\end{proof}
+
+In the ensuing concentration estimates we sometimes use the looser
+bound \(4B^5\), which follows since \(B\ge1\).
+For example, fix a mask \(W\) and a finite set of possible ranks.
+Maximize the size of a lattice of width at most \(B\) with
+\(w_P(I)+W\subseteq Y\) for every ideal \(I\), allowing zero.
+Changing the membership of one site of \(Y\) changes at most
+\(|W|\) rank tests. Applying Lemma~\ref{lem:deletion} successively
+to an optimizer bounds the change of the maximum by \(2|W|B^3\).
+The same holds if the score subtracts a nonnegative multiple of
+a sum of the subadditive costs in the lemma. If no ideal survives,
+the score lost is bounded by the number of ideals lost.
+

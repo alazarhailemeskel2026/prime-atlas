@@ -1,0 +1,420 @@
+\section{Independent sampling on an arbitrary set of ranks}\label{sec:sparse}
+
+Exposing part of a pattern of translates can leave an arbitrary set of
+possible starts. We will need an estimate that is uniform in all the
+gaps in this set.
+
+\begin{theorem}\label{thm:sparse}
+There are absolute constants \(p_*>0\) and \(C_*<\infty\) with the
+following property. Let \(A\) be any finite subset of \(\mathbb Z\) and
+form \(Y\subseteq A\) by retaining the sites independently with
+probabilities \(0\le p_i\le p_*\), \(i\in A\). Write \(M(Y)\) for the
+maximum of \(|J(P)|\) over all finite posets with positive integer
+weights and an integer translation \(s_P\) for which \(s_P+S_P\subseteq Y\).
+Allow zero as an option. Then
+\[
+                    \mathbb E M(Y)\le C_* \sum_{i\in A}p_i .
+\]
+\end{theorem}
+
+We first treat constant retention probability \(p_*\). Throughout this
+section the \emph{carrier} is the ordered set \(A\) before sampling.
+A carrier interval \(\mathcal I\) of length \(n\) consists of \(n\)
+consecutive sites of \(A\). Write \(\iota(u)\) for the index of \(u\)
+in increasing order on \(A\). Distances between indices are unchanged
+on passing to a carrier interval. All translations of sites use
+addition in \(\mathbb Z\).
+
+Use the local parameters
+\[
+  \tau=.2,\qquad \zeta=.001,\qquad \eta_0=10^{-6},\qquad
+  \rho_* = 1/16,\qquad c_n=1-\tfrac12 n^{-.001}.
+\]
+Choose \(p_*>0\) small enough for Corollary~\ref{cor:local-sparse}
+with \(\delta=\eta_0/2\), and also require \(p_*\le\rho_*^{200}\).
+For any fixed carrier interval of length \(n\) and any sufficiently
+large integer \(X\ge\log n\), except with probability at most
+\(2^{-5X}\), every lattice supported on the retained ranks there
+satisfies
+\begin{equation}\label{sparse:width}
+       \operatorname{width}(J(P))\le D
+       =\max_t |J(U_t)|\le 2^{\eta_0 X/2}.
+\end{equation}
+For \(X=\lceil\log n\rceil\) and large \(n\) this gives \(D\le n^{\eta_0}\).
+We will also use \(|U_t|+1\le D\), by a linear extension of \(U_t\).
+
+\subsection{A penalty measured along a chain}
+
+A candidate on \(\mathcal I\) is a translated weighted ideal lattice
+with all ranks in \(\mathcal I\). Put \(m=|P|+1\), the number of members
+of any maximal chain of \(J(P)\). We have \(m\le n\) since weights are
+positive. Also \(s_P\in\mathcal I\) and
+\(a(P)\le\max\mathcal I-\min\mathcal I\), so there are only finitely
+many candidates up to relabeling. For a nonempty chain \(\mathcal C\)
+of ideals, write
+\(I_-=\min\mathcal C\), \(I_+=\max\mathcal C\) and put
+\[
+ W(\mathcal C)=\iota(w_P(I_+))-\iota(w_P(I_-)).
+\]
+Define the penalty
+\begin{equation}\label{sparse:penalty}
+ G_n(P)=\min_{\mathcal C}
+       \bigl(W(\mathcal C)+n^\tau(m-|\mathcal C|)\bigr),
+\end{equation}
+where all nonempty chains are allowed. In particular
+\[
+                    m-1\le G_n(P)\le n-1 .
+\]
+The lower bound uses \(W(\mathcal C)\ge|\mathcal C|-1\) and the
+upper bound follows by taking a maximal chain. Allowing a chain to
+miss some ordinary levels will let us compare the penalties on smaller
+products without repeatedly charging the gaps at their ends.
+
+Deleting \(b\) ideals to obtain a nonempty sublattice increases the
+penalty by at most \(b n^\tau\). In the representation of the
+sublattice the maximum chain length can only decrease, and the ranks
+of surviving ideals are unchanged. Restrict a minimizing chain to its
+surviving members. Its range can only shrink and its size drops by
+at most \(b\). If the entire chain is lost, take any surviving
+singleton chain, using \(b\ge |\mathcal C|\).
+Carrier indices always refer to the original carrier.
+In the restricted family some atoms become constant and some
+acquire identical membership. Add the constantly included weights
+to the original shift and sum the weights of each group with
+identical membership. This preserves all ranks even if the
+original shift was negative.
+
+Fix a minimizing chain and put \(W=W(\mathcal C)\). For \(x\in P\),
+consider all edges from \(I\) to \(I\cup\{x\}\) in \(J(P)\). For each
+such edge count the cuts between consecutive carrier sites that it
+crosses within the range of the chain. Explicitly, count the integers
+\(a\) satisfying both
+\[
+ \iota(w_P(I))\le a<\iota(w_P(I\cup\{x\})),\qquad
+ \iota(w_P(I_-))\le a<\iota(w_P(I_+)).
+\]
+Let \(b_x\) be the maximum of these counts for \(x\). If
+\(\operatorname{width}(J(P))\le B\), then
+\begin{equation}\label{sparse:cuts}
+                         \sum_{x\in P} b_x\le B^2 W .
+\end{equation}
+To see this, fix a cut and an edge crossing it. Enlarge the lower
+endpoint \(I\) to an ideal \(K\) maximal among those with rank on the
+lower side. It still omits \(x\), since otherwise it would contain
+\(I\cup\{x\}\). All strict predecessors of \(x\) belong to \(I\), so
+\(x\) is minimal in \(P\setminus K\). The maximal ideals on the lower
+side form an antichain of at most \(B\) members. For each such \(K\)
+the minimal elements of its complement have incomparable principal
+ideals and hence number at most \(B\). Thus at most \(B^2\) distinct
+elements can be added across any cut. Choose one maximizing edge for
+each \(x\) and sum over the \(W\) cuts.
+
+\subsection{An induction with extra shifts}
+
+Write \(\chi_u\) for the independent retention indicators on \(A\),
+extended by zero off \(A\). For any finite \(S\subset\mathbb Z\)
+containing zero let
+\[
+          s=|S|,\qquad Y_S=\{u\in A\mid \chi_{u+v}=1
+                                      \text{ for all }v\in S\}.
+\]
+The events at different starts in \(Y_S\) can be dependent.
+On a carrier interval \(\mathcal I\) of length \(n\ge1\), restrict
+attention to candidates with ranks in \(\mathcal I\cap Y_S\) and with
+\(\operatorname{width}(J(P))\le n^\zeta\).
+Let \(M_n^*(S)\) be the maximum size under these restrictions and,
+for a constant \(C\ge1\) to be chosen, let
+\[
+ Z_n(S)=\max_P\bigl[|J(P)|-C c_n\rho_*^{s-1}G_n(P)\bigr]_+ .
+\]
+Both maxima include zero. We suppress their dependence on \(A\) and
+\(\mathcal I\). Since the ideals at any one weighted rank form an
+antichain, both maxima are at most \(n^{1+\zeta}\), and
+\begin{equation}\label{sparse:mean}
+ \mathbb E M_n^*(S)
+   \le n^\zeta\,\mathbb E|\mathcal I\cap Y_S|
+   \le n^{1+\zeta}p_*^s .
+\end{equation}
+The last inequality uses independence at the distinct sites required
+by one start, with probability zero if any required site is outside
+\(A\).
+
+\begin{lemma}\label{sparse:induction}
+There is an absolute \(C\ge1\) such that uniformly in \(A,\mathcal I,S\)
+as above,
+\begin{equation}\label{sparse:goal}
+                         \mathbb E Z_n(S)\le C n^{.9}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first give a concentration estimate at a single length.
+Changing one \(\chi_u\) affects at most \(s\) starts. By
+Lemma~\ref{lem:deletion} we can delete the lost ranks successively,
+losing at most \(4s n^{5\zeta}\) ideals in all. The width cannot
+increase. If the result is nonempty, the penalty rises by at most
+\(4s n^{5\zeta+\tau}\) by the deletion property of
+\eqref{sparse:penalty}. If it is empty, the previous score is bounded
+by the number of lost ideals. Thus either maximum changes by at most
+\(8Cs n^{5\zeta+\tau}\), considering the change in either direction.
+There are at most \(ns\) relevant inputs.
+
+For a function \(V\) of independent inputs whose changes in individual
+coordinates are bounded by \(L_i\), the bounded differences inequality \cite{mcdiarmid}
+gives
+\(\mathbb P(V-\mathbb E V\ge u)\le\exp(-2u^2/\sum_i L_i^2)\) for
+\(u>0\). Applying it to either maximum \(V\) yields, for
+\(s\le 2+\lceil\log n\rceil\) and large \(n\),
+\begin{equation}\label{sparse:concentration}
+ \mathbb P(V>\mathbb E V+C n^{.9})
+ \le \exp\left(-\frac{n^{.8-10\zeta-2\tau}}{32s^3}\right)
+ \le \exp(-n^{.35}).
+\end{equation}
+
+We prove \eqref{sparse:goal} by induction on \(n\). All lower
+thresholds on \(n\) will be independent of \(C\ge1\), so that the
+bounded initial range can be covered by increasing \(C\) and using
+\(Z_n(S)\le n^{1+\zeta}\). If \(\rho_*^{s-1}<n^{-.001}\), then
+\(p_*^s\le n^{-.2}\) and \eqref{sparse:mean} gives
+\(\mathbb E Z_n(S)\le n^{.801}\). We may therefore assume
+\begin{equation}\label{sparse:shifts}
+          \rho_*^{s-1}\ge n^{-.001},\qquad
+          s\le 1+.00025\log n .
+\end{equation}
+
+\paragraph{Simultaneous estimates at smaller lengths.}
+We impose \eqref{sparse:width} at \(X=\lceil\log n\rceil\) on
+\(\mathcal I\), at failure probability at most \(n^{-5}\). This
+covers every candidate under consideration since \(0\in S\).
+We claim that except for a further event of probability at most
+\(n^{-5}\) the following holds simultaneously. In every carrier
+subinterval of \(\mathcal I\) of length \(n^{.06}\le r\le n^{.4}\),
+for every
+\[
+                   0\in S'\subseteq S+(\mathcal I-\mathcal I)
+\]
+and every candidate \(Q'\) there with ranks in \(Y_{S'}\) and
+width of \(J(Q')\) at most \(r^\zeta\), we have
+\begin{equation}\label{sparse:smaller}
+ |J(Q')|\le C c_r\rho_*^{|S'|-1}G_r(Q')+2C r^{.9}.
+\end{equation}
+
+For \(|S'|\le 1+\lceil\log r\rceil\), use the induction hypothesis and
+\eqref{sparse:concentration} for \(Z_r(S')\). For a larger \(S'\),
+retain a subset \(S''\) of \(1+\lceil\log r\rceil\) shifts containing
+zero. By \eqref{sparse:mean}, \(\mathbb E M_r^*(S'')\le r^{.801}\).
+Apply \eqref{sparse:concentration} to this unpenalized maximum.
+Since \(Y_{S'}\subseteq Y_{S''}\), the error term in
+\eqref{sparse:smaller} alone suffices. Thus we need only test sets of
+at most \(1+\lceil\log r\rceil\) shifts. There are at most
+\[
+             n^2(1+sn^2)^{2+\lceil\log n\rceil}
+\]
+tests, allowing both maxima and all subintervals, since
+\(|\mathcal I-\mathcal I|\le n^2\). Each failure has probability at
+most \(\exp(-n^{.021})\), which proves the claim by a union bound.
+
+\paragraph{Decomposing the ordinary levels.}
+On the simultaneous good event fix a candidate \(P\), abbreviate
+\(G=G_n(P)\) and take a minimizing chain \(\mathcal C\).
+Each ordinary level has at most \(D\) members. Thus for \(G<n^{.8}\)
+we have \(|J(P)|\le(G+1)n^{\eta_0}\le n^{.85}\) for large \(n\).
+Suppose henceforth that \(G\ge n^{.8}\).
+
+Write \(t_-=|I_-|\) and \(t_+=|I_+|\). Call an element \(x\) heavy
+if \(b_x>n^{.25}\) or \(x\in U_{t_-}\cup U_{t_+}\). Call the
+remaining elements light. By
+\eqref{sparse:cuts} with \(B=D\) and \(W\le G\), there are at most
+\(D^2 G n^{-.25}+2D\) heavy elements. Divide the ordinary levels into
+consecutive blocks of length \(\lceil n^{.12}\rceil\), allowing a
+shorter last block. Discard each block containing a level missed by
+\(\mathcal C\) or containing a switch \(l_x\) or \(r_x+1\) of a
+heavy element. There are at most \(G n^{-.2}\) missed levels by
+\eqref{sparse:penalty}. Charging at most two switches per heavy
+element, the total number of discarded ideals is
+\begin{equation}\label{sparse:discard}
+ O\bigl(D n^{.12}(G n^{-.2}+D^2G n^{-.25}+D)\bigr)
+                         =O(G n^{-.079}),
+\end{equation}
+using \(D\le n^{\eta_0}\) and \(G\ge n^{.8}\).
+
+At each retained level \(t\) there is a unique member \(I_t\) of
+\(\mathcal C\). Every heavy element is fixed or persistent throughout
+each retained block. Apply Lemma~\ref{lem:partition} separately to
+these blocks. On a terminal piece let \(H\) be its full persistent
+set and \(Q\) its other factor. We have
+\(h=|J(H)|\le D\), since \(H\subseteq U_t\) on the piece and ideals
+of an induced subposet extend by downward closure. Hence
+\eqref{eq:part} gives at most \(4D^8\) pieces per block.
+Each member of \(Q\) is light and can occur in this role in at most
+two pieces in total, since one of its switches belongs to the piece.
+
+Split each piece further into maximal consecutive runs on which
+\(I_t\cap H\) is constant. These intersections are nested, so there
+are at most \(|H|+1\le h\le D\) runs per piece. Since \(m\le G+1\)
+and \(G\ge n^{.8}\), the number of blocks is \(O(Gn^{-.12})\).
+The total number of runs is therefore
+\begin{equation}\label{sparse:runs}
+                          O(G n^{-.12}D^9).
+\end{equation}
+
+\paragraph{A copy between the chain endpoints.}
+Consider a run \([l,j]\) and set
+\[
+             H_*=I_t\cap H\quad(l\le t\le j),\qquad
+             Q'=(B_j\setminus A_l)\setminus H .
+\]
+We keep \(H\) from the terminal piece. It lies in
+\(B_j\setminus A_l\), and \(Q'\subseteq Q\). Thus \(H\) and \(Q'\)
+are cross-incomparable, and the hull \([A_l,B_j]\) of the run is a
+shifted product \(J(H)\times J(Q')\). Choose the copy of \(J(Q')\)
+specified by the ideals
+\begin{equation}\label{sparse:copy}
+                      A_l\cup H_*\cup K,\qquad K\in J(Q').
+\end{equation}
+
+Every ideal in \eqref{sparse:copy} contains \(I_-\) and is contained
+in \(I_+\). To prove the first inclusion, let \(x\in I_-\setminus A_l\).
+Since \(A_{t_-}\subseteq A_l\), we have \(x\in U_{t_-}\), so \(x\)
+is heavy. Also \(x\in I_l\) by the chain property. Thus \(x\) is
+variable at \(l\) and, having no switch in the block, belongs to
+\(H\). It lies in \(H_*\). For the other inclusion, if
+\(x\in B_j\setminus I_+\), then \(B_j\subseteq B_{t_+}\) implies
+\(x\in U_{t_+}\), so again \(x\) is heavy. It is absent from \(I_j\)
+and variable at \(j\). Hence \(x\in H\setminus H_*\) and is absent
+from every ideal in \eqref{sparse:copy}. This proves the claim and
+explains the inclusion of the two endpoint variable sets among the
+heavy elements.
+
+Let \(r\) be the length of the smallest carrier interval containing
+the ranks of \eqref{sparse:copy}. Follow a maximal chain in this
+copy. Its edges are edges in \(J(P)\) and all their cuts lie within
+the range defining \(b_x\). Since
+\(|Q'|\le |B_j|-|A_l|\le j-l+2D\) and all members of \(Q'\) are
+light, we have
+\begin{equation}\label{sparse:interval}
+ r\le 1+\sum_{x\in Q'} b_x
+   \le 1+(\lceil n^{.12}\rceil+2D)n^{.25}\le n^{.4}
+\end{equation}
+for large \(n\). Each element belongs to \(Q'\) in at most \(2D\)
+runs by the two-piece bound and the number of runs per piece. Summing
+\eqref{sparse:interval} and using \eqref{sparse:cuts} and
+\eqref{sparse:runs}, we obtain
+\begin{equation}\label{sparse:total}
+               \sum_{\text{runs}} r
+         \le O(G n^{-.12}D^9)+2D^3 W=O(D^3 G).
+\end{equation}
+
+\paragraph{The new shifts and the sum of penalties.}
+The translation of \(Q'\) in \eqref{sparse:copy} is
+\(s_{Q'}=w_P(A_l)+a(H_*)\). All its translated ranks belong to
+\(Y_{S'}\) for
+\[
+                       S'=S+(S_H-a(H_*)).
+\]
+In fact, keeping \(K\) fixed in \eqref{sparse:copy} and replacing
+\(H_*\) by any ideal of \(H\) gives another ideal in the original
+lattice, with rank in \(\mathcal I\cap Y_S\). The differences from
+the chosen rank range over \(S_H-a(H_*)\), which thus contains zero
+and lies in \(\mathcal I-\mathcal I\). Both positive and negative
+shifts are allowed. For nonempty finite integer sets \(E,F\) we have
+\(|E+F|\ge |E|+|F|-1\), by counting the union of
+\(E+\min F\) and \(\max E+F\). Since \(|S_H|\ge |H|+1\) and
+\(h\le 2^{|H|}\), it follows that
+\begin{equation}\label{sparse:factor}
+          h\rho_*^{|S'|-1}
+         \le \rho_*^{s-1}(2\rho_*)^{|H|}\le \rho_*^{s-1}.
+\end{equation}
+
+The ideals \(I_l,\ldots,I_j\) belong to the chosen copy, adding
+one element of \(Q'\) at each step. Their projections
+give a chain missing only \(|Q'|-(j-l)\le 2D\) ordinary levels
+of \(J(Q')\). Applying \eqref{sparse:penalty} at length \(r\) with
+this chain gives
+\[
+ G_r(Q')\le \iota(w_P(I_j))-\iota(w_P(I_l))+2D r^\tau .
+\]
+The first terms are lengths of disjoint ranges of cuts along
+\(\mathcal C\), with total at most \(W\). By
+\eqref{sparse:runs} and \eqref{sparse:interval},
+\begin{equation}\label{sparse:cost-sum}
+      \sum_{\text{runs}}G_r(Q')
+      \le W+O(G n^{-.12+.4\tau}D^{10})
+      \le G+O(G n^{-.039}).
+\end{equation}
+In particular this bound charges the missed levels of a projected
+chain at their penalty \(r^\tau\), regardless of the carrier gaps at
+the ends of its copy.
+
+\paragraph{Closing the induction.}
+The number of ideals at levels of a run is at most \(h|J(Q')|\)
+by its product hull. The chosen copy embeds in \(J(P)\), so its
+width is at most \(D\). On runs with \(r<n^{.06}\) this gives
+\(h|J(Q')|\le D^2r\), by counting at each weighted rank. Their total
+by \eqref{sparse:runs} is \(O(G n^{-.059})\).
+
+On all other runs we have \(D\le n^{\eta_0}\le r^\zeta\). Thus
+\eqref{sparse:smaller} applies to the chosen copy with its new shifts.
+Multiply by \(h\) and sum. The errors are at most
+\[
+              2CD n^{-.006}\sum_{\text{runs}}r
+                  =O(CG n^{-.0059})
+\]
+by \eqref{sparse:total}. For \(r\le n^{.4}\) and sufficiently large
+\(n\),
+\[
+  c_r\le 1-\tfrac12 n^{-.0004}\le c_n-\tfrac14 n^{-.0004}.
+\]
+Using \eqref{sparse:factor} and then \eqref{sparse:cost-sum}, the
+sum of the main terms is at most
+\[
+  C\rho_*^{s-1}\bigl(c_n-\tfrac14 n^{-.0004}\bigr)
+                \bigl(G+O(G n^{-.039})\bigr).
+\]
+Including the discarded blocks from \eqref{sparse:discard} and all
+the other errors, we get
+\[
+ |J(P)|\le C c_n\rho_*^{s-1}G
+          -\tfrac14 CG n^{-.0014}+O(CG n^{-.0059}),
+\]
+where \eqref{sparse:shifts} gives the saving. The score is therefore
+zero for \(G\ge n^{.8}\) and large \(n\). Recalling the bound for
+smaller \(G\) and using the cap on the exceptional event gives
+\[
+                 \mathbb E Z_n(S)
+             \le n^{.85}+2n^{-5}n^{1+\zeta}\le C n^{.9}.
+\]
+This completes the induction.
+\end{proof}
+
+\subsection{Removing the width restriction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+Take \(\mathcal I=A\), \(n=|A|\ge1\) and \(S=\{0\}\), still with
+retention probability \(p_*\). Since \(G_n(P)\le n-1\),
+Lemma~\ref{sparse:induction} gives
+\[
+                   \mathbb E M_n^*(\{0\})\le Cn+Cn^{.9}.
+\]
+For large \(n\) put \(X_0=\lceil\log n\rceil\) and use the first
+integer \(X\ge X_0\) at which \eqref{sparse:width} holds for all
+available candidates. Such an \(X\) exists since \(|P|\le n-1\).
+If \(X=X_0\), the width restriction already covers every candidate.
+For \(X>X_0\) the bound failed at \(X-1\), and the maximum size is
+at most \(n2^{\eta_0 X/2}\) by counting at each weighted rank.
+Thus the additional contribution to the expectation is at most
+\[
+            n\sum_{X>X_0}2^{\eta_0 X/2}2^{-5(X-1)}=o(1).
+\]
+For bounded \(n\) we can use \(|J(P)|\le 2^{n-1}\). This proves
+\(\mathbb E M(Y)\le C'|A|\) for an absolute \(C'\) at retention
+probability \(p_*\), including the empty carrier with maximum zero.
+
+For arbitrary \(p_i\le p_*\), first retain each \(i\in A\)
+independently with probability \(p_i/p_*\), obtaining a random
+carrier \(A'\). Sample \(A'\) independently at probability \(p_*\).
+The resulting sites have the desired joint law. Conditioning on
+\(A'\) gives \(\mathbb E M(Y)\le C'\mathbb E|A'|\), proving the
+theorem with \(C_*=C'/p_*\).
+\end{proof}
+

@@ -1,0 +1,271 @@
+\section{Progressions in the support of an ideal lattice}\label{sec:stability}
+
+Let \(H\) be a finite poset with positive integer weights \(a_x\). Write
+\[
+ h=|J(H)|,\qquad S_H=\{a(I)\mid I\in J(H)\},\qquad
+ z=|S_H|,\qquad \Delta=z-\log h.
+\]
+Let \(l\) be the length of a longest arithmetic progression in \(S_H\).
+We use \(D\) for the step of a progression under consideration, by
+default a chosen longest one. Length counts terms and steps are positive
+integers. For \(l=1\) we may take any such step. The initial segments
+of a linear extension have strictly increasing weights, so
+\[
+                  \log h\le |H|\le z-1.
+\]
+In particular \(\Delta\ge 1\), also when \(H\) is empty. The next
+estimate allows an arbitrarily small coefficient on the number of
+support points outside a longest progression.
+
+\begin{lemma}[Progression stability]\label{lem:stability}
+For every \(\alpha>0\) there is a finite constant \(C_\alpha\),
+uniform in the poset and its weights, such that
+\begin{equation}\label{eq:stability}
+                 \log h\le l+\alpha(z-l)+C_\alpha .
+\end{equation}
+\end{lemma}
+
+We first describe the case of small \(\Delta\). We then prove an
+estimate with error \(o(z)\) for general posets. To improve this error
+when \(z-l\) is small, we count ideals by their intersections
+with a large antichain.
+
+\subsection{Antichains of a common weight}
+
+For any antichain \(U\) in \(H\), let \(L\) be the set of all strict
+predecessors of members of \(U\). Then \(L\) is an ideal disjoint from
+\(U\), and \(L\cup T\) is an ideal for every \(T\subseteq U\). Hence
+\begin{equation}\label{stability:subset-sums}
+          a(L)+\Sigma(U)\subseteq S_H,\qquad
+          \Sigma(U)=\{a(T)\mid T\subseteq U\}.
+\end{equation}
+In particular \(h\ge 2^{|U|}\).
+
+\begin{lemma}[Equal weights and overlap]\label{lem:equal}
+If \(10\Delta<z+9\), then \(H\) contains an antichain of at least
+\(z+9-10\Delta\) elements of one weight. In particular the size
+is at least \(z-12\Delta\) when \(12\Delta<z\).
+
+For any antichain \(U\) of \(m\ge1\) elements of common weight \(D\),
+the support \(S_H\) contains an \((m+1)\)-term progression of step \(D\).
+An element \(x\) of weight \(a_x<D\) is incomparable with at most
+\(z-m-1\) members of \(U\).
+
+In any set of \(z\ge2\) integers, two progressions each of length
+greater than \(5z/6\) have the same step. In particular, if
+\(m+1>5z/6\), every longest progression in \(S_H\) has step \(D\).
+\end{lemma}
+
+\begin{proof}
+Put \(n=|H|\). Choose an inclusion-maximal matching of \(r\) comparable
+pairs. Each pair allows only three membership patterns in an ideal, so
+\[
+ h\le 3^r 2^{n-2r},\qquad
+ r\le\frac{n-\log h}{2-\log 3}\le \tfrac52(n-\log h),
+\]
+since \(3^5<2^8\). The unmatched elements form an antichain of size
+\[
+ m_0=n-2r\ge 5\log h-4n\ge z+4-5\Delta .
+\]
+Under \(10\Delta<z+9\) it is nonempty. Let its minimum weight be \(D\),
+of multiplicity \(m\). Add its elements in nondecreasing order of
+weight and track the subset sums. Each addition creates at least one
+sum above the old maximum \(M\). For an added weight \(b>D\), both
+\(M+b\) and \(M-D+b\) are new, since \(M-D\) was available. By
+\eqref{stability:subset-sums},
+\[
+ z\ge 1+m_0+(m_0-m),\qquad
+ m\ge 2m_0+1-z\ge z+9-10\Delta .
+\]
+
+For the second assertion, \eqref{stability:subset-sums} gives the
+progression \(a(L)+D[0,m]\), with integer intervals understood.
+If \(x\) is lighter and incomparable with \(t\) members of \(U\),
+those \(t\) elements together with \(x\) form an antichain. Its subset
+sums give two \((t+1)\)-term progressions in \(S_H\) of step \(D\),
+in different residues modulo \(D\) since \(0<a_x<D\). At least one
+of these residues differs from that of \(a(L)\). Thus
+\(z\ge (m+1)+(t+1)\), which suffices.
+
+Finally, if two steps differ, no two consecutive terms of the
+smaller-step progression can both lie on the larger-step progression.
+Their intersection has size at most \(\lceil z/2\rceil\le 2z/3\)
+for \(z\ge 2\). The stated lengths force an intersection of size
+greater than \(2z/3\).
+\end{proof}
+
+One counting consequence will be useful. Suppose a lighter element
+\(x\) lies below some member of \(U\) and is omitted from an ideal,
+or lies above some member and is included. All comparisons to \(U\)
+have the same direction, since \(U\) is an antichain. The decision on
+\(x\) fixes every comparable member of \(U\). For fixed \(x\) this
+leaves at most \((|H|-m)+(z-m-1)\le 2(z-m)\) elements to decide.
+Thus the number of ideals of \(H\) with such a decision for at least
+one lighter element is at most
+\begin{equation}\label{stability:forced}
+                            z\,2^{2(z-m)} .
+\end{equation}
+
+\subsection{A progression under bounded comparability}
+
+\begin{lemma}\label{stability:bounded}
+Let \(Q\) have \(n\) elements, each comparable with at most \(b\)
+others. With \(z=|S_Q|\), its support contains a progression of
+length at least \(n-O_b(z^{5/6})\).
+\end{lemma}
+
+\begin{proof}
+Put \(t=\lceil z^{1/6}\rceil\) and \(R=t^3\). Greedily color the
+comparability graph with \(b+1\) colors to partition \(Q\) into
+antichains. In each antichain list all elements in increasing
+weight order, with repetitions. Every element at or after the
+\(t\)-th distinct weight creates at least \(t\) new subset sums.
+For weight \(a\) and previous maximum \(M\), use \(M+a\)
+and \(M+a-a'\) for the \(t-1\) smaller weights \(a'\).
+Hence in each list at most \(z/t\) elements have to be removed
+to leave fewer than \(t\) distinct weights.
+
+Among the remaining elements keep weights occurring more than
+\((b+1)^2 t R\) times. Write \(E\) for all elements discarded in
+these two steps. Then
+\[
+  |E|\le (b+1)z/t+(b+1)^3t^2 R=O_b(z^{5/6}).
+\]
+If no weight remains, this proves the bound. Otherwise select \(R\)
+elements of each retained weight to form one antichain \(V\).
+During the greedy selection fewer than \((b+1)tR\) elements have
+been chosen, each preventing the use of at most \(b+1\) elements
+including itself.
+
+
+Let \(g\) be the greatest common divisor of the retained weights.
+Divide these weights by \(g\) and let \(B\) be the largest resulting
+integer. The normalized weights other than \(B\) generate the group
+\(\mathbb Z/B\mathbb Z\), since the normalized weights have greatest
+common divisor one. Consider the residues reachable from zero by at
+most \(j\) additions of these generators, allowing repetitions. Until
+the group is covered, the number of residues increases at every step.
+Otherwise the reachable set would be invariant under translation by
+each generator, hence under the entire group. For \(j\le R\) every
+such representation is available from \(V\) without using a copy of
+\(B\). At \(j=R\) the \(R\) copies of \(B\) then give \(R+1\)
+different sums in each of at least \(\min(B,R+1)\) residues. Thus
+\[
+            z\ge |\Sigma(V)|\ge (R+1)\min(B,R+1).
+\]
+Since \((R+1)^2>z\), we get \(B\le R\).
+
+Each residue has a representative using at most \(B-1\) additions,
+with normalized total at most \((B-1)^2\). Hence every integer in
+\([(B-1)^2,RB]\) is obtained by taking the representative of its residue
+and adding at most \(R\) copies of \(B\). This also holds for \(B=1\)
+with the empty representative. We have proved
+\[
+                       g[(B-1)^2,RB]\subseteq\Sigma(V).
+\]
+
+Let \(L_V\) and \(R_V\) be the strict predecessors and strict
+successors of \(V\), respectively. They are disjoint since \(V\) is
+an antichain. Include \(L_V\), and exclude \(R_V\) together with the
+upward closure of \(E\setminus L_V\). This excluded set misses both
+\(L_V\) and \(V\), since every element below a member of \(V\) is in
+\(L_V\) and \(V\cap E=\varnothing\). The included set is an ideal
+and the excluded set is an up-set. They have combined size at most
+\(2b|V|+(b+1)|E|\). The undecided elements outside \(V\) form an
+induced poset \(Q'\) of size \(n-O_b(z^{5/6})\), incomparable
+with \(V\). Every ideal of \(Q'\) together with \(L_V\) and an
+arbitrary subset of \(V\) gives an ideal of \(Q\).
+
+Take the partial sums in a linear extension of \(Q'\), starting at
+zero and measuring in units of \(g\). They increase by integers in
+\([1,B]\). The translates of \([(B-1)^2,RB]\) by these sums cover an
+integer interval, since \(RB-(B-1)^2+1\ge B\). It has
+at least \(|Q'|\) terms. Multiplication by \(g\) and translation by
+\(a(L_V)\) put the resulting progression in \(S_Q\).
+\end{proof}
+
+\subsection{Reduction to bounded comparability}
+
+\begin{lemma}\label{stability:coarse}
+For every \(\gamma>0\), if \(z\) is sufficiently large in terms of
+\(\gamma\), then \(\log h\le l+\gamma z\).
+\end{lemma}
+
+\begin{proof}
+Set \(p=2^{-\gamma/2}\). Over all pairs of ideals \(I\subseteq J\)
+in \(H\), choose the induced poset \(Q=J\setminus I\) maximizing
+\[
+                    p^{|Q|}|J(Q)|.
+\]
+Ideals of \(Q\) correspond exactly to ideals in this interval by
+adjoining \(I\), so their weights lie in \(S_H-a(I)\).
+Taking the whole interval as a competitor gives
+\(\log h\le |Q|+\gamma z/2\).
+
+For any \(x\in Q\), write \(d,u\) for the sizes of its principal
+down-set and up-set in \(Q\), both including \(x\). Splitting the
+interval on membership of \(x\) gives two intervals with \(d\) and
+\(u\) fewer free elements. Maximality bounds the respective fractions
+of ideals in the two intervals by \(p^d\) and \(p^u\).
+Thus \(1\le p^d+p^u\). Fix \(b\) so large that \(p+p^b<1\).
+Then \(d,u<b\) for every \(x\).
+Lemma~\ref{stability:bounded} with degree bound \(2b\) gives
+\(l\ge |Q|-O_\gamma(z^{5/6})\), as required.
+\end{proof}
+
+\subsection{Counting ideals by their trace on an antichain}
+
+\begin{lemma}\label{stability:sharp}
+If \(52(z-l)\le z+43\), then \(h\le 2^l\).
+\end{lemma}
+
+\begin{proof}
+Write \(k=z-l\). Suppose \(h>2^l\), so \(1\le\Delta<k\).
+Then \(10\Delta<z+9\), and Lemma~\ref{lem:equal} gives an
+antichain \(U\) of \(m\ge z+9-10\Delta\) elements of weight \(D\).
+Put \(q=z-m\). We have \(q\le 10k-9\) and hence
+\[
+                  z+5q+2\le 2l.
+\]
+Sort the ideals by their trace \(T\) on \(U\). Write \(R=U\setminus T\).
+Call a trace central when \(|T|,|R|\ge q\). The smallest and largest
+ideals of trace \(T\) are
+\[
+               A={\downarrow T},\qquad B=H\setminus{\uparrow R}.
+\]
+For a central trace, every \(x\in B\setminus A\) has weight at least
+\(D\). It cannot be below \(T\) or above \(R\). If it were comparable
+with a member of each, it would be strictly between two members of
+the antichain. Thus \(x\) is incomparable with at least \(q\)
+members of \(U\) and the claim follows from Lemma~\ref{lem:equal}.
+
+Deletions from \(T\) in \(A\) and additions from \(R\) to \(B\)
+give progressions of step \(D\) with endpoints
+\[
+   a(A)-D|T|,\ a(A) \qquad\text{and}\qquad a(B),\ a(B)+D|R|.
+\]
+Each has at least \(q+1\) terms and therefore meets the
+\((m+1)\)-term progression from \(U\). The three progressions
+together form one progression. As \(a(B)-a(A)\ge D|B\setminus A|\),
+we have \(l\ge 1+m+|B\setminus A|\). There are at most \(2^m\)
+central traces, each accounting for at most \(2^{l-1-m}\) ideals.
+
+For the other traces use
+\[
+  2\sum_{j<q}\binom mj\le 2\cdot 4^q(5/4)^m\le 2^{1+2q+m/2}.
+\]
+Each trace leaves at most \(|H|-m\) binary choices. Thus the
+logarithm of this second count is at most
+\[
+     1+2q+m/2+|H|-m\le (z+5q)/2\le l-1 .
+\]
+The two counts together give \(h\le 2^l\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:stability}]
+If \(64(z-l)\le z\), Lemma~\ref{stability:sharp} suffices.
+Otherwise, for \(z\) sufficiently large, Lemma~\ref{stability:coarse}
+with \(\gamma=\alpha/64\) gives \(\log h\le l+\alpha(z-l)\).
+Since \(\log h\le z-1\), a finite \(C_\alpha\) covers all remaining
+values of \(z\).
+\end{proof}

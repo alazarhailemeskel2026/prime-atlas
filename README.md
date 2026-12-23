@@ -6,6 +6,7 @@ I started Prime Atlas to see whether primes far apart on the number line could b
 
 | Research | Paper | Check the result |
 | --- | --- | --- |
+| [Erdős–Ulam problem 1183 · Part I](https://allprimes.com/erdos-1183/) | [Monochromatic sublattices · 106 pages](research/erdos-1183/Erdos1183Linear.pdf) | [Lean source and verification](research/erdos-1183/) |
 | [Dainiak’s conjecture](https://allprimes.com/dainiak/) | [Bipartite graphs · 4 pages](research/dainiak/Graphs.pdf) | [Lean proof and instructions](research/dainiak/) |
 | [Conjecture C on the hypercube](https://allprimes.com/conjecture-c/) | [Density zero for intersection sizes · 4 pages](research/conjecture-c/Density.pdf) | [Lean proof and instructions](research/conjecture-c/) |
 | [The 14-bit covering problem](https://allprimes.com/covering.html) | [The limit of four bits · 14 pages](Limits/Limits.pdf) | [Lean proof and checks](Limits/README.txt) |
@@ -13,6 +14,16 @@ I started Prime Atlas to see whether primes far apart on the number line could b
 | [Cube roots in ring class fields](https://allprimes.com/cube-roots/) | [Conjectures 7.4 and 7.7](web/cube-roots/CubicRoots.pdf) | [Verification package](web/cube-roots/CubicRoots-proof-files.zip) |
 | [The first gap on 16 points](https://allprimes.com/first-gap/) | [Cliques and finite topologies · 4 pages](research/first-gap/FirstGap.pdf) | [Examples, two exclusions and Lean witness](research/first-gap/) |
 | [Sun’s Conjecture 8.1](https://allprimes.com/sun-8-1/) | [Counterexample · 2 pages](research/sun-8-1/Sun81.pdf) | [Lean proof and instructions](research/sun-8-1/) |
+
+## Erdős–Ulam problem 1183 · Part I
+
+**A linear bound for monochromatic sublattices of the Boolean lattice** · 23 December 2026
+
+Color every subset of an $n$-element set with one of two colors. How many sets of one color can be guaranteed in a family closed under both unions and intersections? The answer is $f(n)=\Theta(n)$. One infinite sequence of colors, indexed by the size of each set, gives a linear upper bound in every dimension.
+
+This answers the first question in [Question 9.3](https://arxiv.org/pdf/2610.02833v1#page=25) and supplies the estimate in [Part I](https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/1183.lean#L33-L76). The case of closure under unions alone is separate.
+
+[Interactive example](https://allprimes.com/erdos-1183/#example) · [Paper](research/erdos-1183/Erdos1183Linear.pdf) · [Proof reader](https://allprimes.com/erdos-1183/reader.html#Erdos1183PartI:L24) · [Main theorem](research/erdos-1183/Erdos1183PartI.lean#L24) · [Verification record](research/erdos-1183/Verification.md) · [Full proof ZIP](https://allprimes.com/erdos-1183/Erdos1183-Part-I.zip)
 
 ## Dainiak’s conjecture
 
@@ -145,12 +156,12 @@ Each of the 16,384 original patterns has two starting primes whose prime positio
 
 ## Run the website locally
 
-The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, all six research papers and their downloadable proof packages. From the repository root, run
+The [web directory](web/) contains the full site, including the 3D atlas, 939 previews, the research papers and their downloadable proof packages. From the repository root, run
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,054 website files.
+Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,081 website files.
 
 I welcome independent checks and references to earlier work. [Open a GitHub issue](https://github.com/alazarhailemeskel2026/prime-atlas/issues/new) with the relevant theorem, page or example.

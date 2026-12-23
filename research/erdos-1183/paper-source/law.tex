@@ -1,0 +1,272 @@
+\section{A signing lemma with deferred decisions}\label{sec:law}
+
+We need both a deterministic guarantee on many products of gains
+and an almost unbiased product estimate on sets chosen before the
+signs are drawn. Simply conditioning on all desired bounds can
+introduce a small loss per coordinate. Even a fixed loss of this
+kind can be too large. The device used here is to allow a third
+output, zero, which contributes a factor of one. A zero is a
+decision to use more labels at a later stage.
+
+\subsection{Statement}
+
+Let \(V\) be a finite set of sites, with partitions
+\(\mathcal P_u\) indexed by dyadic \(u\ge1\), getting coarser with
+increasing \(u\). For a real subscript use the least allowed dyadic
+integer at least that large. Only finitely many levels need to be used
+in a finite application. Include singleton leaves and place a root
+above all partitions. Choose an ordering of the children at each node.
+We allow repeated partitions as distinct levels. The order on leaves
+is the induced left-to-right order.
+
+Fix a stage \(i\ge0\), and write \(n=2^i\) in this section.
+Every row \(A\) has an integer scale \(m\ge \max(m_0,n)\), a
+nonempty support \(S_A\subseteq V\) in one block of
+\(\mathcal P_{2m^{1.001}}\), a budget \(b_A\ge0\), and coefficients
+\(-1<a_{Av}<1\) for \(v\in S_A\). The row is satisfied by outputs
+\(Z_v\in\{-1,0,1\}\) if
+\begin{equation}\label{law:bound}
+         \prod_{v\in S_A}(1+\sigma a_{Av}Z_v)\le2^{b_A}
+                               \qquad(\sigma=\pm1).
+\end{equation}
+A set is \emph{separated at \(m\)} if its sites lie in distinct
+blocks of \(\mathcal P_{m^{.80}/4}\). When \(n\ge m^{.76}/2\), we
+also count any set of distinct sites as separated at \(m\).
+
+Use the following three types of rows. Each sum below is at a fixed
+scale \(m\), over rows of the indicated type through a fixed site
+\(v\). Repeated rows, if used, count with their multiplicity. Put
+\(\gamma_i=10^{-8}/(i+1)^2\).
+\begin{enumerate}
+\item Separated individual rows have separated supports of size at
+most \(m\), and \(\sum 2^{-b_A}\le2^{-m^{.91}}\).
+\item Unrestricted individual rows have support size at most \(m\)
+and \(\sum 2^{-b_A+\gamma_i |S_A|}\le2^{-m^{.91}}\).
+\item List rows have separated supports of size at most \(C m^3\)
+and \(\sum 2^{-b_A}\le2^{-m^{2.9}}\).
+\end{enumerate}
+Through any four prescribed distinct sites there are at most
+\(2^{C m^{.30}}\) individual rows of each scale. No such condition
+is needed for lists. We may also impose tests directly on the
+\emph{raw} signs \(X_v\in\{-1,1\}\) at scales \(m\) with
+\(n\le m\le n^{1.1}\), \(m\ge m_0\). Each raw test has nonempty
+support of size at most \(m\) in one \(\mathcal P_{2m^{1.001}}\)
+block and is invariant under simultaneous reversal of those signs.
+At a given scale the sum of their failure probabilities for independent
+fair signs through each site must be at most \(2^{-m^{.91}}\).
+
+\begin{lemma}\label{lem:stage}
+For all sufficiently large \(m_0\) and any such finite system,
+there is a law on \(X,Z\) with \(Z_v\in\{0,X_v\}\) satisfying
+every row and every raw test. A zero has a designated responsible
+row through its site. Put
+\(\tau_n=2^{-\max(n,m_0)^{.89}}\). For \(T\subseteq V\) and
+\(-1\le h_v\le1\),
+\begin{align}
+ \mathbb E\prod_{v\in T}(1+h_vZ_v)
+       &\le e^{2\tau_n|T|}\le2^{\gamma_i|T|/2},
+                 \label{law:unrestricted}\\
+ \mathbb E\prod_{v\in T}(1+h_vZ_v)
+       &\le \exp(m^{-6}|T|)
+      &&\text{if \(T\) is separated at \(m\ge\max(n,m_0)\)}.
+                 \label{law:separated}
+\end{align}
+For every fixed site,
+\begin{align}
+ \Pr(Z_v=0,\ \text{responsible scale }s)&\le 2^{-s^{.89}},
+                                        \label{law:scale}\\
+ \Pr(Z_v=0)&\le 2^{-\Omega(n^{1.2})}\quad(n\to\infty).
+                                        \label{law:stage}
+\end{align}
+All estimates are uniform in the finite system for a fixed \(C\).
+They hold conditionally if the inputs are specified by earlier stages
+and obey the hypotheses for every allowed earlier history.
+\end{lemma}
+
+\subsection{Reading the raw signs}
+
+Given the raw signs, start each row at the designated block
+\(\mathcal P_{2m^{1.001}}\) containing its support, with its full
+budget. Visit the children of a block successively, completing a
+child before proceeding to the next. If a row at a block \(B\)
+meets a child \(D\), pass it to \(D\) with its support restricted
+to \(D\) and with the remaining budget
+\begin{equation}\label{law:rule}
+ b_A(D)=b_A(B)-
+    \max_{\sigma=\pm1}
+       \sum_{\substack{v\in S_A\cap B\\ v\text{ in a child before }D}}
+                 \log(1+\sigma a_{Av}Z_v).
+\end{equation}
+Take the maximum over the two sums on the whole preceding part of
+\(B\) each time. Both sums can be negative, so a remaining budget can
+increase. At a leaf \(v\), set \(Z_v=X_v\) unless some budget there
+is less than one. In that case output zero and choose one offending
+row by a fixed rule. The choice to defer is made before looking at
+\(X_v\).
+
+All budgets are nonnegative. More precisely, in either orientation,
+every completed prefix of children contributes at most the incoming
+budget to its parent. This follows by induction down the tree and
+along each child list. A leaf can contribute at most one, or zero
+if deferred. Given the assertion for a prefix, the next budget is
+nonnegative, and adding this budget to the corresponding earlier
+sum in either orientation gives at most the parent budget by
+\eqref{law:rule}. Thus all rows pass.
+
+When \(v\) defers because of \(A\), summing the amounts subtracted
+along its path gives a witness
+\begin{equation}\label{law:witness}
+ \prod_{\substack{u\in S_A\\u<v}}
+       (1+\sigma_u a_{Au}Z_u)>2^{b_A-1}.
+\end{equation}
+Here \(\sigma_u\) is constant on the union of the earlier siblings
+at each step of the path, with one choice for each step. These
+unions partition the part of \(S_A\) before \(v\). From the
+introduction of a row to a leaf there are \(O(\log m)\) levels.
+Including the pivot \(v\), there are only \(m^{O(1)}\) witness
+choices per row. Count each through its full support \(S_A\), even
+though only a prefix occurs in \eqref{law:witness}.
+
+\subsection{Choosing the raw law}
+
+Put \(B=n^2\). Call a witness \emph{local} if the row is individual
+and its scale is at most \(B\). Every other witness is called
+external. In particular all list witnesses are external.
+
+Take independent fair raw signs and condition on avoiding all raw
+test failures and all local witnesses \eqref{law:witness} evaluated
+on \(X\) in place of \(Z\). Include every orientation. The product
+for any one raw witness has expectation one, hence its failure
+probability is at most \(2^{1-b_A}\). Assign twice the probability
+to each forbidden event as its local lemma charge. The incidence
+hypotheses, including the polynomial number of witnesses per
+row, bound the sum of charges through any site by \(\tau_n\) for
+large \(m_0\). All events have supports of size at most \(B\),
+and \(2\exp(-2B\tau_n)\ge1\). Thus the criterion of
+Lemma~\ref{markers:local} holds. In particular the conditioning
+has positive probability. It is vacuous if \(B<m_0\).
+
+To bound a nonnegative function from above in expectation, we may
+remove every conditioning event meeting \(T\) at a cost of at most
+\(e^{2\tau_n|T|}\) by that same lemma. Given all other raw signs,
+the raw signs on \(T\) are now independent and fair. Integrate them
+in reverse order. At the last requested site the decision to defer
+uses only earlier signs, so the factor has conditional mean one.
+All earlier requested factors are unchanged by this integration.
+Iterating proves the first bound of \eqref{law:unrestricted}.
+The second follows on increasing \(m_0\), since
+\(i\le\log\max(n,m_0)\). For \(m\le n^4\), the first bound also
+gives \eqref{law:separated}.
+
+For the remaining case, use the blocks of
+\(\mathcal P_{2B^{1.001}}\). Every conditioning event lies wholly
+in a single such block. The raw blocks are independent and the law
+on each is invariant under reversing the whole block, since all
+orientations of the raw witnesses were included. Given the earlier
+blocks, reversing a block leaves its incoming budgets unchanged.
+Only the numerical remainder passes to a child. The orientation
+attaining the maximum at an ancestor is discarded.
+Every decision within the block is equivariant under reversal, by the
+maximum in \eqref{law:rule} and the fixed rule at a leaf. One
+requested factor in the block therefore has conditional mean one.
+For \(m>n^4\) above our common cutoff,
+\[
+             m^{.80}/4>2B^{1.001},\qquad n<m^{.76}/2 .
+\]
+A separated set thus meets these blocks at most once apiece.
+Integrating the blocks in reverse order gives expectation exactly
+one. The argument with deletion also works inside a single block,
+given any earlier blocks, with the same factor per requested site.
+This last observation allows us to combine the two bounds.
+
+Apply \eqref{law:unrestricted} or \eqref{law:separated} to
+\eqref{law:witness}. The probability of a particular witness is
+at most \(2^{1-b_A}\) times the corresponding factor. For a
+separated row this factor is at most
+\(\exp(C' m^{-3})\). For an unrestricted row the extra exponent
+is already allowed in its incidence bound. Summing over rows
+through the site and their polynomially many choices gives
+\eqref{law:scale}.
+
+\subsection{Chains of deferrals}
+
+It remains to prove the stronger estimate \eqref{law:stage}. Call a
+witness active if \eqref{law:witness} holds for the outputs. If a
+deferral is caused by a local witness, at least one earlier site
+in that witness was deferred. Otherwise the same witness on the
+raw signs would have been forbidden. We select several active witnesses
+while limiting their overlap.
+
+For a set \(R\) of sites form the deterministic enlargement
+\[
+ \mathcal H(R)=R\cup
+   \bigcup_{\substack{A\text{ individual},\,m(A)\le B\\
+                      |S_A\cap R|\ge4}} S_A.
+\]
+When \(|R|\le n^{O(1)}\) it has size
+\(2^{O(n^{.60}+\log n)}\). Sum over the four sites of \(R\), the
+scales through \(n^2\), and at most \(2^{C(n^2)^{.30}}\) rows per
+choice, each with at most \(n^2\) sites.
+
+Start with \(R=\{v\}\) for the specified deferred site.
+As long as \(|R|< n^{1.5}\), take the earliest deferred site in
+\(\mathcal H(R)\) in traversal order. There is always at least one,
+namely \(v\). Record its active witness. For an external witness
+stop. For a local witness at scale \(m_j\), there is an earlier
+deferred site in the support. That site must lie outside
+\(\mathcal H(R)\). Hence this support has at most three sites in
+\(R\). Adjoin its full support to \(R\) and repeat. Each local
+step enlarges \(R\) by at least one site and at most
+\(m_j\le n^2\). At termination by size,
+\(\sum_jm_j\ge n^{1.5}-1\).
+
+Consider a fixed possible ordered list of recorded witnesses.
+Multiply their inequalities \eqref{law:witness} and apply
+Markov's inequality. From each local record remove the factors
+at previously used sites, losing at most a factor of eight per
+record in the upper bound. Every remaining site is used at most
+once. The expected product is at most \(1+o(1)\) by
+\eqref{law:unrestricted}. If there is an external record as well,
+we justify the following charges for it.
+\begin{itemize}
+\item For a separated external row at scale \(s>n^4\), remove its
+occurrences in every \(\mathcal P_{2B^{1.001}}\) block used by the
+local records. It has at most one occurrence per such block, at
+cost at most \(2^{|R|}\) in all. Integrate blocks in reverse order.
+An external factor alone costs one, and the conditional deletion
+bound on the other blocks costs \(1+o(1)\) in total.
+\item If \(s\le n^4\), remove only duplicate sites at cost at
+most \(2^{|R|}\). The retained product is on polynomially many
+distinct sites, so \eqref{law:unrestricted} again costs \(1+o(1)\).
+\item For an unrestricted external row of any size, remove duplicate
+sites as above and use the bound \(e^{2\tau_n(|R|+|S_A|)}\).
+This is at most \((1+o(1))2^{\gamma_i|S_A|/2}\).
+\end{itemize}
+Here all \(o(1)\) estimates are uniform and refer to the entire
+product for the fixed list. The selection of the list from the
+random outputs is accounted for by summing over lists.
+
+Each local record has charge at most \(8\cdot 2^{1-b_A}\), apart
+from the one overall \(1+o(1)\). Even after multiplying its charge
+by \(2^{mn^{-1/4}}\), the sum of adjusted charges for the next record
+through the current enlargement is less than \(1/2\). In fact this
+sum is bounded by
+\[
+ 2^{O(n^{.60}+\log n)}
+      \sum_{m=n}^{n^2} m^{O(1)}2^{m^{.875}-m^{.91}}.
+\]
+Here \(mn^{-1/4}\le m^{.875}\) since \(m\le n^2\).
+Summing by the number of records and removing the extra factors
+shows that stopping by size costs \(O(2^{-(n^{1.5}-1)n^{-1/4}})\).
+For the other stopping rule the additional charge for an external
+witness through the last enlargement is at most
+\[
+ 2^{O(n^{.60}+\log n)+1+n^{1.5}}
+ \left(\sum_{s>n^2}2^{-s^{.90}}+
+       \sum_{s\ge n}2^{-s^{2.89}}\right)
+          \le 2^{-\Omega(n^{1.8})}.
+\]
+Here the reductions in exponents absorb all polynomial factors.
+Summing the local prefixes again by the geometric series proves
+\eqref{law:stage}, completing the proof of Lemma~\ref{lem:stage}.
+\hfill\(\square\)

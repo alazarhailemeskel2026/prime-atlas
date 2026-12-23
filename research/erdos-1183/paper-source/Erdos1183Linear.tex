@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=6.56in,textheight=8.9in,centering,headheight=14pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{refblue}{HTML}{123F91}
+\usepackage[unicode,colorlinks=true,urlcolor=refblue,linkcolor=refblue,citecolor=refblue,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdfauthor={Alazar Hailemeskel},pdftitle={A linear bound for monochromatic sublattices of the Boolean lattice},pdfsubject={Extremal set theory and the Erdos-Ulam problem 1183}}
+\urlstyle{same}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+ {-3.2ex \@plus -1ex \@minus -.2ex}{1.6ex \@plus .2ex}%
+ {\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+ {-2.45ex\@plus -.9ex \@minus -.2ex}{1ex \@plus.2ex}%
+ {\normalfont\large\bfseries}}
+\makeatother
+\pagestyle{plain}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.16em plus .04em}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\jot}{4.3pt}
+\linespread{1.037}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=8000
+\newcommand{\PartTitle}[2]{\clearpage
+\phantomsection\addcontentsline{toc}{part}{\texorpdfstring{#1\quad #2}{#1. #2}}%
+{\centering\small\scshape Part #1\par}\vspace{3pt}
+{\centering\fontsize{19}{25}\selectfont #2\par}\vspace{5pt}}
+\begin{document}
+\input{intro}
+\PartTitle{A}{From progression estimates to sublattices}
+\input{posets}
+\input{stability}
+\input{local}
+\input{sparse}
+\input{weights}
+\input{moderate}
+\input{large}
+\input{masks}
+\PartTitle{B}{Construction of the pilot}
+\input{scales}
+\input{matrix}
+\input{cubic}
+\input{geometry}
+\input{markers}
+\input{sentinels}
+\input{forced}
+\input{law}
+\input{monitors}
+\input{moments}
+\input{references}
+\end{document}

@@ -1,0 +1,863 @@
+\section{Progression masks on moderate intervals}\label{sec:moderate}
+
+In a product with persistent factor \(J(H)\), every rank of the
+moving factor must pass the test with mask \(T+S_H\). We first
+estimate the cost of such a test, including the multiplier
+\(h=|J(H)|\). The difficult case occurs when the increase in the
+mask size barely covers \(\log h\). In that case we will count
+central assignments together across an entire cell of ordinary
+levels. This lets us pay for a full window of starts just once.
+
+\subsection{Exposure of separated translates}
+
+Choose a positive integer \(K_*\) with \(q^{K_*}\le p_*\), where \(p_*\) is from
+Theorem~\ref{thm:sparse}, and choose an integer
+\[
+ N_0\ge \max\{K_*,2K_*\log(1/p)/\omega\}.
+\]
+Fix \(\kappa>0\) with
+\(\kappa\le\min\{10^{-14}\xi,1/(100N_0)\}\).
+We take the integer \(M\) large enough that \(1/M<\sigma/100\)
+and take \(K>10M^2+10\) with \(1/K\le\kappa\).
+Further lower bounds on \(K\) below involve only the preceding
+parameters. All probabilities and expectations continue to be
+conditional on the pilot.
+
+\begin{lemma}\label{moderate:expose}
+Let \(J\) be an interval of \(r\) starts. Call a shift \(x\in W\)
+isolated if \(J+x\) is disjoint from \(J+y\) for every other
+\(y\in W\). If there are at least \(K_*\) isolated shifts, then
+\begin{equation}\label{eq:expose}
+             \mathbb E M(W,J)\le C\sum_{u\in J}P_W(u).
+\end{equation}
+If there are at least \(N_0\) shifts with mutual distances at
+least \(r\), the estimate holds with an additional factor
+\(2^{\omega |W|}\) on the right.
+\end{lemma}
+
+\begin{proof}
+Choose \(K_*\) isolated shifts and expose the signs on all other
+translates. Keep the starts that pass the exposed tests. At each
+retained start the remaining probability is the product of
+\(K_*\) probabilities and is at most \(p_*\). The remaining
+tests are independent over starts since all their input sites
+are distinct and unexposed. Apply Theorem~\ref{thm:sparse} to this
+carrier and average over the exposed signs to obtain
+\eqref{eq:expose}.
+
+For the second assertion select \(N_0\) separated shifts. Any
+other translate meets at most two selected translates, since its
+shift must be within \(r-1\) of theirs. The \(K_*\) selected
+translates with fewest contacts thus have at most
+\(2K_*|W|/N_0\) contacts in all. Remove the unselected shifts
+making these contacts. This can only increase the maximum and multiplies the
+probability at a start by at most
+\(p^{-2K_*|W|/N_0}\le 2^{\omega|W|}\). The chosen \(K_*\)
+translates are now isolated.
+\end{proof}
+
+\subsection{Progressions in a sumset}
+
+Write \(a+d[0,k-1]\subseteq T\) with \(k\ge K\), using
+integer intervals throughout. Set \(s=|T|\) and \(b=s-k\).
+For a weighted poset \(H\), including the empty poset, put
+\[
+ W=T+S_H,\qquad Z=|W|,\qquad G_1=Z-s,\qquad
+ E=Z-k-\log h.
+\]
+Use \(z=|S_H|\), \(\Delta=z-\log h\) and a longest progression
+\(b_0+D[0,l-1]\) in \(S_H\). We need \(D\) only for \(l\ge2\).
+For nonempty finite sets of integers \(A,B\), the sumset has
+size at least \(|A|+|B|-1\). The sets \(A+\min B\) and
+\(\max A+B\) meet only at \(\max A+\min B\). Hence
+\begin{equation}\label{moderate:excess}
+          G_1\ge z-1,\qquad E\ge b+\Delta-1\ge b,
+\end{equation}
+since \(h\le 2^{|H|}\le2^{z-1}\).
+
+For \(l\ge2\) write \(D/d=u/v\) in lowest terms. The \(k\)
+terms in \(T\) occupy \(\min(k,u)\) distinct residues modulo
+\(D\), and the \(l\) terms in \(S_H\) occupy \(\min(l,v)\)
+residues modulo \(d\). Adding a progression increases the size
+in each occupied residue by at least its length minus one.
+Thus
+\begin{equation}\label{moderate:residues}
+ G_1\ge\min(k,u)(l-1),\qquad Z-z\ge\min(l,v)(k-1).
+\end{equation}
+
+When \(u<M,\ v<4M,\ l\ge4M\), the sum of the two progressions
+contains a progression of step \(d/v\) and length
+\begin{equation}\label{moderate:middle}
+ m_0=(k-1)v+(l-1)u-2uv+1\ge k+l-1-2uv>0 .
+\end{equation}
+In units of \(d/v\) and after subtracting \(a+b_0\), the
+available integers are \(iv+ju\), \(0\le i<k,\ 0\le j<l\).
+In each residue modulo \(v\) the first usable \(j\) is at most
+\(v-1\) and the last is at least \(l-v\). Increasing \(j\) by
+\(v\) shifts the interval of indices in this residue by \(u\le k\),
+so there are no gaps. This covers every integer from \(uv\)
+through \((k-1)v+(l-1)u-uv\). In particular the first point
+is \(a+ud+b_0\), realized by \(i=u,\ j=0\) since \(k\ge K>M\).
+
+\subsection{The mean cost on a clean interval}
+
+Throughout, \(a\) is the first term of the specified progression.
+
+\begin{lemma}\label{moderate:sumset}
+Suppose \(d\) is sufficiently large, \(n=|I|\le d^{41}\), and
+\(I+a\) is clean at \(d\). Suppose also that \(k\le d\),
+\(h\le d^\nu\) and \(S_H\subseteq[0,d^{41}]\).
+For any interval \(J\subseteq I+[-d^{42},d^{42}]\) of \(r\)
+starts we have
+\begin{equation}\label{eq:sumset}
+       h\sum_{x\in J}P_W(x)
+          \le C r\max(1,d/r)\,2^{-k-\xi E/5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the first dyadic \(B\ge d\). For every integer step \(t\)
+in the range \(2d^{.6}\le t\le Md\), we have
+\[
+ B^{.1}\le t\le B^{50},\qquad
+ \epsilon_0\log(2t)+C_0\ge(\epsilon_0/2)\log B
+\]
+for large \(d\). Thus every length is covered at this scale by
+one of the two elementary tests. If a progression of length \(m\)
+in \(W\) starts at \(\lambda\) with
+\(|\lambda-a|\le 2d^{41}\) and has step \(t\) in this range, then
+\begin{equation}\label{moderate:full-window}
+     \sum_{x\in J}P_W(x)
+        \le C (r+d)\,2^{-m}q^{Z-m}.
+\end{equation}
+For the shorter lengths, cover \(J+\lambda\) by
+\(\lceil r/t\rceil\) windows of \(t\) starts beginning at the
+left endpoint and at successive increments of \(t\).
+Apply \eqref{eq:window} on each, using \(t\le Md\). At the
+longer lengths apply \eqref{eq:long} at each start. All origins
+are within \(B^{100}\) of \(I+a\). In both applications bound
+the unused positions of the mask by \(q\).
+
+We will choose \(m\) so that
+\begin{equation}\label{moderate:coefficient}
+            k+\log h-m\le(\xi/16)(Z-m)+O(1).
+\end{equation}
+First suppose \(l<4M\), or \(u\ge M\), or \(D<2d^{.6}\),
+using the last two alternatives only when \(l\ge2\).
+In all three cases
+\[
+             \log h\le(\xi/16)(Z-k)+O(1).
+\]
+For bounded \(l\) this follows from \eqref{eq:stability} and
+\(z-1\le Z-k\). When \(u\ge M\), use also
+\(l-1\le (Z-k)/M\) from \eqref{moderate:residues}. For the
+small step \(D<2d^{.6}\), we have
+\(v\ge d/D>d^{.4}/2>l\), since \(l\le h\le d^\nu\).
+The \(l\) translates of the \(k\)-term progression by these
+terms of \(S_H\) are in distinct residues modulo \(d\). This
+gives \(Z\ge kl\), so \(l-1\le (Z-k)/k\) suffices in place of
+the previous bound.  Take \(m=k\) at \(a\), using \(0\in S_H\).
+
+We are left with \(l\ge4M,\ u<M,\ 2d^{.6}\le D\le Md\).
+If \(v\ge4M\), use the \(l\)-term progression
+at \(a+b_0\), of step \(D<d\). Here
+\(k-1\le(Z-l)/(4M)\) by \eqref{moderate:residues}, so
+\eqref{eq:stability} gives \eqref{moderate:coefficient}. If
+\(v<4M\), take the progression of \eqref{moderate:middle},
+whose step lies in \([d/(4M),d]\) and thus exceeds \(2d^{.6}\)
+for large \(d\). Its start is \(a+id+b_H\) for \(0\le i<k\)
+and \(b_H\in S_H\), so it satisfies the required location bound.
+With \(m=m_0\), using \(z\le Z-k+1\), we have
+\[
+ k+\log h-m
+ \le \alpha(Z-m)+(1-\alpha)(k+l-m)+C_\alpha+\alpha
+ \le \alpha(Z-m)+O_{M,\alpha}(1).
+\]
+This completes the choices of \(m\).
+
+Set \(A=Z-m\) and \(B_1=k+\log h-m\), so \(A-B_1=E\).
+After multiplication by \(h\), the exponent in
+\eqref{moderate:full-window} beyond \(-k\) is
+\[
+          B_1-\xi A
+        = -\xi E/5+(1-\xi/5)B_1-4\xi A/5
+        \le -\xi E/5+O(1)
+\]
+by \eqref{moderate:coefficient} and \(0<\xi<1\).
+This proves \eqref{eq:sumset}.
+\end{proof}
+
+\subsection{A large persistent weight}
+
+The following estimate will be used for intervals longer than
+the moderate range. It controls both the gain and the shift in
+the reference interval.
+
+\begin{lemma}\label{moderate:giant}
+Let \(L\ge d^{25}\) be sufficiently large, \(s,z\le L^{2\nu}\),
+and suppose some atom of \(H\) has weight at least \(L\).
+There is a progression \(a'+d'[0,k'-1]\subseteq W\) with
+\(k'\ge k,\ d'\le d\) such that
+\begin{equation}\label{eq:giant}
+ \frac{h\,2^{-k'-\rho(Z-k')}}{2^{-k-\rho b}}
+ \le
+ \begin{cases}
+    2^{-\rho(k+z)/10}, & l<4M\ \text{or}\ G_1\ge M(l-1),\\
+    2^{-\rho(k+\Delta)/20}, & \text{otherwise}.
+ \end{cases}
+\end{equation}
+In the first case use the original progression at \(a\).
+In the second case \(D\le Md\) and the new first term has the
+form
+\begin{equation}\label{moderate:anchor}
+              a'=a+id+b_H,\qquad
+              0\le i<k,\quad b_H\in S_H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A linear extension of \(H\) gives two consecutive ideal weights
+differing by the heavy weight. The original \(k\) terms are in
+distinct residues modulo that weight since
+\(kd\le L^{2\nu+.04}<L\). Adding the pair to \(T\) thus gives
+at least one new point per such residue relative to a single
+translate. Together with \eqref{moderate:excess} and
+\eqref{moderate:residues} this gives
+\begin{equation}\label{moderate:growth}
+       G_1\ge\max(k,z-1),\qquad G_1\ge \min(k,u)(l-1).
+\end{equation}
+In the first case of \eqref{eq:giant},
+\[
+ \log h\le 4M+G_1/M+\alpha(G_1+1)+C_\alpha
+           \le \rho G_1/2
+\]
+by \eqref{eq:stability} and a sufficiently large \(K\).
+Keeping the original progression gives log ratio
+\(\log h-\rho G_1\le-\rho(k+z)/10\).
+
+In the second case \eqref{moderate:growth} forces \(u<M\), so
+\(D\le Md\). We first find a progression satisfying
+\eqref{moderate:anchor} and \(k'\ge k+l-O_M(1)\).
+If \(v<4M\) use \eqref{moderate:middle}, retaining the original
+progression if it is longer. Otherwise \(v\ge4M\) and \(D<d\).
+Consider \(T+D[0,l-1]\), temporarily omitting the translation
+\(b_0\). Decompose it into maximal runs of step \(D\) in each
+residue modulo \(D\). Each run contains points of \(T\) generating
+it, and includes \(l-1\) new points beyond its last such generator.
+There are fewer than \(M\) runs since the increase in size is
+at most \(G_1<M(l-1)\). One run contains at least \(k/M\)
+generators from the specified progression in \(T\). Differences
+between these generators are multiples of both \(d\) and \(D\),
+hence of \(vD\). Start at the first of these generators and end
+\(l-1\) steps beyond the last. This part of the run has length
+at least \((k/M-1)v+l\ge k+l\). Restoring \(b_0\) gives the
+required anchor.
+
+We also claim that
+\[
+             G_1-l\ge \max\{k/2-2,z-l-1\}.
+\]
+Split \(T\) at all gaps greater than \((l-1)D\). If there are
+at least two parts, adding \(D[0,l-1]\) keeps them disjoint and
+increases each size by at least \(l-1\). Thus
+\(G_1-l\ge\max(k-l,l-2)\ge k/2-1\). Otherwise
+\(\operatorname{diam}(T)\le s(l-1)D\le M L^{4\nu+.04}=o(L)\).
+One of the two support points witnessing the heavy weight is at
+distance at least \(L/2\) from \(b_0\). Translating \(T\) by this
+point gives a set disjoint from \(T+b_0+D[0,l-1]\), since
+\(\operatorname{diam}(T)+(l-1)D=o(L)\). Thus \(G_1\ge l-1+s\).
+The remaining lower bound follows from \eqref{moderate:growth}.
+
+The logarithm of the ratio in \eqref{eq:giant} is therefore
+\begin{align*}
+ \log h-(1-\rho)(k'-k)-\rho G_1
+   &\le O_M(1)+(z-l)-\Delta-\rho(G_1-l)\\
+   &\le O_M(1)-\rho k/4+(1-\rho/2)(z-l)-\Delta\\
+   &\le O_{M,\alpha}(1)-\rho k/4
+               -\frac{\rho/2-\alpha}{1-\alpha}\Delta .
+\end{align*}
+Here \eqref{eq:stability} gives
+\(z-l\le(\Delta+C_\alpha)/(1-\alpha)\). Increasing \(K\)
+gives the second bound in \eqref{eq:giant}.
+\end{proof}
+
+\subsection{Grouping projected levels}
+
+\begin{lemma}\label{moderate:windows}
+Let a shifted copy of \(J(Q)\) on \(Y_W\) have rank interval of
+length \(R=1+a(Q)\). Fix integers \(1\le r\le B'\), \(B'\ge3\).
+Suppose a set of ordinary levels \(j\) of \(Q\) satisfies
+\(a(U_j(Q))\le B'/8\) at each of its levels. Their ideals can
+be covered by hulls on \(Y_W\) in windows of lengths between
+\(r\) and \(B'\) whose lengths sum to \(O(R+r)\). If the
+activity bound is \(B'/8+1\), the same assertion holds for
+\(B'\ge 12\).
+\end{lemma}
+
+\begin{proof}
+If \(R\le B'\), test the whole lattice in a window of length
+\(\max(R,r)\). Otherwise fix a maximal chain and divide its
+rank interval into consecutive bands of \(\lfloor B'/3\rfloor\)
+ranks, shortening the last band if needed. For each band take
+the first and last selected levels whose chain ranks are in the
+band, omitting bands with no such level. By \eqref{posets:hull}
+the hull between these two levels has rank length at most
+\(\lfloor B'/3\rfloor+B'/4\), with at most two more ranks under
+the relaxed bound. It lies in a window of length \(B'\) inside
+the original rank interval. There are \(O(R/B')\) such windows.
+Only the end levels were used to estimate each hull.
+\end{proof}
+
+\subsection{Reduction to a simultaneous event}
+
+\begin{lemma}\label{lem:moderate}
+Estimate \eqref{eq:progression}, including its clean case, holds
+for \(n\le D_0^{41}\).
+\end{lemma}
+
+We prove Lemma~\ref{lem:moderate} in the remainder of this section.
+Recall that \(b=s-k\) and \(w=2^{-k-\rho b}\).
+
+For \(d\le d_0\) all lengths under consideration are bounded.
+Every candidate has at most \(n-1\) atoms and requires at least
+one available rank, so
+\[
+              \mathbb E M(T,I)\le 2^{n-1}\sum_{x\in I}P_T(x).
+\]
+Use \eqref{eq:cost} with \(B=d_0\), omitting \(F\) when \(I+a\)
+is clean at \(d\). This proves the required bounds for bounded
+\(d\), with constants allowed to depend on \(d_0\).
+
+Take \(d>d_0\), so \(n\le d^{41}\). By
+Lemma~\ref{lem:costs}(iii) we may assume that \(I+a\) is clean at
+\(d\) and \(w\ge d^{-.001}\). The discarded cases satisfy the
+weighted estimate, and the small-\(w\) case on a clean interval
+also satisfies the unweighted estimate. Since \(w\le f_s\),
+we have \(k\le s\le .001(\log d)/\sigma\le d^{2\nu}\).
+We will prove the stronger bounds with \(G(I+a)\) replaced
+by \(n\) throughout this clean range.
+
+For any \(J\subseteq I+[-d^{42},d^{42}]\) of length \(r\le d\)
+we first have
+\begin{equation}\label{moderate:short}
+              \mathbb E M(T,J)\le Cwd.
+\end{equation}
+The \(k\) progression shifts have disjoint translates of \(J\).
+The sum of probabilities is at most \(Cd\,2^{-k}q^b\) by
+\eqref{moderate:full-window} for the original progression.
+If \(b\le k/10\), each further shift contacts at most two
+of the progression translates, leaving at least \(k-2b\ge K_*\)
+isolated. Use the first part of Lemma~\ref{moderate:expose}.
+Otherwise \(s<11b\). Use the second part, since \(k\ge N_0\) and
+\(2^{\omega s}q^b\le 2^{-\rho b}\). This proves
+\eqref{moderate:short} and settles \(n\le d\).
+
+Let \(d<n\le d^{41}\). Use \eqref{eq:local} on the single
+interval \(I+[-d^{42},d^{42}]+a\), of length at most \(d^{50}\),
+at scale \(d\). The requisite long tests are available at the
+first dyadic \(B\ge d\), since the progression lengths used in
+Lemma~\ref{lem:local} exceed \((\epsilon_0/2)\log B\) and the
+origins are within \(B^{100}\) of \(I+a\). Use also
+Lemma~\ref{lem:concentration} at scale \(d\) centered at
+\(\min I\). These assertions hold simultaneously except with
+probability \(O(d^{-200})\). On failure bound the maximum by
+\(n\) times the largest available width on \(I\), since each
+weighted-rank fiber is an antichain. The clean second moment
+bound of Lemma~\ref{lem:costs} and Cauchy--Schwarz give expected
+cost \(O(nd^{\nu-100})=o(wn)\).
+
+On success fix any candidate \(P\) on \(Y_T\) in \(I\).
+In a product with persistent set \(H\), the moving ranks, with
+all fixed decisions included and the empty persistent ideal,
+are in \(I\cap Y_{T+S_H}\). This is because all persistent
+assignments are possible independently of the moving ones.
+It applies also to an iterated product. At a contributing level
+\(t\), we will always have \(H\subseteq U_t(P)\) as an induced
+poset. Every ideal of \(H\) extends to \(U_t(P)\) by downward
+closure, so
+\begin{equation}\label{moderate:cap}
+ |H|+1\le z\le h\le |J(U_t(P))|\le d^\nu,\qquad
+ S_H\subseteq[0,n-1].
+\end{equation}
+
+For a set of assigned ideals in a product, take all ordinary
+moving levels to which at least one of them projects. We call
+these the contributing levels in the moving factor. By
+\eqref{posets:projection}, their active sets lie in the original
+active sets for the corresponding ideals. This follows at each
+projection by varying all choices of the same moving cardinality
+and keeping the other decisions fixed. We can thus apply
+Lemma~\ref{moderate:windows} to these levels whenever the active
+totals there are sufficiently small.
+
+All our windows have length between \(d^{.9}\) and \(d^2\) and
+can be taken within \(I+[-d^{42},d^{42}]\), since before any
+padding the moving ranks lie in \(I\). By \eqref{moderate:cap}
+the masks satisfy the size and support requirements of
+Lemma~\ref{lem:concentration}.
+They contain \(a\) since \(0\in S_H\), so the structural event
+at the translate by \(a\) ensures the width cap in
+\eqref{weights:deviation}. If at most \(h_0\le h\) persistent
+assignments contribute, a window \(J\) counts at most
+\begin{equation}\label{moderate:window-count}
+ h_0\,\mathbb E M(T+S_H,J)+ w |J| d^{-.008}
+\end{equation}
+ideals assigned to its moving hull. In fact each moving ideal
+has at most \(h_0\) contributing partners, and
+\(h_0d^{-.01}/w\le d^{\nu-.01+.001}\le d^{-.008}\).
+The mean in \eqref{moderate:window-count} is the conditional
+mean for the fixed mask and window, evaluated before observing
+the signs. Simultaneity allows us to select them using the
+candidate.
+
+Count first all levels of \(P\) with \(a(U_t)\le d/8\).
+Apply Lemma~\ref{moderate:windows} to \(P\) with \(r=B'=d\).
+The total length is \(O(n)\), and \eqref{moderate:short} and
+\eqref{moderate:window-count} with empty persistent set give
+a total of \(O(wn)\).
+
+\subsection{Selecting a band of active weights}
+
+At each remaining level \(t\), group the active atoms by weight
+in bands with labels \(g=d/2^j\), \(j=0,1,\ldots\). The top
+band is \([d,\infty)\) and each other band is \([g,2g)\).
+Let \(c_g\) be the count in band \(g\). With \(c_0=10^{-3}\),
+call a band eligible when
+\[
+                      c_g\ge c_0\sqrt{d/g}.
+\]
+If none were eligible, the top band would be empty and the
+active weight would be at most
+\(2c_0 d\sum_{j\ge1}2^{-j/2}<d/8\). Choose one eligible band
+with largest count, breaking ties in favor of larger \(g\).
+In particular
+\begin{equation}\label{moderate:eligible}
+            d/g\le c_g^2/c_0^2,\qquad g\ge d^{1-3\nu},
+\end{equation}
+since \(c_g\le |U_t|\le d^\nu\).
+
+Choose \(\delta=2^{-j_0}\) with \(j_0\) a sufficiently large
+fixed integer.
+The eligible smaller bands have counts at most \(c_g\), and
+for ineligible bands we have the defining upper bound. Summing
+the two geometric series gives
+\begin{equation}\label{moderate:light}
+ \sum_{\substack{x\in U_t\\a_x<\delta g}}a_x
+ \le C\delta gc_g+C c_0\sqrt{\delta gd}
+ \le \kappa gc_g/100 .
+\end{equation}
+For the last inequality divide by \(gc_g\) and use eligibility
+to bound the result by \(C(\delta+\sqrt\delta)\) before fixing
+\(\delta\).
+
+For each \(g\), cut the ordinary levels of \(P\) just before
+every switch of an atom of weight at least \(\delta g\). Call
+the resulting intervals initial cells, and use only those
+containing a level assigned to \(g\). On such a cell \(c_g\)
+and the total \(j_g\) in strictly higher bands are constant.
+All the active atoms of weight at least \(\delta g\) are in
+the cell's persistent set \(F\). In particular \(c_g>0\)
+throughout. There is at most one more cell than the number of
+cuts, so
+\begin{equation}\label{moderate:cells}
+           \sum_{g}\ \sum_{\text{used cells at }g}g
+               \le C_\delta a(P).
+\end{equation}
+In fact each used band has at least one atom of weight
+\(\ge\delta g\), each such atom has at most two switches,
+and the sum of \(g\) for \(\delta g\le a_x\) is at most
+\(2a_x/\delta\).
+
+Apply Lemma~\ref{lem:partition} to each used cell. Every moving
+atom in the initial central product \(J(F)\times J(Q_0)\) or
+in a terminal product \(J(H)\times J(Q)\) has weight below
+\(\delta g\), because it has a switch inside the cell. For the
+same reason all atoms of \(H\setminus F\) have weight below
+\(\delta g\). We will use \eqref{moderate:light} at assigned
+levels, which need not fill the cell.
+
+\subsection{Counting a product with an exponential saving}
+
+We give a calculation for a product \(J(H)\times J(Q)\) in
+this cell. Besides terminal products we will use it for a
+second partition inside \(Q_0\). Assume \(F\subseteq H\subseteq
+U_t(P)\) at the contributing original levels, that a translate
+of \(S_F\) lies in \(S_H\), and that all moving atoms have
+weight below \(\delta g\). Write
+\[
+                 R=1+a(Q),\qquad
+                 B'=\lfloor\kappa g(k+c_g)\rfloor .
+\]
+The contributing moving active totals are at most \(B'/8\)
+by projection and \eqref{moderate:light}. Also
+\(\lfloor g\rfloor\le B'\le d^2\), since \(1/K\le\kappa\)
+and \(k,c_g\le d^{2\nu}\).
+
+There are \(k+c_g\) points spaced at least \(g\) apart in
+\(T+S_F\). Start with the original \(k\)-term progression.
+In a linear extension of \(F\), record the prefix weights just
+after each of the \(c_g\) atoms in band \(g\), and add these
+positive weights to the last progression term to continue the
+list. Consecutive increases are at least \(g\). A translate of
+the list lies in \(W\). Taking every
+\(\lceil B'/g\rceil\)-th point starting with the first gives
+at least
+\[
+       \frac{k+c_g}{\kappa(k+c_g)+1}\ge\frac1{2\kappa}\ge N_0
+\]
+points with separation at least \(B'\).
+
+Suppose the minimum window length \(r\) satisfies
+\begin{equation}\label{moderate:padding}
+ d^{.9}\le r\le B',\qquad
+ \max(1,d/r)\le C(1+Z)^6 2^{8\kappa Z}.
+\end{equation}
+Suppose also that the number \(h_0\) of persistent assignments
+being counted satisfies \(h_0\le h\) and at least one of
+\[
+             E\ge10^{-8}Z,\qquad h_0/h\le 2^{-.008Z}
+\]
+holds. Then the assigned ideals cost at most
+\begin{equation}\label{moderate:piece}
+                   Cw(R+r)(2^{-cZ}+d^{-.008})
+\end{equation}
+for some fixed \(c>0\). To prove this, use
+Lemma~\ref{moderate:windows} at \(B'\) with minimum length
+\(r\). For each window, apply Lemma~\ref{moderate:expose}
+in its separated form and then the bound \eqref{eq:sumset}
+of Lemma~\ref{moderate:sumset}. After
+division by the length and by \(w\), the mean term of
+\eqref{moderate:window-count} is at most
+\[
+ C(1+Z)^6\frac{h_0}{h}
+            2^{(\omega+8\kappa)Z-\xi E/5+\rho b}
+\]
+by \eqref{moderate:padding} and the definition of \(w\).
+Since \(E\ge b\), the last two terms in the exponent sum to
+at most \(-.199\xi E\). When \(E\ge10^{-8}Z\), this saves
+at least \(1.99\cdot10^{-9}\xi Z\) in the exponent, whereas
+\(\omega+8\kappa\le1.08\cdot10^{-12}\xi\).
+In the other case the factor \(h_0/h\) provides more than
+this saving. Absorbing the polynomial in \(Z\) leaves
+\(C2^{-cZ}\). Adding the concentration errors and summing the
+window lengths proves \eqref{moderate:piece}.
+
+For a terminal piece use its path cost \(\Psi\) and take
+\begin{equation}\label{moderate:primary-min}
+                    r=\lfloor g/(4\Psi)\rfloor .
+\end{equation}
+The bound \(\Psi\le h^8\le d^{8\nu}\) from \eqref{eq:psi}
+and \eqref{moderate:eligible} give \(r\ge d^{.9}\). Here
+\(S_H\) contains a translate of \(S_F+S_{V_*}\), and
+\(a(V_*)\le\kappa g c_g/100\) by \eqref{moderate:light}.
+Use \eqref{eq:spaced} with the \(k+c_g\) points constructed
+above to obtain \(|V_*|\le2\kappa Z\). Thus
+\[
+            \Psi\le(1+z)^4 2^{8\kappa Z},\qquad
+            d/r\le C c_g^2\Psi
+\]
+by \eqref{eq:psi} and \eqref{moderate:eligible}. This proves
+\eqref{moderate:padding}. In particular \eqref{moderate:piece}
+counts all assigned ideals of every terminal piece with
+\(E\ge10^{-8}Z\).
+
+\subsection{Structure at small excess}
+
+Fix an original level \(t\) assigned to the cell's band \(g\).
+For now \(H\) may be any induced factor with
+\(F\subseteq H\subseteq U_t(P)\). This includes every active
+atom of weight at least \(\delta g\). Suppose
+\begin{equation}\label{moderate:small}
+        E<10^{-8}Z,\qquad
+        Z<\frac{k+z}{1-10^{-8}},
+\end{equation}
+where the second inequality follows from the first and
+\(\log h\le z\).
+
+If \(z\le .01 k\), then \(Z<1.02k\). Every atom weight in
+\(H\) is divisible by \(d\). Otherwise two consecutive prefix
+weights of a linear extension would differ by a nonmultiple of
+\(d\), giving two disjoint translates of the \(k\)-term
+progression in \(W\). Since the selected band is represented
+in \(F\), we must have \(g=d\), and then \(H=F\) as every atom
+outside \(F\) in \(U_t(P)\) weighs less than \(\delta d\).
+
+Suppose instead \(z>.01 k\). Now \(Z<102z\), so
+\(\Delta\le E+1\le .000003z\) by \eqref{moderate:excess},
+on taking \(K\) sufficiently large. Lemma~\ref{lem:equal}
+gives an antichain of \(m\ge .9999z\) atoms of a common
+weight. Denote this weight by \(D\), which also agrees with
+the step of a longest progression by the overlap assertion of
+that lemma. The antichain supplies an \((m+1)\)-term
+progression in \(S_H\). Again write \(D/d=u/v\) in lowest terms.
+
+The sum of this progression and the specified one in \(T\)
+has exactly
+\begin{equation}\label{moderate:rectangle}
+                 k(m+1)-(k-u)_+(m+1-v)_+
+\end{equation}
+points, with \(x_+=\max(x,0)\). In the rectangle
+\(0\le i<k,\ 0\le j\le m\) join each pair \((i,j)\) to
+\((i+u,j-v)\) when both belong to the rectangle. Equal sums
+are precisely the connected components, since all relations
+between the two steps are integer multiples of this primitive
+one and all intermediate pairs stay in the rectangle. The
+components are paths, so their number is the vertex count
+minus the edge count, giving \eqref{moderate:rectangle}.
+
+We have \(Z-k-m\le .001z\) by \eqref{moderate:small},
+\(k<100z\) and the lower bound on \(m\). For \(u\ge2\)
+expression \eqref{moderate:rectangle} is at least its value
+\(k+2m\) at \(u=2,v=1\), which is impossible. Hence \(u=1\),
+and the same formula yields
+\[
+       (k-1)(\min(v,m+1)-1)\le Z-k-m\le .001z .
+\]
+The minimum cannot be \(m+1\), so
+\(D=d/v\) with \(v\le1+.001z/(k-1)\).
+The band \(g_D\) containing \(D\) satisfies
+\(d/g_D\le2v\), and its count at level \(t\) is at least
+\(m\ge c_0\sqrt{2v}\). It is eligible. If \(g_D\ne g\)
+then \(c_g\le |H|-m\le z-m<m\), contradicting the maximal
+count rule. Thus \(g_D=g\) and all these antichain atoms
+belong to \(F\).
+
+In particular \(S_F\) contains an \((m+1)\)-term progression
+of step \(D\), by including the strict predecessors of the
+antichain and varying the antichain freely. Since \(v\le m+1\),
+the sum with the specified progression fills a progression in
+\(T+S_F\) of step \(D\ge g\) and length
+\begin{equation}\label{moderate:dominant}
+               m+1+(k-1)v\ge k+m>.99Z .
+\end{equation}
+Here the successive intervals of indices starting at \(iv\)
+have no gaps.
+
+Return to a terminal piece satisfying \eqref{moderate:small}.
+When \(z\le .01k\) we found \(H=F\), so there are no noncentral
+ideals by Lemma~\ref{lem:partition}. When \(z>.01k\), each noncentral
+ideal makes an exceptional decision on some atom of
+\(H\setminus F\) comparable to \(F\). Its weight is below
+\(\delta g<D\). By Lemma~\ref{lem:equal} it is incomparable
+to at most \(z-m-1\) of the antichain atoms. All comparisons
+to \(F\) have the same direction by convexity of \(F\).
+Omitting a predecessor forces exclusion of every comparable
+antichain atom, and including a successor forces their inclusion.
+For each possible exceptional atom the free decisions are thus
+at most \(|H|-m+z-m-1\). The number of persistent assignments
+among all noncentral ideals is bounded by
+\[
+            h_0\le z\,2^{2(z-m)}
+                  \le h\,2^{-.9z}\le h\,2^{-.008Z},
+\]
+using \(\log h=z-\Delta\) and \(Z<102z\).
+The whole terminal product is available, so even for this
+restricted count the moving mask is \(T+S_H\).
+Formula \eqref{moderate:piece} with \eqref{moderate:primary-min}
+therefore counts the noncentral ideals from the second case.
+
+\subsection{Pooling the central assignments}
+
+For each used cell, collect all its remaining assigned ideals,
+namely the central ones from terminal pieces satisfying
+\eqref{moderate:small}. If any occur, use the single central
+product \(J(F)\times J(Q_0)\) of the initial cell. Denote its
+persistent parameters by
+\(h_F,z_F,\Delta_F,W_F=T+S_F,Z_F,E_F\) and put
+\(R_0=1+a(Q_0)\). We will show that the pooled count is at most
+\begin{equation}\label{moderate:pool}
+          Cw(R_0+g)(2^{-c j_g}+d^{-.007})
+\end{equation}
+for a possibly smaller fixed \(c>0\).
+
+Choose one contributing terminal piece to certify two properties
+of the common factor \(F\). First, \(W_F\) has at least \(K_*\)
+isolated shifts for every interval of length at most \(\lfloor
+g\rfloor\). Second,
+\begin{equation}\label{moderate:pool-loss}
+                 d/g+j_g\le C(1+E_F).
+\end{equation}
+In the case \(z\le .01k\), we have \(F=H,\ g=d,\ j_g=0\).
+There are at least \(k-2(Z-k)>.96k\) isolated original shifts
+since each of the other \(Z-k\) translates can contact at
+most two of them. This proves both properties in that case.
+
+In the other case \(W_F\) contains the progression in
+\eqref{moderate:dominant} and \(Z_F\le Z\), since a translate
+of \(S_F\) lies in \(S_H\). Of the more than \(.99Z\)
+progression shifts, at most \(2\cdot .01Z\) can have contacts
+at length \(\lfloor g\rfloor\), proving the first property.
+Also \(z_F\le z\) and \(\log h_F\ge m\), so
+\(\Delta_F\le z_F-m\le .001z_F\). Apply Lemma~\ref{lem:equal}
+inside \(F\) to obtain a new antichain of size
+\(m_F\ge z_F-12\Delta_F\). It has weight \(D\) per atom,
+because its progression and the previous one both have length
+greater than \(5z_F/6\) in \(S_F\). The \(j_g\) atoms in
+higher bands belong to \(F\) and lie outside this antichain,
+so \(j_g\le12\Delta_F\).
+
+We have \(m_F+1\ge v\) since \(m_F\ge .988z_F\),
+\(z_F\ge m+1\) and \(v\le1+.001z/(k-1)\).
+Thus \(Z_F\ge m_F+1+(k-1)v\), giving
+\[
+ (v-1)(k-1)\le E_F+\log h_F-m_F
+     \le E_F+12\Delta_F\le13(E_F+1).
+\]
+The last inequality uses \eqref{moderate:excess} for \(F\).
+Since \(d/g\le 2v\), this proves \eqref{moderate:pool-loss}.
+Both properties now apply to the whole pool.
+
+Project the pooled ideals to \(J(Q_0)\), counting all their
+contributing levels \(j\) with \(a(U_j(Q_0))\le g/8\) first.
+Use Lemma~\ref{moderate:windows} with \(B'=r=\lfloor g\rfloor\),
+using its relaxed endpoint bound to accommodate rounding.
+For each such window use \eqref{eq:expose} with the isolated
+shifts just proved and then \eqref{eq:sumset} for \(F\).
+The mean cost per rank, including \(h_F\), is at most
+\[
+ Cw (d/g)2^{-\xi E_F/5+\rho b}
+ \le Cw(1+E_F)2^{-.199\xi E_F}
+ \le Cw 2^{-c j_g}
+\]
+by \eqref{moderate:pool-loss} and \(E_F\ge b\).
+The total length is \(O(R_0+g)\). With
+\eqref{moderate:window-count} this gives \eqref{moderate:pool}
+for these levels with error exponent \(.008\).
+
+\subsection{A second partition inside the pool}
+
+All atoms of \(Q_0\) have weight below \(\delta g\).
+At each remaining contributing level \(j\) of \(Q_0\) the
+active weight exceeds \(g/8\). Hence for some band
+\([y,2y)\), \(y=g/2^i<\delta g\), its active count in \(Q_0\)
+satisfies
+\begin{equation}\label{moderate:secondary}
+                      c'_y\ge c_0\sqrt{g/y}.
+\end{equation}
+Otherwise the active weight would be at most
+\(2c_0 g\sum_{i\ge1}2^{-i/2}<g/8\).
+Choose one such band for each level, using the same choice
+for all ideals projecting to that level.
+
+For each \(y\) cut the ordinary levels of \(Q_0\) just before
+switches of atoms of weight at least \(y\). Keep the cells
+used by these choices. Within each such cell \(c'_y\) is
+constant and all its counted atoms are persistent. Apply
+Lemma~\ref{lem:partition} there and denote the terminal factors
+by \(H',Q'\), with path cost \(\Psi'\).
+For a terminal piece with contributions, combine the two
+persistent factors into
+\[
+         H=F\sqcup H',\qquad
+         h=h_F|J(H')|,\qquad S_H=S_F+S_{H'} .
+\]
+The union is disjoint with all cross pairs incomparable by
+the definition of \(Q_0\). At each contributing pair of levels
+\(j,t\), with \(j\) the projection of the original level \(t\)
+for some assigned ideal, we have
+\[
+    H'\subseteq U_j(Q_0)\subseteq U_t(P),\qquad
+    F\subseteq U_t(P).
+\]
+Thus \eqref{moderate:cap} holds for this \(H\), which contains
+every active atom at \(t\) of weight at least \(\delta g\).
+
+We claim that \(E\ge10^{-8}Z\) for this combined factor.
+Otherwise \eqref{moderate:small} holds and the preceding
+structure argument applies at \(t\). The first case would give
+\(H=F\), impossible since \(|H'|\ge c'_y>0\). The second case
+would give \(m\ge .9999z\) antichain atoms of weight \(D\ge g\)
+in \(F\). Any atom of \(H'\) is lighter and incomparable to
+all of them, contradicting the upper bound \(z-m-1<m\) in
+Lemma~\ref{lem:equal}. This proves the claim.
+
+Apply \eqref{moderate:piece} with \(Q'\) moving, the same
+\(B'=\lfloor\kappa g(k+c_g)\rfloor\), and minimum length
+\(r'=\lfloor y/(4\Psi')\rfloor\).
+To check \eqref{moderate:padding}, first observe that
+\[
+ g/y\le(c'_y/c_0)^2,\qquad c'_y\le z\le d^\nu,\qquad
+ \Psi'\le |J(H')|^8\le d^{8\nu}.
+\]
+Together with \eqref{moderate:eligible} these imply
+\(d^{.9}\le r'\le B'\) and \(d/r'\le Cc_g^2(c'_y)^2\Psi'\).
+By \eqref{moderate:light},
+\(a(H')\le\kappa g c_g/100\). Add the \(k+c_g\) separated
+points of \(T+S_F\) to \(S_{H'}\). Each sum occurs at most
+\(1+a(H')/g\) times, so
+\[
+       |H'|+1\le |S_{H'}|
+       \le \frac{1+a(H')/g}{k+c_g}\,Z\le 2\kappa Z .
+\]
+The new persistent sets in the secondary partition are
+disjoint subsets of \(H'\), so the definition of \(\Psi'\)
+gives \(\log\Psi'\le4|H'|\le8\kappa Z\). This proves
+\eqref{moderate:padding} for \(r'\). The active weight bound
+for the final moving levels follows by projecting twice in
+\eqref{posets:projection} and using \eqref{moderate:light}.
+
+Write \(1+a(Q')+r'\) in the bound \eqref{moderate:piece}
+as the sum of \(1+r'\) and \(a(Q')\). For the former terms
+we have \(Z\ge j_g\), since \(F\) contains all the higher
+active bands. On each used secondary cell,
+\(\sum(1+r')=O(y)\) over the contributing terminal pieces,
+by \eqref{eq:psi} and \(r'\ge1\). The sum of \(y\) over
+these cells and bands is \(O(a(Q_0))\), by the switch count
+of \eqref{moderate:cells} with cutoff \(y\) inside \(Q_0\).
+These terms thus cost at most
+\[
+             Cw a(Q_0)(2^{-c j_g}+d^{-.008}).
+\]
+
+For the \(a(Q')\) terms, at fixed \(y\) each atom of \(Q_0\)
+appears in at most two moving factors since it has a switch
+inside each corresponding piece. Furthermore \(Z\ge c'_y\)
+as well as \(Z\ge j_g\), so
+\[
+   2^{-cZ}\le 2^{-c j_g/2}2^{-c c'_y/2},\qquad
+   \sum_{y<\delta g}2^{-c c_0\sqrt{g/y}/2}=O(1)
+\]
+over the geometric sequence of labels \(y\). The error
+\(d^{-.008}\) is summed over only \(O(1+\log d)\) possible
+occupied bands, as the weights are positive integers.
+Combining these bounds with \eqref{moderate:secondary} and
+the earlier count at active weight at most \(g/8\) proves
+\eqref{moderate:pool}, after decreasing \(c\) if necessary.
+
+\subsection{Summing the primary bands}
+
+It remains to sum \eqref{moderate:piece} at the primary
+terminal pieces and \eqref{moderate:pool} once per initial
+cell. In the first bound \(Z\ge j_g\), and
+\(\sum(1+r)=O(g)\) within a cell over the contributing pieces
+by \eqref{moderate:primary-min} and \eqref{eq:psi}.
+In the second bound \(1+g=O(g)\) by
+\eqref{moderate:eligible}. The terms from these lengths cost
+\(O(wn)\) in total by \eqref{moderate:cells}.
+
+For the terms involving \(a(Q)\) or \(a(Q_0)\), charge each
+moving atom to one of its switches inside the corresponding
+piece or cell. At any fixed switch of a given atom, each band
+can produce at most one terminal charge and one central charge,
+since within a band the cells partition the levels and so do
+the terminal pieces. Every charged band has a positive active
+count at the switch level itself. In fact a moving atom on
+an interval of levels \([l_1,l_2]\) has a switch in
+\((l_1,l_2]\), and the active counts of the charged band and
+all higher ones are constant throughout its cell, with cuts
+made just before switch levels. Order the distinct charged
+bands at the switch from largest to smallest. For each such
+band \(j_g\) is at least the number of earlier bands, since
+each earlier band supplies a distinct active atom. Hence the
+sum of the factors \(2^{-c j_g}\) at this switch is bounded
+by a geometric series. The errors contribute at most
+\(O((1+\log d)d^{-.007})\) there.
+
+Each atom has at most two switches. The total moving cost
+is therefore \(O(w a(P))=O(wn)\). Together with the count
+for small active weight, this bounds every candidate on the
+simultaneous event. Including the expected cost on failure
+and the cases settled at the start proves
+Lemma~\ref{lem:moderate}.
+
+

@@ -1,0 +1,323 @@
+\section{Separation of the auxiliary symbols}\label{sec:sentinels}
+
+A sentinel at an enlarged letter either forces one of the two signs
+or leaves the choice to the stages of the construction. A small fixed
+error in either forcing probability could accumulate exponentially
+over a word. To avoid such an error we give every letter a symbol
+in a finite cyclic group. Two symbols force the two signs. We choose
+the restrictions so that a common translation preserves each of them.
+This fixes the one-site distributions exactly. We next show how to
+control products involving sites in different classes.
+
+\subsection{Uniform marginals and separated products}
+
+Let \(G\) be a cyclic group of order \(N\ge 3\), let \(p=1/N\), and
+write \(\nu\) for independent uniform symbols \(\eta_v\in G\)
+on a finite set \(\mathcal V\). A finite family \(\mathcal A\) of forbidden
+events is given. Each event \(A\) is determined by the variables on a
+nonempty support \(S_A\), with \(u_A=|S_A|\). For two configurations
+\(X,Y\), let \(D_A(X,Y)\) denote the event that some choice of
+\(X_v\) or \(Y_v\) at each \(v\in S_A\) realizes \(A\).
+The choices can differ from site to site.
+
+\begin{lemma}\label{lem:calibration}
+Suppose each forbidden event is invariant under translating all its
+symbols by a common group element. Fix \(c_s>0\) and
+\(0<\tau\le\min(1/8,c_s/128)\). Suppose there are weights
+\(w_A\) with
+\begin{equation}\label{sentinels:hypotheses}
+ \begin{gathered}
+ (\nu\otimes\nu)(D_A)\le e^{-w_A},\qquad
+ w_A\ge\max\{c_s u_A,32(1+\ln(1/p))\},\\
+ \sup_{v\in\mathcal V}\ \sum_{A:\,v\in S_A}e^{-w_A/16}\le\tau .
+ \end{gathered}
+\end{equation}
+The law \(\mu\) obtained by conditioning \(\nu\) on avoiding all
+forbidden events exists and has uniform one-site marginals. Take
+any partition of \(\mathcal V\) into classes. Suppose \(w_A\ge W\)
+whenever \(S_A\) meets two different classes, with \(W\ge0\).
+If \(T\subseteq\mathcal V\) contains at most one site in each class,
+then for all nonnegative functions of a single symbol,
+\begin{equation}\label{sentinels:projection}
+ \mathbb E_\mu\prod_{v\in T} f_v(\eta_v)
+ \le \exp\bigl(C_p |T|e^{-W/2}\bigr)
+       \prod_{v\in T}\mathbb E_\mu f_v(\eta_v),
+ \qquad C_p=1+1/p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Local estimates with pins.}
+For a subfamily \(\mathcal F\) put
+\(G_{\mathcal F}=\bigcap_{A\in\mathcal F}A^c\).
+We may fix prescribed values at a set \(I\) of sites provided
+\(|I\cap S_A|\le1\) for \(A\in\mathcal F\).
+Write \(\nu^I\) for the product law with these values fixed.
+Each atom at a single site under \(\nu\) has probability at least \(p\).
+Since taking the first copy throughout is allowed in \(D_A\), we have
+\[
+ \nu^I(A)\le p^{-1}\nu(A)\le p^{-1}e^{-w_A}
+     \le z_A e^{-2\tau u_A},
+ \qquad z_A=e^{-7w_A/8}.
+\]
+The last inequality uses
+\(\ln(1/p)+2\tau u_A\le w_A/32+w_A/64\).
+The sum of the \(z_B\) over neighbors of \(A\) in the support
+intersection graph is at most \(\tau u_A\).
+Thus \(1-z_B\ge e^{-2z_B}\) gives the local lemma criterion with
+charges \(z_A\).  Lemma~\ref{markers:local} applies to the remaining
+independent variables, using the original supports as supersets if some
+coordinates are pinned.  In particular \(G_{\mathcal F}\) has positive
+probability, and each \(A\in\mathcal F\) has conditional probability at
+most \(z_A\) given avoidance of any subfamily of
+\(\mathcal F\setminus\{A\}\).  For \(\mathcal B\subseteq\mathcal F\)
+and any event \(E\), this gives
+\begin{equation}\label{sentinels:deletion}
+ \nu^I(E\mid G_{\mathcal F})
+ \le \exp\left(2\sum_{A\in\mathcal F\setminus\mathcal B}z_A\right)
+              \nu^I(E\mid G_{\mathcal B}).
+\end{equation}
+To see the factor, impose the missing conditions one at a time.
+Each has conditional probability at least \(1-z_A\) of being satisfied.
+
+In particular the unpinned avoidance law for any subfamily exists. It is
+invariant under a common translation, so its one-site marginals are
+uniform. This applies to the full law \(\mu\) and to the law
+obtained by omitting any constraints.
+
+\emph{Comparison of two avoidance laws.}
+Fix the partition, \(T\), and a prescription \(s_T\) on \(T\).
+Call an event marked in this proof if its support meets \(T\) at least
+twice.  Let \(\mathcal U\) consist of the unmarked events and put
+\(\pi=\nu(\,\cdot\mid G_{\mathcal U})\).
+Every partial prescription on \(T\) has positive \(\pi\)-probability by
+the pinned estimate.  Each marked event has \(w_A\ge W\), so
+\[
+ \sum_{A\notin\mathcal U} z_A
+ \le e^{-13W/16}\sum_{v\in T}\sum_{A:\,v\in S_A}e^{-w_A/16}
+ \le \tau |T|e^{-13W/16}.
+\]
+Here and below the event indices run over \(\mathcal A\).
+It follows from \eqref{sentinels:deletion} that
+\begin{equation}\label{sentinels:relaxation}
+ \mu(\eta_T=s_T)
+ \le \exp\bigl(2\tau |T|e^{-13W/16}\bigr)\pi(\eta_T=s_T).
+\end{equation}
+
+For \(J\subset T\) and \(v\in T\setminus J\), draw independently
+\[
+ X\sim\pi(\,\cdot\mid \eta_J=s_J),\qquad Y\sim\pi .
+\]
+Form a hypergraph with edge \(S_A\) for each \(A\in\mathcal U\)
+for which \(D_A(X,Y)\) holds. If the component of \(v\) is
+disjoint from \(J\), exchange \(X\) and \(Y\) throughout this
+component. Otherwise keep both configurations unchanged.
+The unordered pairs of symbols stay fixed. This preserves the
+hypergraph. For each edge, the configurations are either exchanged
+on the whole support or left in place on it. For any absent edge no
+mixture can violate its constraint. Thus the map is an involution
+preserving the avoidance requirements and the pins. It preserves the
+law of the pair, which is uniform on the admissible pairs.
+
+On the exchange event the indicators of symbol \(s_v\) at \(v\) are
+interchanged. Their difference has expectation zero there. With
+\(\mathcal C_v\) the event that the component meets \(J\), we obtain
+\begin{equation}\label{sentinels:swap}
+ \left|\pi(\eta_v=s_v\mid \eta_J=s_J)-p\right|
+ \le \Pr(\mathcal C_v).
+\end{equation}
+
+\emph{Paths between classes.}
+If \(\mathcal C_v\) occurs, choose a shortest sequence of
+present edges \(A_1,\ldots,A_h\) starting with \(v\in S_{A_1}\),
+with successive supports intersecting and the last support meeting
+\(J\). Nonconsecutive supports are disjoint, since an intersection
+would give a shorter sequence. Some edge has weight at least \(W\),
+since the sequence must leave the class of \(v\).
+
+For this fixed sequence select the parity of the indices with the
+larger total weight, breaking ties arbitrarily.  Write \(w\) for this
+total and \(U\) for the union of the selected supports.  Then
+\[
+ w\ge W,\qquad 2w\ge\sum_{i=1}^h w_{A_i},\qquad |U|\le w/c_s .
+\]
+For an upper bound require only the selected edges to be present.
+In both copies delete the avoidance conditions touching \(U\), keeping
+the pins in the first copy.  The charge sum for each deletion is at
+most \(\tau |U|\). By \eqref{sentinels:deletion} each original law
+has density at most \(\exp(2\tau |U|)\) relative to its relaxed law.
+The independent product therefore costs at most
+\(\exp(4\tau |U|)\le\exp(4\tau w/c_s)\).  On \(U\) the resulting law is
+the product of the original independent coordinates with the indicated
+pins, since all retained conditions use only sites outside \(U\).
+
+The selected supports are disjoint and each has at most one pin
+in the first copy. Its probability of presence is at most
+\(p^{-1}e^{-w_A}\). Multiplying
+over the disjoint supports and using \eqref{sentinels:hypotheses}
+bounds the probability for the sequence by
+\[
+ \exp(4\tau w/c_s-w+w/32)
+ \le e^{-7w/8}
+ \le e^{-W/2}\prod_{i=1}^h e^{-3w_{A_i}/16}.
+\]
+The last step uses \(W/2+(3/16)\sum_i w_{A_i}\le7w/8\).
+
+For the sum of these products, allow every sequence with consecutive
+supports intersecting.  Starting at any vertex, choose an incident
+edge and then a vertex of that edge to continue from.  Allow this
+vertex choice on the last edge too, which only increases the sum.
+The cost of each step after extracting \(e^{-W/2}\) is at most
+\[
+ R=\sup_z\sum_{A:\,z\in S_A}u_A e^{-3w_A/16}
+ \le \tau\sup_{u>0} u e^{-c_s u/8}
+ =\frac{8\tau}{e c_s}<\frac12 .
+\]
+Thus the right side of \eqref{sentinels:swap} is at most
+\(e^{-W/2}\sum_{h\ge1}R^h\le e^{-W/2}\).
+It follows that the conditional probability at \(v\) is at most
+\(p\exp(e^{-W/2}/p)\).
+Multiplying over any ordering of \(T\) and using
+\eqref{sentinels:relaxation}, we obtain
+\[
+ \mu(\eta_T=s_T)\le p^{|T|}
+       \exp\bigl((2\tau+1/p)|T|e^{-W/2}\bigr).
+\]
+Multiplication by \(\prod_{v\in T} f_v(s_v)\) and summation over
+\(s_T\) prove \eqref{sentinels:projection}.
+\end{proof}
+
+\subsection{Few starts with many prescribed classes}
+
+For a scale \(m\), the \emph{upper sentinel class} of an enlarged
+letter is its projection to all entries of \(K^+\) at indices
+at least \(m^{.9}\).  On a regular word these classes are distinct,
+since they include the slow projections \(V_{m/L}\).  The choice of
+frequencies in \eqref{eq:aux} will control the number of classes that
+a new word can share with a list of earlier words.  In making the
+choice we use only the slow keys, which are already fixed.
+
+\begin{lemma}\label{lem:aux}
+For sufficiently large \(m_0\), in each finite interval there is a
+single choice of the auxiliary grid
+frequencies such that the following holds simultaneously for
+\(m\ge m_0\), \(2^{m-1}<d\le 2^m\), and \(bcm\le k\le 2\alpha m\).
+Fix any list of at most \(km^2\) upper sentinel classes at scale \(m\).
+In any window of \(d\) consecutive starts, the fraction yielding
+ordinary regular words of length \(k\) at step \(d\) with at least
+\(\lceil m^{.985}\rceil\) positions in the listed classes is at most
+\(2^{-80k}\).  Only words contained in the finite interval are counted,
+and the denominator is the full \(d\).
+\end{lemma}
+
+\begin{proof}
+Take the largest dyadic index \(\ell\le m/L\). For \(m_0\)
+sufficiently large, \(m^{.9}<m/(2L)\le\ell\). Write
+\[
+ h=\lfloor\ell^{.02}\rfloor,\quad H=2^\ell,\quad P=2^h,\quad
+ N=2^{(C-1)\ell-h},\quad D=HPN=2^{C\ell}.
+\]
+Each frequency is drawn from \(\{j/D:0\le j<N\}\).
+Here \(P\ge8\) and \(HN\ge2^m\) by the choice of \(C\).
+
+\emph{One difference.}
+For an integer \(HP\le r<2^m\), a uniform grid draw satisfies
+\[
+                  \Pr\{\|r\theta\|_{\mathbb T}\le 2/P\}\le16/P
+\]
+where the norm is distance to the nearest integer. To see this, count
+\(0\le j<N\) for which \(|rj-zD|\le2HN\) for some integer \(z\).
+Such \(z\) are nonnegative and smaller than \(r/(HP)+1\).
+There are at most \(3r/(HP)\) choices. For each, the interval
+of possible \(j\) has at most \(1+4HN/r\le5HN/r\) integers.
+The product is at most \(15N/P\).
+
+\emph{The finite events.}
+Put \(t=\lceil m/(8h)\rceil\). Then \(th\ge m/8\) and, uniformly
+in the given range,
+\[
+ t=O_L(m^{.98}),\qquad t\le\lceil m^{.985}\rceil\le k,\qquad
+ t\log m=o(k).
+\]
+Each upper sentinel class determines \(V_\ell\) and \(A_\ell\).
+The \(V_\ell\) on a regular word are distinct because they
+determine \(V_{m/L}\).
+
+For each \(m,k\), list the distinct ordered tuples
+\(\mathbf V=(V^{(1)},\ldots,V^{(t)})\) of values of \(V_\ell\) that occur at
+\(t\) increasing positions of any ordinary regular slow word in the
+interval with these parameters.  We allow every admissible step and
+start, keeping each tuple only once for this \(m,k\).  The list is
+determined before any auxiliary frequencies are drawn.  It is finite
+even over all \(m,k\), since \(bcm\ge3\) for large \(m_0\) and the
+step of any word counted is at most the diameter of the interval.
+Choose the frequencies independently and uniformly on their grids
+for all pairs \((\ell,V)\) used by the tests.  All other frequencies
+may be assigned arbitrary grid values.
+
+For one tuple let \(Z\) count the integers \(HP\le r<2^m\)
+for which \(\|r\theta_{\ell,V^{(i)}}\|_{\mathbb T}\le2/P\) at
+every entry \(i\). By independence for fixed \(r\), summing
+over differences and applying Markov's inequality,
+\[
+  \Pr\{Z>2^{m-m/16}\}\le2^{m/16}(16/P)^t
+          \le 2^{-m/16+4t}\le 2^{-m/20}.
+\]
+
+\emph{Simultaneous selection.}
+For fixed \(m,k\) we count tests through a given frequency variable
+\((\ell,V)\).  Anchor a slow word at an occurrence of \(V_\ell=V\).
+By Lemma~\ref{lem:slow}, completing the anchor at indices below
+\(\ell\) costs at most \(1.01c\ell+o(m)\) bits.  An ordinary slow
+word through this completed letter costs at most \(1.02cm+o(m)\)
+further bits, with no restriction on the anchor position.
+The anchor position and the \(t\) tuple positions cost at most
+\((t+1)\log k=o(m)\) bits.  In particular the number of tests
+through the variable is at most
+\[
+ 2^{10cm+2k+o(m)} .
+\]
+This counts slow tuples alone.  There is no factor for the size of
+the ambient interval or for any list of prescribed classes.
+
+Even after summing over lengths this is at most \(2^{m/1000}\),
+since \(c<10^{-8}\) and \(k\le2\cdot10^{-5}m\).
+Give each forbidden event \(Z>2^{m-m/16}\) charge \(2^{-m/32}\).
+The charge sum through any input is at most
+\[
+         \sigma=\sum_{m\ge m_0}2^{m/1000-m/32}
+                      =o_{m_0\to\infty}(1).
+\]
+Thus the product of one minus the charges over neighbors is at least
+\(\exp(-2t\sigma)\). Since \(t=o(m)\), the event probability is at
+most \(2^{-m/32}\exp(-2t\sigma)\) for sufficiently large \(m_0\).
+Lemma~\ref{markers:local} supplies a common choice avoiding all
+the events.
+
+\emph{All windows at once.}
+Fix \(t\) positions and prescribe their upper classes. If the slow
+tuple is never realized there is nothing to prove. Otherwise, in any
+window with matching starts at the given step, take the least one
+\(x_0\). At another matching start \(x\), corresponding terms differ
+by \(r=x-x_0\). Their rounded arguments differ by \(r\) with
+error at most \(H\). At each prescribed position both words use
+the same frequency \(\theta_i=\theta_{\ell,V^{(i)}}\). Their
+auxiliary bins agree, so the rounded phases differ modulo one
+by at most \(1/P\). Since \(H\theta_i<1/P\), it follows that
+\(\|r\theta_i\|_{\mathbb T}\le2/P\).
+
+There are at most \(HP\) starts with \(0\le r<HP\), including
+\(x_0\). All others contribute distinct differences to \(Z\) since
+\(r<d\le2^m\). The fraction of starts is at most
+\[
+          (HP+2^{m-m/16})/d\le2^{2-m/16}\le2^{-90k},
+\]
+using \(\ell+h\le15m/16\) and \(90k\le .0018m\).
+If at least \(\lceil m^{.985}\rceil\) positions belong to a given
+list of at most \(km^2\) classes, we may select \(t\) of them.
+Allowing all selections and assignments from the list costs at most
+\((k^2m^2)^t=2^{o(k)}\) by a union bound.  The resulting fraction
+is at most \(2^{-80k}\), as claimed.
+\end{proof}
+
+
