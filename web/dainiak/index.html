@@ -2,115 +2,236 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="referrer" content="no-referrer">
-<meta name="author" content="Alazar Hailemeskel">
-<meta name="description" content="A proof of Dainiak’s conjecture on bipartite graphs. Build a graph with exactly 1,000,003 maximal independent sets, read the paper and check the Lean proof.">
 <meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Dainiak’s conjecture · Prime Atlas</title>
+<meta name="description" content="A proof of Dainiak’s conjecture on bipartite graphs. Build a graph with exactly 1,000,003 maximal independent sets, read the paper and check the Lean proof.">
+<meta name="author" content="Alazar Hailemeskel">
+<link rel="canonical" href="https://allprimes.com/dainiak/">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Prime Atlas">
+<meta property="og:url" content="https://allprimes.com/dainiak/">
 <meta property="og:title" content="Dainiak’s conjecture · Prime Atlas">
 <meta property="og:description" content="How few vertices suffice for exactly k maximal independent sets? Read the proof and explore one graph with 80 vertices and 1,000,003 such sets.">
-<meta property="og:url" content="https://allprimes.com/dainiak/">
-<meta property="og:image" content="https://allprimes.com/dainiak/graph-preview.png">
-<meta property="og:image:alt" content="Dainiak’s conjecture and the two rings of the 80-vertex bipartite graph">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://allprimes.com/share/every.jpg">
 <meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every number has a graph that counts exactly that far. Two rings of vertices joined by lines.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://allprimes.com/dainiak/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>Dainiak’s conjecture · Prime Atlas</title>
-<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<meta name="citation_title" content="Bipartite graphs with a prescribed number of maximal independent sets">
+<meta name="citation_author" content="Hailemeskel, Alazar">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_pdf_url" content="https://allprimes.com/dainiak/Graphs.pdf">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Bipartite graphs with a prescribed number of maximal independent sets","alternativeHeadline":"Dainiak’s conjecture","author":{"@type":"Person","name":"Alazar Hailemeskel","url":"https://allprimes.com/"},"datePublished":"2026-12-21","url":"https://allprimes.com/dainiak/","encoding":{"@type":"MediaObject","contentUrl":"https://allprimes.com/dainiak/Graphs.pdf","encodingFormat":"application/pdf"},"isPartOf":{"@type":"WebSite","name":"Prime Atlas","url":"https://allprimes.com/"}}</script>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../research.css">
-<link rel="stylesheet" href="article.css">
-<script src="graph.js" defer></script>
+<link rel="preload" href="../fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="../ui/site.css">
+<link rel="stylesheet" href="../ui/act.css">
+<link rel="stylesheet" href="../ui/result.css">
+<script src="../ui/site.js" defer></script>
+<link rel="modulepreload" href="../world/acts.js" fetchpriority="low">
+<link rel="modulepreload" href="scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/math.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/facts.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/engine.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/stage.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/forms.js" fetchpriority="low">
+<script type="module" src="page.js" fetchpriority="low"></script>
+<script src="../ui/first.js"></script>
 </head>
-<body>
-<a class="first" href="#result">Skip to the result</a>
-<div class="pa-top" role="banner"><div class="pa-inner">
-<a class="pa-brand" href="../" aria-label="Prime Atlas home"><img src="../mark.svg" width="33" height="33" alt="">Prime Atlas</a>
-<nav class="pa-nav" aria-label="Article">
-<a class="deep" href="#explore">Build a graph</a><a class="deep" href="#proof">Proof</a><a class="deep" href="#verification">Verification</a><a class="pa-browse" href="../#research">All research</a>
-</nav>
-<a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/dainiak" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
-</div></div>
-<main>
-<section class="opening" id="result" aria-labelledby="title">
-<div class="intro">
-<div class="byline"><span>Graph theory</span><span>Alazar Hailemeskel</span><span>Lean verified</span></div>
-<h1 id="title">Dainiak’s <em>conjecture</em></h1>
-<p>How few vertices does a bipartite graph need to have exactly <i>k</i> maximal independent sets? I prove Dainiak’s 2011 prediction that the minimum is asymptotic to <strong>2 log₂ <i>k</i></strong>.</p>
-</div>
-<div class="files">
-<a class="major" href="Graphs.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.6-10-1v14c3.6-1.5 7-1 10 1 3-2 6.4-2.5 10-1V5c-4-1.6-7-1-10 1v14"/></svg>Read the paper <small>4 pages</small></a>
-<a href="Dainiak-proofs.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download the proof <small>ZIP</small></a>
-<a class="secondary" href="Scope.pdf" target="_blank" rel="noopener noreferrer">Prior work and a second proof <small>PDF</small></a>
-</div>
-</section>
-<section id="explore" aria-labelledby="builder">
-<div class="hero">
-<div><h2 id="builder">Build a bipartite graph</h2>
-<p>Choose a target count, then inspect any set by number. The gold vertices form one maximal independent set. Select a vertex to see how the set changes.</p></div>
-<form id="targetForm">
-<label for="target">Target number of sets &nbsp; · &nbsp; 1 to 10¹⁸</label>
-<div class="hor"><input id="target" value="1000003" inputmode="numeric" autocomplete="off" maxlength="28"><button class="primary">Build</button></div>
-<div class="suggestions"><span class="muted">Try</span><button class="link" type="button" data-k="17">17</button><button class="link" type="button" data-k="16384">16,384</button><button class="link" type="button" data-k="32768">32,768</button><button class="link" type="button" data-k="1000003">1,000,003</button></div>
-<div id="err" role="alert"></div>
-</form>
-</div>
-<noscript><p class="off">Enable JavaScript to explore the graph. The papers and proof files are available above.</p><img class="static" src="graph.svg" alt="Two rings of 40 vertices. Gold marks a maximal independent set."></noscript>
-<section class="mainbox" aria-label="Graph and selected vertices">
-<div class="graph"><div class="spread"><div id="counts"></div><div class="legend"><span><i class="dot"></i>Selected</span><span><i class="dot empty"></i>Outside the set</span></div></div>
-<div class="visual"><canvas id="net" width="800" height="510" tabindex="0" role="img" aria-label="Bipartite graph in two rings. Drag or use left and right arrows to rotate. Use up and down to choose a vertex and Enter to switch it."></canvas></div>
-<div class="spread"><span id="hover" aria-live="polite">Pick a vertex to switch sides. Drag to rotate.</span><button id="reset">Reset angle</button></div></div>
-<aside class="controls">
-<section aria-live="polite"><div class="eyebrow">Maximal independent sets</div><span class="big" id="total"></span><p id="verify"></p></section>
-<section><h2>Inspect a set</h2>
-<form id="rankForm"><label for="rank" id="rankLabel">Set number</label><div class="hor"><input id="rank" inputmode="numeric" autocomplete="off" maxlength="28"><button>Go</button></div><div id="badRank" role="alert"></div></form>
-<div class="advance"><button id="prev">Previous</button><button id="next">Next</button><button id="jump" title="Jump to a distant set">Jump</button></div>
-<div id="members" aria-live="polite"></div>
-</section>
-<section><div class="eyebrow">Check this selection</div>
-<div class="proof"><div><strong id="inside"></strong>Edges joining two selected vertices</div><div><strong id="outside"></strong>Outside vertices touching the set</div></div>
-<p id="why"></p><button id="share" class="link">Save graph and selection</button></section>
-</aside>
-</section>
-<details id="meaning"><summary>Why the count is exact</summary>
-<div class="explain"><div><p><strong>Two copies of one order.</strong> The top and bottom rings repeat the same points. The dashed rings are guides. A top point connects to the bottom copy of itself and to every bottom point above it in the order. The selected bottom points form an order ideal, so they include every point below them. Switching a vertex adjusts any other choices this rule requires. The other points are selected on top. Each ideal gives one maximal independent set and every such set comes from an ideal.</p></div>
-<div><p id="specific"></p><p id="digit"></p><p class="comment">The theorem gives an asymptotically optimal number of vertices as the target grows. A smaller graph can work for a particular target. Each order ideal is also an open set in a finite topology.</p></div></div></details>
+<body class="result">
+<!-- shell:header clear -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar pa-clear">
+ <a class="pa-home" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="../dainiak/" aria-current="page"><b>every</b><span>Dainiak’s conjecture</span></a><a href="../conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="../covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="../conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="../cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="../first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="../sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
+  <a href="../engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="../views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="../atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="../cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="../index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="../new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="../credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
+ </nav>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
+<main id="main">
 
+<section class="act open" id="result" data-scene="graph" data-variant="open">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Two rings of vertices joined by lines. Gold marks one maximal independent set. Exactly one end of every upright line is gold. Arrow keys turn the graph."><img src="stills/result.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>Graph theory</span><span>Alazar Hailemeskel</span><span>21 December 2026</span><a href="#verification">Lean verified</a></p>
+   <h1><b data-pa-word="">Every</b> <span>Dainiak’s conjecture</span></h1>
+   <p>How few vertices does a bipartite graph need to have exactly <i>k</i> maximal independent sets? I prove Dainiak’s 2011 prediction that the minimum is asymptotic to <strong class="nb">2 log<sub>2</sub> <i>k</i></strong>.</p>
+   <p class="key">No two gold vertices are joined, and no other vertex can turn gold. That is one maximal independent set. The graph is an example, and a smaller one may work.</p>
+   <div class="live gl-only js-only"><p class="read"><output id="open-out">Set 1</output></p></div>
+   <p class="you js-only" data-fact style="--lines-low:1;--lines-phone:2"></p>
+   <p class="links"><a class="go" href="#proof">See why</a><a href="Graphs.pdf" target="_blank" rel="noopener noreferrer">Paper <small>4 pages</small></a><a href="Dainiak-proofs.zip" download>Proof files <small>ZIP</small></a><span class="two"><a href="#statement">The theorem</a><a href="#explore">Build a graph</a></span></p>
+  </div>
+ </div>
 </section>
-<section class="row" id="proof" aria-labelledby="statement">
-<div><div class="label">The result</div><h2 id="statement">Why the factor of two?</h2></div>
-<div class="text">
-<p>In a maximal independent set, the vertices chosen on one side determine the entire set. The other side must include every vertex with no selected neighbor. Otherwise, one more vertex could be added.</p>
-<p>To distinguish <i>k</i> sets, each side needs at least ⌈log₂ <i>k</i>⌉ vertices. If <i>k</i> is a power of two, disjoint edges achieve this minimum. For example, four edges give 16 sets on eight vertices. The challenge is to reach every integer count nearly as efficiently.</p>
-<div class="formula"><span><i>B</i>(<i>k</i>) ∼ 2 log₂ <i>k</i></span><p>As <i>k</i> grows, the ratio of the minimum number of vertices to 2 log₂ <i>k</i> tends to one.</p></div>
-<p>I construct a partial order with exactly <i>k</i> downward-closed subsets, called ideals. A square array encodes the low binary digits of the target. A smaller order accounts for the remaining digits. Two copies of the order give the two sides of the graph.</p>
-<p>The same ideals form a topology. The fewest points needed for exactly <i>k</i> open sets is asymptotic to log₂ <i>k</i>.</p>
-</div>
+
+<section class="act right" id="explore" data-scene="graph" data-variant="lab">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The graph you built. Select a vertex to switch it, or use the controls beside the picture."><img src="stills/explore.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>Build a bipartite graph</h2>
+   <p>Choose a target count, then inspect any set by number. The gold vertices form one maximal independent set. Select a vertex to see how the set changes.</p>
+   <div class="live gl-only js-only">
+    <form class="field" id="target-form"><label for="target">Target number of sets, from 1 to 10<sup>18</sup></label><div class="row"><input id="target" inputmode="numeric" autocomplete="off" maxlength="28" spellcheck="false"><button class="pa-btn solid">Build</button><p class="bad" id="lab-bad" role="alert"></p></div></form>
+    <div class="row try"><span>Try</span><button type="button" data-k="17">17</button><button type="button" data-k="16384">16,384</button><button type="button" data-k="1000003">1,000,003</button><button type="button" data-k="1000000000000000000">10<sup>18</sup></button><button type="button" data-k="mine">Your number</button></div>
+    <form class="field" id="set-form"><label for="set" id="set-label">Set number</label><div class="row"><button type="button" class="pa-btn step" id="set-prev" aria-label="Previous set">−</button><input id="set" inputmode="numeric" autocomplete="off" maxlength="28" spellcheck="false"><button type="button" class="pa-btn step" id="set-next" aria-label="Next set">+</button><button type="button" class="pa-btn" id="set-jump" title="Jump to a distant set">Jump</button><p class="bad" id="set-bad" role="alert"></p></div></form>
+    <div class="field"><label for="vertex">Vertex</label><div class="row"><select class="pa-select" id="vertex"></select><button type="button" class="pa-btn" id="vertex-switch">Switch</button><button type="button" class="pa-btn" id="save">Save graph</button><p class="note" id="lab-said" role="status"></p></div></div>
+   </div>
+   <ul class="checks gl-only js-only"><li><b id="inside">0</b> <span id="inside-of">edges join two gold vertices</span></li><li><b id="touched">0</b> <span id="touched-of">other vertices touch a gold one</span></li></ul>
+   <div class="gauge gl-only js-only"><i id="gauge"></i><p class="hint" id="gauge-out"></p></div>
+   <p class="no-js">The graph builder needs JavaScript. The papers and proof files are available without it.</p>
+  </div>
+ </div>
 </section>
-<section class="row" id="verification" aria-labelledby="check">
-<div><div class="label">Verification</div><h2 id="check">Check the proof</h2></div>
-<div class="text">
-<p>Lean 4.24.0 checked the finite bounds and both limits. A fresh build replayed all 229 declarations in 11 modules. The proof applies to every positive integer <i>k</i>. The interactive graph accepts targets up to 10¹⁸.</p>
-<div class="refs">
-<a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/research/dainiak/lean/DCLimit.lean#L45" target="_blank" rel="noopener noreferrer">The two limit statements <span>Lean</span></a>
-<a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/dainiak/lean" target="_blank" rel="noopener noreferrer">Source and build instructions <span>GitHub</span></a>
-<a href="verification.txt" target="_blank" rel="noopener noreferrer">Kernel replay log <span>TXT</span></a>
-<a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/dainiak/example" target="_blank" rel="noopener noreferrer">Reproduce the 80-vertex example <span>Python</span></a>
-</div>
-</div>
+
+<section class="act" id="proof" data-scene="graph" data-variant="side">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The same graph. The top ring changes first and the bottom ring follows."><img src="stills/proof.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 1 of 5</span></p>
+   <h2>One side decides the whole set</h2>
+   <p>In a maximal independent set, the vertices chosen on one side determine the entire set. The other side must include every vertex with no selected neighbor. Otherwise, one more vertex could be added.</p>
+   <p>To distinguish <i>k</i> sets, each side needs at least <span class="nb">⌈log<sub>2</sub> <i>k</i>⌉</span> vertices. That is where the factor of two comes from.</p>
+   <p class="key">The top ring changes first. The bottom ring has no choice but to follow.</p>
+   <div class="live js-only"><p class="read small"><output id="side-out"></output></p></div>
+  </div>
+ </div>
 </section>
-<section class="row" id="references" aria-labelledby="history">
-<div><div class="label">Background</div><h2 id="history">Earlier work</h2></div>
-<div class="text">
-<p><a href="https://arxiv.org/pdf/1111.4442#page=4" target="_blank" rel="noopener noreferrer">Dainiak posed the conjecture in 2011</a>. In 2015, <a href="https://www.mathnet.ru/eng/da804" target="_blank" rel="noopener noreferrer">Dainiak and Kurnosov</a> gave a general upper bound with coefficient 2.69 and obtained the coefficient 2 for a special class of integers.</p>
-<p>Combining <a href="https://arxiv.org/pdf/0802.2550#page=11" target="_blank" rel="noopener noreferrer">Ragnarsson and Tenner’s result on finite topologies</a> with the <a href="https://arxiv.org/pdf/0806.1088#page=3" target="_blank" rel="noopener noreferrer">correspondence between ideals and vertex covers</a> gives a general upper coefficient of 8/3. The construction in my paper reaches 2 in the limit.</p>
-<p>In a <a href="Scope.pdf#page=2" target="_blank" rel="noopener noreferrer">separate written proof</a>, I derive the graph limit from a <a href="https://doi.org/10.1016/j.jcta.2026.106182" target="_blank" rel="noopener noreferrer">theorem of Chandran, Gajjala and Meel</a> on families of sets. The Lean files verify the construction in the main paper.</p>
-</div>
+
+<section class="act" id="powers" data-scene="edges">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Fourteen separate edges. One end of each edge is gold and gives one binary digit."><img src="stills/powers.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 2 of 5</span></p>
+   <h2>Powers of two are easy</h2>
+   <p>If <i>k</i> is a power of two, disjoint edges achieve this minimum. For example, four edges give 16 sets on eight vertices. The challenge is to reach every integer count nearly as efficiently.</p>
+   <p class="key">Here 14 edges give <span class="nb">2<sup>14</sup> = 16,384</span> sets. One end of each edge is gold, so every set spells a number in binary.</p>
+   <div class="live gl-only js-only"><p class="read"><output id="edges-out"></output></p><p class="hint">Select an end to switch a digit.</p></div>
+  </div>
+ </div>
 </section>
+
+<section class="act" id="doubling" data-scene="tree" data-land=".5">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A tree of lights. Each level holds the ideals of the order so far. Every level doubles, and some add one gold light."><img src="stills/doubling.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 3 of 5</span></p>
+   <h2>Double, and add one</h2>
+   <p>Two copies of a partial order give a bipartite graph with one maximal independent set for each ideal of the order. So I count ideals, the sets of points that contain everything below each of their points.</p>
+<p>Read the binary digits of <i>k</i> from the left. For each digit after the first, a separate new point doubles the count. If that digit is 1, a new greatest point adds one more.</p>
+   <p>This reaches every number, but it can cost two points for each digit. The goal is one.</p>
+   <p class="key">Every light is one ideal. Gold is the ideal that a new greatest point adds.</p>
+   <div class="live js-only"><ol class="ladder" id="ladder" aria-label="The count after each digit"></ol><p class="read small"><output id="tree-out"></output></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="square" data-scene="square">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Sixteen switches in a square. Turning one on moves its stream of lights from the upper control to the lower one."><img src="stills/square.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 4 of 5</span></p>
+   <h2>A square of switches</h2>
+   <p>A <span class="nb"><i>W</i> × <i>W</i></span> square fixes the lowest <i>W</i><sup>2</sup> binary digits of the count, at a cost of <span class="nb"><i>W</i><sup>2</sup> + 6</span><i>W</i> points. Each switch adds its own power of two to the number of ideals, modulo 2 to the power <i>W</i><sup>2</sup>. Doubling can need 2<i>W</i><sup>2</sup> points for the same digits. The square needs fewer from <span class="nb"><i>W</i> = 7</span> on.</p>
+   <p class="key">Here <span class="nb"><i>W</i> = 4</span>. The order has 40 points, and 16 switches fix the count modulo 65,536.</p>
+   <div class="live gl-only js-only">
+    <div class="switches" id="switches" role="group" aria-label="Sixteen switches"></div>
+    <p class="read small"><output id="square-out"></output></p>
+    <div class="row"><button type="button" class="pa-btn" id="spell">Spell your number</button><button type="button" class="pa-btn" id="clear">All off</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="act long" id="limit" data-scene="horn">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A horn that narrows onto a straight gold tube. The horn is the upper bound and the tube is the lower bound."><img src="stills/limit.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 5 of 5</span></p>
+   <h2>The extra cost fades</h2>
+   <p>One more order corrects the remaining digits. It needs at most 16<span class="nb"><i>W</i> + 14</span> points, and <i>W</i> is at most <span class="nb">√log<sub>2</sub> <i>k</i></span>. Divided by <span class="nb">log<sub>2</sub> <i>k</i></span>, the extra tends to zero, so the minimum divided by <span class="nb">2 log<sub>2</sub> <i>k</i></span> tends to one.</p>
+   <p class="key">Gold is the lower bound and teal the upper bound, both divided by <span class="nb">2 log<sub>2</sub> <i>k</i></span>. Moving in makes <i>k</i> larger.</p>
+   <div class="live js-only"><p class="read small"><output id="horn-out"></output></p></div>
+   <p class="you js-only" id="horn-you"></p>
+  </div>
+ </div>
+</section>
+
+<nav class="words js-only" aria-label="On this page"><a href="#result">every</a><a href="#explore">build a graph</a><i></i><a href="#proof">one side</a><a href="#powers">powers of two</a><a class="more" href="#doubling">double, add one</a><a href="#square">the square</a><a href="#limit">the limit</a><i></i><a href="#statement">the theorem</a><a href="#verification">verification</a><a href="#references">earlier work</a></nav>
+
+<div class="ground">
+<section class="theorem" id="statement" aria-labelledby="statement-title">
+ <h2 id="statement-title">Theorem 1. For every <span class="nb"><i>k</i> ≥ 1</span>, with <span class="nb"><i>y</i> = ⌊log<sub>2</sub> <i>k</i>⌋,</span></h2>
+ <p class="big"><b>2<u>⌈</u>log<sub>2</sub> <i>k</i><u>⌉</u></b> <u>≤</u> <i>B</i>(<i>k</i>) <u>≤</u> <em>2<span class="nb"><i>y</i> + 32</span><u>⌊√</u><i>y</i><u>⌋</u> + 28</em></p>
+ <p class="big"><b><u>⌈</u>log<sub>2</sub> <i>k</i><u>⌉</u></b> <u>≤</u> <i>M</i>(<i>k</i>) <u>≤</u> <em><span class="nb"><i>y</i> + 16</span><u>⌊√</u><i>y</i><u>⌋</u> + 14</em></p>
+ <p><i>B</i>(<i>k</i>) is the fewest vertices of a bipartite graph with exactly <i>k</i> maximal independent sets. <i>M</i>(<i>k</i>) is the fewest points of a topology with exactly <i>k</i> open sets, written <i>m</i>(<i>k</i>) on <a href="../first-gap/#statement">the page about the first gap</a>. As <i>k</i> grows, the ratio of <i>B</i>(<i>k</i>) to <span class="nb">2 log<sub>2</sub> <i>k</i></span> tends to one.</p>
+</section>
+
+<section class="part" id="meaning">
+ <h2>Why the count is exact</h2>
+ <div class="prose">
+  <h3>Two copies of one order</h3>
+  <p>The top and bottom rings repeat the same points. A top point connects to the bottom copy of itself and to every bottom point above it in the order. The selected bottom points form an order ideal, so they include every point below them. Switching a vertex adjusts any other choices this rule requires. The other points are selected on top. Each ideal gives one maximal independent set and every such set comes from an ideal.</p>
+  <h3>The construction for this target</h3>
+  <p id="specific">For 1,000,003 the <span class="nb">2 × 2</span> binary square fixes the lowest 4 binary digits. Its 1,859 ideals give the first term, and the correction supplies the rest.</p>
+  <p class="calc" id="digit">1,859 + 62,384 × 16 = 1,000,003</p>
+  <h3>The same points make a topology</h3>
+  <p>Each order ideal is also an open set in a finite topology. The fewest points needed for exactly <i>k</i> open sets is asymptotic to <span class="nb">log<sub>2</sub> <i>k</i></span>.</p>
+  <p>The theorem gives an asymptotically optimal number of vertices as the target grows. A smaller graph can work for a particular target. For targets up to 10<sup>18</sup>, doubling alone usually gives one. From 272 binary digits on, the bound in Theorem 1 is below the worst case of doubling.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Graphs.pdf" target="_blank" rel="noopener noreferrer">The paper <small>PDF, 4 pages</small></a></li>
+  <li><a href="Dainiak-proofs.zip" download>Proof files <small>ZIP</small></a></li>
+  <li><a href="Scope.pdf" target="_blank" rel="noopener noreferrer">Prior work and a second proof <small>PDF</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="verification">
+ <h2>Check the proof</h2>
+ <div class="prose">
+  <p>Lean 4.24.0 checked the finite bounds and both limits. A fresh build replayed all 229 declarations in 11 modules. The proof applies to every positive integer <i>k</i>. The interactive graph accepts targets up to 10<sup>18</sup>.</p>
+  <p>This page checks each graph that it builds for a target. It counts the ideals again by an independent method, and tests every set it shows for independence and maximality.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/research/dainiak/lean/DCLimit.lean#L45" target="_blank" rel="noopener noreferrer">The two limit statements <small>Lean</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/dainiak/lean" target="_blank" rel="noopener noreferrer">Source and build instructions <small>GitHub</small></a></li>
+  <li><a href="verification.txt" target="_blank" rel="noopener noreferrer">Kernel replay log <small>TXT</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/dainiak/example" target="_blank" rel="noopener noreferrer">Reproduce the 80-vertex example <small>Python</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="references">
+ <h2>Earlier work</h2>
+ <div class="prose">
+  <p><a href="https://arxiv.org/pdf/1111.4442#page=4" target="_blank" rel="noopener noreferrer">Dainiak posed the conjecture in 2011</a>. In 2015, <a href="https://www.mathnet.ru/eng/da804" target="_blank" rel="noopener noreferrer">Dainiak and Kurnosov</a> gave a general upper bound with coefficient 2.69 and obtained the coefficient 2 for a special class of integers.</p>
+  <p>Combining <a href="https://arxiv.org/pdf/0802.2550#page=11" target="_blank" rel="noopener noreferrer">Ragnarsson and Tenner’s result on finite topologies</a> with <a href="https://arxiv.org/pdf/0806.1088#page=3" target="_blank" rel="noopener noreferrer">Herzog, Hibi and Ohsugi’s correspondence between ideals and vertex covers</a> gives a general upper coefficient of 8/3. The construction in my paper reaches 2 in the limit.</p>
+  <p>In a <a href="Scope.pdf#page=2" target="_blank" rel="noopener noreferrer">separate written proof</a>, I derive the graph limit from a <a href="https://doi.org/10.1016/j.jcta.2026.106182" target="_blank" rel="noopener noreferrer">theorem of Chandran, Gajjala and Meel</a> on families of sets. The Lean files verify the construction in the main paper.</p>
+ </div>
+</section>
+</div>
 </main>
-<footer class="pa-end"><span>Alazar Hailemeskel &nbsp; · &nbsp; 21 December 2026</span><div><a href="../#research">All research</a><a href="../credits.html">Sources</a><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/dainiak" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a></div></footer>
-</body></html>
+<!-- shell:next -->
+<nav class="pa-next" aria-label="More results"><a href="../erdos-1183/"><span>Previous result</span><b>always</b><i>Erdős–Ulam problem 1183, Part I</i></a><a href="../conjecture-c/index.html"><span>Next result</span><b>almost none</b><i>Conjecture C on the hypercube</i></a></nav>
+<!-- /shell:next -->
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Cube roots in ring class fields</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="../views/index.html">Prime views</a></li><li><a href="../atlas/index.html#view=54">3D atlas</a></li><li><a href="../cube/index.html">Prime cube</a></li><li><a href="../index.html#prime-map">Prime map</a></li><li><a href="../new-maps/index.html">One more prime</a></li><li><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="../index.html#research">All papers and proofs</a></li><li><a href="../engine/">Research Engine</a></li><li><a href="../credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

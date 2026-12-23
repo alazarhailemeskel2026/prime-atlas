@@ -1,0 +1,63 @@
+/* Prime Atlas · The first gap on 16 points. Only what the shared styles do not have: labels in the pictures, the explorer and the matrix. */
+:root{--lines:1;--lines-low:1;--lines-phone:2}
+[hidden]{display:none!important}
+.tag.side>span{translate:.8em -50%}.tag.back>span{translate:calc(-100% - .8em) -50%}
+.tag.name>span{font:300 clamp(1.5rem,2.1vw,2.6rem)/1 var(--pa-serif);letter-spacing:-.03em;translate:-50% -125%}
+.tag.loud.top>span{translate:-50% -112%}.tag.loud.far>span{translate:3.65rem -50%}
+.tag.list{font:400 clamp(1.1rem,1.5vw,1.75rem)/1 var(--pa-serif);color:var(--pa-teal)}
+.tag.spot>span{font-size:.86rem;font-weight:550;color:#a9b8bd}
+.tag.spot.teal>span{color:var(--pa-teal)}.tag.spot.gold>span{color:var(--pa-gold);font-weight:650}
+.tag.small.gold{color:var(--pa-gold)}.tag.small.teal{color:#9fe6da}
+
+/* ---- The explorer */
+.modes{display:flex;flex-wrap:wrap;gap:.5rem;width:100%;max-width:35rem}
+.modes .pa-btn{min-height:40px;padding:.3rem .95rem}
+.modes #top{margin-left:auto}
+.walk{width:100%;max-width:35rem}
+#lab-said{color:#f3dcc0}
+.least{color:var(--pa-teal);font-size:.98rem}
+.legend{display:flex;flex-wrap:wrap;gap:.1rem 1.05rem;font-size:.88rem;line-height:1.4;color:var(--pa-quiet)}
+.legend span+span::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.42em;border:1px solid #ffffff61;border-radius:50%}
+.legend .gold::before{background:var(--pa-gold);border-color:var(--pa-gold)}.legend .teal::before{background:var(--pa-teal);border-color:var(--pa-teal)}
+.dots{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:.28rem;width:100%;max-width:35rem}
+.dots button{height:30px;padding:0;border-radius:1rem;border:1px solid #ffffff3d;background:#0000;color:#a9b8bd;font:500 .84rem var(--pa-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
+.dots button:hover{border-color:#ffffff9c;color:#fff}
+.dots .teal{background:var(--pa-teal);border-color:var(--pa-teal);color:#03211d;font-weight:650}
+.dots .gold{background:var(--pa-gold);border-color:var(--pa-gold);color:#140c02;font-weight:650}
+.dots :is(.teal,.gold):hover{border-color:#fff;color:#000}
+#two-key,#lab-help,#halls-said{min-height:2.9em;min-height:2lh}
+.live .read{text-wrap:balance}
+
+/* ---- The matrix: one row for each added point, one column for each of the eleven lower points */
+.grid{display:grid;gap:.28rem;width:100%;max-width:31rem}
+.grid div{display:grid;grid-template-columns:2rem repeat(11,minmax(0,1fr));gap:.28rem;align-items:center}
+.grid span{font:400 1.05rem/1 var(--pa-serif);color:var(--pa-quiet);font-variant-numeric:lining-nums tabular-nums}
+.grid button{height:30px;padding:0;border-radius:.45rem;border:1px solid #ffffff33;background:#0000;color:#8f9ca1;font:500 .82rem var(--pa-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
+.grid button:hover{border-color:#ffffff9c;color:#fff}
+.grid button[aria-pressed=true]{background:var(--pa-teal);border-color:var(--pa-teal);color:#03211d;font-weight:650}
+.sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1rem}
+.halls{gap:.45rem}.halls .pa-btn{min-height:38px;padding:.3rem .95rem;gap:.28em}
+
+.exclusion{max-width:44rem}.exclusion caption{text-align:left;padding-bottom:.6rem;color:#fff;font-weight:600}
+.exclusion :is(th,td):not(:first-child){text-align:right;padding-right:0;padding-left:.9rem}
+.exclusion tbody tr:last-child :is(th,td){color:var(--pa-teal);font-weight:600}
+
+/* Without the picture, text scrolls under the header, so the header needs a background. */
+:is(.world-off,html:not(.js)) .pa-bar.pa-clear{background:#000}
+
+/* A full screen of 1,080 pixels leaves about 945 for the page, and there the letters are larger. */
+@media (max-height:56.25em) and (min-aspect-ratio:1/1),(min-width:106.25em) and (max-height:65em){.modes .pa-btn{min-height:36px}.grid button,.dots button{height:26px}.walk{height:26px}#explore h2{font-size:clamp(2rem,3.4vw,5rem)}#explore .live{gap:.45rem}}
+@media (max-height:47.5em) and (min-aspect-ratio:1/1){#lab-help{min-height:1lh}}
+@media (max-height:51.25em) and (min-width:51.25em) and (min-aspect-ratio:1/1),(min-width:106.25em) and (max-height:60em){#set-form{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:1rem}}
+@media (max-height:43.75em) and (min-aspect-ratio:1/1){#blocks .live{gap:.35rem}.grid{gap:.2rem}.grid button{height:24px}}
+@media (max-width:68.75em) and (min-aspect-ratio:1/1){#short .read{min-height:2.4em}#search-key{min-height:4.35em;min-height:3lh}.legend{gap:.1rem .7rem;font-size:.84rem}}
+/* On phones the text scrolls past. Lines that change with the picture keep their height, so nothing below them moves. */
+@media (max-aspect-ratio:1/1){
+  .grid,.modes,.walk,.dots,.legend{max-width:none}.grid button{height:38px}.modes #top{margin-left:0}
+  .dots button{height:38px}.act .live{max-width:44rem}
+}
+@media (max-aspect-ratio:1/1) and (max-width:37.5em){
+  .grid{order:-1}                                                                      /* the running count stays on the screen, under the matrix */
+  .dots{grid-template-columns:repeat(9,minmax(0,1fr));gap:.35rem}#lab-size{flex-basis:100%}#lab-size+span::before{margin-left:0}
+  #two-key,#search-key{min-height:6.2em}:is(#short,#stairs) .read{min-height:2.4em}:is(#sum-said,#stairs-said){min-height:3.1em}
+}

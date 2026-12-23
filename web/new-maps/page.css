@@ -1,0 +1,72 @@
+/* Prime Atlas · One more prime. Everything shared is in ui/act.css and ui/result.css. */
+:root{--lines:3;--lines-low:2;--lines-phone:4}
+.result .open h1 span{margin-bottom:.1em}
+#lost{display:none}.no-data #lost{display:block;color:var(--pa-ember)}
+.no-data .act .live,.no-data .downloads{display:none}
+.c.orange{color:var(--pa-ember)}
+
+/* ---- Labels in the pictures */
+.tag.grey{color:#a9bfdc}.tag.orange{color:var(--pa-ember)}.tag.tick.orange>span{color:var(--pa-ember)}
+.tag.grown.grey>span{color:#a9bfdc}
+
+/* ---- Readouts that change keep their height, so nothing jumps */
+.ladder{font-size:1.25rem}
+#sieve-out,#clock-out{min-height:1.2em}
+.say .you#sieve-you{min-height:1.55em}
+
+/* ---- Buttons that choose one of several */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .4rem;max-width:41rem}
+.chips button{min-height:38px;padding:0 .82rem;border-radius:2rem;border:1px solid #ffffff3d;background:#0008;color:#dfe8ea;font:500 .95rem var(--pa-sans);cursor:pointer}
+.chips button:hover{border-color:#ffffff9c}.chips [aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.tools{gap:.45rem;align-items:center}
+.tools .pa-btn{min-height:40px;padding:.4rem .95rem}.tools .step{width:40px;padding:0;font-size:1.3rem;font-weight:400}
+.pa-btn:disabled{pointer-events:none}
+
+/* ---- Figures, limits and the five numbers of a set */
+#grid h2{font-size:clamp(1.7rem,2.35vw,2.9rem)!important}
+.figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.8rem;width:100%;max-width:35rem;font-variant-numeric:lining-nums tabular-nums}
+.figures div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;padding:.2rem 0;border-bottom:1px solid #ffffff1f}
+.figures dt{font-size:.93rem;color:var(--pa-quiet)}.figures dd{font:300 1.35rem/1.2 var(--pa-serif);color:var(--pa-teal);white-space:nowrap}
+.both{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1rem}.both b{font:300 1.25rem/1.2 var(--pa-serif);color:var(--pa-teal)}
+.slide{display:grid;gap:0;width:100%;max-width:35rem}.slide :is(span,label){font-size:.93rem;color:var(--pa-quiet);font-variant-numeric:lining-nums tabular-nums}
+.numbers,.line{display:grid;gap:.25rem;width:100%;max-width:35rem}
+.five{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums;font-size:.97rem;line-height:1.3}
+.five :is(th,td){padding:.2rem 0 .2rem .8rem;border-bottom:1px solid #ffffff1f;text-align:right;white-space:nowrap}
+.five th{padding-left:0;text-align:left;font-weight:500;color:var(--pa-quiet);width:3.4rem}
+.five td:nth-child(2){color:#fff}.five td:last-child{color:var(--pa-quiet);overflow:hidden;text-overflow:ellipsis;max-width:14rem}
+.five tr.teal td:last-child{color:var(--pa-teal)}.five tr.gold td:last-child{color:var(--pa-gold)}.five tr.no td:last-child{color:#a9bfdc}
+.line tr.no td{color:var(--pa-ember)}
+.cell{width:100%;max-width:35rem}.cell dl{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:0 1.6rem;font-variant-numeric:lining-nums tabular-nums}
+.cell dt{font-size:.86rem;color:var(--pa-quiet)}.cell dd{color:#fff;white-space:nowrap}
+.label{color:#dfe8ea}.label b{font-weight:500;color:#fff}
+.hint.said{min-height:1.4em;color:#f3dcc0}
+#explain,#tags-say{min-height:2.9em}
+#find .row input{min-width:6.5rem}
+.prose .downloads{list-style:none;padding:0;display:grid;gap:0}
+.downloads li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;padding:.45rem 0;border-top:1px solid var(--pa-line)}.downloads li:last-child{border-bottom:1px solid var(--pa-line)}
+.downloads .pa-btn{min-height:40px;padding-block:.35rem}
+
+/* ---- Without WebGL or JavaScript the still pictures stand in, beside the text */
+.view img{width:52%}
+@media (max-aspect-ratio:1/1){html:not(.js) .act.open .hold,.world-off .act.open .hold{padding-top:calc(var(--pa-bar) + 1rem)}}
+
+/* ---- Laptops with little height. A full screen of 1,080 pixels leaves about 945 for the page, and there the letters are larger. */
+@media (max-height:56.25em) and (min-aspect-ratio:1/1),(min-width:106.25em) and (max-height:65.625em){
+  .result .act h2{font-size:clamp(2rem,min(4vw,7.4vh),4.6rem)}
+  .chips button{min-height:34px;font-size:.9rem}.tools .pa-btn{min-height:36px;padding-block:.3rem}.tools .step{width:36px}
+  #sets .say,#lattice .say,#grid .say{gap:.42rem}#sets .live,#lattice .live,#grid .live{gap:.42rem}
+  .five :is(th,td){padding-block:.1rem}.figures dd{font-size:1.15rem}
+}
+@media (max-height:45.5em) and (min-aspect-ratio:1/1){.five :is(th,td){padding-block:0}}
+@media (max-height:51.25em) and (min-aspect-ratio:1/1){#grid #drawn{display:none}#grid .key{max-width:35rem}
+
+  #explain,#tags-say{min-height:0}.ladder{font-size:1.1rem}
+}
+
+/* ---- Tall screens: the picture keeps the upper half, the text passes under it */
+@media (max-aspect-ratio:1/1){
+  .chips button,.tools .pa-btn{min-height:44px}.tools .step{width:44px}
+  .figures,.numbers,.line,.cell,.slide{max-width:none}
+  .five td:last-child{max-width:11rem}
+}
+@media (max-width:26.25em){.chips button{padding:0 .62rem;font-size:.9rem}.five :is(th,td){padding-left:.45rem}.five th{width:2.8rem}.cell dl{gap:0 1rem}}

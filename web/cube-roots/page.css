@@ -1,0 +1,57 @@
+/* Prime Atlas · Cube roots in ring class fields. Only what the shared styles do not have: labels in the pictures and the dial workbench. */
+.tag.tick.teal>span{color:var(--pa-teal)}
+.tag.orange,.tag.tick.orange>span{color:var(--pa-ember)}
+.tag.tick.big>span{font:400 1.45rem/1 var(--pa-serif);text-shadow:0 0 .6rem #000,0 0 .25rem #000}
+.tag.name{font:400 1.15rem/1.2 var(--pa-serif);color:#e8eef0}
+.tag.lead>span{translate:calc(-100% - .3rem) -50%;color:#b9c6ca}
+.tag.plate small{font-size:.8em;color:#9fb0b4}
+.tag sup{font-size:.7em;line-height:0}
+
+/* ---- The workbench */
+#explore .say{gap:clamp(.4rem,1.15vh,.8rem)}
+.pick,.own{position:relative}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;width:100%;max-width:35rem}
+.pick .pa-select{flex:0 1 auto;min-width:7.5rem;max-width:12.5rem;height:44px;font-size:.95rem}
+.seek{flex:1 1 8.5rem;min-width:8.5rem;margin:0}
+.seek input,.own input{width:100%;height:44px;padding:0 .85rem;border-radius:.7rem;border:1px solid #ffffff52;background:#000000b3;color:#fff;font:450 1rem/1 var(--pa-sans);font-variant-numeric:lining-nums tabular-nums}
+.seek input:hover,.own input:hover{border-color:#ffffff90}
+.seek input::placeholder{color:#8f9ca1}
+.pick .pa-btn{flex:none;min-height:44px}
+.own{display:flex;align-items:center;gap:.5rem;width:100%;max-width:35rem;margin:0}
+.own[hidden]{display:none}
+.own label{font:400 1.25rem/1 var(--pa-serif);color:var(--pa-quiet)}
+.own input{flex:1;min-width:0;font:350 1.25rem/1 var(--pa-serif)}
+.own .pa-btn{flex:none;min-height:44px}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .8rem;max-width:35rem}
+.who b{font:350 clamp(1.35rem,2.4vh,1.75rem)/1.15 var(--pa-serif);letter-spacing:-.01em;color:#fff;font-variant-numeric:lining-nums}
+.who span{font-size:.92rem;color:var(--pa-quiet);font-variant-numeric:lining-nums tabular-nums}
+.turn{display:flex;align-items:center;gap:.8rem;width:100%;max-width:35rem}
+.turn label{font:400 1.35rem/1 var(--pa-serif);color:#fff}
+.turn input{flex:1;min-width:0;height:44px}
+.turn .pa-btn{flex:none;min-height:40px;padding-block:.35rem}
+#turn-out{min-height:1.2em}
+#turn-out.miss{color:var(--pa-ember)}
+.verdict{max-width:35rem;color:#eef3f4}
+.verdict i{font-family:var(--pa-serif)}
+.levels{list-style:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.3rem;width:100%;max-width:35rem}
+.levels li{height:2.15rem;display:grid;place-items:center;border-radius:.5rem;border:1px solid #ffffff40;color:#9aa7ab;font:500 .95rem/1 var(--pa-sans);font-variant-numeric:lining-nums tabular-nums}
+.levels .in{background:var(--pa-teal);border-color:var(--pa-teal);color:#03211d;font-weight:650}
+.levels .in.least{background:var(--pa-gold);border-color:var(--pa-gold);color:#160d02}
+.levels .guess{border-style:dashed;background:none;color:#c9d3d6}
+.levels .in.guess{border-color:var(--pa-teal);color:var(--pa-teal)}
+.levels .in.least.guess{background:none;border-color:var(--pa-gold);color:var(--pa-gold)}
+#summary b{font-weight:600;color:#fff}
+
+/* ---- Choosing m in Theorem C */
+.ms{gap:.4rem .5rem}
+.ms .pa-btn{min-height:38px;padding:.3rem .85rem;font-size:.92rem}
+.ms .pa-btn small{color:var(--pa-quiet);margin-left:.15rem}
+.ms .pa-btn[aria-pressed=true] small{color:#d6e0e2}
+
+/* ---- The reading part */
+.theorem .big .mod{font-size:.6em;letter-spacing:-.01em}
+.theorem .lead{max-width:52rem;font:300 clamp(1.25rem,1.6vw,2rem)/1.3 var(--pa-serif);color:var(--pa-ink);letter-spacing:-.015em}
+
+@media (max-height:56.25em) and (min-aspect-ratio:1/1){.levels li{height:1.9rem}.who b{font-size:1.3rem}#explore .say>p:not(.verdict){font-size:.95rem}}
+@media (max-height:47.5em) and (min-aspect-ratio:1/1){.ms .pa-btn{min-height:32px}}
+@media (max-aspect-ratio:1/1){.pick,.turn,.own,.levels,.who{max-width:none}.pick{flex-wrap:wrap}.pick .pa-select{flex:1 1 100%;max-width:none;font-size:1rem}.levels li{height:2.4rem}}

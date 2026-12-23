@@ -1,0 +1,91 @@
+/* Prime Atlas · Conjecture C. Only what the shared styles do not have: the rule builder, the strip of counts, the bars and the table of gaps. */
+:root{--lines:4;--lines-low:3;--lines-phone:6}
+.tag sup{font-size:.68em;line-height:0}
+.tag.over>span{translate:-50% -115%}.tag.left>span{translate:-100% -50%}.tag.next>span{translate:.4em -50%}.tag.before>span{translate:calc(-100% - .22em) -50%}
+.tag.name>span{translate:-50% -50%;font-size:1.12rem;letter-spacing:.1em;color:#8b999e}.tag.name.gold>span{color:var(--pa-gold)}
+.tag.sum>span{font:300 clamp(1.15rem,1.7vw,2.2rem)/1 var(--pa-serif);letter-spacing:-.01em}
+.tag.floor>span{font:300 clamp(1.15rem,1.9vw,2.3rem)/1 var(--pa-serif);translate:.25em -50%;color:var(--pa-teal)}.tag.floor.out>span{color:#ff8a52}
+.tag.you.under>span{translate:-50% 85%}
+.tag.ring>span{font:300 clamp(1.05rem,1.35vw,1.7rem)/1 var(--pa-serif)}
+.read small{font:450 1rem/1.4 var(--pa-sans);letter-spacing:0;color:#d8c6b0;margin-left:.15em}
+.read sup{font-size:.62em}
+.result .coords{color:#f3dcc0;font-size:.98rem;min-height:1.5em;font-variant-numeric:lining-nums tabular-nums}
+
+.say p{text-wrap:pretty}
+main i{line-height:0}                                                     /* a line with an italic letter is as high as every other line */
+
+/* ---- The two words of the title stand on one line when the text is beside the picture */
+@media (min-aspect-ratio:1/1){.result .open h1 b{font-size:min(8.6vw,15.4vh,10.2rem);white-space:nowrap}}
+
+/* ---- Two sliders for the plane */
+.tilt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem 1.1rem;align-items:center;width:100%;max-width:32rem}
+.tilt label{font-size:.97rem;color:var(--pa-quiet)}.tilt label i{color:#fff}
+@media (hover:none){.pull{display:none}}
+.field input[type=range]{height:32px;padding:0;border:0;border-radius:0;background:none}
+@media (pointer:coarse){.field input[type=range]{height:44px}}
+@media (max-width:35em){.planes{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+
+/* ---- The workbench */
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem 1.8rem;width:100%;max-width:35rem;align-items:end}
+.pair .field{width:auto}
+.dim{display:flex;align-items:center;gap:.5rem}
+.dim output{min-width:1.4em;text-align:center;font:300 1.9rem/1 var(--pa-serif);color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.dim .step{width:48px;padding:0;font-size:1.35rem;font-weight:400}
+.chips{min-height:36px;display:flex;flex-wrap:wrap;gap:.4rem;width:100%;max-width:38rem}
+.chips button{min-height:36px;padding:.15rem .8rem;border-radius:1.2rem;border:1px solid #ffffff33;background:#0000;color:#b7c2c6;font:450 1rem/1.3 var(--pa-sans);cursor:pointer;text-align:left}
+.chips button:hover{border-color:#ffffff90;color:#fff}
+.chips button[aria-pressed=true]{border-color:var(--pa-gold);color:#fff}
+.weights{min-height:60px;display:grid;grid-template-columns:repeat(var(--k,3),minmax(0,3.7rem));gap:.35rem;width:100%;max-width:38rem}
+.weights button{display:grid;justify-items:center;align-content:center;gap:.3rem;height:60px;padding:0;border-radius:.6rem;border:1px solid #ffffff33;background:#0000008c;color:#7f8e95;font:300 1.55rem/1 var(--pa-serif);font-variant-numeric:lining-nums tabular-nums;cursor:pointer;touch-action:manipulation}
+.weights button small{font:450 .84rem/1 var(--pa-sans);color:var(--pa-quiet)}.weights button sub{line-height:0;font-size:.8em;vertical-align:-.22em}
+.weights button b{font-weight:300}
+.weights button:hover{border-color:#ffffff90}
+.weights button.on{border-color:var(--pa-gold);color:#fff;background:#ffbf7717}
+.answer{min-height:1.5rem}
+.strip{display:block;width:100%;max-width:38rem;height:32px;cursor:pointer}
+
+/* ---- One bar for each length of a test. The bar is a button. */
+.bars{min-height:86px;display:flex;gap:2px;width:100%;max-width:32rem;align-items:flex-end}
+.bars button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.25rem;height:86px;padding:0;border:0;background:none;color:var(--pa-quiet);font:450 .9rem/1 var(--pa-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
+.bars i{width:72%;height:calc(var(--v)*64px);background:#ffffff38;border-radius:2px 2px 0 0;transition:height .3s,background .2s}
+.bars button:hover i{background:#ffffff70}
+.bars [aria-pressed=true]{color:#fff}.bars [aria-pressed=true] i{background:var(--pa-gold)}
+
+/* ---- Small groups of number buttons */
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;color:var(--pa-quiet);font-size:.94rem}
+.pick button{min-width:44px;min-height:40px;padding:0 .7rem;border-radius:1.4rem;border:1px solid #ffffff38;background:#0000;color:#cfd8db;font:500 1rem var(--pa-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
+.pick button:hover{border-color:#ffffff90;color:#fff}
+.pick button[aria-pressed=true]{background:#ffffff1f;border-color:#fff;color:#fff}
+.pick .label{flex-basis:100%}
+
+/* ---- The shares in three dimensions on one line */
+.shares{display:grid;gap:.1rem}.shares ul{display:flex;flex-wrap:wrap;gap:0 min(1.5rem,4vw);list-style:none;padding:0;margin:0}
+.shares li{white-space:nowrap}.shares b{font:300 1.6rem/1.2 var(--pa-serif);color:var(--pa-teal);font-variant-numeric:lining-nums tabular-nums;margin-right:.2rem}
+
+/* ---- The reading part. The upper half of every dimension, drawn to the same width */
+.halves{list-style:none;padding:0;display:grid;gap:1.7rem;margin-bottom:2.2rem}
+.halves p{font-variant-numeric:lining-nums tabular-nums;color:var(--pa-quiet)}.halves b{font-weight:500;color:#fff;margin-right:.6rem}
+.halves svg{display:block;width:100%;height:clamp(22px,2.4vw,40px);margin:.45rem 0 .4rem;background:#ffffff12;fill:var(--pa-gold)}
+.halves .list{font-size:.97rem;color:#d8c6b0}
+.starts{max-width:62rem}.starts td{color:#fff}.starts td:last-child{color:var(--pa-gold)}.starts sup{font-size:.7em}
+@media (max-width:35em){.starts{font-size:.97rem}.part .starts :is(th,td){padding-right:.7rem}}
+.theorem .big small{font:300 max(.42em,1rem)/1.2 var(--pa-serif);letter-spacing:0;color:var(--pa-quiet);margin-left:.6em;white-space:nowrap}
+/* A binomial coefficient: two lines between round brackets. */
+.choose{display:inline-block;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.3;padding:.1em .7em;border:solid;border-width:0 1.5px;border-radius:1.1em/50%;margin-right:.15em}
+
+@media (max-height:56.25em) and (min-aspect-ratio:1/1){.weights{min-height:50px}.bars{min-height:72px}.weights button{height:50px;font-size:1.3rem;gap:.2rem}.dim .step{width:42px}.strip{height:28px}.bars button{height:72px}.bars i{height:calc(var(--v)*50px)}}
+@media (max-aspect-ratio:1/1){
+  .answer{order:1}.try{order:2}                                          /* the answer stands directly below the field, where the eye is */
+}
+/* Beside the picture there is room for two or three lines of rules. The field scrolls when there are more. */
+@media (min-aspect-ratio:1/1){.chips{max-height:7.6rem;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff45 #0000}.chips button:focus-visible{outline-offset:-3px}}
+@media (max-height:53.75em) and (min-aspect-ratio:1/1){.chips{max-height:78px}}
+@media (max-width:68.75em) and (min-aspect-ratio:1/1){.act.right .say{width:50vw}.chips{max-height:55px}#sums .live+p{max-width:24rem}#race-of{min-height:2.9em}}
+/* Readouts that need a second line now and then keep room for it. */
+@media (max-width:68.75em){.read.two{min-height:2.4em}}
+@media (max-width:35em){.weights{grid-template-columns:repeat(min(var(--k,3),7),minmax(0,3.7rem))}#race-out .nb{display:block}#pass-of{min-height:3.1em}#race-of{min-height:3.1em}.shares ul{display:grid;grid-template-columns:repeat(3,auto);width:100%;max-width:22rem}.shares b{display:block}}
+@media (max-width:23.75em){#pass-of{min-height:4.65em}.tag.name>span{font-size:.94rem}}
+@media (max-width:50em){.pair{grid-template-columns:minmax(0,1fr)}.chips,.chips button{min-height:38px}}
+
+/* Small laptop windows */
+@media (max-height:47.5em) and (min-aspect-ratio:1/1){.weights{min-height:44px}.weights button{height:44px;gap:.15rem}.strip{height:25px}}

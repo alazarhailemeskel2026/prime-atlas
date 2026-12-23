@@ -1,0 +1,190 @@
+/* Prime Atlas · shared design. Tokens, type, header, menus, search, footer.
+   Everything that touches older pages is named pa-*, so it can sit beside their own styles. */
+/* Until the web fonts arrive, Arial and Times New Roman stand in for them, scaled so that a line is as long as it will be. They cover only
+   characters that the web fonts have, so nothing of them is left afterwards. */
+@font-face{font-family:"PA Sans first";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 550;size-adjust:104.8%;ascent-override:94.7%;descent-override:29.6%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2212}
+@font-face{font-family:"PA Sans first";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:551 1000;size-adjust:100.8%;ascent-override:98.4%;descent-override:30.8%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2212}
+@font-face{font-family:"PA Serif first";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");font-weight:200 800;size-adjust:102.5%;ascent-override:71.7%;descent-override:25.9%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2212}
+@font-face{font-family:Newsreader;src:url(../fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+/* Operators and Greek letters that the two text fonts do not contain. */
+@font-face{font-family:"PA Math";src:url(../cube-roots/fonts/KaTeX_Main-Regular.woff2) format("woff2");font-display:swap;unicode-range:U+0391-03C9,U+2190-21FF,U+2200-22FF,U+2308-230B,U+27E8-27E9}
+/* Both text fonts have only ¹ ² ³ and no ő. The other raised and lowered digits and the ő of Erdős were made from the same letters by tools/raised.py. */
+@font-face{font-family:"PA Letter Sans";src:url(../fonts/letter-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+150-151}
+@font-face{font-family:"PA Letter Serif";src:url(../fonts/letter-serif.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+150-151}
+@font-face{font-family:"PA Raised Sans";src:url(../fonts/raised-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+2070,U+2074-2079,U+207A-207B,U+207F-2089}
+@font-face{font-family:"PA Raised Serif";src:url(../fonts/raised-serif.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+2070,U+2074-2079,U+207A-207B,U+207F-2089}
+
+:root{
+  color-scheme:dark;
+  --pa-black:#000;--pa-ink:#f4f8f9;--pa-text:#c8d0d3;--pa-quiet:#98a4a9;--pa-line:#ffffff24;--pa-faint:#ffffff12;
+  --pa-teal:#91e3da;--pa-gold:#ffbf77;--pa-blue:#a7c9ff;--pa-violet:#c5b3ff;--pa-ember:#ff9b63;
+  --pa-serif:Newsreader,"PA Raised Serif","PA Letter Serif","PA Math","PA Serif first",Georgia,"Times New Roman",serif;--pa-sans:"DM Sans","PA Raised Sans","PA Letter Sans","PA Math","PA Sans first",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pa-page:clamp(1.15rem,5.2vw,11rem);--pa-bar:4.25rem;--pa-ease:cubic-bezier(.2,.75,.2,1)
+}
+/* Large windows get larger letters. The size is a share of what the visitor has chosen in the browser, and all limits are in em, so they move with it. */
+@media (min-width:106.25em) and (min-height:58.5em){html{font-size:112.5%}}
+@media (min-width:156.25em) and (min-height:68.75em){html{font-size:125%}}
+
+/* ---- Movement between pages. The header and the big word stay put while the rest cross-fades.
+   The rule that turns this on stands in the head of every page, because browsers read it too late here. tools/shell.py puts it there. */
+.pa-bar{view-transition-name:pa-bar}
+::view-transition{pointer-events:none}
+/* The old page goes first, so that two headlines never stand on top of each other. A picture that stays the same on both pages cross-fades. */
+::view-transition-old(root){animation:pa-gone .2s ease-out both}
+::view-transition-new(root){animation:pa-come .4s .12s ease-out both}
+@keyframes pa-gone{to{opacity:0}}
+@keyframes pa-come{from{opacity:0}}
+:root:active-view-transition-type(same)::view-transition-old(root){animation-duration:.42s}
+:root:active-view-transition-type(same)::view-transition-new(root){animation:pa-come .42s ease-out both}
+::view-transition-group(pa-word){animation-duration:.62s;animation-timing-function:var(--pa-ease)}
+::view-transition-old(pa-word),::view-transition-new(pa-word){animation-duration:.3s;height:100%;width:100%;object-fit:contain;object-position:0 50%}
+
+/* ---- Header */
+.pa-skip{position:fixed;left:1rem;top:-6rem;z-index:200;background:var(--pa-ink);color:#000;font:600 1rem var(--pa-sans);padding:.8rem 1.1rem;border-radius:.5rem;text-decoration:none}
+.pa-skip:focus{top:.8rem}
+.pa-bar,.pa-bar *,.pa-foot,.pa-foot *,.pa-search,.pa-search *,.pa-next,.pa-next *{box-sizing:border-box}
+.pa-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.6rem);min-height:var(--pa-bar);padding:0 var(--pa-page);background:#000;color:var(--pa-ink);font:500 .97rem/1.3 var(--pa-sans);letter-spacing:-.005em;border-bottom:1px solid var(--pa-line)}
+/* Over a full-screen picture the header has no background of its own. */
+.pa-bar.pa-clear{background:linear-gradient(#000000db,#00000073 62%,#0000) no-repeat;border-color:#0000}
+.pa-bar.pa-clear.open{background:#000}
+.pa-bar [hidden],.pa-search [hidden]{display:none!important}
+.pa-bar a,.pa-bar summary,.pa-bar button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+.pa-home{display:flex;align-items:center;gap:.62rem;min-height:44px;font-size:1.16rem!important;font-weight:650!important;letter-spacing:-.045em!important;white-space:nowrap}
+.pa-home img{width:29px;height:29px;display:block}
+.pa-nav{display:flex;align-items:center;gap:clamp(.9rem,2vw,2.2rem);margin-left:auto}
+.pa-nav>a,.pa-drop>summary{display:flex;align-items:center;min-height:44px;white-space:nowrap;color:#e3e9eb}
+.pa-bar a:hover,.pa-drop>summary:hover,.pa-drop[open]>summary,.pa-tools button:hover{color:var(--pa-teal)}
+.pa-nav [aria-current=page],.pa-drop:has([aria-current=page])>summary{color:var(--pa-teal)}
+.pa-bar details{margin:0;padding:0;border:0;background:none}
+.pa-drop{position:relative}
+.pa-drop>summary{list-style:none;gap:.5rem;padding:0}
+.pa-drop>summary::-webkit-details-marker{display:none}
+.pa-drop>summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.13rem) rotate(45deg);transition:transform .2s}
+.pa-drop[open]>summary::after{transform:translateY(.1rem) rotate(225deg)}
+.pa-panel{position:absolute;top:calc(100% + .35rem);left:50%;translate:-50% 0;min-width:17rem;padding:.5rem;background:#0b0e0f;border:1px solid #ffffff2b;border-radius:.85rem;box-shadow:0 24px 70px #000c}
+.pa-panel a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.2rem 1rem;padding:.62rem .8rem;border-radius:.5rem;color:#e9eff1}
+.pa-panel a:hover,.pa-panel a:focus-visible{background:#ffffff12;color:#fff}
+.pa-panel small{font-size:.86rem;color:var(--pa-quiet);font-weight:450}
+.pa-results{width:29rem}
+.pa-primes{width:20.5rem}.pa-primes a{grid-template-columns:1fr;gap:.08rem;padding:.5rem .8rem;font-weight:550}
+.pa-results a{grid-template-columns:8.2rem 1fr}
+.pa-results b{font:300 1.42rem/1.1 var(--pa-serif);letter-spacing:-.025em;color:var(--pa-teal)}
+.pa-results .pa-every{grid-template-columns:1fr;border-top:1px solid var(--pa-line);border-radius:0 0 .5rem .5rem;margin-top:.35rem;padding-top:.85rem;color:var(--pa-gold)}
+.pa-tools{display:flex;align-items:center;gap:.35rem}
+@media (min-width:58.8125em){.js .pa-tools{min-width:11.6rem;justify-content:flex-end}}   /* the menu stands still while the buttons arrive */
+.pa-tools button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:.55rem;padding:0 .5rem;border-radius:.6rem;white-space:nowrap}
+.pa-tools svg{width:1.22rem;height:1.22rem;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-still .off,.pa-still[aria-pressed=true] .on{display:none}.pa-still[aria-pressed=true] .off{display:block}
+.pa-tools .pa-number{font-variant-numeric:tabular-nums lining-nums;color:#fff;padding:0 .8rem;border:1px solid var(--pa-line);border-radius:2rem;min-height:38px}
+.pa-tools .pa-number:hover{border-color:#fff8;color:#fff}
+.pa-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#fff;box-shadow:0 0 .7rem .12rem #ffffffa8;flex:none}
+.pa-burger{display:none!important}
+.pa-bar :focus-visible,.pa-foot :focus-visible,.pa-search :focus-visible,.pa-next :focus-visible,.pa-dial :focus-visible,.pa-skip:focus-visible{outline:2.5px solid var(--pa-gold);outline-offset:3px}
+:where(.pa-bar,.pa-foot,.pa-search,.pa-next) :where(:focus-visible){border-radius:.35rem}      /* a round button keeps its own shape */
+.pa-bar .pa-nav:focus{outline:none}
+/* What the Tab key reaches stops clear of the header, also on the way back. */
+:where(main,.words,.pa-next,.pa-foot) :where(a,button,input,select,textarea,summary,pre,.wide){scroll-margin-block:calc(var(--pa-bar) + .8rem) 1.4rem}
+
+/* Your number, as a small dialog under the header */
+.pa-dial{box-sizing:border-box;position:fixed;inset:calc(var(--pa-bar) + .5rem) var(--pa-page) auto auto;margin:0;width:min(24rem,calc(100vw - 2rem));padding:1.3rem 1.35rem 1.2rem;background:#0b0e0f;color:var(--pa-text);border:1px solid #ffffff2b;border-radius:1rem;box-shadow:0 24px 70px #000c;font:450 1rem/1.5 var(--pa-sans)}
+.pa-dial::backdrop{background:#0007}
+.pa-dial h2{font:400 1.5rem/1.15 var(--pa-serif);letter-spacing:-.02em;color:var(--pa-ink);margin:0 0 .8rem}
+.pa-dial form{display:flex;gap:.6rem;margin:0}
+.pa-dial input{flex:1;min-width:0;background:#000;color:#fff;border:1px solid #ffffff3d;border-radius:.6rem;padding:.5rem .8rem;font:300 1.9rem/1.1 var(--pa-serif);font-variant-numeric:lining-nums tabular-nums}
+.pa-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.pa-dial p{margin:.8rem 0 0;font-size:.93rem;color:var(--pa-quiet)}
+.pa-dial .bad{color:var(--pa-ember)}
+
+/* ---- Buttons and links used on every page */
+.pa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;padding:.55rem 1.15rem;border-radius:2rem;border:1px solid #ffffff42;background:#0000;color:var(--pa-ink);font:550 .97rem/1.2 var(--pa-sans);letter-spacing:-.005em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:#0000;transition:background .18s,border-color .18s,color .18s,scale .18s}
+.pa-btn:active:not(:disabled){scale:.97}
+.pa-btn:hover{border-color:#ffffffa0;background:#ffffff12;color:#fff}
+.pa-btn.solid{background:var(--pa-gold);border-color:var(--pa-gold);color:#140c02}
+.pa-btn.solid:hover{background:#ffd29b;border-color:#ffd29b}
+.pa-btn[aria-pressed=true]{background:#ffffff1f;border-color:#ffffff9c}
+.pa-btn:disabled{opacity:.45;cursor:default}
+
+/* ---- Search across results, pages, views and numbers */
+.pa-search{width:min(46rem,calc(100vw - 1.5rem));max-height:min(44rem,calc(100dvh - 5rem));margin:4.2rem auto auto;padding:0;background:#0b0e0f;color:var(--pa-text);border:1px solid #ffffff2e;border-radius:1.1rem;box-shadow:0 40px 120px #000;font:450 1rem/1.45 var(--pa-sans);overflow:hidden}
+.pa-search[open]{display:flex;flex-direction:column}
+.pa-search::backdrop{background:#000000b8}
+.pa-ask{display:flex;align-items:stretch;border-bottom:1px solid var(--pa-line)}.pa-ask:has(input:focus-visible){border-color:var(--pa-gold);box-shadow:inset 0 -1px var(--pa-gold)}
+.pa-search label{flex:1;min-width:0;display:flex;align-items:center;gap:.9rem;padding-left:1.25rem}
+.pa-search label svg{width:1.3rem;height:1.3rem;fill:none;stroke:var(--pa-quiet);stroke-width:1.8;stroke-linecap:round;flex:none}
+.pa-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:400 1.35rem/1.2 var(--pa-sans);letter-spacing:-.015em;padding:1.15rem 0}.pa-search input:focus-visible{outline:2px solid transparent;outline-offset:-4px}
+.pa-shut{min-width:4.6rem;padding:0 1.25rem;background:none;border:0;color:var(--pa-text);font:500 1rem var(--pa-sans);cursor:pointer}.pa-shut span{display:none}.pa-shut:hover,.pa-shut:hover kbd{color:#fff}.pa-search .pa-shut:focus-visible{outline-offset:-6px;border-radius:.8rem}
+@media (hover:none){.pa-shut kbd{display:none}.pa-shut span{display:inline}}
+.pa-search kbd{font:500 .8rem var(--pa-sans);color:var(--pa-quiet);border:1px solid var(--pa-line);border-radius:.35rem;padding:.1rem .42rem}
+.pa-hits{overflow:auto;padding:.5rem;margin:0;list-style:none;overscroll-behavior:contain}
+.pa-hits a,.pa-hits button{display:grid;grid-template-columns:4.6rem 1fr auto;align-items:center;gap:.1rem 1rem;width:100%;padding:.55rem .75rem;border-radius:.6rem;color:var(--pa-ink);font:inherit;text-align:left;text-decoration:none;background:none;border:0;cursor:pointer}
+.pa-hits a.plain,.pa-hits button{grid-template-columns:1fr auto}
+.pa-hits a:hover,.pa-hits button:hover,.pa-hits a:focus-visible,.pa-hits button:focus-visible{background:#ffffff14}
+.pa-search .pa-hits :focus-visible{outline-offset:-3px}
+.pa-search .pa-count{margin:0;padding:.75rem 1.3rem .9rem;border-top:1px solid var(--pa-line);color:var(--pa-quiet);font-size:.95rem}
+.pa-hits img{width:4.6rem;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.35rem;background:#000}
+.pa-hits b{font-weight:550;display:block;color:var(--pa-ink)}
+.pa-hits span{color:var(--pa-quiet);font-size:.92rem}
+.pa-hits small{color:var(--pa-quiet);font-size:.84rem;white-space:nowrap}
+.pa-hits p{margin:.7rem .8rem;color:var(--pa-quiet)}
+
+/* ---- Previous and next result */
+.pa-next{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--pa-line);background:#000;font-family:var(--pa-sans)}
+.pa-next a{display:grid;gap:.1rem;padding:clamp(1.8rem,3.6vw,3.6rem) var(--pa-page);text-decoration:none;color:var(--pa-text)}
+.pa-next a+a{text-align:right;border-left:1px solid var(--pa-line)}
+.pa-next a:hover{background:#ffffff0a}
+.pa-next span{font-size:.95rem;color:var(--pa-quiet)}
+.pa-next b{font:250 clamp(2.3rem,5.2vw,5.6rem)/1 var(--pa-serif);letter-spacing:-.045em;color:var(--pa-teal)}
+.pa-next i{font-style:normal;font-size:1.02rem;line-height:1.45}
+
+/* ---- Footer */
+.pa-foot{display:grid;grid-template-columns:minmax(15rem,1.5fr) repeat(3,minmax(9rem,1fr));gap:2.4rem clamp(1.5rem,4vw,5rem);padding:clamp(2.6rem,5vw,5rem) var(--pa-page) 2.6rem;background:#000;color:var(--pa-text);font:450 .98rem/1.55 var(--pa-sans);border-top:1px solid var(--pa-line)}
+.pa-foot p{margin:.5rem 0 0;max-width:26rem;color:var(--pa-quiet)}
+.pa-foot h2{font:550 .98rem/1.4 var(--pa-sans);letter-spacing:0;color:var(--pa-ink);margin:0 0 .35rem}
+.pa-foot .pa-home{color:var(--pa-ink);text-decoration:none}
+.pa-foot ul{list-style:none;margin:0;padding:0}
+.pa-foot li a{display:inline-flex;align-items:center;min-height:2.15rem;padding-block:.34rem;line-height:1.35;color:var(--pa-text);text-decoration:none}
+.pa-foot li a:hover{color:var(--pa-teal);text-decoration:underline;text-underline-offset:.25em}
+
+@media (max-width:67.5em){
+  .pa-foot{grid-template-columns:repeat(3,1fr)}.pa-foot>:first-child{grid-column:1/-1}
+}
+@media (max-width:58.75em){
+  .pa-ready .pa-burger{display:inline-flex!important}
+  .js .pa-nav{display:none}
+  html:not(.js) .pa-bar{flex-wrap:wrap;row-gap:0;align-content:center}html:not(.js) .pa-nav{width:100%;margin:0;overflow:auto}
+  .pa-tools{margin-left:auto}
+  .js .pa-bar.open .pa-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:fixed;inset:var(--pa-bar) 0 0;padding:.6rem var(--pa-page) 3rem;background:#000;overflow:auto;overscroll-behavior:contain}
+  .pa-bar.open .pa-nav>a,.pa-bar.open .pa-drop>summary{min-height:3.5rem;font-size:1.2rem;border-bottom:1px solid var(--pa-faint)}
+  .pa-bar.open .pa-drop>summary{justify-content:space-between}
+  .pa-bar.open .pa-panel{position:static;translate:none;width:auto;min-width:0;border:0;box-shadow:none;background:none;padding:.4rem 0 .8rem}
+  .pa-bar.open .pa-panel a{padding:.72rem .2rem}
+}
+@media (min-width:58.8125em) and (max-height:45.5em){:root{--pa-bar:3.4rem}}      /* low laptop windows */
+@media (max-width:58.75em){html:not(.js){--pa-bar:6.7rem}}                    /* without JavaScript the menu takes a second row */
+@media (max-width:38.75em){
+  :root{--pa-bar:3.75rem}
+  .pa-foot{grid-template-columns:1fr 1fr}
+  .pa-tools .pa-still{display:none}.pa-bar.open .pa-still{display:inline-flex}
+  .pa-next b{font-size:2.05rem}.pa-next i{font-size:.92rem}
+  .pa-search input{font-size:1.15rem}.pa-hits a{grid-template-columns:3.6rem 1fr}.pa-hits a.plain{grid-template-columns:1fr}.pa-hits a small{display:none}
+}
+/* The header must hold every number up to 16,383, also on the smallest phones. */
+@media (max-width:25em){
+  .pa-bar{gap:.5rem}.pa-tools{gap:0}
+  .pa-tools .pa-number{gap:.4rem;padding:0 .62rem}.pa-tools .pa-burger{padding:0 .2rem}
+}
+@media (max-width:21.5625em){.pa-bar .pa-home{width:29px;overflow:hidden}}
+/* Footer links on two lines need the same air as the others. */
+@media (max-width:38.75em){.pa-foot li a{padding-block:.42rem;line-height:1.35;min-height:2.4rem}}
+/* A contrast theme of Windows replaces every color. A slider, a chosen button and the dots of a legend would then disappear. */
+@media (forced-colors:active){
+  html input[type=range]::-webkit-slider-runnable-track{forced-color-adjust:none;background:CanvasText}
+  html input[type=range]::-moz-range-track{forced-color-adjust:none;background:CanvasText}
+  html input[type=range]::-webkit-slider-thumb{forced-color-adjust:none;background:Highlight;border:2px solid CanvasText}
+  html input[type=range]::-moz-range-thumb{forced-color-adjust:none;background:Highlight;border:2px solid CanvasText}
+  [aria-pressed=true],[aria-checked=true],[aria-selected=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}
+  :is([aria-pressed=true],[aria-checked=true],[aria-selected=true]) *{color:inherit!important}
+  .pa-dot,.you::before,.legend span::before,.filters i,#legend i,#legend .ramp{forced-color-adjust:none}      /* here the color is what they say */
+}
+@media print{:root{color-scheme:light}.pa-skip,.pa-bar,.pa-foot,.pa-next,.pa-search,.pa-dial{display:none!important}h1,h2,h3,h4,summary,.label{break-after:avoid}li,tr,figure,pre,.calc,.big{break-inside:avoid}.calc{break-before:avoid}p{orphans:3;widows:3}}

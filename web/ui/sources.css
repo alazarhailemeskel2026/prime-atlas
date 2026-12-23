@@ -1,0 +1,77 @@
+/* Prime Atlas · the page of sources. The reading part comes from result.css. This file adds the opening and the timeline. */
+.sources .ground{border-top:0}
+.opening{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2rem clamp(2rem,5vw,7rem);align-items:end;padding:clamp(3rem,7vw,8rem) var(--pa-page) clamp(2.4rem,4.6vw,5rem)}
+.opening h1{font:250 clamp(3.4rem,8.4vw,11rem)/.9 var(--pa-serif);letter-spacing:-.06em;color:#fff;margin-left:-.05em}
+.opening a{color:var(--pa-teal)}
+.sources .part h2 a{text-decoration:none}.sources .part h2 a:hover{color:var(--pa-teal)}
+.sources .prose li{padding-left:.2rem}
+
+/* ---- One line for each result, from the first source to December 2026 */
+.began{--row:clamp(4.7rem,8.4vh,6.6rem);--ends:clamp(13rem,22vw,25rem);padding:clamp(2.6rem,4.6vw,5rem) var(--pa-page) clamp(2.6rem,5vw,6rem);border-top:1px solid var(--pa-line);scroll-margin-top:var(--pa-bar)}
+.began h2{font-size:clamp(1.9rem,3.1vw,4rem);line-height:1.03;letter-spacing:-.035em}
+.began>p{max-width:46rem;margin:1rem 0 1.6rem}
+.began ol{list-style:none;position:relative;z-index:1}
+.began li{display:grid;grid-template-columns:minmax(0,1fr) var(--ends);align-items:center;height:var(--row)}
+.word{order:2;display:grid;gap:.1rem;padding:.4rem 0 .4rem 1.7rem;text-decoration:none}
+.word b{font:300 clamp(1.7rem,2.75vw,3.5rem)/1 var(--pa-serif);letter-spacing:-.035em;color:var(--pa-teal);white-space:nowrap}
+.word span{font-size:.9rem;line-height:1.3;color:var(--pa-quiet)}
+.word:hover span{color:#fff}
+.track{position:relative;height:100%}
+.track::before,li:not(.plain)>.track::after{content:"";position:absolute;right:0;top:50%;transform-origin:0 50%}
+.track::before{left:calc(var(--from)*1%);height:1px;background:#ffffff3d}
+li:not(.plain)>.track::after{left:calc(var(--gold)*1%);height:2px;margin-top:-.5px;background:var(--pa-gold);box-shadow:0 0 .8rem #ffbf7759}
+li>.word::before{content:"";position:absolute;z-index:3;width:.8rem;height:.8rem;margin:0;border-radius:50%;background:var(--pa-teal);box-shadow:0 0 1rem .1rem #91e3da73;left:calc(100% - var(--ends));translate:-50% 0;align-self:center}
+.src{position:absolute;z-index:2;left:calc(var(--x)*1%);top:50%;color:#b4c0c5;text-decoration:none;font-size:.88rem;line-height:1.2;white-space:nowrap}
+.src::before{content:"";position:absolute;width:.6rem;height:.6rem;translate:-50% -50%;border-radius:50%;background:#9db0ba;box-shadow:0 0 0 .2rem #000}
+.src span{position:absolute;padding:.12rem .3rem;background:#000}
+.src b{font:350 1.08rem/1 var(--pa-serif);color:#e8eef0;font-variant-numeric:lining-nums}
+.src.up span{bottom:.55rem}.src.down span{top:.55rem}.src.after span{left:-.6rem}.src.before span{right:-.6rem}
+.src.gold{color:var(--pa-gold);z-index:3}.src.gold b{color:var(--pa-gold)}
+.src.gold::before{width:.85rem;height:.85rem;background:var(--pa-gold);box-shadow:0 0 0 .22rem #000,0 0 1.1rem .15rem #ffbf77a6}
+.src:hover,.src:hover b{color:#fff}.src:hover::before{background:#fff}
+.src.tie::after{content:"";position:absolute;z-index:-1;left:0;top:.5rem;height:calc(var(--tie)*var(--row) - 1rem);border-left:1px dashed #ffffff4d}
+.began ol:has([data-work=erne]:hover) [data-work=erne],.began ol:has([data-work=tenner]:hover) [data-work=tenner]{color:#fff}
+.began ol:has([data-work=erne]:hover) [data-work=erne]::before,.began ol:has([data-work=tenner]:hover) [data-work=tenner]::before{background:#fff}
+.src:focus-visible{outline:0}.src{scroll-margin-block:calc(var(--pa-bar) + var(--row)) var(--row)}.src:focus-visible span{outline:2.5px solid var(--pa-gold);outline-offset:2px;border-radius:.3rem}
+.years{padding-right:var(--ends);font-size:.84rem;color:#84929a;font-variant-numeric:lining-nums}
+.years div{position:relative;height:2.6rem;border-top:1px solid var(--pa-line)}
+.years span{position:absolute;left:calc(var(--x)*1%);top:.6rem;translate:-50% 0}
+.years span::before{content:"";position:absolute;left:50%;bottom:calc(100% + .6rem);height:calc(var(--rows)*var(--row));border-left:1px solid #ffffff0f}
+.more{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.6rem;max-width:none!important;margin:1.6rem 0 0!important;font-size:.98rem}
+.more span{color:var(--pa-quiet)}.more a{color:var(--pa-teal);text-decoration:none;line-height:2.2}.more a:hover{text-decoration:underline}
+
+/* ---- The list beside the text: authors and year, then the title */
+.works a{display:grid;gap:.1rem;justify-content:start;padding:.8rem 0}
+.works span{line-height:1.42;color:#aab6bb}
+.works b{display:block;font-weight:550;color:var(--pa-ink)}
+.works small{white-space:normal}
+.works a:hover b{color:var(--pa-teal)}
+
+@media (prefers-reduced-motion:no-preference){
+  .track::before{animation:reach .9s calc(var(--i)*.06s) var(--pa-ease) both}
+  li:not(.plain)>.track::after{animation:reach 1.3s calc(.25s + var(--i)*.09s) var(--pa-ease) both}
+  @keyframes reach{from{transform:scaleX(0)}}
+}
+
+@media (max-width:77.5em){
+  .began{--ends:14rem}
+  .src:not(.gold) span{opacity:0;pointer-events:none}
+  .src:not(.gold):is(:hover,:focus-visible){z-index:9}
+  .src:not(.gold):is(:hover,:focus-visible) span{opacity:1}
+  .src::before{outline:.55rem solid #0000}
+}
+@media (max-width:50em){
+  .opening{grid-template-columns:minmax(0,1fr)}
+  .began{--row:6rem;--ends:0rem}.began .tied{display:none}
+  .began li{position:relative;grid-template-columns:minmax(0,1fr);height:var(--row);align-content:start}
+  .word{order:0;gap:0;padding:.45rem 0 0}
+  .word b{font-size:1.75rem}
+  .word::after{content:"";position:absolute;inset:0;z-index:4}
+  li>.word::before{left:100%;top:calc(var(--row) - 1.1rem);width:.7rem;height:.7rem;translate:-50% -50%;align-self:auto}
+  .track{position:absolute;left:0;right:0;bottom:0;height:2.2rem}
+  .src{pointer-events:none;visibility:hidden}.src::before{visibility:visible}.src span{display:none}      /* only the lights are left. All sources are listed with their links below */
+  .src.tie::after{display:none}
+  .years span::before{height:calc(var(--rows)*6rem)}
+  .years .odd{display:none}
+}
+@media print{.began{display:none}.opening{display:block}}

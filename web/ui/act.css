@@ -1,0 +1,173 @@
+/* Prime Atlas · a full-screen picture with text on it. Used by the homepage and by every result page. */
+.home,.result{margin:0;background:#000;color:var(--pa-text);font:450 1.0625rem/1.55 var(--pa-sans);font-synthesis:none;-webkit-font-smoothing:antialiased;overflow-x:clip;touch-action:pan-y pinch-zoom}
+:where(main,main *,main *::before,main *::after,#over *){box-sizing:border-box}
+:where(main) :where(p,h1,h2,h3,ol,ul,dl,dd){margin:0;padding:0}
+:where(main) :where(a){color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:where(main) small{font-size:.8em;color:var(--pa-quiet)}
+main sub,main sup{line-height:0;font-size:.68em}
+:where(main) i{font-family:var(--pa-serif);font-size:1.06em;line-height:0}
+:is(main,#lens) :focus-visible{outline:2.5px solid var(--pa-gold);outline-offset:4px}:where(main) :where(:focus-visible){border-radius:.3rem}
+.nb{white-space:nowrap}
+@media (max-width:21.5625em){.nb{display:inline-block;white-space:normal}}
+:is(html:not(.js),.page-off) .js-only,.js:not(.page-off) .no-js,main [hidden]{display:none!important}          /* page-off: the page's script did not arrive, see ui/first.js */
+
+/* ---- The world and what floats on it */
+#world,#over{position:fixed;inset:0 0 auto;height:100vh;height:100lvh}
+#world{z-index:0;background:#000}
+:is(.home,.result) :is(.ground,.pa-next,.pa-foot){position:relative;z-index:4;background:#000}      /* the reading part and the footer lie above the picture and its labels */
+#world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+#world.live canvas{opacity:1}
+#over{z-index:2;pointer-events:none;overflow:hidden;font:500 .84rem/1.3 var(--pa-sans);color:#dfe8ea}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 .5rem #000,0 0 .2rem #000;will-change:transform}
+.tag>span{display:block;translate:-50% -170%}
+.tag.you{color:#fff;font-weight:650}.tag.you:not(.tick)>span{padding:.08rem .5rem;border-radius:.8rem;background:#000000b8}
+.tag.gold{color:var(--pa-gold)}.tag.teal{color:var(--pa-teal)}.tag.violet{color:var(--pa-violet)}.tag.blue{color:var(--pa-blue)}
+.tag.tick>span{translate:-50% -50%;color:#8b999e}.tag.tick.gold>span{color:var(--pa-gold)}.tag.tick.you>span{color:#fff;font-weight:700}
+/* A small number that lies on bright points brings a little darkness with it. */
+.tag.soft>span{padding:.3em .6em;background:radial-gradient(closest-side,#000000e6 52%,#0000)}
+.tag.under>span{translate:-50% 60%}
+.tag.aim>span{width:max-content;max-width:min(26rem,calc(100vw - 2rem));white-space:normal;text-align:center;padding:.42rem .72rem;border-radius:.55rem;background:#0b0f10f2;border:1px solid #ffffff2e;color:#fff;translate:-50% -126%}.tag.aim.under>span{translate:-50% 26%}
+.tag.loud>span{font:300 clamp(2.4rem,4.2vw,5.4rem)/1 var(--pa-serif);letter-spacing:-.045em;translate:.32em -50%}
+.c{font-weight:600;white-space:nowrap}.c.gold{color:var(--pa-gold)}.c.teal{color:var(--pa-teal)}.c.violet{color:var(--pa-violet)}.c.blue{color:var(--pa-blue)}
+#bubble{position:absolute;left:0;top:0;max-width:22rem;padding:.42rem .72rem;border-radius:.55rem;background:#0b0f10f2;border:1px solid #ffffff2e;color:#fff;font-variant-numeric:lining-nums tabular-nums}
+
+/* ---- One act for each result. The panel holds still while you scroll through it. */
+#main{position:relative;display:block}                                    /* no z-index here, or the reading part could not lie above the labels */
+.act{position:relative;height:calc(var(--h,100svh) + var(--go,95svh))}
+.act.long{--go:180svh}.act:first-of-type{margin-top:calc(-1*var(--pa-bar))}
+/* Text that is taller than the window scrolls until its last line is on the screen and then waits. acts.js measures it, --h. */
+.hold{position:sticky;top:min(0px,100svh - var(--h,100svh));min-height:100svh;display:flex;align-items:center;padding:calc(var(--pa-bar) + .6rem) var(--pa-page) 3.6rem;-webkit-user-select:none;user-select:none}
+.view{position:absolute;inset:0;cursor:grab;outline-offset:-8px!important}main .view.by-hand:focus-visible{outline:none}
+.view:active{cursor:grabbing}.pointing .view{cursor:pointer}
+.js:not(.world-off) .view img{display:none}
+.view img{position:absolute;right:0;top:50%;translate:0 -50%;width:52%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000) intersect,linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+.act.right .view img{right:auto;left:0}
+.say{position:relative;width:min(43vw,47rem);-webkit-user-select:text;user-select:text;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.55rem,1.55vh,1.1rem);justify-items:start}
+.say>*{pointer-events:auto}
+.passing{-webkit-mask-image:linear-gradient(#0000 var(--t),#000 calc(var(--t) + 1.6rem),#000 calc(var(--b) - 1.6rem),#0000 var(--b));mask-image:linear-gradient(#0000 var(--t),#000 calc(var(--t) + 1.6rem),#000 calc(var(--b) - 1.6rem),#0000 var(--b))}      /* set in world/acts.js */
+.say.passing{box-sizing:content-box;padding-inline:1rem 13rem;margin-inline:-1rem -13rem}.right .say.passing{padding-inline:1rem;margin-inline:-1rem}      /* a mask ends at the edge of its box, and big numbers and rows of buttons reach past the text */
+.meta{display:flex;flex-wrap:wrap;gap:0 1.1rem;font-size:.96rem;color:var(--pa-quiet)}
+.meta a{text-decoration:none;color:var(--pa-teal)}.meta a:hover{text-decoration:underline}
+:where(main) :where(h1,h2,h3){font-family:var(--pa-serif);font-weight:300;font-feature-settings:"liga" 1;color:var(--pa-ink);text-wrap:balance}
+.act :is(h1,h2){max-width:100%}
+.act :is(h1,h2) a{text-decoration:none;display:block}
+.act :is(h1,h2) b{display:block;width:max-content;max-width:100%;font-weight:200;font-size:clamp(3.8rem,min(10.6vw,21vh),21rem);line-height:.83;letter-spacing:-.062em;margin:.02em 0 .13em;position:relative;left:-.035em;color:#fff;text-wrap:balance;font-variant-numeric:lining-nums}
+.act :is(h1,h2) span{display:block;font-size:clamp(1.4rem,min(2.25vw,4.1vh),3rem);line-height:1.14;letter-spacing:-.022em}
+.act h2 a:hover span{color:var(--pa-teal)}
+.say>p:not(.meta,.links,.numeral){max-width:35rem;text-wrap:pretty}
+.key{font-size:.94rem;color:var(--pa-quiet)}
+.say .you{position:relative;padding-left:1.45rem;color:#fff}
+.say .you::before{content:"";position:absolute;left:.1rem;top:.5em;width:.55rem;height:.55rem;border-radius:50%;background:#fff;box-shadow:0 0 .7rem .1rem #ffffff9c}
+.say .you:empty{display:none}
+/* The opening text keeps room for the sentence about your number, so that nothing jumps when it arrives. A page says how many lines it needs: in a window, in a low window and on a phone. */
+.open .you{--room:var(--lines,2)}
+@media (max-height:43.75em) and (min-aspect-ratio:1/1){.open .you{--room:var(--lines-low,2)}}
+@media (max-width:37.5em) and (max-aspect-ratio:1/1){.open .you{--room:var(--lines-phone,3)}}
+.js:not(.world-off) .act.open .you:empty{display:block;min-height:calc(var(--room)*1lh);visibility:hidden}
+.act .live{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;width:100%;max-width:35rem;justify-items:start}
+.read{font:300 clamp(1.35rem,2.6vh,1.9rem)/1.2 var(--pa-serif);letter-spacing:-.015em;color:var(--pa-gold);font-variant-numeric:lining-nums tabular-nums;min-height:1.2em}
+.read.small{font:450 1rem/1.5 var(--pa-sans);letter-spacing:0;min-height:3em;color:#f3dcc0}
+.read .teal{color:var(--pa-teal)}
+.hint{font-size:.9rem;color:var(--pa-quiet)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin-top:.15rem}.links .two{display:inline-flex;flex-wrap:wrap;gap:.4rem 1.2rem}      /* these move to a second line together */
+@media (min-aspect-ratio:1/1){.open .links{margin-right:-4rem}}      /* the row of an opening may reach past the text, so that it stays one row */
+.links a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;text-decoration:none}
+.links a:not(.go):hover{color:var(--pa-teal);text-decoration:underline}
+.links .go{padding:0 1.25rem;border-radius:2rem;background:var(--pa-gold);color:#140c02;font-weight:600;white-space:nowrap}
+.links .go[href^="#"]::after{content:"";width:.46rem;height:.46rem;margin-left:.15rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.13rem) rotate(45deg)}      /* leads on in this page */
+@media (max-width:30em){.links{font-size:.95rem}.links,.links .two{gap:.3rem .8rem}.links .go{padding:0 .95rem}}
+@media (max-width:23.375em){.links{font-size:.92rem}.links,.links .two{gap:.3rem .6rem}.links .go{padding:0 .8rem}}
+.links .go:hover{background:#ffd29b}.links .go small{color:#4d3310}
+
+input[type=range]{appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer}
+@media (pointer:coarse){input[type=range]{height:44px}}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--pa-gold) var(--at,0%),#ffffff45 var(--at,0%))}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--pa-gold) var(--at,0%),#ffffff45 var(--at,0%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px #0009}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px #0009}
+.find input{width:100%;min-height:52px;padding:0 1.1rem;border-radius:.8rem;border:1px solid #ffffff52;background:#000000b3;color:#fff;font:450 1.1rem var(--pa-sans)}
+.find .read.small{min-height:1.5em}
+
+/* ---- The chapters as one line of words */
+.words{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:clamp(.8rem,1.5vw,2rem);height:3.1rem;margin-top:-3.1rem;padding:0 var(--pa-page);background:linear-gradient(#0000,#000c 45%);font:350 1.04rem/1 var(--pa-serif);color:#8f9ca1;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.words a{text-decoration:none;padding:.95rem 0;transition:color .25s}
+.words a:hover{color:#fff}.words a[aria-current]{color:var(--pa-gold)}
+.words i{width:1px;height:1rem;background:#ffffff38}
+@media (max-width:73.75em){.words .more{display:none}}
+
+/* ---- Step inside: the text goes and the picture takes the whole screen */
+#lens{position:fixed;z-index:4;top:calc(var(--pa-bar) + .7rem);right:var(--pa-page);display:flex;gap:.45rem}
+#lens.left{right:auto;left:var(--pa-page)}#lens[hidden]{display:none}
+#lens .pa-btn{background:#000000a8;font-size:.92rem;padding-inline:1rem}
+#lens .step{width:44px;padding:0;font-size:1.35rem;font-weight:400}
+html:not(.pa-inside) #lens .step{display:none}
+#lens .how{position:fixed;left:50%;bottom:1.6rem;translate:-50% 0;margin:0;padding:.5rem 1rem;border-radius:2rem;background:#000000a8;font-size:.95rem;color:#dfe8ea;width:max-content;max-width:calc(100vw - 1.5rem);text-align:center}
+#lens .how:not(:empty){animation:how 9s both}#lens .how:empty{padding:0;background:none}
+@keyframes how{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#lens .how:not(:empty){animation:none}}
+.pa-bar,.words{transition:opacity .35s,visibility .35s}
+.pa-inside :is(.pa-skip,.pa-bar,.words,.say,.origin,.ground,.pa-next,.pa-foot){visibility:hidden;opacity:0}
+.pa-inside #lens{top:1.1rem}
+.pa-inside body{touch-action:none}
+.pa-inside .hold{cursor:grab}
+
+/* ---- Windows with little height: every big word fits on one line. The longest, "Exactly when", is 4.78 times as wide as its size. */
+@media (max-height:68.75em) and (min-aspect-ratio:1/1),(min-width:156.25em) and (max-height:83.75em){.act :is(h1,h2) b{font-size:max(3.4rem,min(8.8vw,17.5vh,9.65rem))}}
+@media (max-height:51.25em) and (min-aspect-ratio:1/1){
+  .home,.result{font-size:1rem}.key,.hint{font-size:.88rem;line-height:1.45}.say{gap:.5rem}
+}
+@media (max-width:68.75em) and (min-aspect-ratio:1/1),(max-height:43.75em) and (min-aspect-ratio:1/1){.say{width:min(50vw,47rem)}}
+@media (max-height:43.75em) and (min-aspect-ratio:1/1){.home,.result{font-size:.94rem;line-height:1.48}.key,.hint{font-size:.84rem;line-height:1.4}.say{gap:.42rem}}
+/* In a low laptop window the line of words is lower too and the controls stand closer, so that no headline has to slide under the header. */
+@media (max-height:45.5em) and (min-aspect-ratio:1/1){
+  .words{height:2.7rem;margin-top:-2.7rem}.words a{padding:.75rem 0}
+  .hold{padding:calc(var(--pa-bar) + .4rem) var(--pa-page) 3.05rem}.act .live{gap:.4rem}
+}
+@media (max-height:40em) and (min-aspect-ratio:1/1){.key,.hint{line-height:1.34}.act .live{gap:.32rem}.hold{padding:calc(var(--pa-bar) + .2rem) var(--pa-page) 2.85rem}}
+@media (max-height:31.25em) and (min-aspect-ratio:1/1){.words{display:none}.hold{padding-bottom:1.4rem}}
+
+/* ---- Tall screens: the picture keeps the upper half, the text passes under it */
+@media (max-aspect-ratio:1/1){
+  #world,#over{height:50svh}
+  #world{z-index:2}#over{z-index:3}
+  #world::after{content:"";position:absolute;inset:auto 0 -1px;height:4rem;background:linear-gradient(#0000,#000)}
+  #world::before{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:1.7rem;background:linear-gradient(#000,#0000);pointer-events:none}
+  .act,.act.long{height:auto;padding-bottom:4.5rem}
+  .act.open{padding-bottom:3rem}
+  .hold{position:relative;display:block;min-height:0;padding:1.5rem var(--pa-page) 0}
+  .act.open .hold{padding-top:calc(50svh + 1.1rem)}
+  /* The picture is on the screen above the text. What is left here is its description, which a screen reader reads. */
+  .view{inset:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+  .say{width:auto;gap:.8rem}
+  .act :is(h1,h2) b{font-size:min(17.5vw,9rem)}.act :is(h1,h2) span{font-size:clamp(1.35rem,5.6vw,2.4rem)}
+  .act{scroll-margin-top:calc(50svh - 4px)}.act.open{scroll-margin-top:0}
+  .words{display:none}
+  #lens{top:calc(50svh - 3.4rem)}.pa-inside :is(#world,#over){height:100lvh}.pa-inside #world{z-index:3}.pa-inside #over{z-index:3}.pa-inside #world::before,.pa-inside #world::after{display:none}
+  .world-off #world,.world-off #over{display:none}
+  :is(.world-off,html:not(.js)) .view{position:static;width:auto;height:auto;overflow:visible;clip-path:none;pointer-events:auto}:is(.world-off,html:not(.js)) .view img{position:static;translate:none;width:100%}
+  :is(.world-off,html:not(.js)) .act.open .hold{padding-top:calc(var(--pa-bar) + 1rem)}:is(.world-off,html:not(.js)) .act:not(.open){scroll-margin-top:var(--pa-bar)}
+}
+/* The text scrolls until its last line is on the screen and waits there while the picture plays. acts.js measures it, --h. */
+@media screen and (max-aspect-ratio:1/1){
+  .js:not(.world-off) .act{min-height:calc(50svh + var(--play,100svh));padding-bottom:26svh}
+  .js:not(.world-off) .act.long{--play:135svh}.js:not(.world-off) .act.right{--play:75svh;padding-bottom:16svh}.js:not(.world-off) .act.open{min-height:180svh}
+  .js:not(.world-off) .hold{position:sticky;top:min(50svh,100svh - var(--h,60svh));padding-bottom:1.3rem}
+  .js:not(.world-off) .act.open .hold{top:min(0px,100svh - var(--h,100svh))}
+  .js:not(.world-off) .say :is([id],a,button,input,select,summary){scroll-margin-top:calc(50svh + 2.5rem)}
+}
+.world-off .gl-only{display:none!important}                                /* controls that only move a picture */
+/* Without the picture the text scrolls under the header, so the header needs a ground. */
+:is(.world-off,html:not(.js)) .pa-bar.pa-clear{background:#000}
+html:not(.js) .act,.world-off .act{height:auto}
+html:not(.js) .hold,.world-off .hold{position:relative;top:0}
+html:not(.js) :is(#world,#over,#lens){display:none}
+/* ---- On paper: every text in black, one after the other, without the pictures and controls */
+@media print{
+  #world,#over,#lens,.words,.view,.act .live,.act .row,.say .you,.gl-only,.act .js-only{display:none!important}
+  .home,.result,:is(.home,.result) .ground{background:#fff!important;color:#000}:is(.home,.result) *{color:#000!important}
+  .act{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;break-inside:avoid}
+  .hold{position:static!important;display:block!important;min-height:0!important;padding:.9rem 0!important}
+  .say,.origin{position:static!important;width:auto!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;visibility:visible!important;translate:none!important;text-align:left!important}
+  .act :is(h1,h2) b{font-size:3.4rem!important;line-height:1!important}
+}

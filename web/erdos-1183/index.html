@@ -2,119 +2,260 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta name="author" content="Alazar Hailemeskel">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Erdős–Ulam problem 1183, Part I · Prime Atlas</title>
 <meta name="description" content="A linear bound for monochromatic sublattices of the Boolean lattice. Explore a four-element example, read the research paper and check the complete Lean proof.">
+<meta name="author" content="Alazar Hailemeskel">
 <link rel="canonical" href="https://allprimes.com/erdos-1183/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Erdős–Ulam problem 1183, Part I">
-<meta property="og:description" content="How large a monochromatic sublattice must every two-coloring contain? The answer grows linearly. Read the paper and explore the proof.">
+<meta property="og:site_name" content="Prime Atlas">
 <meta property="og:url" content="https://allprimes.com/erdos-1183/">
-<meta property="og:image" content="https://allprimes.com/erdos-1183/preview.png">
-<meta property="og:image:alt" content="Erdős–Ulam problem 1183, Part I. Four highlighted subsets form a diamond in a Boolean lattice.">
+<meta property="og:title" content="Erdős–Ulam problem 1183, Part I · Prime Atlas">
+<meta property="og:description" content="How large a monochromatic sublattice must every two-coloring contain? The answer grows linearly. Read the paper and explore the proof.">
+<meta property="og:image" content="https://allprimes.com/share/always.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Always a closed family in one color, however you color the sets. Fifteen discs of lights above one another, like a lantern, with one family of sets lit.">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="citation_title" content="A linear bound for monochromatic sublattices of the Boolean lattice">
+<meta name="citation_author" content="Hailemeskel, Alazar">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_pdf_url" content="https://allprimes.com/erdos-1183/Erdos1183Linear.pdf">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"A linear bound for monochromatic sublattices of the Boolean lattice","alternativeHeadline":"Erdős–Ulam problem 1183, Part I","author":{"@type":"Person","name":"Alazar Hailemeskel","url":"https://allprimes.com/"},"datePublished":"2026-12-23","url":"https://allprimes.com/erdos-1183/","encoding":{"@type":"MediaObject","contentUrl":"https://allprimes.com/erdos-1183/Erdos1183Linear.pdf","encodingFormat":"application/pdf"},"isPartOf":{"@type":"WebSite","name":"Prime Atlas","url":"https://allprimes.com/"}}</script>
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../research.css">
-<link rel="stylesheet" href="article.css">
-<script src="lattice.js" defer></script>
+<link rel="preload" href="../fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="../ui/site.css">
+<link rel="stylesheet" href="../ui/act.css">
+<link rel="stylesheet" href="../ui/result.css">
+<link rel="stylesheet" href="page.css">
+<script src="../ui/site.js" defer></script>
+<link rel="modulepreload" href="../world/acts.js" fetchpriority="low">
+<link rel="modulepreload" href="scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/rules.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/math.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/facts.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/engine.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/stage.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/forms.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/families.js" fetchpriority="low">
+<script type="module" src="page.js" fetchpriority="low"></script>
+<script src="../ui/first.js"></script>
 </head>
-<body>
-<a href="#result" class="skip">Skip to the result</a>
-<header class="pa-top"><div class="pa-inner">
-<a class="pa-brand" href="../" aria-label="Prime Atlas home"><img src="../mark.svg" width="33" height="33" alt="">Prime Atlas</a>
-<nav class="pa-nav" aria-label="Research">
-<a class="deep" href="#example">Try the example</a><a class="deep" href="#proof">Proof</a><a class="deep" href="#verify">Verification</a><a class="pa-browse" href="../#research">All research</a>
-</nav>
-<a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/erdos-1183" target="_blank" rel="noopener noreferrer">GitHub</a>
-</div></header>
-<main>
-<section class="opening" id="result" aria-labelledby="title">
-<div class="intro">
-<div class="byline"><span class="label">Extremal set theory</span><span class="badge">Lean verified</span></div>
-<h1 id="title">Erdős–Ulam <em>problem 1183</em></h1>
-<p class="auth">Alazar Hailemeskel <span>23 December 2026</span></p>
-<p class="question">Give each of the 2<sup><i>n</i></sup> subsets of an <i>n</i>-element set one of two colors. How many sets of one color can you always find if the family must contain the union and intersection of every pair?</p>
-<p class="answer">For <strong>Part I</strong>, I prove the guarantee grows linearly with&nbsp;<i>n</i>.</p>
-<div class="formula" aria-label="f of n is of order n"><i>f</i>(<i>n</i>) = Θ(<i>n</i>)</div>
-<div class="actions">
-<a class="major" href="Erdos1183Linear.pdf" target="_blank" rel="noopener noreferrer">Read the paper <small>106 pages</small></a>
-<a href="Erdos1183-Part-I.zip" download>Proof files <small>ZIP</small></a>
-</div>
-<a class="reader-link" href="reader.html#Erdos1183PartI:L24" target="_blank" rel="noopener noreferrer">Browse the Lean proof</a>
-</div>
-<div id="example" class="example" role="region" aria-labelledby="example-title">
-<div class="demo-heading"><h2 id="example-title">Four elements</h2><div class="legend"><span class="circle">Amber <b id="amber">4</b></span><span class="square">Mint <b id="mint">2</b></span></div></div>
-<p class="hint" id="instruction">Labels list the elements in each set. The label 12 means {1, 2}.</p>
-<svg xmlns="http://www.w3.org/2000/svg" id="lattice" role="group" aria-label="Change the colors of 16 subsets" viewBox="0 0 544 340"><defs>
-    <radialGradient id="haze"><stop stop-color="#37897f" stop-opacity=".2"/><stop offset="1" stop-color="#0a1818" stop-opacity="0"/></radialGradient>
-    <linearGradient id="eg" x2="0" y2="1"><stop stop-color="#ffdfa5"/><stop offset="1" stop-color="#f6b869"/></linearGradient>
-    <linearGradient id="em" x2="0" y2="1"><stop stop-color="#1c4644"/><stop offset="1" stop-color="#102b29"/></linearGradient>
-    </defs>
-    <ellipse cx="272" cy="170" rx="270" ry="168" fill="url(#haze)"/><path class="base" d="M272 302L127 236M272 302L224 236M272 302L321 236M272 302L418 236M127 236L50 170M127 236L139 170M127 236L228 170M224 236L50 170M224 236L317 170M224 236L406 170M321 236L139 170M321 236L317 170M321 236L495 170M418 236L228 170M418 236L406 170M418 236L495 170M50 170L127 104M50 170L224 104M139 170L127 104M139 170L321 104M228 170L224 104M228 170L321 104M317 170L127 104M317 170L418 104M406 170L224 104M406 170L418 104M495 170L321 104M495 170L418 104M127 104L272 38M224 104L272 38M321 104L272 38M418 104L272 38"/><path class="thread" d="M272 302L50 170L272 38L495 170Z"/><g class="vertex gold in" transform="translate(272 302)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor empty set" data-id="0"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">∅</text></g><g class="vertex mint" transform="translate(127 236)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 1" data-id="1"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">1</text></g><g class="vertex mint" transform="translate(224 236)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 2" data-id="2"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">2</text></g><g class="vertex mint" transform="translate(321 236)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 3" data-id="4"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">3</text></g><g class="vertex mint" transform="translate(418 236)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 4" data-id="8"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">4</text></g><g class="vertex gold in" transform="translate(50 170)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 1, 2" data-id="3"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">12</text></g><g class="vertex gold" transform="translate(139 170)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 1, 3" data-id="5"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">13</text></g><g class="vertex gold" transform="translate(228 170)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 1, 4" data-id="9"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">14</text></g><g class="vertex gold" transform="translate(317 170)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 2, 3" data-id="6"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">23</text></g><g class="vertex gold" transform="translate(406 170)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 2, 4" data-id="10"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">24</text></g><g class="vertex gold in" transform="translate(495 170)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 3, 4" data-id="12"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">34</text></g><g class="vertex mint" transform="translate(127 104)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 1, 2, 3" data-id="7"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">123</text></g><g class="vertex mint" transform="translate(224 104)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 1, 2, 4" data-id="11"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">124</text></g><g class="vertex mint" transform="translate(321 104)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 1, 3, 4" data-id="13"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">134</text></g><g class="vertex mint" transform="translate(418 104)" tabindex="0" role="button" aria-pressed="false" aria-label="Recolor set 2, 3, 4" data-id="14"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="24"/><circle class="disc" r="18"/><rect class="tile" x="-18" y="-18" width="36" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="num">234</text></g><g class="vertex gold in" transform="translate(272 38)" tabindex="0" role="button" aria-pressed="true" aria-label="Recolor set 1, 2, 3, 4" data-id="15"><circle class="hit" r="31"/><circle class="focus" r="30"/><circle class="halo" r="28"/><circle class="disc" r="24"/><rect class="tile" x="-23" y="-18" width="46" height="36" rx="9"/><text y="1" text-anchor="middle" dy=".33em" class="all">1234</text></g></svg>
-<div id="buttons" class="buttons" hidden>
-<button type="button" id="even" aria-pressed="true">Alternating</button>
-<button type="button" id="min" aria-pressed="false">Minimum</button>
-<button type="button" id="shuffle">Shuffle</button>
-</div>
-<div aria-live="polite" aria-atomic="true" class="score">
-<div><span>Largest closed family</span><span><strong class="sun" id="legend-color">Amber</strong> · <b id="largest">4</b> sets</span></div>
-<p class="setlist" id="family">∅ &nbsp; {1, 2} &nbsp; {3, 4} &nbsp; {1, 2, 3, 4}</p>
-<p id="observation">The two pairs are disjoint. Their intersection is empty and their union is the full set.</p>
-</div>
-</div>
+<body class="result">
+<!-- shell:header clear -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar pa-clear">
+ <a class="pa-home" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/" aria-current="page"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="../dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="../conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="../covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="../conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="../cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="../first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="../sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
+  <a href="../engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="../views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="../atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="../cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="../index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="../new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="../credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
+ </nav>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
+<main id="main">
+
+<section class="act open long" id="result" data-scene="lamp" data-variant="open">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Fifteen discs of lights above one another, like a lantern. Each light is a set, and each disc holds the sets of one size. One size after another changes from amber to mint, and the bright family of one color shrinks from 16,384 sets to 8."><img src="stills/result.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>Extremal set theory</span><span>Alazar Hailemeskel</span><span>23 December 2026</span><a href="#verify">Lean verified</a></p>
+   <h1 id="title"><b data-pa-word="">Always</b> <span>Erdős–Ulam problem 1183 · Part I</span></h1>
+   <p>Give each of the 2<sup><i>n</i></sup> subsets of an <i>n</i>-element set one of two colors. How many sets of one color can you always find if the family must contain the union and intersection of every pair? For <strong>Part I</strong>, I prove the guarantee grows linearly with&nbsp;<i>n</i>.</p>
+   <p class="key">Each light is one of the 16,384 subsets of 14 elements, as high as its number of elements. Here all sets of one size share a color. The brightest lights are a largest closed family, one that contains the union and intersection of every pair.</p>
+   <div class="live js-only"><p class="read"><output id="open-out">Largest closed family: 16,384 sets</output></p></div>
+   <p class="you js-only" data-fact></p>
+   <p class="links"><a class="go" href="#example">Try four elements</a><a href="Erdos1183Linear.pdf" target="_blank" rel="noopener noreferrer">Paper <small>106 pages</small></a><a href="Erdos1183-Part-I.zip" download>Proof files <small>ZIP</small></a><span class="two"><a href="#statement">The theorem</a><a href="reader.html#Erdos1183PartI:L24" target="_blank" rel="noopener noreferrer">Lean proof</a></span></p>
+  </div>
+ </div>
 </section>
-<section class="row" aria-labelledby="forced">
-<div><div class="label">The guarantee</div><h2 id="forced">Why three sets are unavoidable</h2></div>
-<div class="bodytext">
-<p>Start with the empty set and add one element at a time. This gives five nested sets. At least three must share a color. Take any two of those three. Their union is the larger one and their intersection is the smaller one, so both stay in the family.</p>
-<p>Could every coloring force a fourth set? Try the <a id="preset-link" href="#example">minimum coloring</a> in the diagram. The largest closed family then has three members. The two counts above the diagram track the largest closed family in each color.</p>
-<details><summary>Check all 65,536 colorings</summary><p>There are 16 subsets and two choices of color for each. The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/web/erdos-1183/lattice.js" target="_blank" rel="noopener noreferrer">example code</a> checks which of the 65,536 families are closed under both operations. For a family that fails, it keeps the largest closed family found by removing one set at a time. It does this in order of increasing binary mask, so every smaller case is already available.</p>
-<p>Pair each color class with its complement and take the larger of the two maxima. Exactly <b>248</b> of the 65,536 colorings give three, and none give fewer. This verifies <i>f</i>(4) = 3. The argument for arbitrary <i>n</i> is in the paper.</p></details>
-</div>
+
+<section class="act right" id="example" data-scene="four">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The 16 subsets of four elements, from the empty set at the bottom to the full set at the top. Amber sets are balls, mint sets are cubes. Bright lines join the sets of a largest closed family. Select a set to change its color, or use the buttons beside the picture."><img src="stills/example.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2 id="example-title">Four elements</h2>
+   <p><span class="js-only">Select any set to change its color.</span> The label 12 means {1, 2}. A family is closed if it contains the union and the intersection of any two of its sets.</p>
+   <div class="live js-only">
+    <p class="read"><output id="largest">Largest closed family: 4 amber sets</output></p>
+    <div class="sets" id="sets" role="group" aria-label="The 16 subsets. A pressed button is amber.">
+     <div><button type="button" data-set="15">1234</button></div>
+     <div><button type="button" data-set="7">123</button><button type="button" data-set="11">124</button><button type="button" data-set="13">134</button><button type="button" data-set="14">234</button></div>
+     <div><button type="button" data-set="3">12</button><button type="button" data-set="5">13</button><button type="button" data-set="9">14</button><button type="button" data-set="6">23</button><button type="button" data-set="10">24</button><button type="button" data-set="12">34</button></div>
+     <div><button type="button" data-set="1">1</button><button type="button" data-set="2">2</button><button type="button" data-set="4">3</button><button type="button" data-set="8">4</button></div>
+     <div><button type="button" data-set="0">∅</button></div>
+    </div>
+    <div class="modes"><button type="button" class="pa-btn" id="even" aria-pressed="true">Alternating</button><button type="button" class="pa-btn" id="min" aria-pressed="false">Minimum</button><button type="button" class="pa-btn" id="own">Your number</button><button type="button" class="pa-btn" id="shuffle">Shuffle</button></div>
+    <p class="hint score">Amber <b class="c gold" id="amber">4</b> Mint <b class="c teal" id="mint">2</b></p>
+    <p class="setlist" id="family">∅, {1, 2}, {3, 4}, {1, 2, 3, 4}</p>
+    <p class="hint" id="observation">The two pairs are disjoint. Their intersection is empty and their union is the full set.</p>
+   </div>
+   <p class="no-js">With the sizes 0, 2 and 4 in amber and the sizes 1 and 3 in mint, the sets ∅, {1, 2}, {3, 4} and {1, 2, 3, 4} form a largest closed family. The interactive diagram requires JavaScript.</p>
+  </div>
+ </div>
 </section>
-<section id="proof" class="row" aria-labelledby="proof-title">
-<div><div class="label">Theorem 1.1</div><h2 id="proof-title">One coloring rule for every dimension</h2></div>
-<div class="bodytext">
-<p>The same chain argument gives at least <span class="mathline">⌈(<i>n</i> + 1)/2⌉</span> sets for every coloring. Could another construction force a much larger family? Unlike a chain, a family can branch. The four amber sets in the alternating example show the simplest such branch.</p>
-<p>The proof gives a single infinite sequence of two colors. Each set gets the color at its size, starting with position zero for the empty set. For one fixed constant <i>C</i>, every monochromatic family closed under both operations then has at most <i>C</i>(<i>n</i> + 1) members, simultaneously for every <i>n</i>.</p>
-<p>This determines the order of growth. The exact values of <i>f</i>(<i>n</i>) in general and the convergence of <i>f</i>(<i>n</i>)/<i>n</i> remain separate questions. Part II asks what happens if only closure under unions is required.</p>
-<h3>A linear bound for monochromatic sublattices of the Boolean lattice</h3>
-<div class="chapters">
-<a href="Erdos1183Linear.pdf#page=1" target="_blank" rel="noopener noreferrer"><span>Statement and proof outline</span><small>pp. 1–6</small></a>
-<a href="Erdos1183Linear.pdf#page=7" target="_blank" rel="noopener noreferrer"><span>From arithmetic progressions to sublattices</span><small>pp. 7–59</small></a>
-<a href="Erdos1183Linear.pdf#page=60" target="_blank" rel="noopener noreferrer"><span>Constructing the sequence of probabilities</span><small>pp. 60–106</small></a>
-</div>
-</div>
+
+<section class="act long" id="forced" data-scene="all">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="32,768 lights fall like rain. Each stands for two colorings of the 16 sets and stops at the size of its largest closed family. A small group of 124 lights reaches three sets, and nothing falls below it."><img src="stills/forced.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>Why three sets are unavoidable</h2>
+   <p>Start with the empty set and add one element at a time. This gives five nested sets. At least three must share a color. Take any two of those three. Their union is the larger one and their intersection is the smaller one, so both stay in the family.</p>
+   <p>Could every coloring force a fourth set? Try the <a id="preset-link" href="#example">minimum coloring</a>. The largest closed family then has three members.</p>
+   <p class="key">Here are all 65,536 colorings of the 16 sets. A light stands for two of them, the same coloring with amber and mint exchanged. It stops at the size of its largest closed family and shows which color has it.</p>
+   <div class="live js-only"><p class="read"><output id="all-out">248 colorings reach 3, none gives fewer</output></p><p class="hint gl-only" id="all-said"></p><div class="row gl-only"><a class="pa-btn" id="take" href="#example">Open this coloring</a></div></div>
+  </div>
+ </div>
 </section>
-<section class="row" id="verify" aria-labelledby="check-title">
-<div><div class="label">Formal verification</div><h2 id="check-title">Check the proof</h2></div>
-<div class="bodytext">
-<p>Start at <a href="reader.html#Erdos1183PartI:L24" target="_blank" rel="noopener noreferrer"><code>Erdos1183.part_I</code></a>. It matches <a href="https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/1183.lean#L33-L76" target="_blank" rel="noopener noreferrer">the Part I statement</a> with the answer <i>n</i>. The <a href="reader.html#Erdos1183Linear:L33" target="_blank" rel="noopener noreferrer">expanded theorem</a> shows the two operations explicitly.</p>
-<p>Lean 4.24.0 replayed 11,740 theorems across 719 project modules. A separate type checker, Nanoda, verified 48,291 declarations covering the thirteen named results and their library dependencies. Lean proves the main result through a finite formulation of the argument.</p>
-<div class="chapters">
-<a href="reader.html#Erdos1183PartI:L24" target="_blank" rel="noopener noreferrer"><span>Interactive proof reader</span><small>Open</small></a>
-<a href="Erdos1183-Part-I.zip" download><span>Lean source, paper and verification scripts</span><small>4.6 MB</small></a>
-<a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/erdos-1183" target="_blank" rel="noopener noreferrer"><span>Source and build instructions</span><small>GitHub</small></a>
-<a href="release-check.txt" target="_blank" rel="noopener noreferrer"><span>Kernel replay and Nanoda checks</span><small>TXT</small></a>
-<a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer"><span>Paper and download checksums</span><small>SHA-256</small></a>
-</div></div>
+
+<section class="act long" id="proof" data-scene="lamp" data-variant="chain">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The 16,384 subsets of 14 elements in random colors. A line climbs through 15 nested sets, from the empty set to the full set. The sets of the more frequent color light up."><img src="stills/proof.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 1 of 4</span></p>
+   <h2>A chain gives half</h2>
+   <p>Now 14 elements, and every set gets a color at random. Add the elements one at a time. That gives 15 nested sets, and at least 8 of them share a color. Nested sets are always closed.</p>
+   <p>In the same way, every coloring of the subsets of <i>n</i> elements contains a closed family of at least <span class="nb">⌈(<i>n</i> + 1)/2⌉</span> sets in one color.</p>
+   <div class="live gl-only js-only">
+    <p class="read"><output id="chain-out"></output></p>
+    <div class="row"><button type="button" class="pa-btn" id="flip">New colors</button><button type="button" class="pa-btn" id="other">Another chain</button></div>
+   </div>
+  </div>
+ </div>
 </section>
-<section class="row" id="history" aria-labelledby="history-title">
-<div><div class="label">Background</div><h2 id="history-title">Earlier work</h2></div>
-<div class="bodytext">
-<p>In <a href="https://www.renyi.hu/~p_erdos/1978-36.pdf#page=11" target="_blank" rel="noopener noreferrer">1978, Erdős described the question</a> he had studied with Ulam. They knew the chain bound and asked for the order of growth.</p>
-<p>In 2026, <a href="https://www.ulam.ai/research/erdos1183.pdf#page=2" target="_blank" rel="noopener noreferrer">Chojecki</a> gave an upper estimate for sublattices. <a href="https://arxiv.org/pdf/2610.02833v1#page=25" target="_blank" rel="noopener noreferrer">Bhattacharjee, Mandal and Bhattacharya</a> asked explicitly in Question 9.3 whether a linear upper bound holds. Their two growth results for families closed under unions alone concern a different part of the problem.</p>
-<p><a href="https://doi.org/10.5281/zenodo.24716186" target="_blank" rel="noopener noreferrer">Yu</a> obtained the leading constant 1 in an <i>n</i> log₂ <i>n</i> upper bound using random colorings. <a href="https://aliuyar.dev/math/erdos-ulam-1183-monochromatic-sublattices/" target="_blank" rel="noopener noreferrer">Uyar</a> showed that the linear bound can be studied using colorings by set size alone. <a href="https://jacobbudnitz.com/manuscripts/erdos-1183-sublattice-lower-bound.pdf" target="_blank" rel="noopener noreferrer">Budnitz</a> reports a lower bound of 9<i>n</i>/14 − O(1).</p>
-</div></section>
+
+<section class="act long" id="blocks" data-scene="lamp" data-variant="blocks">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The same lantern with every second size in amber. A bright family doubles with each pair of elements, from 1 set to 128."><img src="stills/blocks.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 2 of 4</span></p>
+   <h2>Equal steps multiply</h2>
+   <p>Could another construction force a much larger family? Unlike a chain, a family can branch.</p>
+   <p>Suppose the sizes <span id="block-sizes">0, 2, 4, …, 14</span> are amber. Take separate blocks of <span id="block-size">two</span> elements. Any choice of blocks gives an amber set, and unions and intersections of choices are choices again. So every block doubles the family.</p>
+   <p>Few sizes are enough for a very large family. A good coloring has to break up such equal steps in both colors.</p>
+   <div class="live js-only">
+    <p class="read"><output id="block-out"></output></p>
+    <div class="row try" id="steps"><span>Steps of</span><button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="act right" id="rule" data-scene="lamp" data-variant="rule">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The lantern colored by your rule, with the number of elements beside each disc. A largest closed family of one color is lit."><img src="stills/rule.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 3 of 4</span></p>
+   <h2>Color by size alone</h2>
+   <p>The proof gives each set the color at its size, starting with position zero for the empty set. For 14 elements such a rule is a row of 15 colors. Can you bring both colors down to 8 sets?</p>
+   <div class="live js-only">
+    <div class="sizes" id="sizes" role="group" aria-label="Color of each size. A pressed button is amber."></div>
+    <p class="read"><output id="rule-out"></output></p>
+    <p class="hint" id="rule-said"></p>
+    <div class="row try"><span>Try</span><button type="button" data-rule="mine">Your number</button><button type="button" data-rule="alternating">Alternating</button><button type="button" data-rule="third">Every third</button><button type="button" data-rule="shuffle">Shuffle</button><button type="button" data-rule="best">Reach 8</button></div>
+   </div>
+   <p class="no-js">Only 32 of the 32,768 rules bring both colors down to 8 sets. Writing your own rule requires JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="act long" id="word" data-scene="words">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A tree of 32,767 lights. Each light is a coloring rule for the first sizes and continues in two ways. With a larger constant C more branches reach the top."><img src="stills/word.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 4 of 4</span></p>
+   <h2>One rule for every <i>n</i></h2>
+   <p>Each light is a rule with two possible next colors. The tree starts with amber because swapping colors preserves the total. A branch stops when the two largest families, one per color, total more than <i>C</i> times the number of sizes.</p>
+   <p>With <i>C</i>&nbsp;=&nbsp;1 every branch stops. For some larger <i>C</i>, I prove that the tree never ends. Then it contains an endless rule, a single one that works for every&nbsp;<i>n</i>. There is also a smallest such&nbsp;<i>C</i>.</p>
+   <div class="live js-only">
+    <p class="read"><output id="word-out"></output></p>
+    <label class="hint" for="limit">Constant <i>C</i></label>
+    <input type="range" class="walk" id="limit" min="1" max="2" step="0.05" value="1">
+    <p class="hint" id="word-said"></p>
+   </div>
+   <p class="links"><a href="Erdos1183Linear.pdf#page=4" target="_blank" rel="noopener noreferrer">From the tree to one rule <small>page 4</small></a><a href="Erdos1183Linear.pdf#page=5" target="_blank" rel="noopener noreferrer">The smallest constant <small>page 5</small></a></p>
+  </div>
+ </div>
+</section>
+
+<nav class="words js-only" aria-label="On this page"><a href="#result">always</a><a href="#example">four elements</a><a href="#forced">three sets</a><i></i><a href="#proof">a chain</a><a href="#blocks">equal steps</a><a href="#rule">your rule</a><a href="#word">every <em>n</em></a><i></i><a href="#statement">the theorem</a><a href="#verify">every check</a><a href="#history">earlier work</a></nav>
+
+<div class="ground">
+<section class="theorem" id="statement" aria-labelledby="proof-title">
+ <h2 id="proof-title">Theorem 1.1. One coloring rule for every dimension.</h2>
+ <p class="big"><i>f</i>(<i>n</i>) <u>=</u> <b>Θ(<i>n</i>)</b></p>
+ <p class="big"><u>⌈</u>(<i>n</i> <u>+</u> 1)/2<u>⌉</u> <u>≤</u> <i>f</i>(<i>n</i>) <u>≤</u> <em><i>C</i>(<i>n</i> <u>+</u> 1)</em></p>
+ <p>Here <i>f</i>(<i>n</i>) is the largest number of sets that every two-coloring of the subsets of an <i>n</i>-element set guarantees in one color, in a family closed under unions and intersections. <i>C</i> is one fixed constant for all&nbsp;<i>n</i>.</p>
+</section>
+
+<section class="part" id="paper">
+ <h2>A linear bound for monochromatic sublattices of the Boolean lattice</h2>
+ <div class="prose">
+  <p>The same chain argument gives at least <span class="nb">⌈(<i>n</i> + 1)/2⌉</span> sets for every coloring. Could another construction force a much larger family? Unlike a chain, a family can branch. The four amber sets in the alternating example show the simplest such branch.</p>
+  <p>The proof gives a single infinite sequence of two colors. Each set gets the color at its size, starting with position zero for the empty set. For one fixed constant <i>C</i>, every monochromatic family closed under both operations then has at most <span class="nb"><i>C</i>(<i>n</i> + 1)</span> members, simultaneously for every&nbsp;<i>n</i>.</p>
+  <p>This determines the order of growth. The exact values of <i>f</i>(<i>n</i>) in general and the convergence of <i>f</i>(<i>n</i>)/<i>n</i> remain separate questions. Part II asks what happens if only closure under unions is required.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Erdos1183Linear.pdf#page=1" target="_blank" rel="noopener noreferrer">Statement and proof outline <small>pp. 1–6</small></a></li>
+  <li><a href="Erdos1183Linear.pdf#page=7" target="_blank" rel="noopener noreferrer">From arithmetic progressions to sublattices <small>pp. 7–59</small></a></li>
+  <li><a href="Erdos1183Linear.pdf#page=60" target="_blank" rel="noopener noreferrer">Constructing the sequence of probabilities <small>pp. 60–106</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="colorings">
+ <h2>Check all 65,536 colorings</h2>
+ <div class="prose">
+  <p>There are 16 subsets and two choices of color for each. The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/web/erdos-1183/lattice.js" target="_blank" rel="noopener noreferrer">example code</a> checks which of the 65,536 families are closed under both operations. For a family that fails, it keeps the largest closed family found by removing one set at a time. It does this in order of increasing binary mask, so every smaller case is already available.</p>
+  <p>Pair each color class with its complement and take the larger of the two maxima. Exactly <strong>248</strong> of the 65,536 colorings give three, and none give fewer. This verifies <span class="nb"><i>f</i>(4) = 3</span>. The argument for arbitrary <i>n</i> is in the paper.</p>
+  <p id="fourteen">The pictures with 14 elements use a second calculation. It finds a largest closed family for every selection of the sizes from 0 to 14, and so for all 32,768 rules by size. It is not part of the paper or of the Lean proof.</p>
+ </div>
+</section>
+
+<section class="part" id="verify">
+ <h2 id="check-title">Check the proof</h2>
+ <div class="prose">
+  <p>Start at <a href="reader.html#Erdos1183PartI:L24" target="_blank" rel="noopener noreferrer"><code>Erdos1183.part_I</code></a>. It matches <a href="https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/1183.lean#L33-L76" target="_blank" rel="noopener noreferrer">the Part I statement</a> with the answer <i>n</i>. The <a href="reader.html#Erdos1183Linear:L33" target="_blank" rel="noopener noreferrer">expanded theorem</a> shows the two operations explicitly.</p>
+  <p>Lean 4.24.0 replayed 11,740 theorems across 719 project modules. A separate type checker, Nanoda, verified 48,291 declarations covering the thirteen named results and their library dependencies. Lean proves the main result through a finite formulation of the argument.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="reader.html#Erdos1183PartI:L24" target="_blank" rel="noopener noreferrer">Interactive proof reader <small>Open</small></a></li>
+  <li><a href="Erdos1183-Part-I.zip" download>Lean source, paper and verification scripts <small>4.6 MB</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/erdos-1183" target="_blank" rel="noopener noreferrer">Source and build instructions <small>GitHub</small></a></li>
+  <li><a href="release-check.txt" target="_blank" rel="noopener noreferrer">Kernel replay and Nanoda checks <small>TXT</small></a></li>
+  <li><a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Paper and download checksums <small>SHA-256</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="history">
+ <h2 id="history-title">Earlier work</h2>
+ <div class="prose">
+  <p>In <a href="https://www.renyi.hu/~p_erdos/1978-36.pdf#page=11" target="_blank" rel="noopener noreferrer">1978, Erdős described the question</a> he had studied with Ulam. They knew the chain bound and asked for the order of growth.</p>
+  <p>In 2026, <a href="https://www.ulam.ai/research/erdos1183.pdf#page=2" target="_blank" rel="noopener noreferrer">Chojecki</a> gave an upper estimate for sublattices. <a href="https://arxiv.org/pdf/2610.02833v1#page=25" target="_blank" rel="noopener noreferrer">Bhattacharjee, Mandal and Bhattacharya</a> asked explicitly in Question 9.3 whether a linear upper bound holds. Their two growth results for families closed under unions alone concern a different part of the problem.</p>
+  <p><a href="https://doi.org/10.5281/zenodo.24716186" target="_blank" rel="noopener noreferrer">Yu</a> obtained the leading constant 1 in an <span class="nb"><i>n</i> log₂ <i>n</i></span> upper bound using random colorings. <a href="https://aliuyar.dev/math/erdos-ulam-1183-monochromatic-sublattices/" target="_blank" rel="noopener noreferrer">Uyar</a> showed that the linear bound can be studied using colorings by set size alone. <a href="https://jacobbudnitz.com/manuscripts/erdos-1183-sublattice-lower-bound.pdf" target="_blank" rel="noopener noreferrer">Budnitz</a> reports a lower bound of <span class="nb">9<i>n</i>/14 − O(1)</span>.</p>
+ </div>
+</section>
+</div>
 </main>
-<footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="../#research">All research</a><a href="../credits.html">Sources</a><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/erdos-1183" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
+<!-- shell:next -->
+<nav class="pa-next" aria-label="More results"><a href="../sun-8-1/"><span>Previous result</span><b>not every</b><i>Sun’s Conjecture 8.1</i></a><a href="../dainiak/"><span>Next result</span><b>every</b><i>Dainiak’s conjecture</i></a></nav>
+<!-- /shell:next -->
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Cube roots in ring class fields</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="../views/index.html">Prime views</a></li><li><a href="../atlas/index.html#view=54">3D atlas</a></li><li><a href="../cube/index.html">Prime cube</a></li><li><a href="../index.html#prime-map">Prime map</a></li><li><a href="../new-maps/index.html">One more prime</a></li><li><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="../index.html#research">All papers and proofs</a></li><li><a href="../engine/">Research Engine</a></li><li><a href="../credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
 </body>
 </html>

@@ -1,0 +1,74 @@
+/* Prime Atlas · the older studies inside the shared shell.
+   Their own styles are in "@layer study", so every rule here wins over them. */
+/* Inside the shared header, footer, search and number box none of the study's rules apply. */
+@layer none{:is(.pa-skip,.pa-bar,.pa-foot,.pa-dial,.pa-search),:is(.pa-bar,.pa-foot,.pa-dial,.pa-search) :not(svg,svg *){all:revert}}
+
+:root{
+  scroll-padding-top:calc(var(--pa-bar) + 1rem);
+  --sans:var(--pa-sans);--serif:var(--pa-serif);--mono:var(--pa-sans);--font:var(--pa-sans);--num:var(--pa-sans);
+  --a:#91e3da;--aw:#c6f5ef;--b:#ffbf77;--hi:#ffbf77;--ink:#f4f8f9;--txt:#f4f8f9;--soft:#c6cfd2;--dim:#9ca8ad;
+  --sky:#000;--bg:#000;--rail:#090b0b;--card:#090b0b;--tile:#101313;--lift:#151919;--well:#050606;--line:#ffffff1f;--stroke:#ffffff1f;--brim:#ffffff3b
+}
+.study{font-family:var(--pa-sans);background:#000;-webkit-font-smoothing:antialiased}
+.study :where(*){font-variant-numeric:lining-nums tabular-nums}
+.study :where(h1,h2,#event,#result){font-variant-numeric:lining-nums}
+.study h1{font-weight:300;letter-spacing:-.045em;line-height:1.02;color:#fff;text-wrap:balance}
+.study h2{letter-spacing:-.02em}
+/* No labels in capitals. The first letter stays large. */
+.study :is(.eyebrow,.cap,.label,.field>span,#kind,small){font-family:var(--pa-sans);letter-spacing:0;text-transform:none}
+.study :is(.eyebrow,.cap,.field>span,#kind){font-size:.86rem;font-weight:500}
+.study :is(button,a,input,select,textarea,summary,canvas):focus-visible{outline:2.5px solid var(--pa-gold);outline-offset:3px}
+
+/* ---- The second line: the name of the study, its tabs, its tools */
+.study>header:not(.pa-bar),.study header.top{position:relative;z-index:2;background:#000;border-bottom:1px solid var(--pa-line)}
+/* The page below waits until the experiment has drawn itself. */
+.js .fourbits #main,.js .coordinates #app:has(#room:empty){min-height:100svh}.js .fourbits #main:has(#score:empty)>footer{visibility:hidden}
+.study :where(#brand,.brand){display:flex;align-items:center;min-height:3rem;margin:0;padding:0;font:300 1.42rem/1.15 var(--pa-serif);letter-spacing:-.025em;color:var(--pa-teal);white-space:nowrap}
+.study :where(#head,.bar,.header,.top){box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(1.1rem,2.6vw,3rem);max-width:none;width:100%;height:auto;min-height:3.5rem;margin:0;padding:0 var(--pa-page)}
+.study .wrap>:is(.top,.pa-foot){width:auto;margin-inline:calc(-1*var(--pa-page))}
+
+.study :is(#tabs,.bar nav){display:flex;align-items:stretch;align-self:stretch;height:auto;gap:.2rem}
+.study :is(#tabs,.bar nav) button{display:flex;align-items:center;min-height:3.4rem;padding:0 .8rem;border:0;border-bottom:2px solid #0000;border-radius:0;background:none;color:#d3dbde;font:500 .98rem/1 var(--pa-sans)}
+.study :is(#tabs,.bar nav) button:hover{color:#fff;background:#ffffff0d}
+.study :is(#tabs,.bar nav) button[aria-current=page]{color:#fff;border-color:var(--pa-gold)}
+.study #tabs svg{display:none}
+.study :is(.rightTools,.linkSet,.external,.return){margin-left:auto;padding:0;border:0;background:none;font:500 .95rem/1.2 var(--pa-sans);color:#d3dbde}
+.study :is(.rightTools,.linkSet){display:flex;gap:1.2rem}
+.study :is(.rightTools,.linkSet) :is(a,button),.study :is(.external,.return){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#d3dbde;font:500 .95rem/1.2 var(--pa-sans);text-decoration:none;white-space:nowrap}
+.study :is(.rightTools,.linkSet) :is(a,button):hover,.study :is(.external,.return):hover{color:var(--pa-teal);background:none}
+
+/* ---- The page has the same edges as the header, also on a very wide screen */
+.study>main,.study>.wrap{max-width:none;margin:0;padding-inline:var(--pa-page);box-sizing:border-box}
+.study .pane{max-width:112rem;margin-inline:auto}
+.study .pa-foot{margin-top:3.5rem}
+@media (pointer:coarse){
+  .study canvas{touch-action:pan-y}
+  /* Room for a finger. The cells of the grids stay small: they can also be reached with the buttons beside them. */
+  .study :is(main,.wrap,#side,dialog) :is(button,select,input:not([type=checkbox],[type=radio],[type=range],[type=file]),summary):not([class*=px],[class*=lamp],[class*=cell],[data-bit],[data-row],table *){min-height:44px}
+  .study input[type=range]{height:44px}
+}
+
+/* ---- Four-bit messages: the two grids grow with the page, and every tab starts at the same edge */
+.fourbits .titleRow.top{padding-inline:0}.fourbits #theory{margin-inline:0}
+.fourbits .mid{max-width:min(76rem,150vh)}
+@media (min-width:1500px){.fourbits .px{height:clamp(1.2rem,2.5vh,2rem)}.fourbits #datasetInfo{max-width:60rem}}
+/* ---- Reading a local pattern */
+@media (min-width:2300px){.lamps .layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+
+/* ---- Prime addresses: an instrument that fills the window */
+@media (min-width:831px){
+  .coordinates.study{display:flex;flex-direction:column}
+  .coordinates.study .pa-bar{flex:none}.coordinates.study #app{flex:1 1 0;height:auto}
+  .coordinates.study .pa-foot{display:none}
+}
+@media (min-width:831px){.coordinates .rightTools #pairMini{display:none}}
+.coordinates .rightTools #pairMini[hidden]{display:none}
+
+@media (max-width:830px){
+  .study :is(#tabs,.bar nav){order:3;width:calc(100% + 2*var(--pa-page));margin-inline:calc(-1*var(--pa-page));padding-inline:calc(var(--pa-page) - .7rem);overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--pa-faint)}
+  .study :is(#tabs,.bar nav) button{flex:none;min-height:3rem;padding:0 .7rem}
+}
+:where(main,.pa-next,.pa-foot) :where(a,button,input,select,textarea,summary,pre,.wide){scroll-margin-block:0}                      /* this page has a scroll padding instead */
+
+/* An iPhone zooms into the page when a field has letters below 16 px. */
+@media (pointer:coarse){.study :is(#mapEnd,#number,select,textarea):not(table *){font-size:max(16px,1rem)}}

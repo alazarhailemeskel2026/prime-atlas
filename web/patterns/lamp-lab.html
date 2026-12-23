@@ -1,11 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="study-page lamps">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Prime Atlas · Lamp reader</title>
-<style>
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Reading a local pattern · Find the hidden address · Prime Atlas</title>
+<meta name="description" content="Each lamp tests a shift of one hidden number. See how an adaptive reader decides which offset to inspect next, or find the hidden address yourself.">
+<meta name="author" content="Alazar Hailemeskel">
+<link rel="canonical" href="https://allprimes.com/patterns/lamp-lab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prime Atlas">
+<meta property="og:url" content="https://allprimes.com/patterns/lamp-lab">
+<meta property="og:title" content="Reading a local pattern · Find the hidden address">
+<meta property="og:description" content="Each lamp tests a shift of one hidden number. See how an adaptive reader decides which offset to inspect next, or find the hidden address yourself.">
+<meta property="og:image" content="https://allprimes.com/share/local-pattern.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reading a local pattern. A board of lamps, some read and some inferred.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer study,none;</style>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="../ui/site.css">
+<style>@layer study{
 :root{
  color-scheme:dark;--sky:#000000;--rail:#101011;--lift:#1c1c1d;--well:#070708;--line:#2b2b2c;--brim:#414142;
  --ink:#ecf1f4;--soft:#c0c1c2;--dim:#a7a8a9;--a:#80e1cd;--aw:#b8f9e7;--b:#ffc184;--red:#ff9b9b;--blue:#9eb9fb;
@@ -14,114 +36,114 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--sky);color:var(--ink);font:15px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--sky);color:var(--ink);font:0.9375rem/1.45 var(--sans);font-variant-numeric:tabular-nums}
 h1,h2,h3,p{margin:0}
-h1,h2{font:400 clamp(31px,3.1vw,48px)/1.09 var(--serif);letter-spacing:-.045em}
-h2{font-size:25px;letter-spacing:-.025em}
+h1,h2{font:400 clamp(1.9375rem,3.1vw,3rem)/1.09 var(--serif);letter-spacing:-.045em}
+h2{font-size:1.5625rem;letter-spacing:-.025em}
 p{color:var(--soft);line-height:1.56}
 p strong{color:var(--ink);font-weight:600}
-small,summary{font:13px/1.5 var(--sans);color:var(--soft)}
+small,summary{font:0.8125rem/1.5 var(--sans);color:var(--soft)}
 code,.num,.eyebrow,.code{font-family:var(--mono)}
 code{color:var(--aw)}
-.eyebrow{color:var(--dim);font-size:11px;letter-spacing:.115em;text-transform:uppercase}
+.eyebrow{color:var(--dim);font-size:0.6875rem;letter-spacing:.115em;text-transform:uppercase}
 a{color:var(--a);text-underline-offset:3px}
 a:hover{color:var(--aw)}
 button,select,input,summary{font:inherit;color:inherit;min-width:0}
-button,select,input:not([type=range]){border-radius:7px;border:1px solid var(--brim);background:var(--lift);padding:9px 13px;font-size:14px;line-height:1.25}
+button,select,input:not([type=range]){border-radius:0.4375rem;border:1px solid var(--brim);background:var(--lift);padding:0.5625rem 0.8125rem;font-size:0.875rem;line-height:1.25}
 button,select,summary,input[type=range]{cursor:pointer;touch-action:manipulation}
-button{font-size:13px;font-weight:550;transition:background-color .12s ease}
+button{font-size:0.8125rem;font-weight:550;transition:background-color .12s ease}
 button:not(:disabled):hover,select:hover{background-color:#282829;border-color:#686869;color:white}
 button:disabled{opacity:.48;cursor:default}
 button.solid{background:var(--a);color:#08221e;border-color:var(--a);font-weight:650}
 button.solid:hover:not(:disabled){background:var(--aw);color:#071b17}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--aw);outline-offset:3px}
-input[type=range]{accent-color:var(--a);flex:auto;min-width:32px}
-input:not([type=range]),select{background:var(--well);font-size:14px}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--a);flex:auto;min-width:2rem}
+input:not([type=range]),select{background:var(--well);font-size:0.875rem}
+.row{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap}
 .spread{justify-content:space-between}
 header{background:var(--rail);border-bottom:1px solid var(--line)}
-.header{max-width:1270px;margin:auto;padding:14px clamp(16px,3vw,40px);gap:15px}
-#brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font:23px/1 var(--serif)}
-#brand svg{width:31px;color:var(--a)}
-#brand small{display:block;color:var(--a);font:10px/1.2 var(--mono);letter-spacing:.19em;text-transform:uppercase;padding:6px 0 0 1px}
-.return{font-size:13px;font-weight:500;color:var(--soft);text-decoration:none;border:1px solid var(--brim);border-radius:7px;padding:8px 13px}
-main{max-width:1270px;margin:auto;padding:clamp(18px,2.5vw,34px) clamp(16px,3vw,40px) 35px}
-.lead{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:21px}
-.lead h1{margin-bottom:7px}
+.header{max-width:79.375rem;margin:auto;padding:0.875rem clamp(1rem,3vw,2.5rem);gap:0.9375rem}
+#brand{display:flex;align-items:center;gap:0.6875rem;text-decoration:none;color:var(--ink);font:1.4375rem/1 var(--serif)}
+#brand svg{width:1.9375rem;color:var(--a)}
+#brand small{display:block;color:var(--a);font:0.625rem/1.2 var(--mono);letter-spacing:.19em;text-transform:uppercase;padding:0.375rem 0 0 1px}
+.return{font-size:0.8125rem;font-weight:500;color:var(--soft);text-decoration:none;border:1px solid var(--brim);border-radius:0.4375rem;padding:0.5rem 0.8125rem}
+main{max-width:79.375rem;margin:auto;padding:clamp(1.125rem,2.5vw,2.125rem) clamp(1rem,3vw,2.5rem) 2.1875rem}
+.lead{display:flex;gap:1.125rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1.3125rem}
+.lead h1{margin-bottom:0.4375rem}
 .lead p{max-width:69ch}
-.select-wrap{display:grid;gap:5px;min-width:206px}
+.select-wrap{display:grid;gap:0.3125rem;min-width:12.875rem}
 .select-wrap .row{flex-wrap:nowrap}
 .select-wrap select{flex:auto}
-#entry{margin:0 0 14px;justify-content:flex-end}
-#entry input{width:min(360px,100%)}
-#warning{font-size:13px;color:var(--red);text-align:right;margin-bottom:12px}
-#bar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}
-.tabs{display:flex;align-items:center;padding:3px;gap:3px;border:1px solid var(--line);background:var(--well);border-radius:9px}
-.tabs button{white-space:nowrap;color:var(--soft);border-color:transparent;background:transparent;padding:8px 15px;border-radius:6px}
+#entry{margin:0 0 0.875rem;justify-content:flex-end}
+#entry input{width:min(22.5rem,100%)}
+#warning{font-size:0.8125rem;color:var(--red);text-align:right;margin-bottom:0.75rem}
+#bar{display:flex;align-items:center;gap:0.875rem;justify-content:space-between;flex-wrap:wrap;margin-bottom:0.9375rem}
+.tabs{display:flex;align-items:center;padding:3px;gap:3px;border:1px solid var(--line);background:var(--well);border-radius:0.5625rem}
+.tabs button{white-space:nowrap;color:var(--soft);border-color:transparent;background:transparent;padding:0.5rem 0.9375rem;border-radius:0.375rem}
 .tabs button[aria-pressed=true]{background:#2f2f30;color:var(--aw)}
 .tabs.compact{display:inline-flex}
-.tabs.compact button{font-size:12px;padding:5px 9px}
-#goal{font-size:13px;color:var(--soft)}
-.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,1fr);grid-template-areas:"map explain" "map axes";gap:14px;align-items:stretch}
-.box{min-width:0;background:#101011;border:1px solid var(--line);border-radius:13px;padding:clamp(15px,1.65vw,22px)}
+.tabs.compact button{font-size:0.75rem;padding:0.3125rem 0.5625rem}
+#goal{font-size:0.8125rem;color:var(--soft)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(20.938rem,1fr);grid-template-areas:"map explain" "map axes";gap:0.875rem;align-items:stretch}
+.box{min-width:0;background:#101011;border:1px solid var(--line);border-radius:0.8125rem;padding:clamp(0.9375rem,1.65vw,1.375rem)}
 #chart{grid-area:map;display:flex;flex-flow:column}
 #explain{grid-area:explain}
 #coordinates{grid-area:axes}
-#board{display:grid;grid-template-columns:39px repeat(11,minmax(0,1fr)) 39px;grid-template-rows:repeat(19,minmax(17px,1fr));gap:2px 4px;flex:1;background:var(--well);padding:9px 5px;border-radius:8px;border:1px solid var(--line);margin:12px 0 10px}
-#board .marker{justify-self:center;align-self:center;color:var(--dim);font:11px/1 var(--mono)}
+#board{display:grid;grid-template-columns:2.4375rem repeat(11,minmax(0,1fr)) 2.4375rem;grid-template-rows:repeat(19,minmax(1.0625rem,1fr));gap:2px 0.25rem;flex:1;background:var(--well);padding:0.5625rem 0.3125rem;border-radius:0.5rem;border:1px solid var(--line);margin:0.75rem 0 0.625rem}
+#board .marker{justify-self:center;align-self:center;color:var(--dim);font:0.6875rem/1 var(--mono)}
 #board .marker.highlight{color:var(--ink)}
 #board .pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#131314;border-radius:3px;align-items:stretch}
-button.lamp{display:grid;place-items:center;position:relative;border-radius:3px;border:0;background:transparent;padding:0;min-width:0;min-height:17px}
+button.lamp{display:grid;place-items:center;position:relative;border-radius:3px;border:0;background:transparent;padding:0;min-width:0;min-height:1.0625rem}
 button.lamp:hover,button.lamp:focus-visible{background:#3a3a3b;z-index:1}
 button.lamp:focus-visible{outline-offset:1px}
 .lamp.pick{background:#3e3e3f;box-shadow:inset 0 0 0 1px #e9eaeb}
 .lamp.hot{box-shadow:inset 0 0 0 1px var(--blue);background:#212122}
-.lamp::after,.key i{box-sizing:border-box;content:"";display:block;width:10px;height:10px;border-radius:100%;border:1px solid transparent;background:#3e3e3f}
-.lamp.empty::after,.key i.empty{width:5px;height:5px;background:#404041}
+.lamp::after,.key i{box-sizing:border-box;content:"";display:block;width:0.625rem;height:0.625rem;border-radius:100%;border:1px solid transparent;background:#3e3e3f}
+.lamp.empty::after,.key i.empty{width:0.3125rem;height:0.3125rem;background:#404041}
 .lamp.lit::after,.key i.lit{border-color:var(--a);background:var(--a)}
 .lamp.dark::after,.key i.dark{border-color:var(--b);background:var(--b);border-radius:2px}
 .lamp.known::after,.key i.known{background:transparent}
-.lamp.eclipse::after{background:var(--blue);border-radius:0;transform:rotate(45deg);width:8px;height:8px}
-.keys{font-size:12px;color:var(--soft);justify-content:space-between;gap:7px}
-.key{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.key i{width:9px;height:9px;box-sizing:border-box}
-.board-title,.axis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#readout{color:var(--aw);font:13px/1.3 var(--mono)}
-.transport{border-bottom:1px solid var(--line);padding-bottom:12px;margin-top:12px}
-#timeline{display:flex;align-items:center;gap:10px;margin-bottom:11px}
-#timeline output{width:68px;text-align:right;color:var(--soft);font:12px var(--mono)}
-.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lamp.eclipse::after{background:var(--blue);border-radius:0;transform:rotate(45deg);width:0.5rem;height:0.5rem}
+.keys{font-size:0.75rem;color:var(--soft);justify-content:space-between;gap:0.4375rem}
+.key{display:inline-flex;align-items:center;gap:0.3125rem;white-space:nowrap}
+.key i{width:0.5625rem;height:0.5625rem;box-sizing:border-box}
+.board-title,.axis-head{display:flex;align-items:center;justify-content:space-between;gap:0.625rem;flex-wrap:wrap}
+#readout{color:var(--aw);font:0.8125rem/1.3 var(--mono)}
+.transport{border-bottom:1px solid var(--line);padding-bottom:0.75rem;margin-top:0.75rem}
+#timeline{display:flex;align-items:center;gap:0.625rem;margin-bottom:0.6875rem}
+#timeline output{width:4.25rem;text-align:right;color:var(--soft);font:0.75rem var(--mono)}
+.actions{display:flex;gap:0.375rem;align-items:center;flex-wrap:wrap}
 .actions button{flex:auto;white-space:nowrap}
-#probeActions .typed{flex:1 1 185px;display:flex;min-width:176px;gap:6px}
-.typed input{min-width:86px;width:94px;flex:1}
+#probeActions .typed{flex:1 1 11.562rem;display:flex;min-width:11rem;gap:0.375rem}
+.typed input{min-width:5.375rem;width:5.875rem;flex:1}
 .typed button{flex:initial}
-#customTip{margin-top:9px;color:var(--soft);font-size:13px}
-#answerGrid{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+#customTip{margin-top:0.5625rem;color:var(--soft);font-size:0.8125rem}
+#answerGrid{display:flex;gap:0.4375rem;margin-top:0.8125rem;flex-wrap:wrap}
 #answerGrid button{flex:auto;white-space:nowrap}
 button.lamp:disabled{opacity:1;cursor:default}
 #answerGrid button.good{color:var(--aw);border-color:var(--a);background:#163632;opacity:1}
 #answerGrid button.miss{color:var(--b);border-color:var(--b);background:#302c25;opacity:1}
-#feedback{margin-top:12px;font-size:14px;color:var(--aw)}
-#score{font:13px var(--mono);color:var(--aw)}
-.stats{display:flex;margin:0 0 15px;align-items:flex-start;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+#feedback{margin-top:0.75rem;font-size:0.875rem;color:var(--aw)}
+#score{font:0.8125rem var(--mono);color:var(--aw)}
+.stats{display:flex;margin:0 0 0.9375rem;align-items:flex-start;gap:0.625rem;padding-bottom:0.9375rem;border-bottom:1px solid var(--line)}
 .stats>div{flex:1;min-width:0}
-.stats>div+div{border-left:1px solid var(--line);padding-left:15px}
-.stats strong{display:block;white-space:nowrap;font:400 clamp(21px,2.2vw,29px)/1.05 var(--mono)}
-.stats small{display:block;font-size:12px;margin-top:5px;color:var(--dim)}
+.stats>div+div{border-left:1px solid var(--line);padding-left:0.9375rem}
+.stats strong{display:block;white-space:nowrap;font:400 clamp(1.3125rem,2.2vw,1.8125rem)/1.05 var(--mono)}
+.stats small{display:block;font-size:0.75rem;margin-top:0.3125rem;color:var(--dim)}
 #used{color:var(--a)}
 #inferred{color:var(--blue)}
 #known{color:var(--b)}
-#event{font:400 clamp(21px,2.3vw,30px)/1.15 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
+#event{font:400 clamp(1.3125rem,2.3vw,1.875rem)/1.15 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
 #event .num{font-size:.92em;letter-spacing:-.03em}
-#kind{font:11px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px;color:var(--blue)}
+#kind{font:0.6875rem/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:0.375rem;color:var(--blue)}
 #kind.positive{color:var(--a)}
 #kind.negative{color:var(--b)}
-#story{margin-top:8px;font-size:14px;min-height:63px}
-#result{background:#122d2f;color:var(--aw);border-radius:7px;padding:10px 12px;margin-top:11px;font-size:13px;overflow-wrap:anywhere}
-#axisPanel{display:grid;margin-top:8px}
-.track{display:grid;grid-template-columns:25px 1fr 28px;gap:7px;align-items:center;padding:3px 4px;background:transparent;border:1px solid transparent;line-height:1.1;text-align:left;color:var(--soft);font:12px var(--mono)}
+#story{margin-top:0.5rem;font-size:0.875rem;min-height:3.9375rem}
+#result{background:#122d2f;color:var(--aw);border-radius:0.4375rem;padding:0.625rem 0.75rem;margin-top:0.6875rem;font-size:0.8125rem;overflow-wrap:anywhere}
+#axisPanel{display:grid;margin-top:0.5rem}
+.track{display:grid;grid-template-columns:1.5625rem 1fr 1.75rem;gap:0.4375rem;align-items:center;padding:3px 0.25rem;background:transparent;border:1px solid transparent;line-height:1.1;text-align:left;color:var(--soft);font:0.75rem var(--mono)}
 .track .dots{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
-.track i{height:10px;min-width:0;background:#383839;border-radius:1px;display:block}
+.track i{height:0.625rem;min-width:0;background:#383839;border-radius:1px;display:block}
 .track i.alive{background:#89a7c2}
 .track i.fixed{background:var(--b)}
 .track i.contact{background:var(--a);outline:1px solid #cdf8ee}
@@ -129,67 +151,81 @@ button.lamp:disabled{opacity:1;cursor:default}
 .track b{font-weight:500;text-align:right}
 .track.found b,.track.found>span:first-child{color:var(--b)}
 .track[aria-pressed=true]{background:#1f1f20;border-color:#424243}
-#axisStory{margin:9px 0 0;font-size:13px;line-height:1.5;min-height:40px;overflow-wrap:anywhere}
+#axisStory{margin:0.5625rem 0 0;font-size:0.8125rem;line-height:1.5;min-height:2.5rem;overflow-wrap:anywhere}
 #question{color:var(--blue)}
-.info{margin-top:17px;padding:14px 2px;border-top:1px solid var(--line);font-size:14px}
-.info summary{font-weight:550;color:var(--a);font-size:14px}
-.info .help{display:grid;grid-template-columns:1fr 1fr;gap:15px 34px;padding:14px 0}
-.help h3{font-size:15px;font-weight:550;margin-bottom:4px}
-.help p{font-size:14px}
-footer{font-size:12px;color:var(--dim);padding:3px 2px}
+.info{margin-top:1.0625rem;padding:0.875rem 2px;border-top:1px solid var(--line);font-size:0.875rem}
+.info summary{font-weight:550;color:var(--a);font-size:0.875rem}
+.info .help{display:grid;grid-template-columns:1fr 1fr;gap:0.9375rem 2.125rem;padding:0.875rem 0}
+.help h3{font-size:0.9375rem;font-weight:550;margin-bottom:0.25rem}
+.help p{font-size:0.875rem}
+footer{font-size:0.75rem;color:var(--dim);padding:3px 2px}
 @media(max-width:990px){
- .layout{grid-template-columns:minmax(0,1fr) 326px;gap:12px}
- #board{grid-template-columns:31px repeat(11,minmax(0,1fr)) 31px;column-gap:2px}
- .lamp::after{width:8px;height:8px}
- .lead{gap:14px}.lead p{max-width:54ch}
+ .layout{grid-template-columns:minmax(0,1fr) 20.375rem;gap:0.75rem}
+ #board{grid-template-columns:1.9375rem repeat(11,minmax(0,1fr)) 1.9375rem;column-gap:2px}
+ .lamp::after{width:0.5rem;height:0.5rem}
+ .lead{gap:0.875rem}.lead p{max-width:54ch}
 }
 @media(max-width:820px){
- .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"explain" "map" "axes";gap:12px}
- .stats{padding-bottom:10px;margin-bottom:10px}
+ .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"explain" "map" "axes";gap:0.75rem}
+ .stats{padding-bottom:0.625rem;margin-bottom:0.625rem}
  #story{min-height:0}
- .lead{margin-bottom:13px}
- .select-wrap{grid-template-columns:auto 1fr;align-items:center;gap:12px}
- #bar{margin-bottom:12px}
- #board{grid-template-rows:repeat(19,minmax(19px,1fr))}
+ .lead{margin-bottom:0.8125rem}
+ .select-wrap{grid-template-columns:auto 1fr;align-items:center;gap:0.75rem}
+ #bar{margin-bottom:0.75rem}
+ #board{grid-template-rows:repeat(19,minmax(1.1875rem,1fr))}
  #goal{display:none}
- .track{padding:6px 4px}
+ .track{padding:0.375rem 0.25rem}
  #axisStory{min-height:0}
 }
 @media(max-width:540px){
- .header{padding:12px 15px}
- #brand{font-size:19px}#brand small{font-size:9px}#brand svg{width:25px}
- .return{font-size:12px;padding:8px}
- .box{padding:12px}
- .lead p{font-size:14px}
+ .header{padding:0.75rem 0.9375rem}
+ #brand{font-size:1.1875rem}#brand small{font-size:0.5625rem}#brand svg{width:1.5625rem}
+ .return{font-size:0.75rem;padding:0.5rem}
+ .box{padding:0.75rem}
+ .lead p{font-size:0.875rem}
  .select-wrap{width:100%}
- .tabs button{flex:1;padding:8px}
+ .tabs button{flex:1;padding:0.5rem}
  .tabs:not(.compact){width:100%}
- #board{grid-template-columns:25px repeat(11,minmax(0,1fr)) 25px;gap:2px 3px;padding:7px 2px}
- #board .marker{font-size:10px}
- .lamp::after{width:7px;height:7px}
+ #board{grid-template-columns:1.5625rem repeat(11,minmax(0,1fr)) 1.5625rem;gap:2px 3px;padding:0.4375rem 2px}
+ #board .marker{font-size:0.625rem}
+ .lamp::after{width:0.4375rem;height:0.4375rem}
  #board .pair{gap:0}
- .keys{justify-content:flex-start;gap:6px 12px}
- .key{font-size:11px}
- .stats small{font-size:11px}
- button{padding:9px 10px}
- #answerGrid button{font-size:12px}
- #event{font-size:23px}
+ .keys{justify-content:flex-start;gap:0.375rem 0.75rem}
+ .key{font-size:0.6875rem}
+ .stats small{font-size:0.6875rem}
+ button{padding:0.5625rem 0.625rem}
+ #answerGrid button{font-size:0.75rem}
+ #event{font-size:1.4375rem}
  .info .help{grid-template-columns:1fr}
- .board-title h2{font-size:23px}
- #timeline{gap:6px}
+ .board-title h2{font-size:1.4375rem}
+ #timeline{gap:0.375rem}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
-</style>
+}</style>
+<link rel="stylesheet" href="../ui/study.css">
+<script src="../ui/site.js" defer></script>
+<script src="../ui/first.js"></script>
 </head>
-<body>
+<body class="study lamps">
+<!-- shell:header -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar">
+ <a class="pa-home" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="../dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="../conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="../covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="../conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="../cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="../first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="../sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
+  <a href="../engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="../views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="../atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="../cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="../index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="../new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="../credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
+ </nav>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
 <header><div class="header row spread">
-  <a id="brand" href="../index.html" aria-label="Prime Atlas home">
-    <svg aria-hidden="true" viewBox="0 0 38 42" fill="none"><path d="M19 2 2 11v20l17 9 17-9V11L19 2Zm0 38V21m17-10-17 10L2 11m5-2 17 9v19m-12-31 17 9v19M2 25l17 9 17-9M2 18l17 9 17-9" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="19" cy="21" r="3" fill="#ffbd79"/></svg>
-    <span>Prime Atlas<small>Lamp reader</small></span>
-  </a>
-  <a class="return" href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Back to Coordinates ↗</a>
+  <p id="brand">Reading a local pattern</p>
+  <a class="return" href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a>
 </div></header>
-<main>
+<main id="main">
   <div class="lead">
     <div>
       <h1>Find the hidden address</h1>
@@ -308,6 +344,15 @@ footer{font-size:12px;color:var(--dim);padding:3px 2px}
   <footer>Number theory · 31# wheel · Computed locally from integer remainders</footer>
   <noscript>This offline reader requires JavaScript.</noscript>
 </main>
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Cube roots in ring class fields</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="../views/index.html">Prime views</a></li><li><a href="../atlas/index.html#view=54">3D atlas</a></li><li><a href="../cube/index.html">Prime cube</a></li><li><a href="../index.html#prime-map">Prime map</a></li><li><a href="../new-maps/index.html">One more prime</a></li><li><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="../index.html#research">All papers and proofs</a></li><li><a href="../engine/">Research Engine</a></li><li><a href="../credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
+
 <script>
 "use strict";
 // Exact decoder for centered two-sided observations at the 31# wheel.

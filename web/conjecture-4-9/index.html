@@ -2,102 +2,273 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; object-src 'none'; connect-src 'none'">
-<title>Conjecture 4.9 · Alazar Hailemeskel · Preprint v1</title>
-<link rel="icon" href="../mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="paper.css">
-<script src="example.js" defer></script>
-<link rel="stylesheet" href="../research.css">
-<script defer src="../navigation.js"></script>
-
-<link rel="canonical" href="https://allprimes.com/conjecture-4-9/">
-<meta property="og:url" content="https://allprimes.com/conjecture-4-9/">
-<meta property="og:title" content="Conjecture 4.9 · Alazar Hailemeskel · Preprint v1">
-<meta property="og:description" content="Read my elementary proof of Evans and Van Veen’s Conjecture 4.9, explore examples and check the Lean proof files.">
-<meta property="og:type" content="article">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Evans and Van Veen’s Conjecture 4.9 · Prime Atlas</title>
+<meta name="description" content="Read my elementary proof of Evans and Van Veen’s Conjecture 4.9, predict a sign from either coefficient, test it on any lattice point and check the Lean proof files.">
 <meta name="author" content="Alazar Hailemeskel">
-<meta name="description" content="Read my elementary proof of Evans and Van Veen’s Conjecture 4.9, explore examples and check the Lean proof files.">
+<link rel="canonical" href="https://allprimes.com/conjecture-4-9/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prime Atlas">
+<meta property="og:url" content="https://allprimes.com/conjecture-4-9/">
+<meta property="og:title" content="Evans and Van Veen’s Conjecture 4.9 · Prime Atlas">
+<meta property="og:description" content="Evans and Van Veen conjectured that either coefficient of a form gives its sign. Read the proof, test any lattice point and check the Lean proof files.">
+<meta property="og:image" content="https://allprimes.com/share/either.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Either coefficient already gives the sign. Bowls of lattice points in teal and gold.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="An elementary proof of Conjecture 4.9 of Evans and Van Veen">
+<meta name="citation_author" content="Hailemeskel, Alazar">
+<meta name="citation_publication_date" content="2026/12/20">
+<meta name="citation_pdf_url" content="https://allprimes.com/conjecture-4-9/Conjecture49.pdf">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"An elementary proof of Conjecture 4.9 of Evans and Van Veen","alternativeHeadline":"Evans and Van Veen’s Conjecture 4.9","author":{"@type":"Person","name":"Alazar Hailemeskel","url":"https://allprimes.com/"},"datePublished":"2026-12-20","url":"https://allprimes.com/conjecture-4-9/","encoding":{"@type":"MediaObject","contentUrl":"https://allprimes.com/conjecture-4-9/Conjecture49.pdf","encodingFormat":"application/pdf"},"isPartOf":{"@type":"WebSite","name":"Prime Atlas","url":"https://allprimes.com/"}}</script>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="../ui/site.css">
+<link rel="stylesheet" href="../ui/act.css">
+<link rel="stylesheet" href="../ui/result.css">
+<link rel="stylesheet" href="page.css">
+<script src="../ui/site.js" defer></script>
+<link rel="modulepreload" href="../world/acts.js" fetchpriority="low">
+<link rel="modulepreload" href="scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/math.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/facts.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/engine.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/stage.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/forms.js" fetchpriority="low">
+<script type="module" src="page.js" fetchpriority="low"></script>
+<script src="../ui/first.js"></script>
 </head>
-<body id="start" class="ev-page">
-<a href="#result" class="skip">Skip to result</a>
-<div role="banner" class="pa-top">
- <div class="pa-inner">
- <a class="pa-brand" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="33" height="33" alt="">Prime Atlas</a>
- <nav class="pa-nav" aria-label="Main">
-  <details class="pa-menu"><summary>Research</summary>
-   <div class="pa-choices"><a href="../index.html#research">All conjectures</a><a href="../engine/">Research Engine</a><a href="../erdos-1183/">Erdős–Ulam 1183 · Part I</a><a href="../dainiak/">Dainiak’s conjecture</a><a href="../conjecture-c/index.html">Conjecture C</a><a href="../covering.html">14-bit covering problem</a><a href="../conjecture-4-9/index.html" aria-current="page">Conjecture 4.9</a><a href="../cube-roots/">Conjectures 7.4 and 7.7</a><a href="../first-gap/">The first gap on 16 points</a><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></div>
-  </details>
-  <a class="pa-browse" aria-label="Explore primes" href="../index.html#prime-patterns">Explore<span> primes</span></a>
-  <a class="pa-map" href="../index.html#prime-map">Prime map</a>
-  <a class="pa-atlas" href="../atlas/index.html#view=54">3D atlas</a>
-  <a class="pa-cube" href="../cube/index.html">Prime cube</a>
-  <a class="pa-sources" href="../credits.html">Sources</a>
+<body class="result">
+<!-- shell:header clear -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar pa-clear">
+ <a class="pa-home" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="../dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="../conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="../covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="../conjecture-4-9/index.html" aria-current="page"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="../cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="../first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="../sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
+  <a href="../engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="../views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="../atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="../cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="../index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="../new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="../credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
  </nav>
- <a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
- </div></div>
-<main id="result">
-<div class="wrap hero">
-<section class="lead">
-<p class="kicker">Number theory &nbsp; / &nbsp; 20 December 2026</p>
-<h1>An elementary proof of <em>Conjecture 4.9</em></h1>
-<p class="dek">Evans and Van Veen asked whether two coefficients alone determine a sign. The proof shows why every allowed representation gives the same answer.</p>
-<p class="credit"><strong>Alazar Hailemeskel</strong></p>
-<div class="actions"><a class="button" href="Conjecture49.pdf">Read the paper </a>
-<a class="secondary" href="Conjecture-4.9-review.zip" download>Proof files </a></div>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
+<main id="main">
+
+<section class="act open" id="result" data-scene="bowls" data-variant="open">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Four bowls of lattice points, one for each form r x² + c y² with r c = 66. Height is the value of the form at the point. Every admissible point of a bowl has the same color, teal for +1 and gold for −1, and the two curves through the bottom of the bowl, one for each coefficient, share that color. Arrow keys turn the bowls."><img src="stills/result.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>Number theory</span><span>Alazar Hailemeskel</span><span>20 December 2026</span><a href="#files">Lean verified · Preprint v1</a></p>
+   <h1><b data-pa-word="">Either</b> <span>Evans and Van Veen’s Conjecture 4.9</span></h1>
+   <p>Evans and Van Veen attach a sign to certain forms <span class="nb"><i>rx</i>² + <i>cy</i>²</span> and conjectured that either coefficient gives it. I prove this, and show why every admissible representation gives the same sign.</p>
+   <p class="key">Write <span class="nb"><i>q</i> = <i>A</i>² + 2<i>B</i>².</span> The sign is <span class="nb">(<i>r</i>/|<i>A</i>|) = (<i>c</i>/|<i>A</i>|).</span> Here <span class="nb"><i>q</i> = 33 = (−5)² + 2 · 2²,</span> so it is <span class="nb">(<i>r</i>/5) = (<i>c</i>/5).</span> Height is the value at a lattice point, color the sign: teal +1, gold −1, gray not admissible. The two curves in a bowl are <span class="nb"><i>rx</i>²</span> and <span class="nb"><i>cy</i>².</span></p>
+   <div class="live js-only"><p class="read small"><output id="open-out"></output></p></div>
+   <p class="you js-only" data-fact></p>
+   <p class="links"><a class="go" href="#method">See why</a><a href="Conjecture49.pdf" target="_blank" rel="noopener noreferrer">Paper <small>6 pages</small></a><a href="Conjecture-4.9-review.zip" download>Proof files <small>ZIP</small></a><span class="two"><a href="#statement">The theorem</a><a href="#examples">Predict a sign</a></span></p>
+  </div>
+ </div>
 </section>
-<section class="play" id="examples" aria-labelledby="playtitle">
-<div class="playhead"><h2 id="playtitle">One form, many inputs</h2><span class="q">q = 33</span></div>
-<label class="sr" for="forms">Quadratic form</label>
-<select id="forms"><option value="2">2x² + 33y²</option><option value="3">3x² + 22y²</option><option value="1">x² + 66y²</option><option value="6">6x² + 11y²</option></select>
-<div class="chart" id="chart"><svg viewBox="0 0 480 234" id="plot" aria-hidden="true"></svg><div id="dots" role="group" aria-label="Admissible points"></div></div>
-<div class="selector">
-<button id="prev" type="button" aria-label="Previous input"><span class="prevMark" aria-hidden="true"></span></button>
-<label class="sr" for="inputs">Represented integer and coordinates</label>
-<select id="inputs"><option>u = 83 &nbsp; (5, 1)</option></select>
-<button id="next" type="button" aria-label="Next input"><span class="nextMark" aria-hidden="true"></span></button>
-</div>
-<div class="values" aria-live="polite" aria-atomic="true">
-<p id="numbers">83 = 2 · 5² + 33 · 1² = 9² + 2 · 1²</p>
-<div class="sign"><span>Definition <b id="definition">(13/83)</b></span><strong id="resultSign">−1</strong><span>Coefficients <b id="coefficients">(2/5) = (33/5)</b></span></div>
-</div>
-<p class="caption">Pick a highlighted lattice point to change <i>u</i>. Switch forms to see when the sign changes.</p>
-<noscript>The plotted examples require JavaScript. The PDF contains the full argument.</noscript>
+
+<section class="act right" id="examples" data-scene="bench" data-variant="lab">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="One form as a large bowl of lattice points. Blue points are admissible and not yet tested, gray points are not admissible. A tested point takes its sign, teal for +1 and gold for −1. The two curves through the bottom carry the coefficient symbols, and a ring marks the level of the selected point. Arrow keys move the selected point."><img src="stills/examples.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>Predict, then test</h2>
+   <p>Choose <i>q</i> and a form. Its two coefficients predict a sign. Select a light to test it against the definition, or test every light of the bowl.</p>
+   <p class="key">A light is admissible if <i>x</i> and <i>y</i> are coprime and its value <span class="nb"><i>u</i> &gt; 1</span> is odd, prime to <i>q</i> and equal to <span class="nb"><i>E</i>² + 2<i>F</i>²</span> with <i>E</i>, <i>F</i> coprime. Its sign is <span class="nb">((<i>A</i> + <i>Bz</i>)/<i>u</i>)</span> with <span class="nb"><i>z</i> ≡ <i>E</i>/<i>F</i> (mod <i>u</i>).</span></p>
+   <div class="live js-only">
+    <form class="qrow" id="q-form"><label for="q-in"><i>q</i></label><input id="q-in" inputmode="numeric" autocomplete="off" maxlength="7" spellcheck="false" value="33"><button class="pa-btn"><span>Use <i>q</i></span></button><select class="pa-select" id="form" aria-label="Form"></select></form>
+    <div class="row try"><span>Try</span><button type="button" data-q="33">33</button><button type="button" data-q="17">17</button><button type="button" data-q="57">57</button><button type="button" data-q="209">209</button><button type="button" data-q="561">561</button><span class="hint" id="q-note"></span></div>
+    <div class="step"><p class="label">Prediction</p><ul class="predict" id="predict"></ul></div>
+    <div class="step">
+     <form class="xy" id="xy-form"><p class="label">Test</p><span class="one"><label for="x-in"><i>x</i></label><span class="pair"><button type="button" class="pa-btn tiny" data-d="x-1" aria-label="Decrease x">−</button><input id="x-in" inputmode="numeric" autocomplete="off" maxlength="6" spellcheck="false"><button type="button" class="pa-btn tiny" data-d="x1" aria-label="Increase x">+</button></span></span><span class="one"><label for="y-in"><i>y</i></label><span class="pair"><button type="button" class="pa-btn tiny" data-d="y-1" aria-label="Decrease y">−</button><input id="y-in" inputmode="numeric" autocomplete="off" maxlength="6" spellcheck="false"><button type="button" class="pa-btn tiny" data-d="y1" aria-label="Increase y">+</button></span></span><button class="pa-btn solid">Test</button></form>
+     <ol class="test" id="test" aria-live="polite"></ol>
+    </div>
+    <p class="read" id="verdict"></p>
+    <p class="bad" id="lab-bad" role="alert"></p>
+    <div class="row acts"><button type="button" class="pa-btn" id="rep"><span>Another <i>E</i> and <i>F</i></span></button><button type="button" class="pa-btn" id="all">Test every light</button><button type="button" class="pa-btn" id="mine">Your number</button></div>
+    <p class="hint" id="tally" role="status"></p>
+   </div>
+   <p class="no-js">The workbench needs JavaScript. The tables of examples in the reading part work without it.</p>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="method" data-scene="ring" data-variant="factor">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The numbers P + Q√−2 as a field of lights, each at a distance from the middle equal to the square root of its norm, so circles hold equal norms. A copy of the field turns by one angle and stretches by √3: it is multiplied by −1 + √−2. The light 1 lands on −1 + √−2, the light 3 + √−2 lands on the gold light −5 + 2√−2, and the copy covers one third of the lights."><img src="stills/method.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 1 of 4</span></p>
+   <h2>A factor of norm <i>a</i></h2>
+   <p>Write the form as <span class="nb"><i>ax</i>² + 2<i>by</i>²</span> with <span class="nb"><i>ab</i> = <i>q</i>,</span> so that <i>a</i> is the odd coefficient. In ℤ[√−2] the number <span class="nb"><i>A</i> + <i>B</i>√−2</span> is a factor of norm <i>a</i> times one of norm <i>b</i>.</p>
+   <p>For <span class="nb"><i>q</i> = 33</span> and <span class="nb"><i>a</i> = 3</span> this is <span class="nb">−5 + 2√−2 = (−1 + √−2)(3 + √−2),</span> with norms 3 and 11.</p>
+   <p class="key">A light <span class="nb"><i>P</i> + <i>Q</i></span>√−2 stands at distance <span class="nb">√(<i>P</i>² + 2<i>Q</i>²)</span> from the middle, so each circle holds one norm. Multiplying by −1 + √−2 turns every light by the same angle and moves it √3 times as far out.</p>
+   <div class="live js-only"><p class="read small"><output id="factor-out"></output></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="witness" data-scene="ring" data-variant="walk">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The same field of lights. A gold path starts at −1 + √−2 and takes 22 equal steps of −1 − √−2, the mirror image of the first light. It ends at −23 − 21√−2, on the gold circle of norm 1,411."><img src="stills/witness.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 2 of 4</span></p>
+   <h2>One explicit input</h2>
+   <p>The factor of norm <i>a</i> leads to an explicit integer <i>u</i> that is both <span class="nb"><i>ax</i>² + 2<i>by</i>²</span> and <span class="nb"><i>E</i>² + 2<i>F</i>².</span> For <span class="nb"><i>q</i> = 33</span> the construction gives <span class="nb"><i>x</i> = 21</span>, <span class="nb"><i>y</i> = 2</span>, <span class="nb"><i>E</i> = −23</span> and <span class="nb"><i>F</i> = −21,</span> so <span class="nb"><i>u</i> = 3 · 21² + 22 · 2² = 1,411 = 17 · 83.</span></p>
+   <p>A reciprocity theorem of Evans and Van Veen turns the sign into the symbol of <span class="nb"><i>E</i> + <i>Fs</i></span> modulo <i>q</i>, where <span class="nb"><i>s</i> ≡ <i>A</i>/<i>B</i> (mod <i>q</i>).</span> Here <span class="nb"><i>s</i> = 14</span> and <span class="nb"><i>E</i> + <i>Fs</i> ≡ 13 (mod 33),</span> and <span class="nb">(13/33) = −1 = (3/5).</span></p>
+   <p class="key"><span class="nb"><i>E</i> + <i>F</i>√−2</span> is −1 + √−2 plus 22 steps of its mirror image −1 − √−2. With 14 in place of √−2 each step adds −15, so 22 steps add −330, a multiple of 33.</p>
+   <div class="live js-only"><p class="read small"><output id="walk-out"></output></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="direct" data-scene="board">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A board of 33 cells, the remainders modulo 33, in three rows by the remainder modulo 3 and eleven columns by the remainder modulo 11. Towers of lights stand on the cells, one light for each input of the four forms. The ten gold cells, where the symbol is −1, stay empty. Orange lights on cells that share a factor with 33 rise and move to teal cells."><img src="stills/direct.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 3 of 4</span></p>
+   <h2>Every representation, directly</h2>
+   <p>Multiply <span class="nb"><i>E</i> + <i>F</i>√−2</span> by the factor <span class="nb"><i>C</i> + <i>D</i>√−2</span> of norm <i>a</i> from step 1 to get <span class="nb"><i>M</i> + <i>N</i>√−2,</span> and put <span class="nb"><i>X</i> = <i>ax</i>,</span> <span class="nb"><i>Y</i> = <i>y</i>.</span> Then <span class="nb"><i>M</i>² + 2<i>N</i>² = <i>X</i>² + 2<i>qY</i>² = <i>au</i>.</span> When <span class="nb"><i>M</i> + <i>X</i></span> is prime to <i>q</i>, the proof comes down to its symbol modulo <i>q</i>, and that symbol is always 1.</p>
+   <p>Otherwise this cancellation fails. For <span class="nb"><i>q</i> = 33</span> take <span class="nb">67 = (−1)² + 66 · 1² = 7² + 2 · 3².</span> Then <span class="nb"><i>M</i> + <i>X</i> = 7 − 1 = 6,</span> which shares a divisor with 33. Multiplying by a suitable square keeps the sign and turns 6 into a number congruent to −1 modulo 33.</p>
+   <p class="key">Each light is one input of the four forms, in the cell of <span class="nb"><i>M</i> + <i>X</i></span> modulo 33: rows by the remainder modulo 3, columns modulo 11. No light stands on a gold cell, where the symbol is −1.</p>
+   <div class="live js-only"><p class="read small"><output id="direct-out"></output></p></div>
+   <p class="you js-only" id="direct-you"></p>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="conventions" data-scene="tiles">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The four forms for q = 33 seen from above, each as a square of lattice points with x and y from −31 to 31. The frame of each square shows the sign its coefficients predict. With both conventions every square has one color, the predicted one. Flipping the sign of A turns two squares into stripes along the rows and two along the columns. Taking A + B√−2 = 1 + 4√−2 keeps one color per square, but two squares disagree with their frames, which turn orange."><img src="stills/conventions.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 4 of 4</span></p>
+   <h2>Two conventions, explained</h2>
+   <p>The theorem writes <span class="nb"><i>q</i> = <i>A</i>² + 2<i>B</i>²</span> with <span class="nb"><i>A</i> + <i>B</i> ≡ 1 (mod 4),</span> and with <span class="nb"><i>B</i> ≡ 2 (mod 4)</span> when a prime factor of <i>q</i> is 3 modulo 8. Drop the first condition and the sign can vary on a single form. Drop the second and it can stay fixed but disagree with the coefficients.</p>
+   <p class="key">The four forms again, seen from above: one square of lattice points with <span class="nb">|<i>x</i>|, |<i>y</i>| ≤ 31</span> for each. The frame shows the sign the coefficients predict, orange where the lights disagree.</p>
+   <div class="live gl-only js-only">
+    <div class="row ab" role="group" aria-label="Choose A and B"><span class="label">Use (<i>A</i>, <i>B</i>) =</span><button type="button" class="pa-btn" data-ab="0">(−5, 2)</button><button type="button" class="pa-btn" data-ab="1">(5, 2)</button><button type="button" class="pa-btn" data-ab="2">(1, 4)</button></div>
+    <p class="read small"><output id="conv-out"></output></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="every-q" data-scene="field">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Groups of round dishes of lattice points, one group for each q up to 281 that satisfies the hypotheses and one dish for each of its forms. A point (x, y) of r x² + c y² sits at (x√r, y√c), so equal values lie on circles. Every admissible light of a dish has the same color, the one its coefficients predict, and so does its rim. The picture starts close to the dish of 2x² + 33y² and moves back until all 52 dishes are in view."><img src="stills/every-q.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The theorem</span><span>Every <i>q</i> up to 281</span></p>
+   <h2>From one bowl to all of them</h2>
+   <p>The theorem holds for every <i>q</i> that meets the hypotheses, each with its own <i>A</i> and <i>B</i>. Here are all 19 such <i>q</i> up to 281: 52 forms, each with its 315 lattice points of smallest value.</p>
+   <p class="key">One group for each <i>q</i>, one dish for each form <span class="nb"><i>rx</i>² + <i>cy</i>².</span> A point (<i>x</i>, <i>y</i>) sits at <span class="nb">(<i>x</i>√<i>r</i>, <i>y</i>√<i>c</i>),</span> so equal values lie on circles. The rim shows the sign the coefficients predict.</p>
+   <div class="live js-only"><p class="read small"><output id="field-out"></output></p></div>
+  </div>
+ </div>
+</section>
+
+<nav class="words js-only" aria-label="On this page"><a href="#result">either</a><a href="#examples">predict a sign</a><i></i><a class="more" href="#method">a factor</a><a href="#witness">one input</a><a href="#direct">every input</a><a class="more" href="#conventions">two conventions</a><i></i><a href="#every-q">every q</a><a href="#statement">the theorem</a><a href="#definition">the sign</a><a href="#files">files</a><a href="#references">earlier work</a></nav>
+
+<div class="ground">
+<section class="theorem" id="statement" aria-labelledby="statement-title">
+ <h2 id="statement-title">Theorem 1.1 (Evans and Van Veen, Conjecture 4.9). For positive integers <i>r</i> and <i>c</i> with <span class="nb"><i>rc</i> = 2<i>q</i>,</span> the sign attached to the proper class of <span class="nb"><i>rx</i>² + <i>cy</i>²</span> is</h2>
+ <p class="big"><b><i>J</i>(<i>r</i>, 0, <i>c</i>)</b> <u>=</u> <em><span class="jac"><span><i>r</i></span><span>|<i>A</i>|</span></span></em> <u>=</u> <em><span class="jac"><span><i>c</i></span><span>|<i>A</i>|</span></span></em></p>
+ <p>Here <span class="nb"><i>q</i> &gt; 1</span> is squarefree and congruent to 1 modulo 8, every prime dividing <i>q</i> is 1 or 3 modulo 8, <span class="nb"><i>q</i> = <i>A</i>² + 2<i>B</i>²</span> and <span class="nb"><i>A</i> + <i>B</i> ≡ 1</span> modulo 4. If any prime factor is 3 modulo 8, <span class="nb"><i>B</i> ≡ 2</span> modulo 4. The parentheses denote Jacobi symbols. Each side evaluates to +1 or −1.</p>
+</section>
+
+<section class="part" id="definition">
+ <h2>Reading the sign from the coefficients</h2>
+ <div class="prose">
+  <p>Evans and Van Veen attach a sign to the proper class of <span class="nb"><i>rx</i>² + <i>cy</i>²</span> through an auxiliary integer. With <i>q</i>, <i>A</i> and <i>B</i> as in the theorem, take an odd <span class="nb"><i>u</i> &gt; 1,</span> prime to <i>q</i>, that the form represents with coprime variables, and a representation <span class="nb"><i>u</i> = <i>E</i>² + 2<i>F</i>²</span> with <i>E</i> and <i>F</i> coprime. With <span class="nb"><i>z</i> ≡ <i>E</i>/<i>F</i> (mod <i>u</i>),</span> the sign is the Jacobi symbol <span class="nb">((<i>A</i> + <i>Bz</i>)/<i>u</i>).</span> On this page such a value <i>u</i>, and the point <span class="nb">(<i>x</i>, <i>y</i>)</span> where the form takes it, are called admissible.</p>
+  <p>The formula in the theorem avoids the search for an auxiliary integer represented by the form.</p>
+  <h3>How the example works</h3>
+  <p>Here <span class="nb">33 = (−5)² + 2 · 2².</span> The integer <span class="nb">83 = 2 · 5² + 33 · 1²</span> has the second representation <span class="nb">9² + 2 · 1².</span> The defining sign is <span class="nb">(13/83) = −1.</span> Both coefficient symbols agree.</p>
+  <p id="table">The tables list the primitive pairs with <span class="nb">1 ≤ <i>x</i> ≤ 14</span> and <span class="nb">1 ≤ <i>y</i> ≤ 6</span> whose value is odd, coprime to 33 and has a primitive second representation <span class="nb"><i>u</i> = <i>E</i>² + 2<i>F</i>².</span> Each row uses the representation with the smallest positive <i>F</i>.</p>
+  <div class="tables">
+  <details open><summary><span>2<i>x</i>² + 33<i>y</i>²</span> <small>10 values · (2/5) = (33/5) = −1</small></summary><div class="scroll"><table><thead><tr><th scope="col">(<i>x</i>, <i>y</i>)</th><th scope="col"><i>u</i></th><th scope="col"><i>E</i>² + 2<i>F</i>²</th><th scope="col"><i>z</i></th><th scope="col">Symbol</th><th scope="col">Sign</th></tr></thead><tbody><tr><td>(2, 1)</td><td>41</td><td>3² + 2 · 4²</td><td>11</td><td>(17/41)</td><td>−1</td></tr><tr id="row-83"><td>(5, 1)</td><td>83</td><td>9² + 2 · 1²</td><td>9</td><td>(13/83)</td><td>−1</td></tr><tr><td>(7, 1)</td><td>131</td><td>9² + 2 · 5²</td><td>28</td><td>(51/131)</td><td>−1</td></tr><tr><td>(10, 1)</td><td>233</td><td>15² + 2 · 2²</td><td>124</td><td>(10/233)</td><td>−1</td></tr><tr><td>(5, 3)</td><td>347</td><td>3² + 2 · 13²</td><td>107</td><td>(209/347)</td><td>−1</td></tr><tr><td>(1, 5)</td><td>827</td><td>27² + 2 · 7²</td><td>122</td><td>(239/827)</td><td>−1</td></tr><tr><td>(4, 5)</td><td>857</td><td>27² + 2 · 8²</td><td>539</td><td>(216/857)</td><td>−1</td></tr><tr><td>(8, 5)</td><td>953</td><td>21² + 2 · 16²</td><td>180</td><td>(355/953)</td><td>−1</td></tr><tr><td>(13, 5)</td><td>1,163</td><td>21² + 2 · 19²</td><td>552</td><td>(1,099/1,163)</td><td>−1</td></tr><tr><td>(14, 5)</td><td>1,217</td><td>33² + 2 · 8²</td><td>1,069</td><td>(916/1,217)</td><td>−1</td></tr></tbody></table></div></details>
+  <details><summary><span><i>x</i>² + 66<i>y</i>²</span> <small>9 values · (1/5) = (66/5) = +1</small></summary><div class="scroll"><table><thead><tr><th scope="col">(<i>x</i>, <i>y</i>)</th><th scope="col"><i>u</i></th><th scope="col"><i>E</i>² + 2<i>F</i>²</th><th scope="col"><i>z</i></th><th scope="col">Symbol</th><th scope="col">Sign</th></tr></thead><tbody><tr><td>(1, 1)</td><td>67</td><td>7² + 2 · 3²</td><td>47</td><td>(22/67)</td><td>+1</td></tr><tr><td>(5, 2)</td><td>289</td><td>1² + 2 · 12²</td><td>265</td><td>(236/289)</td><td>+1</td></tr><tr><td>(7, 2)</td><td>313</td><td>5² + 2 · 12²</td><td>183</td><td>(48/313)</td><td>+1</td></tr><tr><td>(13, 2)</td><td>433</td><td>19² + 2 · 6²</td><td>364</td><td>(290/433)</td><td>+1</td></tr><tr><td>(5, 3)</td><td>619</td><td>13² + 2 · 15²</td><td>331</td><td>(38/619)</td><td>+1</td></tr><tr><td>(7, 3)</td><td>643</td><td>25² + 2 · 3²</td><td>437</td><td>(226/643)</td><td>+1</td></tr><tr><td>(7, 5)</td><td>1,699</td><td>41² + 2 · 3²</td><td>580</td><td>(1,155/1,699)</td><td>+1</td></tr><tr><td>(13, 5)</td><td>1,819</td><td>37² + 2 · 15²</td><td>245</td><td>(485/1,819)</td><td>+1</td></tr><tr><td>(1, 6)</td><td>2,377</td><td>35² + 2 · 24²</td><td>1,289</td><td>(196/2,377)</td><td>+1</td></tr></tbody></table></div></details>
+  <details><summary><span>3<i>x</i>² + 22<i>y</i>²</span> <small>8 values · (3/5) = (22/5) = −1</small></summary><div class="scroll"><table><thead><tr><th scope="col">(<i>x</i>, <i>y</i>)</th><th scope="col"><i>u</i></th><th scope="col"><i>E</i>² + 2<i>F</i>²</th><th scope="col"><i>z</i></th><th scope="col">Symbol</th><th scope="col">Sign</th></tr></thead><tbody><tr><td>(5, 1)</td><td>97</td><td>5² + 2 · 6²</td><td>17</td><td>(29/97)</td><td>−1</td></tr><tr><td>(5, 2)</td><td>163</td><td>1² + 2 · 9²</td><td>145</td><td>(122/163)</td><td>−1</td></tr><tr><td>(9, 2)</td><td>331</td><td>13² + 2 · 9²</td><td>75</td><td>(145/331)</td><td>−1</td></tr><tr><td>(3, 4)</td><td>379</td><td>19² + 2 · 3²</td><td>259</td><td>(134/379)</td><td>−1</td></tr><tr><td>(7, 4)</td><td>499</td><td>7² + 2 · 15²</td><td>67</td><td>(129/499)</td><td>−1</td></tr><tr><td>(3, 5)</td><td>577</td><td>17² + 2 · 12²</td><td>338</td><td>(94/577)</td><td>−1</td></tr><tr><td>(7, 5)</td><td>697</td><td>25² + 2 · 6²</td><td>585</td><td>(468/697)</td><td>−1</td></tr><tr><td>(13, 4)</td><td>859</td><td>29² + 2 · 3²</td><td>296</td><td>(587/859)</td><td>−1</td></tr></tbody></table></div></details>
+  <details><summary><span>6<i>x</i>² + 11<i>y</i>²</span> <small>12 values · (6/5) = (11/5) = +1</small></summary><div class="scroll"><table><thead><tr><th scope="col">(<i>x</i>, <i>y</i>)</th><th scope="col"><i>u</i></th><th scope="col"><i>E</i>² + 2<i>F</i>²</th><th scope="col"><i>z</i></th><th scope="col">Symbol</th><th scope="col">Sign</th></tr></thead><tbody><tr><td>(1, 1)</td><td>17</td><td>3² + 2 · 2²</td><td>10</td><td>(15/17)</td><td>+1</td></tr><tr><td>(4, 1)</td><td>107</td><td>3² + 2 · 7²</td><td>31</td><td>(57/107)</td><td>+1</td></tr><tr><td>(6, 1)</td><td>227</td><td>15² + 2 · 1²</td><td>15</td><td>(25/227)</td><td>+1</td></tr><tr><td>(1, 5)</td><td>281</td><td>9² + 2 · 10²</td><td>29</td><td>(53/281)</td><td>+1</td></tr><tr><td>(6, 5)</td><td>491</td><td>21² + 2 · 5²</td><td>397</td><td>(298/491)</td><td>+1</td></tr><tr><td>(7, 5)</td><td>569</td><td>21² + 2 · 8²</td><td>216</td><td>(427/569)</td><td>+1</td></tr><tr><td>(8, 5)</td><td>659</td><td>9² + 2 · 17²</td><td>582</td><td>(500/659)</td><td>+1</td></tr><tr><td>(9, 5)</td><td>761</td><td>27² + 2 · 4²</td><td>197</td><td>(389/761)</td><td>+1</td></tr><tr><td>(12, 5)</td><td>1,139</td><td>33² + 2 · 5²</td><td>690</td><td>(236/1,139)</td><td>+1</td></tr><tr><td>(14, 1)</td><td>1,187</td><td>33² + 2 · 7²</td><td>683</td><td>(174/1,187)</td><td>+1</td></tr><tr><td>(13, 5)</td><td>1,289</td><td>33² + 2 · 10²</td><td>390</td><td>(775/1,289)</td><td>+1</td></tr><tr><td>(14, 5)</td><td>1,451</td><td>27² + 2 · 19²</td><td>536</td><td>(1,067/1,451)</td><td>+1</td></tr></tbody></table></div></details>
+  </div>
+ </div>
+ <ul class="refs">
+  <li><a href="Conjecture49.pdf#page=1" target="_blank" rel="noopener noreferrer">The statement <small>Section 1</small></a></li>
+  <li><a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14" target="_blank" rel="noopener noreferrer">Original conjecture <small>Evans and Van Veen</small></a></li>
+  <li><a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=2" target="_blank" rel="noopener noreferrer">Their definition of the sign <small>Page 2</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="argument">
+ <h2>Why the sign stays fixed</h2>
+ <div class="prose">
+  <h3>Construct an input</h3>
+  <p>Put the odd coefficient <i>a</i> first, so the form is <span class="nb"><i>ax</i>² + 2<i>by</i>²</span> and <span class="nb"><i>ab</i> = <i>q</i>.</span> Factor <span class="nb"><i>A</i> + <i>B</i>√−2</span> in ℤ[√−2]. A factor of norm <i>a</i> supplies an explicit integer with the two required representations. The authors’ class invariance then gives a short proof.</p>
+  <h3>Handle every representation directly</h3>
+  <p>In the alternative argument, a tempting cancellation can fail. For <span class="nb"><i>q</i> = 33</span> and <span class="nb">67 = (−1)² + 66 · 1² = 7² + 2 · 3²,</span> the factor is <span class="nb">7 − 1 = 6,</span> which shares a divisor with 33. Multiplication by a carefully chosen square preserves the sign and replaces 6 with a factor congruent to −1 modulo 33. Section 4 proves why this works in general.</p>
+  <h3>Explain the two conventions</h3>
+  <p>The converse separates two failures. Without the first choice the sign can vary on a single form. Without the second it can stay fixed but disagree with the coefficients. The last page proves the exact condition for agreement on all forms.</p>
+  <h3>What changes without the congruences?</h3>
+  <p>For <span class="nb"><i>q</i> = 17</span> take <span class="nb">(<i>A</i>, <i>B</i>) = (−3, −2),</span> so <span class="nb"><i>A</i> + <i>B</i> ≡ 3 (mod 4).</span> The form <span class="nb"><i>x</i>² + 34<i>y</i>²</span> represents <span class="nb">43 = 3² + 34 = 5² + 2 · 3²</span> and <span class="nb">137 = 1² + 34 · 2² = 3² + 2 · 8².</span> Substitution gives <span class="nb">(8/43) = −1</span> and <span class="nb">(99/137) = 1.</span> The sign varies on the same form.</p>
+  <p>For <span class="nb"><i>q</i> = 33</span> take <span class="nb">(<i>A</i>, <i>B</i>) = (1, 4).</span> Here <span class="nb"><i>A</i> + <i>B</i> ≡ 1 (mod 4)</span> holds, but the extra condition fails. On <span class="nb">3<i>x</i>² + 22<i>y</i>²</span> the fixed value is <span class="nb">(2/3) = −1,</span> whereas <span class="nb">(3/1) = 1.</span> This time the sign is constant and the proposed coefficient formula fails.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Conjecture49.pdf#page=2" target="_blank" rel="noopener noreferrer">Follow the proof <small>Section 2</small></a></li>
+  <li><a href="Conjecture49.pdf#page=3" target="_blank" rel="noopener noreferrer">One explicit integer <small>Section 3</small></a></li>
+  <li><a href="Conjecture49.pdf#page=4" target="_blank" rel="noopener noreferrer">Every representation <small>Section 4</small></a></li>
+  <li><a href="Conjecture49.pdf#page=5" target="_blank" rel="noopener noreferrer">Both coefficients <small>Section 5</small></a></li>
+  <li><a href="Conjecture49.pdf#page=6" target="_blank" rel="noopener noreferrer">The converse <small>Section 6</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="files">
+ <h2>Check the result</h2>
+ <div class="prose">
+  <p>Lean 4.24.0 replayed 286 declarations in 18 modules with zero skipped. The check covers the formal statements, including the converse.</p>
+  <p>The Lean development proves the class statement in <code>Class49.lean</code> and the converse in <code>Sharp49.lean</code>.</p>
+  <p>This page checks its own numbers. Before it shows anything it recomputes the examples of the paper, and every sign it shows is computed from the definition and compared with the formula of the paper.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Conjecture49.pdf" target="_blank" rel="noopener noreferrer">Manuscript <small>PDF</small></a></li>
+  <li><a href="Conjecture-4.9-review.zip" download>Lean proofs, LaTeX and examples <small>ZIP</small></a></li>
+  <li><a href="Verified49.txt" target="_blank" rel="noopener noreferrer">Replay log <small>TXT</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/research/evans-van-veen-49/lean/Class49.lean#L137" target="_blank" rel="noopener noreferrer">The class statement <small>Class49.lean</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/research/evans-van-veen-49/lean/Sharp49.lean#L62" target="_blank" rel="noopener noreferrer">The converse <small>Sharp49.lean</small></a></li>
+  <li><a href="https://doi.org/10.4064/aa240620-11-3" target="_blank" rel="noopener noreferrer">Evans and Van Veen (2025) <small>DOI</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="references">
+ <h2>Earlier work</h2>
+ <div class="prose">
+  <p>Ron Evans and Mark Van Veen defined the sign and stated Conjecture 4.9 in <a href="https://doi.org/10.4064/aa240620-11-3" target="_blank" rel="noopener noreferrer">Jacobi symbols on class groups of quadratic forms</a>, Acta Arithmetica 219 (2025), 223–247.</p>
+  <p>That every admissible representation of one class gives the same sign is their theorem, <a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=9" target="_blank" rel="noopener noreferrer">Corollary 3.3 with (3.10)</a>. New in my paper: a proof that the sign can be read from either coefficient, as they conjectured, a direct argument for every representation that does not use their theorem, and a converse that explains the two sign conventions.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14" target="_blank" rel="noopener noreferrer">Conjecture 4.9 <small>Page 14</small></a></li>
+  <li><a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=9" target="_blank" rel="noopener noreferrer">Class invariance <small>Page 9</small></a></li>
+  <li><a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=5" target="_blank" rel="noopener noreferrer">Their Theorem 2.2 <small>Page 5</small></a></li>
+ </ul>
 </section>
 </div>
-<div class="paper">
-<section class="wrap layout">
-<div class="side"><p class="kicker">The theorem</p><h2>Reading the sign from the coefficients</h2>
-<a href="https://mathweb.ucsd.edu/~revans/jac19.pdf#page=14" rel="noreferrer">Original conjecture</a></div>
-<div class="body">
-<p>Let <i>q</i> &gt; 1 be squarefree and congruent to 1 modulo 8. Every prime dividing <i>q</i> must be 1 or 3 modulo 8. Choose integers <i>A</i> and <i>B</i> with <i>q</i> = <i>A</i>² + 2<i>B</i>² and <i>A</i> + <i>B</i> ≡ 1 modulo 4. If any prime factor is 3 modulo 8, require <i>B</i> ≡ 2 modulo 4.</p>
-<p>For positive integers <i>r</i> and <i>c</i> with <i>rc</i> = 2<i>q</i>, the sign attached to the proper class of <i>rx</i>² + <i>cy</i>² is</p>
-<div class="formula" aria-label="J of r, zero, c equals the Jacobi symbol of r over absolute A and also of c over absolute A"><var>J</var>(<var>r</var>, 0, <var>c</var>) = <span class="jac"><span><var>r</var><br>|<var>A</var>|</span></span> = <span class="jac"><span><var>c</var><br>|<var>A</var>|</span></span></div>
-<p>The parentheses denote Jacobi symbols. Each side evaluates to +1 or −1. The formula avoids the search for an auxiliary integer represented by the form.</p>
-<details open><summary>How the selected example works</summary><p id="working">Here 33 = (−5)² + 2 · 2². The integer 83 has the second representation 9² + 2 · 1². The defining sign is (13/83) = −1. Both coefficient symbols agree.</p>
-<p>The plot shows primitive pairs with 1 ≤ <i>x</i> ≤ 14 and 1 ≤ <i>y</i> ≤ 6. Highlighted pairs have an odd value coprime to 33 and a primitive second representation <i>u</i> = <i>E</i>² + 2<i>F</i>². The curve passes through all real points of the selected level inside the displayed region.</p>
-</details>
-</div>
-</section>
-<section class="wrap layout" id="method">
-<div class="side"><p class="kicker">The argument</p><h2>Why the sign stays fixed</h2><a href="Conjecture49.pdf#page=2">Follow the proof</a></div>
-<div class="body">
-<h3>Construct an input</h3>
-<p>Put the odd coefficient <i>a</i> first, so the form is <i>ax</i>² + 2<i>by</i>² and <i>ab</i> = <i>q</i>. Factor <i>A</i> + <i>B</i>√−2 in ℤ[√−2]. A factor of norm <i>a</i> supplies an explicit integer with the two required representations. The authors’ class invariance then gives a short proof.</p>
-<h3>Handle every representation directly</h3>
-<p>In the alternative argument, a tempting cancellation can fail. For <i>q</i> = 33 and <i>u</i> = 67, the factor is 6, which shares a divisor with 33. Multiplication by a carefully chosen square preserves the sign and replaces 6 with a factor congruent to −1 modulo 33. Section 4 proves why this works in general.</p>
-<h3>Explain the two conventions</h3>
-<p>The converse separates two failures. Without the first choice the sign can vary on a single form. Without the second it can stay fixed but disagree with the coefficients. The last page proves the exact condition for agreement on all forms.</p>
-</div></section>
-</div>
-<section id="files" class="wrap layout files"><div class="side"><p class="kicker">Verification</p><h2>Check the result</h2></div>
-<div class="body">
-<p>Lean 4.24.0 replayed 286 declarations in 18 modules with zero skipped. The check covers the formal statements, including the converse.</p>
-<div class="links"><a href="Conjecture49.pdf">Manuscript <span>PDF</span></a><a href="Conjecture-4.9-review.zip" download>Lean proofs, LaTeX and examples <span>ZIP</span></a><a href="Verified49.txt">Replay log <span>TXT</span></a><a href="https://doi.org/10.4064/aa240620-11-3" rel="noreferrer">Evans and Van Veen (2025) <span>DOI</span></a></div>
-</div></section>
 </main>
-<aside class="pa-next" aria-label="Other research"><strong>More research</strong><a href="../covering.html">The 14-bit covering problem</a><a href="../cube-roots/">Cube roots in ring class fields</a></aside><footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="../index.html#research">All research</a><a href="../index.html#explore">Explore the atlas</a><a href="../credits.html">Sources and credits</a></div></footer>
-</body></html>
+<!-- shell:next -->
+<nav class="pa-next" aria-label="More results"><a href="../covering.html"><span>Previous result</span><b>at least</b><i>The 14-bit covering problem</i></a><a href="../cube-roots/"><span>Next result</span><b>exactly when</b><i>Cube roots in ring class fields</i></a></nav>
+<!-- /shell:next -->
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Cube roots in ring class fields</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="../views/index.html">Prime views</a></li><li><a href="../atlas/index.html#view=54">3D atlas</a></li><li><a href="../cube/index.html">Prime cube</a></li><li><a href="../index.html#prime-map">Prime map</a></li><li><a href="../new-maps/index.html">One more prime</a></li><li><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="../index.html#research">All papers and proofs</a></li><li><a href="../engine/">Research Engine</a></li><li><a href="../credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

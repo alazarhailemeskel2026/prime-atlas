@@ -2,94 +2,356 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta name="author" content="Alazar Hailemeskel">
-<meta name="description" content="I prove Groenland and Johnston’s Conjecture C on hypercube intersections. Rotate a plane through the cube, explore possible vertex counts and read the Lean proof.">
-<meta property="og:title" content="Conjecture C on the hypercube · Prime Atlas">
-<meta property="og:type" content="article">
-<link rel="canonical" href="https://allprimes.com/conjecture-c/">
-<meta property="og:url" content="https://allprimes.com/conjecture-c/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Conjecture C on the hypercube · Prime Atlas</title>
+<meta name="description" content="I prove Groenland and Johnston’s Conjecture C on hypercube intersections. Tilt a plane through a cube, try to leave exactly seven corners and read the Lean proof.">
+<meta name="author" content="Alazar Hailemeskel">
+<link rel="canonical" href="https://allprimes.com/conjecture-c/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prime Atlas">
+<meta property="og:url" content="https://allprimes.com/conjecture-c/">
+<meta property="og:title" content="Conjecture C on the hypercube · Prime Atlas">
+<meta property="og:description" content="How many vertices of a cube can lie on a k-dimensional subspace? The fraction of attainable counts tends to zero. Read the proof and try to leave exactly seven corners.">
+<meta property="og:image" content="https://allprimes.com/share/almost-none.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Almost none of these counts can happen. An amphitheater where only a few seats are lit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Density zero for intersection sizes of real subspaces with Boolean cubes">
+<meta name="citation_author" content="Hailemeskel, Alazar">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_pdf_url" content="https://allprimes.com/conjecture-c/Conjecture-C.pdf">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Density zero for intersection sizes of real subspaces with Boolean cubes","alternativeHeadline":"Conjecture C on the hypercube","author":{"@type":"Person","name":"Alazar Hailemeskel","url":"https://allprimes.com/"},"datePublished":"2026-12-21","url":"https://allprimes.com/conjecture-c/","encoding":{"@type":"MediaObject","contentUrl":"https://allprimes.com/conjecture-c/Conjecture-C.pdf","encodingFormat":"application/pdf"},"isPartOf":{"@type":"WebSite","name":"Prime Atlas","url":"https://allprimes.com/"}}</script>
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../atlas.css">
-<link rel="stylesheet" href="../research.css">
-<link rel="stylesheet" href="article.css">
-<script src="geometry.js" defer></script>
-<script src="article.js" defer></script>
+<link rel="preload" href="../fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="../ui/site.css">
+<link rel="stylesheet" href="../ui/act.css">
+<link rel="stylesheet" href="../ui/result.css">
+<link rel="stylesheet" href="page.css">
+<script src="../ui/site.js" defer></script>
+<link rel="modulepreload" href="../world/acts.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/math.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/facts.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/engine.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/stage.js" fetchpriority="low">
+<link rel="modulepreload" href="../world/forms.js" fetchpriority="low">
+<script type="module" src="page.js" fetchpriority="low"></script>
+<script src="../ui/first.js"></script>
 </head>
-<body>
-<a href="#main" class="skip">Skip to the result</a>
-<header class="pa-top"><div class="pa-inner">
-<a class="pa-brand" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="33" height="33" alt="">Prime Atlas</a>
-<nav class="pa-nav" aria-label="Article">
-<a href="#result">Result</a><a class="cc-more" href="#counts">Examples</a><a class="cc-more" href="#argument">Proof</a><a class="cc-more" href="#verification">Verification</a>
-<a class="pa-browse" href="../index.html#research">All research</a></nav>
-</div></header>
+<body class="result">
+<!-- shell:header clear -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar pa-clear">
+ <a class="pa-home" href="../index.html" aria-label="Prime Atlas home"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="../erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="../dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="../conjecture-c/index.html" aria-current="page"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="../covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="../conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="../cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="../first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="../sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="../index.html#research">All results, papers and proofs</a></div></details>
+  <a href="../engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="../views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="../atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="../cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="../index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="../new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="../credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
+ </nav>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
 <main id="main">
-<section class="intro frame" aria-labelledby="main-title">
-<div class="story">
-<p class="section-label">Discrete geometry</p>
-<h1 id="main-title">Conjecture C <em>on the hypercube</em></h1>
-<p class="synopsis">How many vertices of a cube can lie on a <i>k</i>-dimensional subspace? I prove that the fraction of attainable counts between 1 and 2<sup><i>k</i></sup> tends to zero as <i>k</i> grows.</p>
-<div class="cc-byline"><strong>Alazar Hailemeskel</strong><span>Lean verified</span></div>
-<div class="actions">
-<a class="pop" href="Conjecture-C.pdf" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.6-10-1v14c3.6-1.5 7-1 10 1 3-2 6.4-2.5 10-1V5c-4-1.6-7-1-10 1v14"/></svg>Read the paper</a>
-<a href="Conjecture-C-proofs.zip" download><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Lean proof</a>
-</div>
-</div>
-<figure class="cube-panel" aria-label="Explore planes through the unit cube">
-<div class="stage">
-<svg id="cube" viewBox="0 0 560 428" tabindex="0" role="img" aria-describedby="controls" aria-label="Plane z equals x plus y. Three vertices on the plane." xmlns="http://www.w3.org/2000/svg"><title>z = x + y contains 3 vertices</title><defs><linearGradient id="tint" x2=".85" y2="1"><stop stop-color="#2bb59d" stop-opacity=".33"/><stop offset=".54" stop-color="#32877f" stop-opacity=".22"/><stop offset="1" stop-color="#3edec8" stop-opacity=".38"/></linearGradient><radialGradient id="spark"><stop stop-color="#ffca72" stop-opacity=".75"/><stop offset=".4" stop-color="#fcaf50" stop-opacity=".21"/><stop offset="1" stop-color="#fcac4d" stop-opacity="0"/></radialGradient><radialGradient id="pearl" cx=".4" cy=".25" r=".84"><stop stop-color="#fffde4"/><stop offset=".6" stop-color="#ffd285"/><stop offset="1" stop-color="#e29643"/></radialGradient><radialGradient id="air"><stop stop-color="#296658" stop-opacity=".22"/><stop offset="1" stop-color="#2a695d" stop-opacity="0"/></radialGradient></defs><ellipse cx="280" cy="214" rx="280" ry="214" fill="url(#air)"/><path d="M276.47,303.22L153.53,369.41" stroke="#c3e0e3" stroke-width="1.85" opacity="0.81"/><path d="M276.47,303.22L453.18,324.23" stroke="#c3e0e3" stroke-width="1.85" opacity="0.81"/><path d="M153.53,369.41L131.94,164.5" stroke="#c3e0e3" stroke-width="1.85" opacity="0.81"/><path d="M153.53,369.41L330.24,390.42" stroke="#c3e0e3" stroke-width="1.85" opacity="0.81"/><path d="M131.94,164.5L308.65,185.51" stroke="#6b8189" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.72"/><path d="M453.18,324.23L431.59,119.32" stroke="#c3e0e3" stroke-width="1.85" opacity="0.81"/><path d="M453.18,324.23L330.24,390.42" stroke="#c3e0e3" stroke-width="1.85" opacity="0.81"/><path d="M431.59,119.32L308.65,185.51" stroke="#6b8189" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.72"/><path d="M330.24,390.42L308.65,185.51" stroke="#6b8189" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.72"/><g transform="translate(308.65 185.51)"><circle r="5" fill="#0e181b" stroke="#aac4cd" stroke-width="1.6"/><circle r="2" fill="#e4f5fa"/></g><g transform="translate(330.24 390.42)"><circle r="5" fill="#0e181b" stroke="#aac4cd" stroke-width="1.6"/><circle r="2" fill="#e4f5fa"/></g><g transform="translate(153.53 369.41)"><circle r="5" fill="#0e181b" stroke="#aac4cd" stroke-width="1.6"/><circle r="2" fill="#e4f5fa"/></g><g transform="translate(453.18 324.23)"><circle r="5" fill="#0e181b" stroke="#aac4cd" stroke-width="1.6"/><circle r="2" fill="#e4f5fa"/></g><path d="M45,353.78L506.92,284.14L515,37.58L53.08,107.23Z" fill="url(#tint)" stroke="#6ee1cb" stroke-width="1.5" stroke-opacity=".9"/><path d="M64.25,350.88L72.33,104.32M45.34,343.51L507.25,273.86M83.49,347.97L91.58,101.42M45.67,333.23L507.59,263.59M102.74,345.07L110.82,98.52M46.01,322.96L507.93,253.32M141.23,339.27L149.32,92.72M46.68,302.41L508.6,232.77M160.48,336.37L168.56,89.81M47.02,292.14L508.94,222.5M179.73,333.47L187.81,86.91M47.36,281.87L509.27,212.22M218.22,327.66L226.3,81.11M48.03,261.32L509.95,191.68M237.47,324.76L245.55,78.21M48.37,251.05L510.28,181.41M256.71,321.86L264.8,75.31M48.7,240.77L510.62,171.13M295.2,316.06L303.29,69.5M49.38,220.23L511.3,150.59M314.45,313.15L322.53,66.6M49.72,209.96L511.63,140.31M333.7,310.25L341.78,63.7M50.05,199.68L511.97,130.04M372.19,304.45L380.27,57.9M50.73,179.14L512.64,109.49M391.44,301.55L399.52,54.99M51.06,168.86L512.98,99.22M410.68,298.64L418.77,52.09M51.4,158.59L513.32,88.95M449.18,292.84L457.26,46.29M52.07,138.04L513.99,68.4M468.42,289.94L476.51,43.39M52.41,127.77L514.33,58.13M487.67,287.04L495.75,40.49M52.75,117.5L514.66,47.86" stroke-width=".85" stroke="#6aebcb" stroke-opacity=".28" fill="none"/><path d="M45,353.78L53.08,107.23M45,353.78L506.92,284.14M121.99,342.17L130.07,95.62M46.35,312.69L508.26,243.04M198.97,330.56L207.06,84.01M47.69,271.59L509.61,201.95M275.96,318.96L284.04,72.4M49.04,230.5L510.96,160.86M352.94,307.35L361.03,60.8M50.39,189.41L512.31,119.77M429.93,295.74L438.01,49.19M51.74,148.32L513.65,78.68M506.92,284.14L515,37.58M53.08,107.23L515,37.58" stroke-width="1.1" stroke="#87ecd4" stroke-opacity=".48" fill="none"/><path d="M45 353.78h.01M45.67 333.23h.01M46.35 312.69h.01M47.02 292.14h.01M47.69 271.59h.01M48.37 251.05h.01M49.04 230.5h.01M49.72 209.96h.01M50.39 189.41h.01M51.06 168.86h.01M51.74 148.32h.01M52.41 127.77h.01M53.08 107.23h.01M64.58 340.6h.01M65.26 320.06h.01M65.93 299.51h.01M66.6 278.97h.01M67.28 258.42h.01M67.95 237.87h.01M68.63 217.33h.01M69.3 196.78h.01M69.97 176.23h.01M70.65 155.69h.01M71.32 135.14h.01M71.99 114.6h.01M83.49 347.97h.01M84.17 327.43h.01M84.84 306.88h.01M85.51 286.34h.01M86.19 265.79h.01M86.86 245.24h.01M87.53 224.7h.01M88.21 204.15h.01M88.88 183.61h.01M89.56 163.06h.01M90.23 142.51h.01M90.9 121.97h.01M91.58 101.42h.01M103.08 334.8h.01M103.75 314.25h.01M104.42 293.71h.01M105.1 273.16h.01M105.77 252.62h.01M106.44 232.07h.01M107.12 211.52h.01M107.79 190.98h.01M108.47 170.43h.01M109.14 149.89h.01M109.81 129.34h.01M110.49 108.79h.01M121.99 342.17h.01M122.66 321.63h.01M123.33 301.08h.01M124.01 280.53h.01M124.68 259.99h.01M125.35 239.44h.01M126.03 218.89h.01M126.7 198.35h.01M127.38 177.8h.01M128.05 157.26h.01M128.72 136.71h.01M129.4 116.16h.01M130.07 95.62h.01M141.57 329h.01M142.24 308.45h.01M142.92 287.9h.01M143.59 267.36h.01M144.26 246.81h.01M144.94 226.27h.01M145.61 205.72h.01M146.28 185.17h.01M146.96 164.63h.01M147.63 144.08h.01M148.31 123.54h.01M148.98 102.99h.01M160.48 336.37h.01M161.15 315.82h.01M161.83 295.28h.01M162.5 274.73h.01M163.17 254.18h.01M163.85 233.64h.01M164.52 213.09h.01M165.19 192.55h.01M165.87 172h.01M166.54 151.45h.01M167.22 130.91h.01M167.89 110.36h.01M168.56 89.81h.01M180.06 323.19h.01M180.74 302.65h.01M181.41 282.1h.01M182.08 261.55h.01M182.76 241.01h.01M183.43 220.46h.01M184.1 199.92h.01M184.78 179.37h.01M185.45 158.82h.01M186.13 138.28h.01M186.8 117.73h.01M187.47 97.19h.01M198.97 330.56h.01M199.65 310.02h.01M200.32 289.47h.01M200.99 268.93h.01M201.67 248.38h.01M202.34 227.83h.01M203.01 207.29h.01M203.69 186.74h.01M204.36 166.2h.01M205.03 145.65h.01M205.71 125.1h.01M206.38 104.56h.01M207.06 84.01h.01M218.56 317.39h.01M219.23 296.84h.01M219.9 276.3h.01M220.58 255.75h.01M221.25 235.21h.01M221.92 214.66h.01M222.6 194.11h.01M223.27 173.57h.01M223.94 153.02h.01M224.62 132.47h.01M225.29 111.93h.01M225.97 91.38h.01M237.47 324.76h.01M238.14 304.21h.01M238.81 283.67h.01M239.49 263.12h.01M240.16 242.58h.01M240.83 222.03h.01M241.51 201.48h.01M242.18 180.94h.01M242.85 160.39h.01M243.53 139.85h.01M244.2 119.3h.01M244.88 98.75h.01M245.55 78.21h.01M257.05 311.59h.01M257.72 291.04h.01M258.4 270.49h.01M259.07 249.95h.01M259.74 229.4h.01M260.42 208.86h.01M261.09 188.31h.01M261.76 167.76h.01M262.44 147.22h.01M263.11 126.67h.01M263.78 106.13h.01M264.46 85.58h.01M275.96 318.96h.01M276.63 298.41h.01M277.31 277.87h.01M277.98 257.32h.01M278.65 236.77h.01M279.33 216.23h.01M280 195.68h.01M280.67 175.13h.01M281.35 154.59h.01M282.02 134.04h.01M282.69 113.5h.01M283.37 92.95h.01M284.04 72.4h.01M295.54 305.78h.01M296.22 285.24h.01M296.89 264.69h.01M297.56 244.14h.01M298.24 223.6h.01M298.91 203.05h.01M299.58 182.51h.01M300.26 161.96h.01M300.93 141.41h.01M301.6 120.87h.01M302.28 100.32h.01M302.95 79.78h.01M314.45 313.15h.01M315.12 292.61h.01M315.8 272.06h.01M316.47 251.52h.01M317.15 230.97h.01M317.82 210.42h.01M318.49 189.88h.01M319.17 169.33h.01M319.84 148.79h.01M320.51 128.24h.01M321.19 107.69h.01M321.86 87.15h.01M322.53 66.6h.01M334.03 299.98h.01M334.71 279.43h.01M335.38 258.89h.01M336.06 238.34h.01M336.73 217.79h.01M337.4 197.25h.01M338.08 176.7h.01M338.75 156.16h.01M339.42 135.61h.01M340.1 115.06h.01M340.77 94.52h.01M341.44 73.97h.01M352.94 307.35h.01M353.62 286.8h.01M354.29 266.26h.01M354.97 245.71h.01M355.64 225.17h.01M356.31 204.62h.01M356.99 184.07h.01M357.66 163.53h.01M358.33 142.98h.01M359.01 122.44h.01M359.68 101.89h.01M360.35 81.34h.01M361.03 60.8h.01M372.53 294.18h.01M373.2 273.63h.01M373.87 253.08h.01M374.55 232.54h.01M375.22 211.99h.01M375.9 191.45h.01M376.57 170.9h.01M377.24 150.35h.01M377.92 129.81h.01M378.59 109.26h.01M379.26 88.71h.01M379.94 68.17h.01M391.44 301.55h.01M392.11 281h.01M392.78 260.45h.01M393.46 239.91h.01M394.13 219.36h.01M394.81 198.82h.01M395.48 178.27h.01M396.15 157.72h.01M396.83 137.18h.01M397.5 116.63h.01M398.17 96.09h.01M398.85 75.54h.01M399.52 54.99h.01M411.02 288.37h.01M411.69 267.83h.01M412.37 247.28h.01M413.04 226.73h.01M413.72 206.19h.01M414.39 185.64h.01M415.06 165.1h.01M415.74 144.55h.01M416.41 124h.01M417.08 103.46h.01M417.76 82.91h.01M418.43 62.37h.01M429.93 295.74h.01M430.6 275.2h.01M431.28 254.65h.01M431.95 234.1h.01M432.62 213.56h.01M433.3 193.01h.01M433.97 172.47h.01M434.65 151.92h.01M435.32 131.37h.01M435.99 110.83h.01M436.67 90.28h.01M437.34 69.74h.01M438.01 49.19h.01M449.51 282.57h.01M450.19 262.02h.01M450.86 241.48h.01M451.53 220.93h.01M452.21 200.38h.01M452.88 179.84h.01M453.56 159.29h.01M454.23 138.75h.01M454.9 118.2h.01M455.58 97.65h.01M456.25 77.11h.01M456.92 56.56h.01M468.42 289.94h.01M469.1 269.39h.01M469.77 248.85h.01M470.44 228.3h.01M471.12 207.76h.01M471.79 187.21h.01M472.47 166.66h.01M473.14 146.12h.01M473.81 125.57h.01M474.49 105.03h.01M475.16 84.48h.01M475.83 63.93h.01M476.51 43.39h.01M488.01 276.76h.01M488.68 256.22h.01M489.35 235.67h.01M490.03 215.13h.01M490.7 194.58h.01M491.37 174.03h.01M492.05 153.49h.01M492.72 132.94h.01M493.4 112.4h.01M494.07 91.85h.01M494.74 71.3h.01M495.42 50.76h.01M506.92 284.14h.01M507.59 263.59h.01M508.26 243.04h.01M508.94 222.5h.01M509.61 201.95h.01M510.28 181.41h.01M510.96 160.86h.01M511.63 140.31h.01M512.31 119.77h.01M512.98 99.22h.01M513.65 78.68h.01M514.33 58.13h.01M515 37.58h.01" fill="none" stroke="#b9ffeb" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><path d="M131.94,164.5L431.59,119.32L276.47,303.22Z" fill="#5ef1d4" fill-opacity=".10" stroke="#98ffec" stroke-width="1.75"/><path d="M276.47,303.22L254.88,98.31" stroke="#c3e0e3" stroke-width="1.85" opacity="0.96"/><path d="M254.88,98.31L131.94,164.5" stroke="#c3e0e3" stroke-width="1.85" opacity="0.96"/><path d="M254.88,98.31L431.59,119.32" stroke="#c3e0e3" stroke-width="1.85" opacity="0.96"/><g transform="translate(131.94 164.5)"><circle r="32" fill="url(#spark)"/><circle r="11" fill="none" stroke="#ffca7b" stroke-opacity=".78" stroke-width="1.1"/><circle r="6.4" fill="url(#pearl)" stroke="#ffe3a5" stroke-width="1.2"/></g><g transform="translate(431.59 119.32)"><circle r="32" fill="url(#spark)"/><circle r="11" fill="none" stroke="#ffca7b" stroke-opacity=".78" stroke-width="1.1"/><circle r="6.4" fill="url(#pearl)" stroke="#ffe3a5" stroke-width="1.2"/></g><g transform="translate(254.88 98.31)"><circle r="5" fill="#0e181b" stroke="#aac4cd" stroke-width="1.6"/><circle r="2" fill="#e4f5fa"/></g><g transform="translate(276.47 303.22)"><circle r="32" fill="url(#spark)"/><circle r="11" fill="none" stroke="#ffca7b" stroke-opacity=".78" stroke-width="1.1"/><circle r="6.4" fill="url(#pearl)" stroke="#ffe3a5" stroke-width="1.2"/></g><g transform="translate(82.94 147.5)"><rect x="-36" y="-12" width="72" height="24" rx="5" fill="#070b0b" fill-opacity=".94"/><text x="0" y="5.5" fill="#ffe1ab" font-size="16" text-anchor="middle" font-family="DM Sans, sans-serif">(0, 1, 1)</text></g><g transform="translate(480.59 102.32)"><rect x="-36" y="-12" width="72" height="24" rx="5" fill="#070b0b" fill-opacity=".94"/><text x="0" y="5.5" fill="#ffe1ab" font-size="16" text-anchor="middle" font-family="DM Sans, sans-serif">(1, 0, 1)</text></g><g transform="translate(276.47 333.22)"><rect x="-36" y="-12" width="72" height="24" rx="5" fill="#070b0b" fill-opacity=".94"/><text x="0" y="5.5" fill="#ffe1ab" font-size="16" text-anchor="middle" font-family="DM Sans, sans-serif">(0, 0, 0)</text></g></svg>
-</div>
-<div class="gesture"><span id="controls">Drag to rotate or use the arrow keys</span><button type="button" id="reset">Reset view</button></div>
-<figcaption>
-<div class="choice" role="group" aria-label="Choose a plane">
-<button type="button" aria-pressed="false">z = 2x + 2y</button><button type="button" aria-pressed="false">z = 2x + y</button><button type="button" aria-pressed="true">z = x + y</button><button type="button" aria-pressed="false">z = x</button>
-</div>
-<div class="reading" aria-live="polite" aria-atomic="true"><strong id="hits">3 vertices</strong><span id="coords">(0, 0, 0) · (0, 1, 1) · (1, 0, 1)</span></div>
-</figcaption>
-</figure>
+
+<section class="act open" id="result" data-scene="seats" data-variant="open">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="An amphitheater with 16,384 seats, one for each count. Only 115 seats are gold. The white seat is your number. Arrow keys turn it."><img src="stills/result.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>Discrete geometry</span><span>Alazar Hailemeskel</span><span>21 December 2026</span><a href="#verification">Lean verified</a></p>
+   <h1><b data-pa-word="">Almost none</b> <span>Conjecture C on the hypercube</span></h1>
+   <p>How many vertices of a cube can lie on a <span class="nb"><i>k</i>-dimensional</span> subspace? I prove that the fraction of attainable counts between 1 and 2<sup><i>k</i></sup> tends to zero as <i>k</i> grows.</p>
+   <p class="key">Every seat is one count, from 1 in the middle to 16,384 at the rim. A seat is gold if a subspace can hold exactly that many vertices in the smallest dimension with room for them. Groenland and Johnston found which seats these are.</p>
+   <div class="live js-only"><p class="read"><output id="open-out">115 of 16,384 seats are gold</output></p><p class="hint" id="open-of">for all dimensions up to 14</p></div>
+   <p class="you js-only" data-fact></p>
+   <p class="links"><a class="go" href="#cube">See why</a><a href="Conjecture-C.pdf" target="_blank" rel="noopener noreferrer">Paper <small>4 pages</small></a><a href="Conjecture-C-proofs.zip" download>Proof files <small>ZIP</small></a><span class="two"><a href="#statement">The theorem</a><a href="#counts">Leave seven</a></span></p>
+  </div>
+ </div>
 </section>
-<section class="band frame" id="result">
-<div class="aside"><p class="section-label">The result</p><h2>Almost every count is missing</h2></div>
-<div class="text">
-<p>In the cube above, the plane <i>z = x + y</i> passes through three vertices. Try the other equations to find planes through one, two or four vertices. These are all the possibilities for a plane through the origin.</p>
-<p>Now fix the dimension <i>k</i> of a real linear subspace. Let the dimension <i>n</i> of the cube vary over all <i>n ≥ k</i>. Collect every distinct vertex count in a set <i>H</i><sub><i>k</i></sub>. Each count enters the set just once, however many subspaces give it.</p>
-<div class="equation" aria-label="The cardinality of H sub k, divided by two to the power k, tends to zero as k tends to infinity."><span class="fraction"><span>|H<sub>k</sub>|</span><span>2<sup>k</sup></span></span><span>⟶ 0</span><span class="tends">as &nbsp;<i>k</i> ⟶ ∞</span></div>
-<p><a href="https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf#page=14" rel="noopener noreferrer" target="_blank">Groenland and Johnston’s Conjecture C</a> asks whether a positive fraction of counts is missing in the range from 0 to 2<sup><i>k</i>−<i>M</i></sup> for every fixed natural number <i>M</i>. I prove that the missing fraction tends to 100%.</p>
-<p>The same limit holds between α2<sup><i>k</i></sup> and β2<sup><i>k</i></sup> whenever 0 &lt; α &lt; β &lt; 1 are fixed. This answers the question immediately following Conjecture C.</p>
-</div>
+
+<section class="act" id="cube" data-scene="plane">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A cube and a plane through one of its corners. The vertices on the plane are gold. Each upright edge shows the height of the plane."><img src="stills/cube.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>Cut a cube through one corner</h2>
+   <p>The plane <span class="nb"><i>z</i> = <i>x</i> + <i>y</i></span> passes through three vertices of the cube. Try the other equations to find planes through one, two or four vertices. These are all the possibilities for a plane through the origin.</p>
+   <p class="key">Each number is the height of the plane at one upright edge. Where the height is exactly 0 or 1, the plane meets a vertex.</p>
+   <div class="live gl-only js-only">
+    <p class="read"><output id="plane-out">z = 2x + 2y</output> · <output id="hits">1 vertex</output></p>
+    <p class="coords" id="coords">(0, 0, 0)</p>
+    <div class="row planes" role="group" aria-label="Choose a plane"><button type="button" class="pa-btn" data-plane="40,40">z = 2x + 2y</button><button type="button" class="pa-btn" data-plane="40,20">z = 2x + y</button><button type="button" class="pa-btn" data-plane="20,20">z = x + y</button><button type="button" class="pa-btn" data-plane="20,0">z = x</button></div>
+    <div class="tilt"><label for="px">slope in <i>x</i></label><input type="range" id="px" min="-20" max="40" step="1" value="40"><label for="qy">slope in <i>y</i></label><input type="range" id="qy" min="-20" max="40" step="1" value="40"></div>
+    <p class="hint pull">You can also pull the plane at an upright edge. The origin stays fixed.</p>
+   </div>
+  </div>
+ </div>
 </section>
-<section id="counts" class="frame band">
-<div class="aside"><p class="section-label">Exact examples</p><h2>Which counts can occur?</h2><p>Change the dimension to see every attainable count in the upper half of the range.</p></div>
-<div class="text">
-<div class="scale-control"><span>Dimension <i>k</i></span><div role="group" class="ks" aria-label="Subspace dimension"><button aria-pressed="false">6</button><button aria-pressed="true">7</button><button aria-pressed="false">8</button><button aria-pressed="false">9</button><button aria-pressed="false">10</button></div></div>
-<div class="field" aria-live="polite" aria-atomic="true"><p id="available"></p><div id="numbers" aria-hidden="true"></div><div class="tick" aria-hidden="true"><span id="lowest">65</span><span id="highest">128</span></div><p id="list"></p></div>
-<p class="note">Each square represents one integer, read left to right and then down. Gold marks an attainable count. The upper-half values come from <a href="https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf#page=2" target="_blank" rel="noopener noreferrer">Groenland and Johnston’s Theorem 1</a>. My result describes how the fraction of attainable counts changes across the full range as the dimension grows.</p>
-</div>
+
+<section class="act right" id="counts" data-scene="bench">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The corners of a cube as balls of light. Corners that pass every rule are gold, the others have gone dark."><img src="stills/counts.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>Leave exactly seven</h2>
+   <p>These are the corners of a <span class="nb"><i>k</i>-dimensional</span> cube. A rule gives each bit a weight. A corner stays if the weights of its 1s add up to 0 or 1, in every rule. The number that stays is a possible count for dimension <i>k</i>.</p>
+   <p class="key">With all real weights, every possible count arises this way. <span class="no-js">The workbench needs JavaScript. The paper and the proof files are available without it.</span></p>
+   <div class="live gl-only js-only">
+    <p class="read"><output id="left-out">8 <small>of 8 corners stay</small></output></p>
+    <canvas class="strip" id="strip" role="img" aria-label="Counts from 1 to 8"></canvas>
+    <p class="hint" id="found-out">You have made 1 of the 7 possible counts. A count without a box is impossible.</p>
+    <div class="chips" id="rules" role="group" aria-label="Rules"></div>
+    <div class="weights" id="weights" role="group" aria-label="Weights of the selected rule. Select a weight to change it."></div>
+    <div class="row"><button type="button" class="pa-btn" id="rule-add">Add a rule</button><button type="button" class="pa-btn" id="rule-random">Random rule</button><button type="button" class="pa-btn" id="rule-drop">Remove</button><button type="button" class="pa-btn" id="rule-clear">Clear</button></div>
+    <div class="pair">
+     <div><p class="label">Dimension <i>k</i></p><div class="dim"><button type="button" class="pa-btn step" id="dim-less" aria-label="One dimension less">−</button><output id="dim">3</output><button type="button" class="pa-btn step" id="dim-more" aria-label="One dimension more">+</button></div></div>
+     <form class="field" id="want-form"><label for="want">Leave exactly</label><div class="row"><input id="want" inputmode="numeric" autocomplete="off" maxlength="12" spellcheck="false" value="7"><button class="pa-btn solid">Show me</button></div></form>
+    </div>
+    <div class="row try"><span>Try</span><button type="button" data-leave="5/3">5</button><button type="button" data-leave="6/3">6</button><button type="button" data-leave="7/3">7</button><button type="button" data-leave="35/6">35 of 64</button><button type="button" data-leave="mine">Your number</button></div>
+    <div class="answer"><p class="bad" id="lab-bad" role="alert"></p><p class="hint" id="lab-said" role="status"></p><button type="button" class="pa-btn" id="lab-go" hidden></button></div>
+   </div>
+  </div>
+ </div>
 </section>
-<section id="argument" class="frame band">
-<div class="aside"><p class="section-label">The proof</p><h2>Why powers of two appear</h2></div>
-<div class="text">
-<p>My proof shows that above any fixed positive fraction of 2<sup><i>k</i></sup>, the number of distinct attainable counts grows at most polynomially in <i>k</i>. The available range grows exponentially.</p>
-<details><summary>Project onto independent coordinates</summary><p>Choose <i>k</i> coordinates that determine a point of the subspace. At a cube vertex these are bits. Each remaining coordinate is a linear expression in those bits, and it must equal 0 or 1.</p></details>
-<details><summary>Limit how many bits have to be fixed</summary><p>Whenever a test involves at least two fresh bits, expose them. A bound from antichains limits the proportion of assignments that can pass. If the intersection is large, only a bounded number of bits can be exposed before each remaining test uses at most one fresh bit.</p></details>
-<details><summary>Count the possible sums</summary><p>After fixing the exposed bits, each remaining bit is either free or forced, unless the tests conflict. A branch with <i>e</i> free bits contributes 2<sup><i>e</i></sup> vertices. Each large count is a sum of a bounded number of powers of two, with each exponent between 0 and <i>k</i>. That gives the polynomial bound.</p></details>
-<a class="read-more" href="Conjecture-C.pdf#page=2" target="_blank" rel="noopener noreferrer">Read the full proof on pages 2–3</a>
-</div>
+
+<section class="act" id="argument" data-scene="tests">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The 16,384 corners of the 14-dimensional cube. Six tests lift them to different floors. Corners on floors other than 0 and 1 turn orange, fall and go dark. The 2,496 corners that are left turn gold."><img src="stills/argument.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 1 of 5</span></p>
+   <h2>Every other coordinate is a test</h2>
+   <p>Choose <i>k</i> coordinates that determine a point of the subspace. At a cube vertex these are bits. Each remaining coordinate is a linear expression in those bits, and it must equal 0 or 1.</p>
+   <p>So the vertices on the subspace are exactly the corners of a <span class="nb"><i>k</i>-dimensional</span> cube that pass every test.</p>
+   <p class="key">Here <span class="nb"><i>k</i> = 14</span>, so there are 16,384 corners. Six tests lift them to their values, one test after another. Only the floors 0 and 1 are safe.</p>
+   <div class="live js-only"><p class="read"><output id="tests-left">16,384 <small>of 16,384 corners left</small></output></p><p class="read small"><output id="tests-out">Test 1: <span class="nb"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub></span> must be 0 or 1.</output></p></div>
+   <p class="you js-only" id="tests-you"></p>
+  </div>
+ </div>
 </section>
-<section class="frame band" id="verification">
-<div class="aside"><p class="section-label">Verification</p><h2>Check the proof</h2></div>
-<div class="text">
-<p>Lean 4.24.0 checked the direct proof of Conjecture C, the density limit and the interval result. Its kernel replayed all 130 declarations across 12 modules without skipping any.</p>
-<p>The alternative argument on page 4 uses <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol234-ccc2022/LIPIcs.CCC.2022.2/LIPIcs.CCC.2022.2.pdf#page=16" target="_blank" rel="noopener noreferrer">Tantau’s Corollary 3.6</a>. It is separate from the formal proof.</p>
-<div class="documents"><a href="Conjecture-C.pdf" target="_blank" rel="noopener noreferrer">Research paper <small>PDF · 4 pages</small></a><a href="Conjecture-C-proofs.zip" download>Lean files and instructions <small>ZIP</small></a><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/conjecture-c" target="_blank" rel="noopener noreferrer">View the proof on GitHub <small>Source</small></a><a href="verification.txt" target="_blank" rel="noopener noreferrer">Verification log <small>TXT</small></a></div>
-</div></section>
+
+<section class="act" id="antichain" data-scene="spindle">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A cube standing on one corner grows into a spindle with 15 floors. One floor is gold. A teal path climbs from the lowest light to the highest and meets gold at most once."><img src="stills/antichain.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 2 of 5</span></p>
+   <h2>Long tests let fewer pass</h2>
+   <p>A bound from antichains limits the proportion of assignments that can pass. Add the answer of a test, <span class="nb">0 or 1,</span> as one more bit with <span class="nb">weight −1,</span> and flip the bits with negative weights. Now every step up raises the value, so a climb meets the right answers, in gold, at most once.</p>
+   <p>With 13 bits, a random climb passes each light with a chance of at least <span class="nb">1 in 3,432.</span> So at most 3,432 lights are gold, and at most 3,432 of 8,192 assignments pass.</p>
+   <p class="key">Each light is one assignment with one answer. Each floor has one more 1 than the floor below.</p>
+   <div class="live gl-only js-only">
+    <p class="read"><output id="pass-out">75.0% pass</output></p><p class="hint" id="pass-of">3 of 4 assignments pass this test with 2 bits. No test with 2 bits lets more than 3 pass.</p>
+    <div class="bars" id="bars" role="group" aria-label="How many bits the test has"></div>
+    <div class="row"><button type="button" class="pa-btn" id="climb">Another climb</button><button type="button" class="pa-btn" id="uneven" aria-pressed="false">Uneven weights</button></div>
+    <p class="hint"><output id="climb-out">This climb meets gold once.</output></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="branches" data-scene="branches">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A block of 16,384 lights splits into sixteen cubes. Nine go dark. The other seven end with 1,024, 512, 256, 256, 256, 128 and 64 lights and line up as a sum."><img src="stills/branches.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 3 of 5</span></p>
+   <h2>Fix a few bits, only cubes are left</h2>
+   <p>Whenever a test involves at least two bits that are not fixed yet, fix them all, with one branch for each choice of values. If the intersection is large, only a bounded number of bits can be fixed before each remaining test uses at most one open bit.</p>
+   <p>In each branch, every open bit is then either free or forced, unless the tests conflict. A branch with <i>e</i> free bits contributes 2<sup><i>e</i></sup> vertices.</p>
+   <p class="key">The same six tests. The first two fix <i>x</i><sub>1</sub> to <i>x</i><sub>4</sub>, which gives 16 branches and empties 7 of them. Each later test keeps a branch, halves it or empties it.</p>
+   <div class="live js-only"><p class="read two"><output id="sum-out">16 × 1,024 = 16,384</output></p><p class="hint" id="sum-of">16 of 16 branches still hold corners.</p></div>
+   <p class="you js-only" id="branch-you"></p>
+  </div>
+ </div>
+</section>
+
+<section class="act long" id="sums" data-scene="race">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A road of light with a gold and a teal edge. Gold, the bound on the number of sums, starts far higher. The road tips over at k = 109, where teal, two to the power k, becomes the higher edge."><img src="stills/sums.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 4 of 5</span></p>
+   <h2>Too few sums</h2>
+   <p>Each large count is a sum of a bounded number of powers of two, with each exponent between 0 and <i>k</i>. That gives the polynomial bound. The available range grows exponentially.</p>
+   <p class="key">Every light is one doubling. Gold is the bound <span class="nb">(<i>k</i> + 2)<sup><i>u</i></sup></span> for sums of at most <i>u</i> powers of two, teal is 2<sup><i>k</i></sup>.</p>
+   <div class="live gl-only js-only">
+    <p class="read"><output id="race-out"><span class="nb"><i>k</i> = 12: at most 2<sup>60.9</sup> sums,</span> <span class="nb">2<sup>12</sup> numbers</span></output></p><p class="hint" id="race-of">The bound says nothing yet. It falls below 2<sup><i>k</i></sup> at <span class="nb"><i>k</i> = 109.</span></p>
+    <div class="pick" role="group" aria-label="Powers of two in one sum"><span class="label">Powers of two in one sum</span><button type="button" data-slots="1">1</button><button type="button" data-slots="2">2</button><button type="button" data-slots="4">4</button><button type="button" data-slots="8">8</button><button type="button" data-slots="16">16</button></div>
+   </div>
+   <p>For the upper half of the counts my bound allows 65,536 powers. It falls below 2<sup><i>k</i></sup> only from <span class="nb"><i>k</i> = 1,333,444</span>. That is far away, but <i>k</i> has no limit.</p>
+  </div>
+ </div>
+</section>
+
+<section class="act long" id="limit" data-scene="seats" data-variant="limit">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="The amphitheater from the opening, seen from the top. A disc in the middle shrinks. Outside it almost every seat is dark and the sums of at most three powers of two are gold."><img src="stills/limit.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 5 of 5</span></p>
+   <h2>Almost every count is missing</h2>
+   <p>My proof shows that above any fixed positive fraction of 2<sup><i>k</i></sup>, the number of distinct attainable counts grows at most polynomially in <i>k</i>.</p>
+   <p>Give away the lowest 1/2<sup><i>d</i></sup> of the counts, as if all of them were attainable. That costs only this share. As <i>k</i> grows, the rest adds almost nothing. This works for every <i>d</i>.</p>
+   <p class="key">The disc in the middle is given away. Outside it, gold marks sums of a few powers of two. Three powers already include every gold seat of the opening.</p>
+   <div class="live gl-only js-only">
+    <div class="field"><label for="disc" id="disc-label">Give away all counts</label><input type="range" id="disc" min="0" max="8" step="1" value="0"></div>
+    <div class="pick" role="group" aria-label="Powers of two in one sum"><span class="label">Powers of two in one sum</span><button type="button" data-powers="1">1</button><button type="button" data-powers="2">2</button><button type="button" data-powers="3">3</button><button type="button" data-powers="4">4</button><button type="button" data-powers="5">5</button></div>
+   </div>
+   <div class="shares js-only"><p class="label">Disc and gold together</p><ul><li><b id="share-14">100%</b> <span class="nb"><i>k</i> = 14</span></li><li><b id="share-20">100%</b> <span class="nb"><i>k</i> = 20</span></li><li><b id="share-40">100%</b> <span class="nb"><i>k</i> = 40</span></li></ul></div>
+   <p class="you js-only" id="limit-you"></p>
+  </div>
+ </div>
+</section>
+
+<nav class="words js-only" aria-label="On this page"><a href="#result">almost none</a><a href="#cube">one plane</a><a href="#counts">leave seven</a><i></i><a href="#argument">tests</a><a class="more" href="#antichain">long tests</a><a class="more" href="#branches">only cubes</a><a href="#sums">the race</a><a href="#limit">the limit</a><i></i><a href="#statement">the theorem</a><a href="#verification">verification</a><a href="#references">earlier work</a></nav>
+
+<div class="ground">
+<section class="theorem" id="statement" aria-labelledby="statement-title">
+ <h2 id="statement-title">Theorem 1. For integers <span class="nb">0 ≤ <i>d</i> ≤ <i>k</i>,</span></h2>
+ <p class="big">|<i>H</i><sub><i>k</i></sub> <u>∩</u> [2<sup><i>k</i>−<i>d</i></sup>, 2<sup><i>k</i></sup>]| <u>≤</u> <b>(<span class="nb"><i>k</i> + 2</span>)<sup>2<sup>4·4<sup><i>d</i></sup></sup></sup></b></p>
+ <p class="big">|<i>H</i><sub><i>k</i></sub>| / 2<sup><i>k</i></sup> <u>⟶</u> <em>0</em> <small>as <i>k</i> <u>⟶</u> <u>∞</u></small></p>
+ <p><i>H</i><sub><i>k</i></sub> is the set of all vertex counts of <span class="nb"><i>k</i>-dimensional</span> subspaces, in cubes of any dimension. For each fixed <i>d</i> the first bound is a polynomial in <i>k</i>. The limit follows from it. Both hold for linear and for affine subspaces.</p>
+</section>
+
+<section class="part" id="meaning">
+ <h2>What the theorem says</h2>
+ <div class="prose">
+  <h3>The set of counts</h3>
+  <p>Fix the dimension <i>k</i> of a real linear subspace. Let the dimension <i>n</i> of the cube vary over all <span class="nb"><i>n</i> ≥ <i>k</i>.</span> Collect every distinct vertex count in a set <span class="nb"><i>H</i><sub><i>k</i></sub>.</span> Each count enters the set just once, however many subspaces give it.</p>
+  <h3>Conjecture C asked for less</h3>
+  <p><a href="https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf#page=14" target="_blank" rel="noopener noreferrer">Groenland and Johnston’s Conjecture C</a> says that for every fixed natural number <i>M</i>, at least some fixed positive fraction of the counts from 0 to 2<sup><i>k</i>−<i>M</i></sup> is missing once <i>k</i> is large. I prove that the missing fraction tends to 100%.</p>
+  <p>The same limit holds between α2<sup><i>k</i></sup> and β2<sup><i>k</i></sup> whenever <span class="nb">0 &lt; α &lt; β &lt; 1</span> are fixed. This answers the question immediately following Conjecture C.</p>
+  <h3>Where the bound falls below 2<sup><i>k</i></sup></h3>
+  <p>The exponent is large, so the estimate is most useful as <i>k</i> tends to infinity. The table shows from which <i>k</i> on the bound is smaller than 2<sup><i>k</i></sup>. The estimates do not locate the first missing positive integer.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Conjecture-C.pdf" target="_blank" rel="noopener noreferrer">The paper <small>PDF, 4 pages</small></a></li>
+  <li><a href="Conjecture-C.pdf#page=3" target="_blank" rel="noopener noreferrer">Conjecture C and the interval question <small>page 3</small></a></li>
+ </ul>
+ <div class="wide scroll">
+  <table class="starts">
+   <thead><tr><th scope="col"><i>d</i></th><th scope="col">Counts in question</th><th scope="col">Exponent of the bound</th><th scope="col">Bound below 2<sup><i>k</i></sup> from</th></tr></thead>
+   <tbody>
+        <tr><td>1</td><td>the upper half</td><td>65,536</td><td><span class="nb"><i>k</i> = 1,333,444</span></td></tr>
+    <tr><td>2</td><td>the upper three quarters</td><td>2<sup>64</sup></td><td><span class="nb"><i>k</i> = 1,293,707</span>,<wbr>073,566,<wbr>713,409,806</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="part" id="upper-half">
+ <h2>Which counts can occur?</h2>
+ <div class="wide">
+  <ol class="halves">
+   <li>
+    <p><b><span class="nb"><i>k</i> = 6</span></b> <span>7 of 32 counts from 33 to 64 are possible, 21.9%</span></p>
+    <svg viewBox="0 0 512 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="16" height="12"/><rect x="16" width="16" height="12"/><rect x="32" width="16" height="12"/><rect x="48" width="16" height="12"/><rect x="112" width="16" height="12"/><rect x="240" width="16" height="12"/><rect x="496" width="16" height="12"/></svg>
+    <p class="list">33, 34, 35, 36, 40, 48 and 64</p>
+   </li>
+   <li>
+    <p><b><span class="nb"><i>k</i> = 7</span></b> <span>8 of 64 counts from 65 to 128 are possible, 12.5%</span></p>
+    <svg viewBox="0 0 512 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="8" height="12"/><rect x="8" width="8" height="12"/><rect x="24" width="8" height="12"/><rect x="40" width="8" height="12"/><rect x="56" width="8" height="12"/><rect x="120" width="8" height="12"/><rect x="248" width="8" height="12"/><rect x="504" width="8" height="12"/></svg>
+    <p class="list">65, 66, 68, 70, 72, 80, 96 and 128</p>
+   </li>
+   <li>
+    <p><b><span class="nb"><i>k</i> = 8</span></b> <span>9 of 128 counts from 129 to 256 are possible, 7.0%</span></p>
+    <svg viewBox="0 0 512 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="4" height="12"/><rect x="4" width="4" height="12"/><rect x="12" width="4" height="12"/><rect x="28" width="4" height="12"/><rect x="44" width="4" height="12"/><rect x="60" width="4" height="12"/><rect x="124" width="4" height="12"/><rect x="252" width="4" height="12"/><rect x="508" width="4" height="12"/></svg>
+    <p class="list">129, 130, 132, 136, 140, 144, 160, 192 and 256</p>
+   </li>
+   <li>
+    <p><b><span class="nb"><i>k</i> = 9</span></b> <span>10 of 256 counts from 257 to 512 are possible, 3.9%</span></p>
+    <svg viewBox="0 0 512 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="2" height="12"/><rect x="2" width="2" height="12"/><rect x="6" width="2" height="12"/><rect x="14" width="2" height="12"/><rect x="30" width="2" height="12"/><rect x="46" width="2" height="12"/><rect x="62" width="2" height="12"/><rect x="126" width="2" height="12"/><rect x="254" width="2" height="12"/><rect x="510" width="2" height="12"/></svg>
+    <p class="list">257, 258, 260, 264, 272, 280, 288, 320, 384 and 512</p>
+   </li>
+   <li>
+    <p><b><span class="nb"><i>k</i> = 10</span></b> <span>11 of 512 counts from 513 to 1,024 are possible, 2.1%</span></p>
+    <svg viewBox="0 0 512 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="1" height="12"/><rect x="1" width="1" height="12"/><rect x="3" width="1" height="12"/><rect x="7" width="1" height="12"/><rect x="15" width="1" height="12"/><rect x="31" width="1" height="12"/><rect x="47" width="1" height="12"/><rect x="63" width="1" height="12"/><rect x="127" width="1" height="12"/><rect x="255" width="1" height="12"/><rect x="511" width="1" height="12"/></svg>
+    <p class="list">513, 514, 516, 520, 528, 544, 560, 576, 640, 768 and 1,024</p>
+   </li>
+  </ol>
+  <div class="prose">
+   <p>Each bar is the upper half of one dimension, drawn to the same width. Gold marks an attainable count, so the gold part of a bar is the attainable share. The upper-half values come from <a href="https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf#page=2" target="_blank" rel="noopener noreferrer">Groenland and Johnston’s Theorem 1</a>. My result describes how the fraction of attainable counts changes across the full range as the dimension grows.</p>
+  </div>
+ </div>
+</section>
+
+<section class="part" id="proof">
+ <h2>The proof in formulas</h2>
+ <div class="prose">
+  <h3>Why powers of two appear</h3>
+  <p>For <span class="nb"><i>k</i> ≥ 2,</span> the plane <span class="nb"><i>z</i> = <i>x</i> + <i>y</i></span> in three dimensions contains three cube vertices. With <span class="nb"><i>k</i> − 2</span> free dimensions added, the count is <span class="nb">3 · 2<sup><i>k</i>−2</sup>.</span> More generally, after fixing a suitable set of coordinates, every nonempty branch of the intersection has a power-of-two size.</p>
+  <h3>Project onto independent coordinates</h3>
+  <p>The vertex count <i>t</i> is the number of assignments of <i>k</i> bits for which every other coordinate takes the value 0 or 1.</p>
+  <h3>Limit how many bits have to be fixed</h3>
+  <p>A test with <span class="nb"><i>r</i> ≥ 2</span> nonzero weights lets at most this share of the assignments pass:</p>
+  <p class="calc"><span class="choose"><span class="nb"><i>r</i> + 1</span><br>⌊(<span class="nb"><i>r</i> + 1</span>)/2⌋</span> / 2<sup><i>r</i></sup> ≤ 1/√(1 + <i>r</i>/4)</p>
+  <p>For each assignment that passes there is a unique bit <i>y</i> with <span class="nb"><i>a</i><sub>1</sub>&#8202;<i>x</i><sub>1</sub> + … + <i>a</i><sub><i>r</i></sub>&#8202;<i>x</i><sub><i>r</i></sub> − <i>y</i> = 0.</span> Flip the bits with negative weights, including <i>y</i>. All weights are now positive, so two distinct solutions cannot be nested. They form an antichain in the cube with <span class="nb"><i>r</i> + 1</span> bits. A random climb meets an antichain at most once, so there are at most as many solutions as corners on the largest floor. This is Sperner’s theorem on antichains.</p>
+  <p>Whenever a test involves at least two bits that are not fixed yet, fix them all. If <i>B</i> bits are fixed in the end, the shares multiply to</p>
+  <p class="calc"><i>t</i>/2<sup><i>k</i></sup> ≤ 1/√(1 + <i>B</i>/4)</p>
+  <p>So a count of at least 2<sup><i>k</i>−<i>d</i></sup> needs <span class="nb"><i>B</i> + 4 ≤ 4 · 4<sup><i>d</i></sup>.</span> This does not depend on the number of tests or on their weights.</p>
+  <h3>Count the possible sums</h3>
+  <p>The fixed bits have 2<sup><i>B</i></sup> assignments. Each one leads to a branch that is empty or a subcube with 2<sup><i>e</i></sup> corners, <span class="nb">0 ≤ <i>e</i> ≤ <i>k</i>.</span> So <i>t</i> fills at most 2<sup>4·4<sup><i>d</i></sup></sup> slots, and each slot has <span class="nb"><i>k</i> + 2</span> options, namely 0, 2<sup>0</sup>, …, 2<sup><i>k</i></sup>. That is the polynomial bound.</p>
+  <p>At most 2<sup><i>k</i>−<i>d</i></sup> counts are smaller. For every fixed <i>d</i> this gives</p>
+  <p class="calc">|<i>H</i><sub><i>k</i></sub>|/2<sup><i>k</i></sup> ≤ 2<sup>−<i>d</i></sup> + (<span class="nb"><i>k</i> + 2</span>)<sup>2<sup>4·4<sup><i>d</i></sup></sup></sup>/2<sup><i>k</i></sup></p>
+  <p>The second term tends to zero as <i>k</i> grows. The upper limit is at most 2<sup>−<i>d</i></sup> for every <i>d</i>, so it is zero.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Conjecture-C.pdf#page=2" target="_blank" rel="noopener noreferrer">Read the full proof <small>pages 2–3</small></a></li>
+  <li><a href="Conjecture-C.pdf#page=2" target="_blank" rel="noopener noreferrer">A bound for a single test <small>page 2</small></a></li>
+  <li><a href="Conjecture-C.pdf#page=2" target="_blank" rel="noopener noreferrer">Exposing coordinates <small>page 2</small></a></li>
+  <li><a href="Conjecture-C.pdf#page=3" target="_blank" rel="noopener noreferrer">Counting the possible sizes <small>page 3</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="extensions">
+ <h2>One cube, and a second route</h2>
+ <div class="prose">
+  <h3>One ambient cube</h3>
+  <p>Fix a single cube with 2<sup><i>n</i></sup> vertices and collect the counts of its subspaces of every dimension. As <i>n</i> grows, the number of different counts divided by 2<sup><i>n</i></sup> also tends to zero.</p>
+  <h3>A second route to density zero</h3>
+  <p>The alternative argument on page 4 uses <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol234-ccc2022/LIPIcs.CCC.2022.2/LIPIcs.CCC.2022.2.pdf#page=16" target="_blank" rel="noopener noreferrer">Tantau’s Corollary 3.6</a>. It is separate from the formal proof. It gives the limit without the polynomial estimate.</p>
+ </div>
+ <ul class="refs"><li><a href="Conjecture-C.pdf#page=4" target="_blank" rel="noopener noreferrer">Extensions and verification <small>page 4</small></a></li></ul>
+</section>
+
+<section class="part" id="verification">
+ <h2>Check the proof</h2>
+ <div class="prose">
+  <p>Lean 4.24.0 checked the direct proof of Conjecture C, the density limit and the interval result. Its kernel replayed all 130 declarations across 12 modules without skipping any.</p>
+  <p>The pictures on this page are computed in your browser. The workbench tests every corner of the cube against every rule.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="Conjecture-C.pdf" target="_blank" rel="noopener noreferrer">Research paper <small>PDF, 4 pages</small></a></li>
+  <li><a href="Conjecture-C-proofs.zip" download>Lean files and instructions <small>ZIP</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/tree/main/research/conjecture-c" target="_blank" rel="noopener noreferrer">View the proof <small>GitHub</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/research/conjecture-c/lean/GJDensityIntervals.lean#L63" target="_blank" rel="noopener noreferrer">The statement of Conjecture C <small>Lean</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/research/conjecture-c/lean/GJProjectionBridge.lean#L88" target="_blank" rel="noopener noreferrer">The density limit <small>Lean</small></a></li>
+  <li><a href="verification.txt" target="_blank" rel="noopener noreferrer">Verification log <small>TXT</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="references">
+ <h2>Earlier work</h2>
+ <div class="prose">
+  <p><a href="https://arxiv.org/pdf/1712.01763#page=2" target="_blank" rel="noopener noreferrer">Melo and Winter</a> describe the projection onto independent coordinates. <a href="https://doi.org/10.1016/j.jcta.2019.105142" target="_blank" rel="noopener noreferrer">Groenland and Johnston</a> use antichains and condition on fresh coordinates to bound intersection sizes. They determined the possible counts in the upper half and posed Conjecture C.</p>
+  <p>For graph clique counts, <a href="https://www.renyi.hu/~p_erdos/1986-02.pdf#page=2" target="_blank" rel="noopener noreferrer">Erdős and Erné</a> use a decomposition into powers of two. My proof combines these ideas by stopping as soon as every remaining test concerns at most one bit.</p>
+ </div>
+</section>
+</div>
 </main>
-<footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="../index.html#research">All research</a><a href="../index.html#prime-patterns">Explore primes</a><a href="../credits.html">Sources and credits</a></div></footer>
+<!-- shell:next -->
+<nav class="pa-next" aria-label="More results"><a href="../dainiak/"><span>Previous result</span><b>every</b><i>Dainiak’s conjecture</i></a><a href="../covering.html"><span>Next result</span><b>at least</b><i>The 14-bit covering problem</i></a></nav>
+<!-- /shell:next -->
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="../erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="../dainiak/">Dainiak’s conjecture</a></li><li><a href="../conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="../covering.html">The 14-bit covering problem</a></li><li><a href="../conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="../cube-roots/">Cube roots in ring class fields</a></li><li><a href="../first-gap/">The first gap on 16 points</a></li><li><a href="../sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="../views/index.html">Prime views</a></li><li><a href="../atlas/index.html#view=54">3D atlas</a></li><li><a href="../cube/index.html">Prime cube</a></li><li><a href="../index.html#prime-map">Prime map</a></li><li><a href="../new-maps/index.html">One more prime</a></li><li><a href="../Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="../Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="../index.html#research">All papers and proofs</a></li><li><a href="../engine/">Research Engine</a></li><li><a href="../credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
 </body>
 </html>

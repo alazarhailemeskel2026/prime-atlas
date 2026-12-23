@@ -1,0 +1,67 @@
+/* Prime Atlas · Sun’s Conjecture 8.1. Only what the shared styles do not have: the four forms as buttons, the path of a form and the two long numbers. */
+:root{--lines-low:1}
+.say p{text-wrap:pretty}
+main i{line-height:0}                                                     /* a line with an italic letter is as high as every other line */
+main sub i,main sup i{font-size:1em}
+.tag.len>span{font:300 clamp(1.05rem,1.45vw,1.8rem)/1 var(--pa-serif);translate:-50% -50%}.tag.len.r>span{translate:0 -50%}.tag.len.l>span{translate:-100% -50%}.tag.len.t>span{translate:-50% -100%}.tag.len.b>span{translate:-50% 0}
+.tag.wall>span{font:300 clamp(1.5rem,2.3vw,2.9rem)/1 var(--pa-serif);translate:-50% -50%;color:#fff}
+.tag.count>span{font:300 clamp(2rem,3.4vw,4.4rem)/1 var(--pa-serif);translate:-50% calc(-100% - .14em)}
+.dot{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:#ffffff59;vertical-align:.22em;margin:0 .35em}
+.root{border-top:1px solid;padding-top:.02em}
+
+/* ---- The two words of the title stand on one line when the text is beside the picture */
+@media (min-aspect-ratio:1/1){.result .open h1 b{font-size:min(8.6vw,15.4vh,10.2rem);white-space:nowrap}}
+.field input[type=range]{height:32px;padding:0;border:0;border-radius:0;background:none}
+@media (pointer:coarse){.field input[type=range]{height:44px}}
+
+/* ---- Four forms, four colors */
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;width:100%;max-width:32rem}
+.quad button{--c:var(--pa-gold);display:grid;justify-items:start;align-content:center;gap:.12rem;min-height:56px;padding:.45rem .9rem;border-radius:.7rem;border:1px solid #ffffff33;border-left:3px solid var(--c);background:#00000080;color:#dfe8ea;font:350 1.22rem/1.15 var(--pa-serif);font-variant-numeric:lining-nums tabular-nums;text-align:left;cursor:pointer}
+.quad button small{font:450 .92rem/1.2 var(--pa-sans);color:var(--c)}
+:is(.quad,.starts) button:nth-child(2){--c:var(--pa-violet)}:is(.quad,.starts) button:nth-child(3){--c:var(--pa-blue)}:is(.quad,.starts) button:nth-child(4){--c:var(--pa-teal)}
+.quad button:hover{border-color:var(--c);color:#fff}
+.quad button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,#000);color:#fff}
+.quad.coins{grid-template-columns:repeat(4,minmax(0,1fr))}.quad.coins button{min-height:44px;padding:.3rem .7rem}
+
+/* ---- The workbench. page.js counts the characters of the form, --n, and long forms get smaller letters. */
+.two{min-height:3.1em;min-height:2lh}                                    /* a line that changes keeps the height of its longest text */
+.triple{container-type:inline-size;width:100%;font-size:clamp(1.7rem,3.6vh,2.7rem);height:1.25em}
+.triple output{display:block;font-size:clamp(.8rem,min(1em,195cqw/var(--n,10)),3rem);line-height:1.25em;overflow-wrap:anywhere}
+.moves{display:grid;grid-template-columns:repeat(4,auto);gap:.45rem}
+.moves .pa-btn{padding-inline:.9rem;white-space:nowrap;font:350 1.1rem/1 var(--pa-serif)}.moves i{font-size:1em;font-style:normal}
+.path{width:100%;max-width:35rem;height:3.1em;overflow-y:auto;overflow-wrap:anywhere;font-size:.97rem;line-height:1.55;color:var(--pa-quiet);font-variant-numeric:lining-nums tabular-nums;scrollbar-width:thin;scrollbar-color:#ffffff45 #0000}
+.path span{display:inline-block;max-width:100%}.path .now{color:var(--pa-gold)}
+.said{width:100%;min-height:3.1em;min-height:2lh;text-wrap:pretty}.said .bad{font-size:1.04em}
+@media (min-aspect-ratio:1/1) and (min-width:68.8125em){.own{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.9rem}}
+.starts{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem}
+.starts button{--c:var(--pa-gold);min-height:36px;padding:0;border:0;background:none;color:var(--c);font:450 .97rem var(--pa-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
+.starts button:nth-child(5){--c:#fff}
+.starts button:hover{text-decoration:underline;text-underline-offset:.25em}
+
+@media (max-height:50em) and (min-aspect-ratio:1/1){#scramble h2{font-size:clamp(1.9rem,min(2.8vw,5.6vh),3rem)}.path{height:1.6em}#scramble .live{gap:.5rem}#scramble .pa-btn{min-height:38px}}
+@media (max-height:47.5em) and (min-width:77.5em){.said{min-height:0}}
+
+/* ---- The pair (m, n) */
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;width:100%;max-width:32rem}
+.slider .step{width:44px;padding:0;font-size:1.35rem;font-weight:400}
+.pair{container-type:inline-size;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem .9rem;align-items:baseline;width:100%}
+.pair dt{color:var(--pa-quiet)}
+@media (max-height:45.625em) and (min-aspect-ratio:1/1){#family h2{font-size:clamp(1.9rem,min(2.9vw,5.9vh),3rem)}}       /* low windows: the title stands on one line */
+.pair dd{font:300 min(1.55rem,4.15cqw)/1.35 var(--pa-serif);color:#fff;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+
+/* ---- Without WebGL the slider of the turning sheet has nothing to move. */
+.world-off #mirror .live{display:none}
+
+/* ---- The reading part */
+.found caption{text-align:left;color:var(--pa-quiet);padding-bottom:.4rem}
+.found tbody th{color:#fff;font-weight:450}.found td:last-child{color:var(--pa-gold)}.found td.none{color:var(--pa-quiet)}
+.prose .calc sup{font-size:.62em}.prose .calc sub{vertical-align:-.16em;font-size:.62em}
+
+@media (max-aspect-ratio:1/1){
+  #open-of,#search-of,#form-of,.now2{min-height:3.1em;min-height:2lh}
+}
+@media (max-width:68.75em) and (min-aspect-ratio:1/1){.moves .pa-btn{padding-inline:.62rem;font-size:1.02rem}}
+@media (max-width:56.25em) and (min-aspect-ratio:1/1){.moves{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
+@media (max-width:35em){.moves{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.four{flex-wrap:nowrap;gap:.4rem}.four .pa-btn{padding-inline:.82rem}.starts{gap:.1rem .74rem}.starts button{font-size:.92rem}.quad.coins{grid-template-columns:repeat(2,minmax(0,1fr))}.quad button{font-size:1.08rem;padding-inline:.7rem}}
+@media (max-width:23.75em){.moves .pa-btn{padding-inline:.3rem}.four .pa-btn{padding-inline:.68rem}.starts{gap:.1rem .6rem}.starts button{font-size:.88rem}}
+@media (max-width:21.875em){.four{display:grid;grid-template-columns:1fr 1fr;width:100%}}

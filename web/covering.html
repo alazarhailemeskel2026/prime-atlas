@@ -2,89 +2,277 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>The 14-bit covering problem · Prime Atlas</title>
-
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="research.css">
-<script src="navigation.js" defer></script>
-<script src="census.js" defer></script>
-<script src="covering.js" defer></script>
-
-<link rel="canonical" href="https://allprimes.com/covering.html">
-<meta property="og:url" content="https://allprimes.com/covering.html">
-<meta property="og:title" content="The 14-bit covering problem · Prime Atlas">
-<meta property="og:description" content="Seventeen guesses miss at least 128 binary words of length 14, even allowing four bit errors. Read the proof and try the experiment.">
-<meta property="og:type" content="article">
+<meta name="description" content="Seventeen guesses miss at least 128 binary strings of length 14, even allowing four bit errors. Read the proof, place your own guesses and replay the certificate.">
 <meta name="author" content="Alazar Hailemeskel">
-<meta property="og:image" content="https://allprimes.com/share.png">
+<link rel="canonical" href="https://allprimes.com/covering">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prime Atlas">
+<meta property="og:url" content="https://allprimes.com/covering">
+<meta property="og:title" content="The 14-bit covering problem · Prime Atlas">
+<meta property="og:description" content="Seventeen guesses miss at least 128 binary strings of length 14, even allowing four bit errors. Read the proof, place your own guesses and replay the certificate.">
+<meta property="og:image" content="https://allprimes.com/share/at-least.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="At least 128 strings are missed, whatever 17 guesses you make. A tower of lit windows with some left dark.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Seventeen guesses miss at least 128 binary words of length 14, even allowing four bit errors. Read the proof and try the experiment.">
-</head><body id="start" class="cover-page"><a href="#result" class="skip">Skip to result</a>
-<div role="banner" class="pa-top">
- <div class="pa-inner">
- <a class="pa-brand" href="index.html" aria-label="Prime Atlas home"><img src="mark.svg" width="33" height="33" alt="">Prime Atlas</a>
- <nav class="pa-nav" aria-label="Main">
-  <details class="pa-menu"><summary>Research</summary>
-   <div class="pa-choices"><a href="index.html#research">All conjectures</a><a href="engine/">Research Engine</a><a href="erdos-1183/">Erdős–Ulam 1183 · Part I</a><a href="dainiak/">Dainiak’s conjecture</a><a href="conjecture-c/index.html">Conjecture C</a><a href="covering.html" aria-current="page">14-bit covering problem</a><a href="conjecture-4-9/index.html">Conjecture 4.9</a><a href="cube-roots/">Conjectures 7.4 and 7.7</a><a href="first-gap/">The first gap on 16 points</a><a href="sun-8-1/">Sun’s Conjecture 8.1</a></div>
-  </details>
-  <a class="pa-browse" aria-label="Explore primes" href="index.html#prime-patterns">Explore<span> primes</span></a>
-  <a class="pa-map" href="index.html#prime-map">Prime map</a>
-  <a class="pa-atlas" href="atlas/index.html#view=54">3D atlas</a>
-  <a class="pa-cube" href="cube/index.html">Prime cube</a>
-  <a class="pa-sources" href="credits.html">Sources</a>
+<meta name="citation_title" content="The limit of four bits">
+<meta name="citation_author" content="Hailemeskel, Alazar">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://allprimes.com/Prime%20Atlas%20-%20Limits.pdf">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"The limit of four bits","alternativeHeadline":"The 14-bit covering problem","author":{"@type":"Person","name":"Alazar Hailemeskel","url":"https://allprimes.com/"},"datePublished":"2026-12-17","url":"https://allprimes.com/covering","encoding":{"@type":"MediaObject","contentUrl":"https://allprimes.com/Prime%20Atlas%20-%20Limits.pdf","encodingFormat":"application/pdf"},"isPartOf":{"@type":"WebSite","name":"Prime Atlas","url":"https://allprimes.com/"}}</script>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="ui/site.css">
+<link rel="stylesheet" href="ui/act.css">
+<link rel="stylesheet" href="ui/result.css">
+<link rel="stylesheet" href="covering-lab/page.css">
+<script src="ui/site.js" defer></script>
+<link rel="modulepreload" href="world/acts.js" fetchpriority="low">
+<link rel="modulepreload" href="world/scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="covering-lab/scenes.js" fetchpriority="low">
+<link rel="modulepreload" href="covering-lab/code.js" fetchpriority="low">
+<link rel="modulepreload" href="world/math.js" fetchpriority="low">
+<link rel="modulepreload" href="world/facts.js" fetchpriority="low">
+<link rel="modulepreload" href="world/engine.js" fetchpriority="low">
+<link rel="modulepreload" href="world/stage.js" fetchpriority="low">
+<link rel="modulepreload" href="world/forms.js" fetchpriority="low">
+<script type="module" src="covering-lab/page.js" fetchpriority="low"></script>
+<script src="ui/first.js"></script>
+</head>
+<body class="result">
+<!-- shell:header clear -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar pa-clear">
+ <a class="pa-home" href="index.html" aria-label="Prime Atlas home"><img src="mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="covering.html" aria-current="page"><b>at least</b><span>The 14-bit covering problem</span></a><a href="conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="index.html#research">All results, papers and proofs</a></div></details>
+  <a href="engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
  </nav>
- <a class="pa-github" href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
- </div></div><main><div class="paper">
- <section id="result" class="wrap result">
-  <div>
-   <p class="eyebrow">Coding theory <span>·</span> 17 December 2026</p>
-   <h1>The 14-bit covering problem</h1><p class="cover-byline">Alazar Hailemeskel</p>
-   <p>Pick <strong>any 17 binary strings of length 14</strong>. At least <strong>128 of the 16,384</strong> possible strings differ from every one of your guesses in five or more positions.</p>
-   <p>So at least 18 guesses are necessary. This improves the lower bound of 16 in <a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2">Kéri’s table</a>. A known construction uses 28 guesses. My proof leaves the exact minimum open.</p>
-   <div class="buttons"><a class="button ink" href="Prime%20Atlas%20-%20Limits.pdf">Read the paper <small>PDF</small></a><a class="plain" href="#verify">Verify in Lean</a></div>
-  </div>
-  <aside class="theorem">
-   <p>Binary covering number</p>
-   <div class="formula" aria-label="18 is less than or equal to K sub 2 of 14 and 4, which is less than or equal to 28"><strong>18</strong> ≤ <i>K</i><sub>2</sub>(14, 4) ≤ 28</div>
-   <p>The fewest guesses needed to cover every 14-bit string within four errors.</p>
-   <dl><div><dt>16 guesses</dt><dd>688 misses at best</dd></div><div><dt>17 guesses</dt><dd>At least 128 misses</dd></div><div><dt>28 guesses</dt><dd>Full cover known</dd></div></dl>
-   <p class="note">Lean’s kernel replayed the proof locally. I welcome independent review and references to earlier results.</p>
-  </aside>
- </section>
- <section class="wrap exercise" id="experiment">
-  <div class="split"><div><p class="eyebrow">The link to primes</p><h2>Build a prime pattern.</h2></div><p>Start at a prime <i>p</i>. Write 1 when <i>p</i> plus the offset is prime and 0 when it is composite. I found an example of <strong>every</strong> 14-bit pattern. Select any bit to change the pattern and see its prime.</p></div>
-  <div class="demo">
-   <div class="whead"><div><span>Example prime</span><output id="anchor"></output></div><div class="buttons"><button class="button" id="miss">Next miss</button><button class="button" id="new">Random pattern</button></div></div>
-   <div class="rows" id="bits" aria-label="Change prime status by offset"></div>
-   <div class="wfoot"><p id="feedback" aria-live="polite"></p><div class="pattern-links"><a id="branch" href="cube/index.html#w=16383">See both endings at +90</a><a id="jump" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">Compare all guesses</a></div></div>
-  </div>
-  <div class="twocol"><p><b>Why 16 guesses?</b> A four-bit message can name one of 16 patterns. The receiver sees the message and uses the named pattern as a guess. The tool shows the closest match in a well-studied list called a punctured simplex code.</p>
-  <p><b>Why a proof?</b> Testing this list gives exactly 688 misses. The proof shows that no list of 16 does better, and even adding a 17th guess leaves at least 128 misses. That last number is a lower bound. My proof leaves open whether 128 misses are possible.</p></div>
- </section>
- </div>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
+<main id="main">
 
- <div class="paper"><section id="verify" class="wrap review">
-  <div>
-   <p class="eyebrow">For reviewers</p>
-   <h2>Check the work.</h2>
-   <p>The <a href="Prime%20Atlas%20-%20Limits.pdf">14-page note</a> gives the statement and prior work on pages 1–2. Pages 7–9 rule out 17 guesses, and page 10 checks the 28-word cover. The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/lean/S128Main.lean" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">main theorem in Lean</a> states the bound on every list of at most 17 guesses.</p>
-   <p>I welcome independent checks, specific objections and references to earlier results. <a href="https://github.com/alazarhailemeskel2026/prime-atlas/issues/new" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">Send a review on GitHub.</a></p>
-   <div class="buttons"><a class="button ink" download href="Prime%20Atlas%20-%20Limits%20proofs.zip">Proof bundle <small>ZIP</small></a><a class="plain" href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">Source on GitHub</a></div>
+<section class="act open" id="result" data-scene="night">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A tower at night with one window for each of the 16,384 strings of 14 bits. Sixteen guesses light most of it and 688 windows stay dark. Arrow keys turn the tower."><img src="covering-lab/stills/result.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>Coding theory</span><span>Alazar Hailemeskel</span><span>17 December 2026</span><a href="#verify">Lean verified</a></p>
+   <h1><b data-pa-word="">At least</b> <span>The 14-bit covering problem</span></h1>
+   <p>Pick any 17 binary strings of length 14. At least <strong>128 of the 16,384</strong> possible strings differ from every one of your guesses in five or more positions.</p>
+   <p class="more">So at least 18 guesses are necessary. This improves the lower bound of 16 in <a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2" target="_blank" rel="noopener noreferrer">Kéri’s table</a>. A known construction uses 28 guesses. My proof leaves the exact minimum open.</p>
+   <p class="key">Each window is one string. A guess lights every window within four errors. Teal is what a 17th guess adds.</p>
+   <div class="live js-only"><p class="read"><output id="night-out">688 windows dark</output></p><p class="hint">Select a window to try it as the 17th guess.</p></div>
+   <p class="you js-only" data-fact></p>
+   <p class="links"><a class="go" href="#reach">See why</a><a href="Prime%20Atlas%20-%20Limits.pdf" target="_blank" rel="noopener noreferrer">Paper <small>14 pages</small></a><a href="Prime%20Atlas%20-%20Limits%20proofs.zip" download>Proof files <small>ZIP</small></a><span class="two"><a href="#statement">The theorem</a><a href="#place">Place guesses</a></span></p>
   </div>
-  <div class="replay">
-   <h3>Replay the formal proof</h3>
-   <p>Extract the bundle. With <a href="https://github.com/leanprover/lean4/releases/tag/v4.24.0" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">Lean 4.24.0</a> and Python 3.10+ installed, run these commands from the folder containing <code>Limits</code>.</p>
-   <div class="shell"><pre><code id="commands">cd Limits
-python -B build.py --replay</code></pre><button type="button" id="copy">Copy</button></div>
-   <p>The script rebuilds 98 modules from source, then replays each over its imports. See the <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/Lean-check.txt" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">recorded run</a> and <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/README.txt" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">separate arithmetic and prime checks</a>.</p>
-   <details><summary>How can I check the 14-bit examples?</summary><p>The file <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/anchors.txt" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">anchors.txt</a> gives one prime for each pattern. The sieve checks every integer from each anchor to 88 positions beyond it. Run <code>python -B sieve.py</code> inside <code>Limits</code>. The 1,458,176 positions lie in disjoint intervals.</p></details>
-   <details><summary>What is still unknown?</summary><p>I make no claim about the exact value of <i>K</i>₂(14,4) or the exact minimum number of misses with 17 guesses. Lean checks formal deductions. It cannot determine who first obtained the result. See <a href="https://arxiv.org/pdf/2504.01932v2#page=22">Gijswijt and Polak’s Table 5</a> and <a href="https://leapsinbounds.org/constants/covering-code-2-14-4/">Leaps in Bounds</a> for comparisons.</p></details>
+ </div>
+</section>
+
+<section class="act" id="reach" data-scene="rings" data-land=".3">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="A globe of thin rings. The guess is one pole. The five rings nearest to it are lit and hold 1,471 strings. A second guess comes closer and the strings that both reach turn gold."><img src="covering-lab/stills/reach.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>One guess lights 1,471 windows</h2>
+   <p>It lights its own window, 14 windows one position away, then 91, 364 and 1,001. Every guess lights 1,471. Eleven guesses reach at most 16,181 of the 16,384 windows, so counting alone already asks for 12.</p>
+   <p>Two guesses that are close light the same windows twice. One or two positions apart they share 756, then 426, 210 and 70. From nine positions on they share none.</p>
+   <p class="key">A string that differs from a guess in <i>k</i> positions stands √<i>k</i> away from it. Teal is lit once, gold is lit twice.</p>
+   <div class="live js-only">
+    <p class="read"><output id="reach-out"></output></p>
+    <div class="field"><label for="apart-by" id="apart-name">Positions between the two guesses</label><input type="range" id="apart-by" min="1" max="14" step="1" value="8"></div>
+    <p class="hint">Select any light to make it the first guess.</p>
+   </div>
+   <p class="you js-only" id="reach-you"></p>
   </div>
- </section></div>
- </main>
-<aside class="pa-next" aria-label="Other research"><strong>More research</strong><a href="conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a><a href="cube-roots/">Cube roots in ring class fields</a></aside><footer class="pa-end"><span>Alazar Hailemeskel</span><div><a href="index.html#research">All research</a><a href="index.html#explore">Explore the atlas</a><a href="credits.html">Sources and credits</a></div></footer></body></html>
+ </div>
+</section>
+
+<section class="act right" id="place" data-scene="wall">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="All 16,384 windows on one flat wall. Teal windows are lit by one guess, gold ones by several, and the rest are dark. Select a window to guess it, or use the controls beside the picture."><img src="covering-lab/stills/place.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <h2>Place the guesses yourself</h2>
+   <p>These are the windows of the tower on one flat wall. Select a window to guess it. From an empty wall, Best next needs 36 guesses to light them all. The known list needs 28.</p>
+   <div class="live js-only">
+    <form class="field" id="guess-form"><label for="guess">A guess, as 14 bits or as a number up to 16,383</label><div class="row"><input id="guess" inputmode="numeric" autocomplete="off" maxlength="18" spellcheck="false"><button class="pa-btn solid">Guess</button><p class="bad" id="lab-bad" role="alert"></p></div></form>
+    <div class="row" role="group" aria-label="Change your list"><button type="button" class="pa-btn" id="best-next">Best next</button><button type="button" class="pa-btn" id="any-next">Random</button><button type="button" class="pa-btn" id="undo">Undo</button><button type="button" class="pa-btn" id="clear">Clear</button></div>
+    <div class="row try"><span>Load</span><button type="button" data-list="best">the best 16</button><button type="button" data-list="known">the known 28</button></div>
+   </div>
+   <dl class="score js-only"><div><dt id="n-guesses-of">guesses</dt><dd id="n-guesses">0</dd></div><div><dt id="n-dark-of">windows dark</dt><dd id="n-dark">16,384</dd></div><div><dt id="n-repeats-of">repeats</dt><dd id="n-repeats">0</dd></div></dl>
+   <figure class="curve js-only"><div id="curve" role="img" aria-label="Dark windows after each guess"></div><figcaption class="key">Dark windows after each guess, on a square-root scale. No list can enter the shaded part.</figcaption></figure>
+   <p class="hint js-only" id="lab-said" role="status"></p>
+   <p class="key">Teal is lit once, gold is lit again. Dark windows are missed.</p>
+   <p class="no-js">Placing guesses needs JavaScript. The paper and proof files are available without it.</p>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="waste" data-scene="sheets" data-land=".5">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Three sheets of light over each other. The lowest holds 15,696 lit windows with 688 holes. The upper two hold 7,840 repeats in gold."><img src="covering-lab/stills/waste.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 1 of 3</span></p>
+   <h2>Overlap is wasted light</h2>
+   <p>Sixteen guesses light <span class="nb">16 × 1,471 = 23,536</span> places, but there are only 16,384 windows. If a window is reached <i>m</i> times, <span class="nb"><i>m</i> − 1</span> of them are repeats.</p>
+   <p>Every place is either a new window or a repeat. So the repeats number <span class="nb">23,536 − 16,384</span> plus the misses, and few misses force few repeats.</p>
+   <p class="key">Teal is a window lit for the first time. A place that was lit already rises as gold. Orange marks the 688 misses of the best 16 guesses.</p>
+   <div class="live js-only"><p class="read"><output id="waste-out"></output></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="apart" data-scene="floors">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Fourteen floors with sixteen pillars around each. On every floor eight pillars carry a 1 in gold and eight a 0 in blue, and 64 lines join the ones to the zeros. A dashed orange ring marks the height that 1,080 differences would need."><img src="covering-lab/stills/apart.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 2 of 3</span></p>
+   <h2>They can’t all be far apart</h2>
+   <p>To share nothing, all 120 pairs among 16 guesses would have to differ in nine or more positions, at least 1,080 differences in total. Now take one position at a time. If <i>t</i> guesses have a 1 there, <span class="nb"><i>t</i>(16 − <i>t</i>)</span> pairs differ, never more than 64. Fourteen positions give at most 896.</p>
+   <p>In the best lists every position gives 64, and any two guesses differ in seven or eight positions and share 70 windows. A certificate in whole numbers shows that 16 guesses never miss fewer than 688.</p>
+   <p class="key">Each pillar is one guess, each floor one position. Gold is a 1, blue a 0. A line joins two guesses that differ there. The dashed ring marks the height needed.</p>
+   <div class="live js-only"><p class="read"><output id="floor-out"></output></p><p class="hint">Select a light on a pillar to flip that bit.</p><div class="row" id="floor-row" hidden><button type="button" class="pa-btn" id="floor-reset">Put the bits back</button></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="act long" id="seventeen" data-scene="margins">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="2,426 lights over a five-sided floor. Each light is one way the other guesses can lie around one guess. All of them stand over the floor. The closest is gold."><img src="covering-lab/stills/seventeen.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The proof</span><span>Step 3 of 3</span></p>
+   <h2>Seventeen still fall short</h2>
+   <p>Suppose 17 guesses missed at most 127 windows. Then they would make at most 8,750 repeats. Stand on one guess and count how many of the other 16 are one or two positions away, how many three or four, and so on. There are 74,613 possible views, and two tests rule out all but 23,813 of them.</p>
+   <p>For every remaining view an exact inequality gives the repeats it asks for. A list makes at least the average of what its 17 views ask for. Every view asks for more than 8,750, so 17 guesses miss at least 128.</p>
+   <p class="key">Counting nine or more together leaves 2,426 mixes of distances, one light for each. The gold line is 8,750 repeats and the height is the excess, on a logarithmic scale. The closest mix is gold.</p>
+   <div class="live js-only"><p class="read small"><output id="check-out"></output></p><div class="row"><button type="button" class="pa-btn" id="check-run">Run this check here</button></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="act right" id="experiment" data-scene="net">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Sixteen guesses as bright corners, with the patterns they reach gathered around them and along the lines between them. The 688 patterns that no guess reaches stay outside in orange. A line joins the chosen pattern to each of its closest guesses."><img src="covering-lab/stills/experiment.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>The link to primes</span></p>
+   <h2>Build a prime pattern</h2>
+   <p>Start at a prime <i>p</i> and write 1 where <i>p</i> plus the offset is prime, 0 where it is composite. I found an example of <strong>every</strong> 14-bit pattern. Select a bit to change it. The bit at +4 is the lowest, so each pattern is a number.</p>
+   <div class="live js-only">
+    <p class="start"><span class="label" id="which">Example prime</span> <output id="anchor" class="read" for="bits"></output></p>
+    <div id="stretch" aria-hidden="true"></div>
+    <div id="bits" role="group" aria-label="Change prime status by offset"></div>
+    <p id="feedback" role="status"></p>
+    <div class="row"><button type="button" class="pa-btn" id="miss">Next miss</button><button type="button" class="pa-btn" id="new">Random pattern</button><button type="button" class="pa-btn" id="mine">Your number</button></div>
+   </div>
+   <p class="key">Each bright corner is one of the 16 guesses, named by four bits. The patterns it reaches lie around it, shared ones in between. The 688 misses are the orange shell.</p>
+   <p class="links"><a id="branch" href="cube/index.html#w=16383">See both endings of this pattern at +90</a><a id="jump" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">Compare all guesses</a></p>
+   <p class="no-js">The pattern builder needs JavaScript. The list of all example primes is in the proof files.</p>
+  </div>
+ </div>
+</section>
+
+<section class="act" id="open" data-scene="shaft">
+ <div class="hold">
+  <div class="view" tabindex="0" role="img" aria-label="Inside the tower, looking up along four walls of windows. With all 28 guesses of the known list every window is lit."><img src="covering-lab/stills/open.webp" width="1400" height="1000" alt="" loading="lazy"></div>
+  <div class="say">
+   <p class="meta"><span>Still open</span></p>
+   <h2>Between 18 and 28</h2>
+   <p>The shortest list that lights every window has one of these eleven lengths. I ruled out 16 and 17. A list of 28 has been known since 1993. Whether a shorter one exists is open.</p>
+   <div class="values" id="values" role="group" aria-label="Guesses of the known list"></div>
+   <p>The list shown here needs all of its 28 guesses. Without any one of them, 64 windows go dark. Another list might do better.</p>
+   <p class="key">You are inside the tower, lit by the first guesses of the known list. Embers mark the windows that are still dark.</p>
+   <div class="live js-only"><p class="read"><output id="open-out"></output></p></div>
+  </div>
+ </div>
+</section>
+
+<nav class="words js-only" aria-label="On this page"><a href="#result">at least</a><a class="more" href="#reach">one guess</a><a href="#place">place guesses</a><i></i><a class="more" href="#waste">wasted light</a><a href="#apart">far apart</a><a href="#seventeen">seventeen</a><i></i><a href="#experiment">prime pattern</a><a href="#open">still open</a><i></i><a href="#statement">the theorem</a><a href="#verify">check the work</a><a href="#references">earlier work</a></nav>
+
+<div class="ground">
+<section class="theorem" id="statement" aria-labelledby="statement-title">
+ <h2 id="statement-title">Binary covering number</h2>
+ <p class="big"><b>18</b> <u>≤</u> <i>K</i><sub>2</sub>(14, 4) <u>≤</u> <em>28</em></p>
+ <p>The fewest guesses needed to cover every 14-bit string within four errors.</p>
+ <dl class="levels"><div><dt>16 guesses</dt><dd>688 misses at best</dd></div><div><dt>17 guesses</dt><dd>At least 128 misses</dd></div><div><dt>28 guesses</dt><dd>Full cover known</dd></div></dl>
+ <p>Lean’s kernel replayed the proof locally. I welcome independent review and references to earlier results.</p>
+</section>
+
+<section class="part" id="meaning">
+ <h2>Four bits and sixteen guesses</h2>
+ <div class="prose">
+  <h3>Why 16 guesses?</h3>
+  <p>A four-bit message can name one of 16 patterns. The receiver sees the message and uses the named pattern as a guess. The pattern builder shows the closest match in a well-studied list called a punctured simplex code.</p>
+  <h3>Why a proof?</h3>
+  <p>Testing this list gives exactly 688 misses. The proof shows that no list of 16 does better, and even adding a 17th guess leaves at least 128 misses. That last number is a lower bound. My proof leaves open whether 128 misses are possible.</p>
+  <h3>When is 688 reached?</h3>
+  <p>Exactly when any two of the 16 guesses differ in seven or eight positions. Then every pair shares 70 strings, every three guesses share one, and no string is within four errors of four guesses. Inclusion and exclusion give the count.</p>
+  <p class="calc">16,384 − 16 × 1,471 + 120 × 70 − 560 <span class="nb">= 688</span></p>
+  <h3>How many errors are left?</h3>
+  <p>The same lists also make the fewest errors in total over all strings. The table counts the strings by the number of errors in their closest guess, for the best 16 and for the known 28.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Errors</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">16 guesses</th><td>16</td><td>224</td><td>1,456</td><td>5,824</td><td>8,176</td><td>672</td><td>16</td></tr><tr><th scope="row">28 guesses</th><td>28</td><td>392</td><td>2,548</td><td>8,652</td><td>4,764</td><td>0</td><td>0</td></tr></tbody></table></div>
+ </div>
+ <ul class="refs">
+  <li><a href="Prime%20Atlas%20-%20Limits.pdf" target="_blank" rel="noopener noreferrer">The paper <small>PDF, 14 pages</small></a></li>
+  <li><a href="Prime%20Atlas%20-%20Limits%20proofs.zip" download>Proof bundle <small>ZIP</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+  <li><a href="Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages for prime patterns</a></li>
+ </ul>
+</section>
+
+<section class="part" id="verify">
+ <h2>Check the work</h2>
+ <div class="prose">
+  <p>The <a href="Prime%20Atlas%20-%20Limits.pdf" target="_blank" rel="noopener noreferrer">14-page note</a> gives the statement and prior work on pages 1–2. Pages 7–9 rule out 17 guesses, and page 10 checks the 28-word cover. The <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/lean/S128Main.lean" target="_blank" rel="noopener noreferrer">main theorem in Lean</a> states the bound on every list of at most 17 guesses.</p>
+  <p>I welcome independent checks, specific objections and references to earlier results. <a href="https://github.com/alazarhailemeskel2026/prime-atlas/issues/new" target="_blank" rel="noopener noreferrer">Send a review on GitHub.</a></p>
+  <h3>Replay the formal proof</h3>
+  <p>Extract the bundle. With <a href="https://github.com/leanprover/lean4/releases/tag/v4.24.0" target="_blank" rel="noopener noreferrer">Lean 4.24.0</a> and Python 3.10+ installed, run these commands from the folder containing <code>Limits</code>.</p>
+  <div class="commands"><pre><code id="commands">cd Limits
+python -B build.py --replay</code></pre><button type="button" class="pa-btn js-only" id="copy">Copy</button></div>
+  <p>The script rebuilds 98 modules from source, then replays each over its imports. The recorded run lists 24 compiler-generated recursion helpers that it skips. They play no role as proof assumptions. See the <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/Lean-check.txt" target="_blank" rel="noopener noreferrer">recorded run</a> and <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/README.txt" target="_blank" rel="noopener noreferrer">separate arithmetic and prime checks</a>.</p>
+  <h3>How can I check the 14-bit examples?</h3>
+  <p>The file <a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/anchors.txt" target="_blank" rel="noopener noreferrer">anchors.txt</a> gives one prime for each pattern. The sieve checks every integer from each anchor to 88 positions beyond it. Run <code>python -B sieve.py</code> inside <code>Limits</code>. The 1,458,176 positions lie in disjoint intervals.</p>
+  <h3>What is still unknown?</h3>
+  <p>I make no claim about the exact value of <span class="nb"><i>K</i><sub>2</sub>(14, 4)</span> or the exact minimum number of misses with 17 guesses. Lean checks formal deductions. It cannot determine who first obtained the result. See <a href="https://arxiv.org/pdf/2504.01932v2#page=22" target="_blank" rel="noopener noreferrer">Gijswijt and Polak’s Table 5</a> and <a href="https://leapsinbounds.org/constants/covering-code-2-14-4/" target="_blank" rel="noopener noreferrer">Leaps in Bounds</a> for comparisons.</p>
+ </div>
+ <ul class="refs">
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/lean/S128Main.lean" target="_blank" rel="noopener noreferrer">The bound for 17 guesses <small>Lean</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/Lean-check.txt" target="_blank" rel="noopener noreferrer">Recorded run <small>TXT</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/README.txt" target="_blank" rel="noopener noreferrer">Arithmetic and prime checks <small>TXT</small></a></li>
+  <li><a href="https://github.com/alazarhailemeskel2026/prime-atlas/blob/main/Limits/anchors.txt" target="_blank" rel="noopener noreferrer">All 16,384 example primes <small>TXT</small></a></li>
+ </ul>
+</section>
+
+<section class="part" id="references">
+ <h2>Earlier work</h2>
+ <div class="prose">
+  <p>For linear lists the covering radius was known. <a href="https://sites.bu.edu/mark/files/2018/02/78-covering-radius.pdf#page=11" target="_blank" rel="noopener noreferrer">Cohen, Karpovsky, Mattson and Schatz (1985), Proposition 11</a>, already show that a linear list of 16 always misses something at radius four. A table by <a href="https://doi.org/10.1109/TIT.2004.836708" target="_blank" rel="noopener noreferrer">Helleseth, Kløve and Levenshtein (2004), p. 2821, Remark 4</a>, implies the 688 misses of the punctured simplex list. A <a href="https://www.alpedrete.com/un-boleto-de-16-apuestas-por-12-euros-esta-vez-usamos-distancias/" target="_blank" rel="noopener noreferrer">football-pool design</a> reports the same coverage as 95.80%.</p>
+  <p>My proof is about every list of 16 or 17 guesses, however it is made. The bounds compare as follows.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">At least</th><th scope="col">At most</th></tr></thead><tbody><tr><td><a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=2" target="_blank" rel="noopener noreferrer">Kéri’s binary table</a>, length 14 and radius 4</td><td>16</td><td>28</td></tr><tr><td><a href="https://arxiv.org/pdf/2504.01932v2#page=22" target="_blank" rel="noopener noreferrer">Gijswijt and Polak, Table 5</a>, June 2026</td><td>16</td><td>–</td></tr><tr><td>This note, <span class="nb">pages 7–10</span></td><td>18</td><td>28, rechecked</td></tr></tbody></table></div>
+  <p>Kéri credits the lower bound to <a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=4" target="_blank" rel="noopener noreferrer">Bhandari, Chanduka and Lal (1998)</a> and the upper bound to <a href="https://old.sztaki.hu/~keri/codes/2_tables.pdf#page=5" target="_blank" rel="noopener noreferrer">Hämäläinen, Honkala, Kaikkonen and Litsyn (1993)</a>. The 28 words on this page come from <a href="https://documents.uow.edu.au/~jennie/D-optimal/small.even.order.html" target="_blank" rel="noopener noreferrer">circulant D-optimal matrices of order 14</a>. I do not claim that they are the same list as the one from 1993.</p>
+ </div>
+</section>
+</div>
+</main>
+<!-- shell:next -->
+<nav class="pa-next" aria-label="More results"><a href="conjecture-c/index.html"><span>Previous result</span><b>almost none</b><i>Conjecture C on the hypercube</i></a><a href="conjecture-4-9/index.html"><span>Next result</span><b>either</b><i>Evans and Van Veen’s Conjecture 4.9</i></a></nav>
+<!-- /shell:next -->
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="dainiak/">Dainiak’s conjecture</a></li><li><a href="conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="covering.html">The 14-bit covering problem</a></li><li><a href="conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="cube-roots/">Cube roots in ring class fields</a></li><li><a href="first-gap/">The first gap on 16 points</a></li><li><a href="sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="views/index.html">Prime views</a></li><li><a href="atlas/index.html#view=54">3D atlas</a></li><li><a href="cube/index.html">Prime cube</a></li><li><a href="index.html#prime-map">Prime map</a></li><li><a href="new-maps/index.html">One more prime</a></li><li><a href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="index.html#research">All papers and proofs</a></li><li><a href="engine/">Research Engine</a></li><li><a href="credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

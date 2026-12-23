@@ -1,0 +1,24 @@
+/* Prime Atlas · Erdős–Ulam problem 1183, Part I. Only what the shared styles do not have: the 16 sets, the row of sizes and their labels. */
+:root{--lines:2;--lines-low:2;--lines-phone:3}
+.tag.set>span{font-size:.92rem;font-weight:600;translate:-50% -50%;color:#cfdadc}.tag.set.in>span{color:#fff;font-size:1rem}
+.tag.tick.teal>span{color:var(--pa-teal)}
+.read .teal,output.teal{color:var(--pa-teal)}
+
+/* Amber sets are round, mint sets are square, so the two colors also differ in shape. The sets of the family are filled. */
+.sets{display:grid;gap:.38rem;width:100%;max-width:24.1rem}.sets div{display:flex;justify-content:center;gap:.38rem}
+.sets button{flex:0 1 calc((100% - 1.9rem)/6);height:36px}
+.sizes{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:.3rem;width:100%;max-width:35rem}.sizes button{height:38px}
+:is(.sets,.sizes) button{padding:0;border:1px solid;background:#0000;font:550 .92rem/1 var(--pa-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer;transition:border-radius .2s}
+:is(.sets,.sizes) .gold{border-radius:1.2rem;border-color:#ffbf7780;color:var(--pa-gold)}:is(.sets,.sizes) .teal{border-radius:.3rem;border-color:#45e0cd73;color:var(--pa-teal)}
+:is(.sets,.sizes) .gold.in{background:var(--pa-gold);color:#140c02}:is(.sets,.sizes) .teal.in{background:var(--pa-teal);color:#03211d}
+:is(.sets,.sizes) button:hover{border-color:#fff}
+.modes{display:flex;flex-wrap:wrap;gap:.5rem}.modes .pa-btn{min-height:40px;padding:.3rem .95rem}
+.score b{margin-right:.7rem;font-size:1.1em}
+.setlist{font:350 1.12rem/1.4 var(--pa-serif);color:#fff;font-variant-numeric:lining-nums;min-height:2.8em}
+.walk{width:100%;max-width:35rem}
+#steps{gap:.2rem}#steps span{margin-right:.6rem}#steps button{min-width:44px;text-align:center}
+#observation,#rule-said{min-height:2lh}
+.try [aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.25em}
+.words em{font-family:inherit}
+@media (max-aspect-ratio:1/1){.sets,.sizes,.walk{max-width:none}.sets button,.sizes button{height:42px}}
+@media (max-aspect-ratio:1/1) and (max-width:37.5em){.sizes{grid-template-columns:repeat(8,minmax(0,1fr));gap:.4rem}}

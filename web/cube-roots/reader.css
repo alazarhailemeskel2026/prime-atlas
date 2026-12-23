@@ -1,54 +1,118 @@
-body.reading{background:#f9faf8;color:#172e3a;color-scheme:light}
-.reading .mast{background:var(--bg);color:#eff8fe}
-.reading .reader-frame{display:grid;grid-template-columns:13.25rem minmax(0,49rem);gap:clamp(2rem,6.4vw,6.2rem);margin:0 auto;padding:3.9rem 0 5rem;justify-content:center}
-.reading .reader-frame a{color:#00695f}
-.reading .reader-frame a:hover{color:#0a534a;text-decoration-thickness:2px}
-.reading .reader-side{align-self:start;position:sticky;top:2.2rem;font-size:.96rem;max-height:calc(100vh - 4.4rem);overflow-y:auto}
-.reading .reader-side .back{font-weight:600}
-.contents{margin-top:1.4rem;border-block:1px solid #cedadf;padding:1.4rem 0}
-.contents-title{font-weight:650;font-size:.85rem;letter-spacing:.08em;color:#49646e;text-transform:uppercase;margin-bottom:.8rem}
-.contents nav,.dl{display:flex;flex-direction:column;gap:.28rem;align-items:stretch}
-.reading .reader-side nav a{font-size:1rem;color:#46616d;font-weight:450;line-height:1.4;text-decoration:none;padding:.43rem .65rem;border-left:2px solid transparent}
-.reading .reader-side nav a[aria-current],.reading .reader-side nav a:hover{background:#e1efea;color:#065e58;border-left-color:#0c817b}
-.dl{margin-top:1.15rem;gap:.7rem}
+/* Prime Atlas · the online paper: one light sheet on the dark page.
+   Sizes in em inside the sheet. --w is the width of a formula and --n the room for its number, both written by tools/build_paper.py. */
+:root{scroll-behavior:smooth;scroll-padding-top:calc(var(--pa-bar) + 1.2rem)}
+@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+.reading{margin:0;background:#000;color:var(--pa-text);font:450 1rem/1.55 var(--pa-sans);font-synthesis:style;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.reading .pa-bar{background:#000}
+.reader-frame,.reader-frame *{box-sizing:border-box}
+.reader-frame :where(h1,h2,h3,p){margin:0}
+.reader-frame a{text-decoration-thickness:1px;text-underline-offset:.24em}
+
+/* ---- Beside the sheet: contents and files */
+.reader-frame{display:grid;grid-template-columns:13.25rem minmax(0,61rem);gap:clamp(1.8rem,4vw,4.5rem);justify-content:center;padding:clamp(1.6rem,3.4vw,3.6rem) var(--pa-page) 5rem}
+.reader-side{align-self:start;position:sticky;top:calc(var(--pa-bar) + 1.8rem);max-height:calc(100vh - var(--pa-bar) - 3.6rem);overflow-y:auto;padding:.3rem .3rem .3rem 0;scrollbar-width:thin;scrollbar-color:#ffffff38 #0000}
+.reader-side a{color:var(--pa-teal)}
+.reader-side a:hover{color:#fff}
+.reader-side :focus-visible{outline:2.5px solid var(--pa-gold);outline-offset:3px;border-radius:.3rem}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:550}
+.contents{margin-top:.5rem;border-block:1px solid var(--pa-line);padding:1.15rem 0}
+.contents-title{font-size:.9rem;color:var(--pa-quiet);margin-bottom:.55rem!important}
+.contents nav{display:flex;flex-direction:column}
+.contents nav a{display:flex;align-items:center;min-height:2.35rem;padding:.3rem .8rem;border-left:2px solid #ffffff1f;color:#aeb9bd;line-height:1.35;text-decoration:none}
+.contents nav a:hover{color:#fff;border-color:#ffffff70}
+.contents nav a[aria-current]{color:#fff;border-color:var(--pa-gold)}
+.dl{display:flex;flex-direction:column;align-items:flex-start;margin-top:.7rem}
+.dl a{display:inline-flex;align-items:center;min-height:2.6rem}
 .page-chooser{display:none}
-@media(max-width:930px){
-.reading .reader-side:has(.page-chooser) .contents{display:none}
-.reading .page-chooser{display:flex;align-items:center;gap:.9rem;flex-basis:100%;font-weight:500;color:#415966}
-.page-chooser .select-wrap{flex:1;min-width:0;margin:0}
-.page-chooser .select-wrap:after{border-color:#1b756a;right:1.1rem}
-.page-chooser select{background:#eaf3ef;border-color:#acccc5;height:2.7rem;padding:.2rem 2.2rem .2rem .85rem;font:500 1rem var(--sans);color:#07645a}
-}
-#paper{font:400 1.22rem/1.64 var(--serif);color:#193340;min-width:0;overflow-wrap:anywhere}
-#paper section{padding-top:3.25rem;border-top:1px solid #c2d4d9;margin-top:3.3rem;scroll-margin-top:0}
+
+/* ---- The sheet */
+#paper{position:relative;min-width:0;padding:clamp(2.4rem,5vw,5rem) clamp(1.15rem,5.6vw,6rem) clamp(2.4rem,4vw,4rem);border-radius:.3rem;background:#f9faf8;color:#193340;color-scheme:light;font:400 1.22rem/1.64 var(--pa-serif);overflow-wrap:anywhere}
+#paper a{color:#00695f}
+#paper a:hover{color:#0a534a;text-decoration-thickness:2px}
+#paper :focus-visible{outline:2.5px solid #00695f;outline-offset:3px;border-radius:.2rem}
+#paper section{padding-top:3.25rem;border-top:1px solid #c2d4d9;margin-top:3.3rem;scroll-margin-top:-1.2rem}
 #paper section:first-child{margin-top:0;padding-top:0;border-top:0}
-#paper h1{font-size:clamp(2.5rem,4.55vw,4.15rem);line-height:1.04;letter-spacing:-.04em;color:#142f40;font-weight:530;text-wrap:pretty}
-#paper h2{font-size:clamp(2rem,2.85vw,2.68rem);line-height:1.15;letter-spacing:-.027em;margin-bottom:1.4rem;font-weight:530;text-wrap:pretty}
-#paper h3{font:600 1.36rem/1.3 var(--sans);letter-spacing:-.024em;margin:2.5rem 0 .8rem;color:#096460;text-wrap:pretty}
+#paper h1{font:530 clamp(2.5rem,4.4vw,4.15rem)/1.04 var(--pa-serif);letter-spacing:-.04em;color:#142f40;text-wrap:pretty}
+#paper h2{font:530 clamp(2rem,2.85vw,2.68rem)/1.15 var(--pa-serif);letter-spacing:-.027em;margin-bottom:1.4rem;text-wrap:pretty}
+#paper h3{font:600 1.36rem/1.3 var(--pa-sans);letter-spacing:-.024em;margin:2.5rem 0 .8rem;color:#096460;text-wrap:pretty}
 #paper p{margin-block:1rem}
-#paper .author{font-family:var(--sans);margin-bottom:.2rem;font-weight:540}
-#paper .paper-meta{font:400 1rem/1.55 var(--sans);color:#546e7a;margin-top:.1rem;padding-bottom:2rem;border-bottom:1px solid #c2d4d9;margin-bottom:2.7rem}
-#paper .statement{font:650 1.1rem var(--sans);color:#00665b}
-#paper .disclosure{font:400 1rem/1.6 var(--sans);background:#eaf2ef;padding:1.25rem 1.6rem;margin-top:2rem;border-left:3px solid #388e81}
-#paper .citation{font-family:var(--sans);color:#00695f;font-size:.84em;white-space:nowrap}
-#paper .citation a{text-decoration:none}
+#paper h1+.author{margin-top:1.6rem}
+#paper .author{font-family:var(--pa-sans);margin-bottom:.2rem;font-weight:540}
+#paper .paper-meta{font:400 1rem/1.55 var(--pa-sans);color:#546e7a;margin-top:.1rem;padding-bottom:2rem;border-bottom:1px solid #c2d4d9;margin-bottom:2.7rem}
+#paper .statement{font:650 1.1rem var(--pa-sans);color:#00665b}
+#paper code{font-size:.86em}
+.nb{white-space:nowrap}
+#paper .citation{font-family:var(--pa-sans);color:#00695f;font-size:.84em;white-space:nowrap}
+#paper .citation a{text-decoration:none;padding:.5em .4em;margin:-.5em -.4em}
+#paper .references{font:400 1.06rem/1.68 var(--pa-sans)}
+#paper .references a{overflow-wrap:anywhere}
+.paper-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid #c3d3d4;font:500 1rem var(--pa-sans)}
+.paper-foot a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---- Formulas. A wide one gets a smaller size, so that it fits. */
 #paper .katex{font-size:1.01em}
 #paper .katex-html{overflow-wrap:normal}
 #paper .katex-display .katex{font-size:1.07em}
-#paper .math-block{display:flex;align-items:center;gap:1rem;overflow-x:auto;padding:1rem .2rem;margin:.9rem 0;scrollbar-color:#83a7ad transparent;scrollbar-width:thin}
+#paper .math-block{container-type:inline-size;display:flex;align-items:center;gap:.6rem;overflow-x:auto;overflow-y:hidden;padding:1rem 1px;margin:.9rem 0;scrollbar-width:thin;scrollbar-color:#83a7ad transparent;scroll-margin-top:22vh}
 #paper .math-block>.katex-display{flex:none;margin:0 auto}
+#paper .math-block>.katex-display>.katex{font-size:min(1.07em,calc((100cqw - var(--n,0px)) / var(--w)))}
 #paper .eq-number{flex:none;color:#496776;font-size:.94em}
-#paper .math-block:target,#paper .references p:target{background:#dbf2ea}
-#paper code{font-size:.86em}
-#paper .table-scroll{max-width:100%;overflow-x:auto;padding:.6rem 0;}
-#paper table{border-collapse:collapse;font-size:1.07rem;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:left}
+#paper .references p{scroll-margin-top:22vh}
+#paper .math-block:target,#paper .references p:target,#paper .lit{background:#dbf2ea;box-shadow:0 0 0 .5rem #dbf2ea;border-radius:.1rem}
+
+/* ---- Tables */
+#paper .table-scroll{container-type:inline-size;max-width:100%;overflow-x:auto;padding:.6rem 0}
+#paper table{border-collapse:collapse;font-size:1.07rem;width:100%;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;text-align:left}
 #paper table tr{border-bottom:1px solid #cadad9}
 #paper table thead{border-top:1px solid #789b98;background:#e8f2f1}
-#paper :is(td,th){padding:.64rem .82rem}
-#paper th{font:600 .98rem var(--sans)}
-#paper .references{font:400 1.06rem/1.68 var(--sans)}
-#paper .references a{overflow-wrap:anywhere}
-.paper-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #c3d3d4;font:500 1rem var(--sans)}
-@media(max-width:930px){.reading .reader-frame{display:block;padding-top:1.5rem;max-width:45rem}.reading .reader-side{position:static;max-height:none;display:flex;justify-content:space-between;align-items:center;gap:1.1rem;flex-wrap:wrap;overflow:visible;border-bottom:1px solid #d5dfe1;padding-bottom:1.25rem;margin-bottom:2.05rem}.dl{flex-direction:row;gap:1rem;margin:0}.contents{margin:0;padding:0;width:100%;border:0;order:3}.contents-title{display:none}.contents nav{width:100%;display:flex;flex-direction:row;overflow-x:auto;flex-wrap:nowrap;gap:.7rem;padding-bottom:.45rem;scrollbar-width:thin}.reading .reader-side nav a{white-space:nowrap;font-size:.95rem;border:1px solid #cedbdb;border-radius:.34rem;padding:.4rem .6rem}.reading .reader-side nav a[aria-current]{border-color:#8eb9b3}#paper{font-size:1.17rem}}
-@media(max-width:560px){#paper{font-size:1.11rem;line-height:1.63}#paper h1{font-size:2.5rem}#paper .katex-display .katex{font-size:1em}#paper .math-block{gap:.75rem;padding:1rem .15rem}#paper .disclosure{padding:1rem;font-size:.95rem}.reading .reader-side{font-size:.91rem;column-gap:.65rem}#paper table{font-size:1rem}#paper .references{font-size:1rem}#paper h2{font-size:1.86rem}#paper .paper-meta{font-size:.94rem}#paper section{padding-top:2rem;margin-top:2rem}#paper :is(th,td){padding:.57rem .7rem}.paper-foot{font-size:.95rem}}
-@media print{.mast,.reader-side,.paper-foot,.skip{display:none!important}.reading .reader-frame{width:100%;display:block;padding:0}#paper{font-size:11pt}#paper>section{break-before:page;border:none;margin:0;padding:0}#paper>section:first-child{break-before:auto}#paper .math-block,#paper .table-scroll{break-inside:avoid;overflow:visible}#paper h1{font-size:24pt}#paper h2{font-size:18pt}#paper h3{font-size:13pt;margin-top:1em}#paper p{margin-block:.7em}#paper .references{font-size:10pt}}
+#paper :is(td,th){padding:.64rem clamp(.28rem,1.5cqw,.82rem)}
+#paper th{font:600 .98rem var(--pa-sans)}
+
+/* ---- What a citation or an equation number points to, without leaving the line */
+.peek{position:absolute;z-index:5;width:min(36rem,100% - 1.6rem);padding:.35rem 1.2rem;border-radius:.5rem;background:#fff;border:1px solid #a9c4c4;box-shadow:0 14px 50px #0b2a3440;font-size:1.06rem}
+.peek[hidden]{display:none}
+#paper .peek p{margin:.65rem 0;font:400 1rem/1.6 var(--pa-sans);background:none;box-shadow:none}
+#paper .peek .math-block{margin:0;padding:.8rem 0;background:none;box-shadow:none}
+#paper .peek .go{display:inline-flex;align-items:center;min-height:44px;font:550 1rem var(--pa-sans)}
+
+@media (max-width:62.5em){
+.reader-frame{display:block;padding:1rem 0 0}
+.reader-side{position:static;max-height:none;overflow:visible;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 1.2rem;padding:0 var(--pa-page) 1.2rem}
+.contents{display:none}
+.dl{flex-direction:row;gap:1.2rem;margin:0}
+.dl a{min-height:44px}
+.page-chooser{display:flex;align-items:center;gap:.9rem;flex-basis:100%;min-width:0;color:var(--pa-quiet)}
+.page-chooser select{flex:1 1 0;width:0;min-width:0;height:48px;padding:0 2.6rem 0 1rem;border-radius:.7rem;border:1px solid #ffffff52;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 1rem center/.75rem;appearance:none;color:#fff;font:500 1.02rem var(--pa-sans)}
+.page-chooser option{background:#0b0e0f;color:#fff}
+html:not(.js) .contents{display:block;order:3;flex-basis:100%}html:not(.js) .page-chooser{display:none}
+#paper{border-radius:0;font-size:1.17rem;padding-inline:var(--pa-page)}
+}
+@media (max-width:35em){
+#paper{font-size:1.11rem;line-height:1.63}
+#paper h1{font-size:2.5rem}
+#paper h2{font-size:1.86rem}
+#paper .paper-meta{font-size:.94rem}
+#paper section{padding-top:2rem;margin-top:2rem}
+#paper .references{font-size:1rem}
+#paper table{font-size:.95rem}
+#paper th{font-size:.88rem;white-space:normal;vertical-align:bottom}
+#paper :is(th,td){padding-block:.55rem}
+#paper .math-block{margin:.5rem 0}
+@media (max-width:25em){#paper table{font-size:.88rem}#paper th{font-size:.82rem}}
+/* The boxed criterion is the widest formula: its number goes below, and the space beside the arrow shrinks. */
+#paper .math-block.wide{flex-wrap:wrap;justify-content:flex-end;gap:.3rem;--n:0px!important;--w:27.45!important}
+#paper .math-block.wide .mspace[style*="margin-right:1em"]{margin-right:.35em!important}
+}
+@media print{
+html{font-size:100%}
+.reader-side,.paper-foot,.peek{display:none!important}
+.reading{background:#fff}
+.reader-frame{display:block;padding:0}
+#paper{padding:0;background:#fff;font-size:10pt;line-height:1.5}
+#paper>section{break-before:page;border:none;margin:0;padding:0}
+#paper>section:first-child{break-before:auto}
+#paper .math-block,#paper .table-scroll{break-inside:avoid;overflow:visible}#paper .math-block{margin:.2rem 0}#paper :is(th,td){padding-block:.3rem}
+#paper h1{font-size:22pt}#paper h2{font-size:16pt;margin-bottom:.6em}#paper h3{font-size:12pt;margin-top:.9em}
+#paper p{margin-block:.55em;line-height:1.5}#paper .references{font-size:9pt}
+}
+:where(main,.pa-next,.pa-foot) :where(a,button,input,select,textarea,summary,pre,.wide){scroll-margin-block:0}                      /* this page has a scroll padding instead */

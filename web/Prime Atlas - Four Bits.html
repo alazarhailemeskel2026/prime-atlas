@@ -1,156 +1,178 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="study-page fourbits">
 <head>
-<meta name="theme-color" content="#000000">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<title>Four Bits · Prime Atlas</title>
-<style>*{box-sizing:border-box}
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Four-bit messages · Send 14 bits with four · Prime Atlas</title>
+<meta name="description" content="Try compressing data with a four-bit message. Compare reconstructions, error rates and uses of shared randomness. Everything runs in your browser.">
+<meta name="author" content="Alazar Hailemeskel">
+<link rel="canonical" href="https://allprimes.com/Prime%20Atlas%20-%20Four%20Bits">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prime Atlas">
+<meta property="og:url" content="https://allprimes.com/Prime%20Atlas%20-%20Four%20Bits">
+<meta property="og:title" content="Four-bit messages · Send 14 bits with four">
+<meta property="og:description" content="Try compressing data with a four-bit message. Compare reconstructions, error rates and uses of shared randomness. Everything runs in your browser.">
+<meta property="og:image" content="https://allprimes.com/share/four-bits.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four-bit messages. A handwritten zero and its reconstruction, with the changed pixels marked.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer study,none;</style>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="ui/site.css">
+<style>@layer study{
+*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#000000;--bar:#0e0e0f;--card:#141415;--tile:#1e1e1f;--stroke:#383839;--txt:#f6f6f6;--dim:#c2c3c4;--a:#6be2ca;--hi:#ffb76f;--lost:#f59888;--blue:#90c6fd;--font:"Segoe UI",Arial,sans-serif;--num:Consolas,"SFMono-Regular","Cascadia Mono",monospace;--serif:Georgia,Cambria,serif}
-body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.46 var(--font);font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--txt);font:0.9375rem/1.46 var(--font);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 button,.btn,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
-button,.btn,select,input:not([type=checkbox]),textarea{border:1px solid #484849;padding:9px 13px;border-radius:7px;background:var(--bar)}
-button,.btn,.external{cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;font-size:14px}
+button,.btn,select,input:not([type=checkbox]),textarea{border:1px solid #484849;padding:0.5625rem 0.8125rem;border-radius:0.4375rem;background:var(--bar)}
+button,.btn,.external{cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;font-size:0.875rem}
 button:hover,.btn:hover,select:hover{background:#29292a;border-color:#686869}
 button:focus-visible,.btn:focus-within,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 button:disabled{opacity:.45;cursor:default}
 button.primary,.btn.primary{background:var(--a);color:#151516;border-color:transparent}
 button.primary:hover,.btn.primary:hover{background:#96f5df}
-button.link{border:0;background:none;color:var(--a);padding:4px 0;font-size:14px}
+button.link{border:0;background:none;color:var(--a);padding:0.25rem 0;font-size:0.875rem}
 a,button.link:hover{color:var(--a);text-underline-offset:3px}
 a:hover,button.link:hover{text-decoration:underline}
 b,strong{font-weight:600}
-input[type=checkbox]{width:16px;height:16px;accent-color:var(--a);vertical-align:middle}
+input[type=checkbox]{width:1rem;height:1rem;accent-color:var(--a);vertical-align:middle}
 header{background:var(--bar);border-bottom:1px solid var(--stroke)}
-.bar,main{max-width:1380px;padding:0 clamp(16px,3vw,50px);margin:auto}
-.bar{display:flex;align-items:center;gap:48px;min-height:71px}
-.brand{font:600 23px/1.15 var(--serif);display:flex;align-items:center;gap:11px;letter-spacing:-.025em;white-space:nowrap}
+.bar,main{max-width:86.25rem;padding:0 clamp(1rem,3vw,3.125rem);margin:auto}
+.bar{display:flex;align-items:center;gap:3rem;min-height:4.4375rem}
+.brand{font:600 1.4375rem/1.15 var(--serif);display:flex;align-items:center;gap:0.6875rem;letter-spacing:-.025em;white-space:nowrap}
 .brand svg,.brand small,.a,.l1{color:var(--a)}
-.brand small{display:block;margin-top:5px;font:600 10px/1.25 var(--num);letter-spacing:.24em}
+.brand small{display:block;margin-top:0.3125rem;font:600 0.625rem/1.25 var(--num);letter-spacing:.24em}
 .external{margin-left:auto;color:var(--dim)}
-nav{display:flex;align-self:stretch;gap:12px}
-nav button{padding:0 13px;border:0;border-bottom:2px solid transparent;color:var(--dim);border-radius:0}
+nav{display:flex;align-self:stretch;gap:0.75rem}
+nav button{padding:0 0.8125rem;border:0;border-bottom:2px solid transparent;color:var(--dim);border-radius:0}
 nav button[aria-current="page"]{border-color:var(--a);color:var(--a)}
-#headline,.quick,#sourceBar,.titleRow,.buttons,.legend,.mover,.rail,.linkRow,.numeric{display:flex;align-items:center;gap:10px}
-#headline{margin:25px 0 20px;justify-content:space-between}
+#headline,.quick,#sourceBar,.titleRow,.buttons,.legend,.mover,.rail,.linkRow,.numeric{display:flex;align-items:center;gap:0.625rem}
+#headline{margin:1.5625rem 0 1.25rem;justify-content:space-between}
 h1,h2,h3,p{margin:0}
-h1{font:500 clamp(33px,3vw,46px)/1.07 var(--serif);letter-spacing:-.038em}
-.eyebrow,.label,.field>span{font:600 11px/1.25 var(--num);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.eyebrow{margin:0 0 8px;color:var(--a)}
-h2{font-size:18px;letter-spacing:-.01em;font-weight:600}
-h3{font-size:16px;font-weight:600}
-p+*,.paragraph>*+*,.reader>*+*,dialog>*+*,#explain p{margin-top:10px}
+h1{font:500 clamp(2.0625rem,3vw,2.875rem)/1.07 var(--serif);letter-spacing:-.038em}
+.eyebrow,.label,.field>span{font:600 0.6875rem/1.25 var(--num);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.eyebrow{margin:0 0 0.5rem;color:var(--a)}
+h2{font-size:1.125rem;letter-spacing:-.01em;font-weight:600}
+h3{font-size:1rem;font-weight:600}
+p+*,.paragraph>*+*,.reader>*+*,dialog>*+*,#explain p{margin-top:0.625rem}
 p,small,footer,#datasetInfo,.paragraph,.muted{color:var(--dim)}
-p,#datasetInfo,.paragraph{font-size:14px}
-small{font-size:13px}
-#sourceBar{align-items:center;gap:16px;margin-bottom:20px}
-.field{min-width:0;display:flex;flex-direction:column;gap:7px}
-select{width:232px;cursor:pointer;padding:8px 33px 8px 10px}
-#datasetInfo{max-width:615px;margin:15px 0 0 5px;line-height:1.45}
-.live:not(:empty){margin:10px 0;color:var(--a)}
+p,#datasetInfo,.paragraph{font-size:0.875rem}
+small{font-size:0.8125rem}
+#sourceBar{align-items:center;gap:1rem;margin-bottom:1.25rem}
+.field{min-width:0;display:flex;flex-direction:column;gap:0.4375rem}
+select{width:14.5rem;cursor:pointer;padding:0.5rem 2.0625rem 0.5rem 0.625rem}
+#datasetInfo{max-width:38.438rem;margin:0.9375rem 0 0 0.3125rem;line-height:1.45}
+.live:not(:empty){margin:0.625rem 0;color:var(--a)}
 .invalid,.lost{color:var(--lost)}
 .add,.warn{color:var(--hi)}
 .blue{color:var(--blue)}
-#score{display:grid;grid-template-columns:1fr 1.12fr 1fr .95fr 1fr;background:var(--tile);border:1px solid var(--stroke);border-radius:12px;margin-bottom:16px;padding:16px 0}
-.stat{min-width:0;padding:0 20px;border-right:1px solid #474748}
+#score{display:grid;grid-template-columns:1fr 1.12fr 1fr .95fr 1fr;background:var(--tile);border:1px solid var(--stroke);border-radius:0.75rem;margin-bottom:1rem;padding:1rem 0}
+.stat{min-width:0;padding:0 1.25rem;border-right:1px solid #474748}
 .stat:last-child{border:none}
-.stat span{font-size:13px;color:var(--dim);display:block}
-.stat b{font-size:clamp(22px,2.1vw,30px);line-height:1.2;letter-spacing:-.03em;display:block;margin-top:2px;overflow-wrap:anywhere}
-.stat b small{font-size:14px;font-weight:500;letter-spacing:0}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(306px,.46fr);gap:16px;align-items:start}
-article,aside,#testScores{background:var(--card);border:1px solid var(--stroke);border-radius:12px;min-width:0;overflow:hidden}
-aside>section,.work article>.titleRow,#detail{padding:18px 21px}
+.stat span{font-size:0.8125rem;color:var(--dim);display:block}
+.stat b{font-size:clamp(1.375rem,2.1vw,1.875rem);line-height:1.2;letter-spacing:-.03em;display:block;margin-top:2px;overflow-wrap:anywhere}
+.stat b small{font-size:0.875rem;font-weight:500;letter-spacing:0}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(19.125rem,.46fr);gap:1rem;align-items:start}
+article,aside,#testScores{background:var(--card);border:1px solid var(--stroke);border-radius:0.75rem;min-width:0;overflow:hidden}
+aside>section,.work article>.titleRow,#detail{padding:1.125rem 1.3125rem}
 aside>section+section,#detail{border-top:1px solid var(--stroke)}
-aside section>.titleRow{margin-bottom:10px}
-aside section:last-child .link{margin-top:9px}
+aside section>.titleRow{margin-bottom:0.625rem}
+aside section:last-child .link{margin-top:0.5625rem}
 .titleRow{justify-content:space-between}
-.mover{gap:5px}
-.mover input{width:77px;height:35px;text-align:center;padding:3px!important}
-.mover button{width:35px;padding:0;font-size:22px;height:35px}
-#pages{font-size:13px;color:var(--dim);margin:0 4px}
-.mid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,36px);padding:0 26px;max-width:846px;margin:auto;align-items:start}
+.mover{gap:0.3125rem}
+.mover input{width:4.8125rem;height:2.1875rem;text-align:center;padding:3px!important}
+.mover button{width:2.1875rem;padding:0;font-size:1.375rem;height:2.1875rem}
+#pages{font-size:0.8125rem;color:var(--dim);margin:0 0.25rem}
+.mid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.125rem,2vw,2.25rem);padding:0 1.625rem;max-width:52.875rem;margin:auto;align-items:start}
 .array{min-width:0}
-.array .arrayHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:14px;font-weight:600}
-.arrayHead small{font-size:12px;font-weight:500}
-.pixelgrid{display:flex;flex-direction:column;gap:3px;padding:5px 6px;border-radius:5px;background:#0a0a0a}
+.array .arrayHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5625rem;font-size:0.875rem;font-weight:600}
+.arrayHead small{font-size:0.75rem;font-weight:500}
+.pixelgrid{display:flex;flex-direction:column;gap:3px;padding:0.3125rem 0.375rem;border-radius:0.3125rem;background:#0a0a0a}
 .pxrow{border-radius:2px;display:grid;gap:3px;grid-template-columns:repeat(14,minmax(0,1fr));align-items:stretch;width:100%;background:none;padding:0;border:0}
 .pxrow.active{outline:2px solid var(--hi);outline-offset:1px}
 .pxrow:not(.active):hover{outline:1px solid var(--dim);outline-offset:1px}
-.px{display:grid;justify-items:center;align-items:center;min-width:0;height:clamp(14px,1.33vw,21px);line-height:1;background:#272728;border-radius:2px;font-family:var(--num)}
+.px{display:grid;justify-items:center;align-items:center;min-width:0;height:clamp(0.875rem,1.33vw,1.3125rem);line-height:1;background:#272728;border-radius:2px;font-family:var(--num)}
 .px.on{background:var(--a)}
 .px.plus{background:var(--hi);color:#261503}
 .px.minus{background:#562d31;color:#ffb9af}
-.legend{padding:15px 18px;justify-content:center;gap:18px;flex-wrap:wrap;line-height:1.15;font-size:13px;color:var(--dim)}
+.legend{padding:0.9375rem 1.125rem;justify-content:center;gap:1.125rem;flex-wrap:wrap;line-height:1.15;font-size:0.8125rem;color:var(--dim)}
 .legend label{cursor:pointer}
-.legend b{font:700 16px var(--num);vertical-align:middle}
-.legend label+span{margin-left:14px}
+.legend b{font:700 1rem var(--num);vertical-align:middle}
+.legend label+span{margin-left:0.875rem}
 .l0{color:#afb0b1}
-.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center}
-.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;min-width:0}
-.strip button,.strip span{font:600 16px/1.3 var(--num);padding:7px 0;color:var(--dim);text-align:center;border:1px solid transparent;background:var(--tile);border-radius:5px}
+.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0.375rem 0.875rem;align-items:center}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:0.25rem;min-width:0}
+.strip button,.strip span{font:600 1rem/1.3 var(--num);padding:0.4375rem 0;color:var(--dim);text-align:center;border:1px solid transparent;background:var(--tile);border-radius:0.3125rem}
 .strip button{border-color:#49494a}
 .strip button:hover{border-color:var(--a)}
 .strip .set{background:#1b4947;color:#94f3dc}
 .strip .err{color:#ffcb94;background:#4e3b2a;border-color:var(--hi)}
-.smallMono{font:13px/1.5 var(--num);overflow-wrap:anywhere}
-#detail .titleRow{margin-bottom:12px}
-#detail p{margin-top:10px}
-.rail,.numeric{justify-content:space-between;margin:7px 0;color:var(--dim);font-size:14px}
-.numeric b,.rail b{color:var(--txt);font:600 14px/1.25 var(--num)}
-.track{display:flex;align-items:stretch;height:11px;border-radius:4px;background:#414142;overflow:hidden;margin:12px 0}
+.smallMono{font:0.8125rem/1.5 var(--num);overflow-wrap:anywhere}
+#detail .titleRow{margin-bottom:0.75rem}
+#detail p{margin-top:0.625rem}
+.rail,.numeric{justify-content:space-between;margin:0.4375rem 0;color:var(--dim);font-size:0.875rem}
+.numeric b,.rail b{color:var(--txt);font:600 0.875rem/1.25 var(--num)}
+.track{display:flex;align-items:stretch;height:0.6875rem;border-radius:0.25rem;background:#414142;overflow:hidden;margin:0.75rem 0}
 .track span{display:block;min-width:1px;background:var(--a)}
 .track .over{background:var(--hi)}
-.buttons{margin-top:14px;flex-wrap:wrap;gap:8px}
-#hist button{display:grid;grid-template-columns:20px 1fr 56px;width:100%;align-items:center;gap:8px;min-height:25px;color:var(--txt);background:none;padding:2px 0;border:0;font:14px var(--num)}
+.buttons{margin-top:0.875rem;flex-wrap:wrap;gap:0.5rem}
+#hist button{display:grid;grid-template-columns:1.25rem 1fr 3.5rem;width:100%;align-items:center;gap:0.5rem;min-height:1.5625rem;color:var(--txt);background:none;padding:2px 0;border:0;font:0.875rem var(--num)}
 #hist button:hover{background:#2b2b2c}
 #hist button span:last-child{text-align:right}
-#hist button i{height:7px;border-radius:6px;background:#373738;overflow:hidden;display:block}
+#hist button i{height:0.4375rem;border-radius:0.375rem;background:#373738;overflow:hidden;display:block}
 #hist button em{height:100%;display:block;background:#76c6ca;border-radius:inherit}
 #hist button.risk em{background:var(--hi)}
-#perbit{font-size:13px;margin-top:13px;color:var(--dim)}
-footer{display:flex;justify-content:space-between;font-size:12px;padding:24px 0;gap:18px}
-dialog{color:var(--txt);background:var(--card);border:1px solid #4b4b4c;padding:23px;width:min(690px,96vw);max-height:93vh;border-radius:14px;overflow:auto}
+#perbit{font-size:0.8125rem;margin-top:0.8125rem;color:var(--dim)}
+footer{display:flex;justify-content:space-between;font-size:0.75rem;padding:1.5rem 0;gap:1.125rem}
+dialog{color:var(--txt);background:var(--card);border:1px solid #4b4b4c;padding:1.4375rem;width:min(43.125rem,96vw);max-height:93vh;border-radius:0.875rem;overflow:auto}
 dialog::backdrop{background:#000b}
-textarea{resize:vertical;font:15px/1.4 var(--num);width:100%;white-space:pre;overflow:auto}
-.reader{max-width:860px;padding:25px}
+textarea{resize:vertical;font:0.9375rem/1.4 var(--num);width:100%;white-space:pre;overflow:auto}
+.reader{max-width:53.75rem;padding:1.5625rem}
 .vis{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;padding:0!important;border:0!important}
-pre{color:var(--a);font:14px/1.54 var(--num);padding:11px;background:var(--bg);border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
-.top{margin-bottom:17px}
+pre{color:var(--a);font:0.875rem/1.54 var(--num);padding:0.6875rem;background:var(--bg);border-radius:0.4375rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:18.75rem;overflow:auto}
+.top{margin-bottom:1.0625rem}
 #testScores{overflow:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:10px 13px;font-size:14px;border-bottom:1px solid var(--stroke);white-space:nowrap}
-th{background:var(--tile);font-size:13px;color:var(--dim);font-weight:600}
+th,td{text-align:right;padding:0.625rem 0.8125rem;font-size:0.875rem;border-bottom:1px solid var(--stroke);white-space:nowrap}
+th{background:var(--tile);font-size:0.8125rem;color:var(--dim);font-weight:600}
 th:first-child,td:first-child{text-align:left}
 tr:last-child td{border:0}
 tr.current{background:#29292a}
 td button.link{min-width:0}
-td .track{width:100px;display:inline-flex;height:8px;vertical-align:middle;margin:0 10px 0 0}
+td .track{width:6.25rem;display:inline-flex;height:0.5rem;vertical-align:middle;margin:0 0.625rem 0 0}
 td .track .loss{background:var(--hi)}
-td b{display:inline-block;min-width:62px;font:14px/1.2 var(--num)}
-#testNote{margin-top:18px;max-width:925px}
-#theory{max-width:940px;margin:auto}
-#theory details{border-bottom:1px solid var(--stroke);padding:18px 0}
-summary{cursor:pointer;color:var(--txt);font:500 22px/1.25 var(--serif)}
-#theory p{font-size:16px;line-height:1.68;margin-top:14px}
+td b{display:inline-block;min-width:3.875rem;font:0.875rem/1.2 var(--num)}
+#testNote{margin-top:1.125rem;max-width:57.812rem}
+#theory{max-width:58.75rem;margin:auto}
+#theory details{border-bottom:1px solid var(--stroke);padding:1.125rem 0}
+summary{cursor:pointer;color:var(--txt);font:500 1.375rem/1.25 var(--serif)}
+#theory p{font-size:1rem;line-height:1.68;margin-top:0.875rem}
 #theory strong{color:var(--txt)}
-#theory pre{font-size:15px;background:var(--card)}
+#theory pre{font-size:0.9375rem;background:var(--card)}
 #theory a{white-space:normal}
 @media(max-width:1040px){
- .work{grid-template-columns:minmax(0,1fr) 305px}
- .bar{gap:21px}
- .mid{padding:0 15px;gap:17px}
+ .work{grid-template-columns:minmax(0,1fr) 19.062rem}
+ .bar{gap:1.3125rem}
+ .mid{padding:0 0.9375rem;gap:1.0625rem}
  .pxrow,.pixelgrid{gap:2px}
- .px{height:16px}
- .stat{padding:0 12px}
+ .px{height:1rem}
+ .stat{padding:0 0.75rem}
  .stat small{display:block}
  .quick{flex-wrap:wrap}
- .legend{gap:12px}
- aside>section,.work article>.titleRow,#detail{padding:15px 16px}
- .buttons button,.buttons .btn{padding:9px 10px}
+ .legend{gap:0.75rem}
+ aside>section,.work article>.titleRow,#detail{padding:0.9375rem 1rem}
+ .buttons button,.buttons .btn{padding:0.5625rem 0.625rem}
  #sourceBar{flex-wrap:wrap}
- #datasetInfo{flex:1 1 300px;margin-left:0}
+ #datasetInfo{flex:1 1 18.75rem;margin-left:0}
  nav{gap:3px}
 }
 @media(max-width:880px){
@@ -159,97 +181,115 @@ summary{cursor:pointer;color:var(--txt);font:500 22px/1.25 var(--serif)}
  aside>section+section{border-top:0}
  aside>section:nth-child(2){border-left:1px solid var(--stroke)}
  aside>section:last-child{grid-column:1/-1;border-top:1px solid var(--stroke)}
- .px{height:clamp(14px,2.34vw,20px)}
- .bar{gap:14px}
- #sourceBar{gap:11px}
+ .px{height:clamp(0.875rem,2.34vw,1.25rem)}
+ .bar{gap:0.875rem}
+ #sourceBar{gap:0.6875rem}
  #datasetInfo{flex-basis:100%;margin:0}
- .bar .external{font-size:13px}
- .brand{font-size:21px}
- .brand svg{width:30px}
- nav button{padding:0 8px}
- .stat span{font-size:12px}
+ .bar .external{font-size:0.8125rem}
+ .brand{font-size:1.3125rem}
+ .brand svg{width:1.875rem}
+ nav button{padding:0 0.5rem}
+ .stat span{font-size:0.75rem}
 }
 @media(max-width:720px){
- .bar{flex-wrap:wrap;gap:9px;padding-top:12px}
- nav{order:5;width:100%;min-height:44px;gap:0}
- nav button{flex:1;padding:0 4px}
- #headline{flex-wrap:wrap;gap:12px;margin:20px 0 16px}
- .eyebrow{font-size:10px}
+ .bar{flex-wrap:wrap;gap:0.5625rem;padding-top:0.75rem}
+ nav{order:5;width:100%;min-height:2.75rem;gap:0}
+ nav button{flex:1;padding:0 0.25rem}
+ #headline{flex-wrap:wrap;gap:0.75rem;margin:1.25rem 0 1rem}
+ .eyebrow{font-size:0.625rem}
  #sourceBar .field{flex:1 1 40%}
- select{width:100%;padding:8px;font-size:14px}
- #score{grid-template-columns:repeat(3,1fr);gap:0;padding:13px 0}
+ select{width:100%;padding:0.5rem;font-size:0.875rem}
+ #score{grid-template-columns:repeat(3,1fr);gap:0;padding:0.8125rem 0}
  .stat:first-child,.stat:nth-child(4){display:none}
- .stat b{font-size:20px}
- .stat b small{display:inline;font-size:12px}
- .stat{padding:0 10px}
+ .stat b{font-size:1.25rem}
+ .stat b small{display:inline;font-size:0.75rem}
+ .stat{padding:0 0.625rem}
  .work .titleRow{flex-wrap:wrap}
- .drow{grid-template-columns:1fr;gap:5px}
+ .drow{grid-template-columns:1fr;gap:0.3125rem}
  .drow>small{display:none}
  .strip{gap:3px}
- .strip span,.strip button{font-size:15px;padding:7px 0}
- .legend{gap:9px;font-size:12px;padding:12px 8px}
+ .strip span,.strip button{font-size:0.9375rem;padding:0.4375rem 0}
+ .legend{gap:0.5625rem;font-size:0.75rem;padding:0.75rem 0.5rem}
  .legend label+span{margin-left:0}
  .work aside{display:block}
  aside>section+section{border-top:1px solid var(--stroke);border-left:0!important}
  .quick{flex-wrap:wrap}
- dialog{padding:15px}
+ dialog{padding:0.9375rem}
  .top{flex-wrap:wrap}
- .reader{padding:17px}
- #pages{font-size:12px}
- .mid{padding:0 10px;gap:9px}
- .pixelgrid{padding:4px;gap:2px}
+ .reader{padding:1.0625rem}
+ #pages{font-size:0.75rem}
+ .mid{padding:0 0.625rem;gap:0.5625rem}
+ .pixelgrid{padding:0.25rem;gap:2px}
  .pxrow{gap:1.5px}
- .px{height:clamp(12px,2.6vw,17px);border-radius:1px;font-size:11px}
+ .px{height:clamp(0.75rem,2.6vw,1.0625rem);border-radius:1px;font-size:0.6875rem}
  .arrayHead small{display:none}
  .pixelgrid .pxrow.active{outline-width:1px}
  .pixelgrid .pxrow{min-height:0}
- .bar,main{padding-left:13px;padding-right:13px}
+ .bar,main{padding-left:0.8125rem;padding-right:0.8125rem}
  .stat small{display:none!important}
- .buttons{margin-top:11px}
- .brand{font-size:22px}
+ .buttons{margin-top:0.6875rem}
+ .brand{font-size:1.375rem}
  .stat b small.u{display:inline!important}
  td .track{display:none}
- th,td{padding:9px 10px;font-size:13px}
+ th,td{padding:0.5625rem 0.625rem;font-size:0.8125rem}
  th:first-child,td:first-child{position:sticky;left:0;background:var(--card)}
  tr.current td:first-child{background:#29292a}
 }
 @media(max-width:409px){
  #sourceBar .field{flex:1 1 100%}
- .mid{gap:5px;padding:0 6px}
- .legend{column-gap:9px}
- .array .arrayHead{font-size:13px}
- .stat{padding:0 6px}
- .stat b{font-size:18px}
+ .mid{gap:0.3125rem;padding:0 0.375rem}
+ .legend{column-gap:0.5625rem}
+ .array .arrayHead{font-size:0.8125rem}
+ .stat{padding:0 0.375rem}
+ .stat b{font-size:1.125rem}
  .strip{gap:2px}
- .work article>.titleRow,#detail,aside>section{padding:13px}
- .stat span{font-size:11px}
- .buttons button{font-size:13px}
+ .work article>.titleRow,#detail,aside>section{padding:0.8125rem}
+ .stat span{font-size:0.6875rem}
+ .buttons button{font-size:0.8125rem}
  .legend label{width:100%;text-align:center}
  .mover{width:100%;justify-content:center}
  .mover input{flex:1}
- .field input,.field textarea,select{font-size:16px}
+ .field input,.field textarea,select{font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<style>a.brand{color:inherit;text-decoration:none}a.brand:is(:focus-visible,:hover){color:var(--a)}</style>
+
+a.brand{color:inherit;text-decoration:none}a.brand:is(:focus-visible,:hover){color:var(--a)}
+}</style>
+<link rel="stylesheet" href="ui/study.css">
+<script src="ui/site.js" defer></script>
+<script src="ui/first.js"></script>
 </head>
-<body>
+<body class="study fourbits">
+<!-- shell:header -->
+<a class="pa-skip" href="#main">Skip to content</a>
+<header class="pa-bar">
+ <a class="pa-home" href="index.html" aria-label="Prime Atlas home"><img src="mark.svg" width="29" height="29" alt="">Prime Atlas</a>
+ <nav class="pa-nav" id="pa-nav" aria-label="Main">
+  <details class="pa-drop"><summary>Results</summary><div class="pa-panel pa-results"><a href="erdos-1183/"><b>always</b><span>Erdős–Ulam problem 1183, Part I</span></a><a href="dainiak/"><b>every</b><span>Dainiak’s conjecture</span></a><a href="conjecture-c/index.html"><b>almost none</b><span>Conjecture C on the hypercube</span></a><a href="covering.html"><b>at least</b><span>The 14-bit covering problem</span></a><a href="conjecture-4-9/index.html"><b>either</b><span>Evans and Van Veen’s Conjecture 4.9</span></a><a href="cube-roots/"><b>exactly when</b><span>Cube roots in ring class fields</span></a><a href="first-gap/"><b>the first</b><span>The first gap on 16 points</span></a><a href="sun-8-1/"><b>not every</b><span>Sun’s Conjecture 8.1</span></a><a class="pa-every" href="index.html#research">All results, papers and proofs</a></div></details>
+  <a href="engine/">Research Engine</a>
+  <details class="pa-drop"><summary>Primes</summary><div class="pa-panel pa-primes"><a href="views/index.html">Prime views<small>939 pictures of the primes</small></a><a href="atlas/index.html#view=54">3D atlas<small>Every view as a moving model</small></a><a href="cube/index.html">Prime cube<small>16,384 patterns, two endings each</small></a><a href="index.html#prime-map">Prime map<small>252 trillion primes in 4,096 intervals</small></a><a href="new-maps/index.html">One more prime<small>Which groups of four have a fifth?</small></a><a href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses<small>Reversible coordinates for primes</small></a><a href="Prime%20Atlas%20-%20Four%20Bits.html" aria-current="page">Four-bit messages<small>Compress data with a four-bit message</small></a></div></details>
+  <a href="credits.html">Sources</a>
+  <a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer" title="Opens GitHub in a new tab">GitHub</a>
+ </nav>
+ <div class="pa-tools"><button type="button" class="pa-number" hidden></button><button type="button" class="pa-find" aria-label="Search" title="Search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="pa-still" hidden><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="pa-burger" aria-expanded="false" aria-controls="pa-nav" hidden>Menu</button></div>
+</header>
+<!-- /shell:header -->
 <header>
  <div class="bar">
-  <a class="brand" href="index.html" aria-label="Prime Atlas home"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path d="M3 11 20 2 37 11 37 30 20 39 3 30ZM3 11 20 20 37 11M20 20V39M3 17 20 26 37 17M3 24 20 33 37 24M9 8 26 17V36M15 5 32 14V33M32 8 15 17V36M26 5 9 14V33" fill="none" stroke="currentColor"/><circle cx="20" cy="20" r="3.8" fill="#ffb367"/></svg><div>Prime Atlas<small>FOUR BITS</small></div></a>
+  <p class="brand">Four-bit messages</p>
   <nav aria-label="Tools">
    <button data-page="encode">Encode</button>
    <button data-page="compare">Compare</button>
    <button data-page="decode">Decode</button>
    <button data-page="theory">Proofs</button>
   </nav>
-  <a class="external" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">3D atlas ↗</a>
+  <a class="external" href="Prime%20Atlas%20-%20Coordinates.html#patterns/first/four/space/simplex/16383">See the code in 3D</a>
  </div>
 </header>
-<main>
+<main id="main">
 <div id="headline">
  <div>
-  <div class="eyebrow" id="domain">BINARY COMPRESSION</div>
+  <div class="eyebrow" id="domain">Binary compression</div>
   <h1 id="title">How much survives?</h1>
  </div>
  <div class="quick" id="quick"><button id="custom">Paste readings</button><button id="toDecode">Open .p14</button></div>
@@ -339,6 +379,15 @@ Cost of a block = 10 header bits + 4 × row count</pre>
 </section>
 <footer><span>Prime Atlas · Number theory and coding theory</span><span>Runs locally · No uploads</span></footer>
 </main>
+<!-- shell:footer -->
+<footer class="pa-foot">
+ <div><a class="pa-home" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Prime Atlas</a><p>Research and design by Alazar Hailemeskel.</p></div>
+ <div><h2>Results</h2><ul><li><a href="erdos-1183/">Erdős–Ulam problem 1183, Part I</a></li><li><a href="dainiak/">Dainiak’s conjecture</a></li><li><a href="conjecture-c/index.html">Conjecture C on the hypercube</a></li><li><a href="covering.html">The 14-bit covering problem</a></li><li><a href="conjecture-4-9/index.html">Evans and Van Veen’s Conjecture 4.9</a></li><li><a href="cube-roots/">Cube roots in ring class fields</a></li><li><a href="first-gap/">The first gap on 16 points</a></li><li><a href="sun-8-1/">Sun’s Conjecture 8.1</a></li></ul></div>
+ <div><h2>Primes</h2><ul><li><a href="views/index.html">Prime views</a></li><li><a href="atlas/index.html#view=54">3D atlas</a></li><li><a href="cube/index.html">Prime cube</a></li><li><a href="index.html#prime-map">Prime map</a></li><li><a href="new-maps/index.html">One more prime</a></li><li><a href="Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror">Prime addresses</a></li><li><a href="Prime%20Atlas%20-%20Four%20Bits.html">Four-bit messages</a></li></ul></div>
+ <div><h2>About</h2><ul><li><a href="index.html#research">All papers and proofs</a></li><li><a href="engine/">Research Engine</a></li><li><a href="credits.html">Sources and credits</a></li><li><a href="https://github.com/alazarhailemeskel2026/prime-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+</footer>
+<!-- /shell:footer -->
+
 <dialog id="inputDialog" aria-labelledby="inLabel">
  <div class="titleRow"><h2 id="inLabel">Your binary readings</h2><button id="cancelInput">Close</button></div>
  <p>Enter one row per line. Each row needs 14 zeros or ones. Spaces, tabs and separate CSV fields work. Blank lines are ignored. You can enter up to 131,072 rows.</p>

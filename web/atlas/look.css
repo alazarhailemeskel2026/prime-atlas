@@ -1,0 +1,110 @@
+/* Prime Atlas · how the atlas opens, and the look of its controls. atlas.css has the rest, in a layer below this one. */
+:root{--serif:var(--pa-serif);--sans:var(--pa-sans);--mono:var(--pa-sans);--teal:var(--pa-teal);--ink:#f4f8f9;--sub:#b3bdc1;--dim:#97a3a8;--pane:#08090a;--well:#111415;--line:#ffffff1f}
+.atlas{font-family:var(--pa-sans);background:#000;-webkit-font-smoothing:antialiased}
+.pa-btn svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pa-btn .b,.pa-btn.on .a{display:none}.pa-btn.on .b{display:block}
+
+/* ---- One view with its title. The same places as in the gallery, so the picture stays where it was. */
+.show{overflow:hidden}
+.show .pa-bar{position:fixed;inset:0 0 auto}
+.atlas:not(.show)>#show,.show #unfocus,.show #progress,.show #hint:empty{display:none}
+#show{position:fixed;z-index:12;left:var(--pa-page);top:calc(var(--pa-bar) + 3.6rem);bottom:0;width:min(31vw,30rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;padding-bottom:3rem;font:450 1.0625rem/1.55 var(--pa-sans);color:var(--pa-text)}
+#show *{box-sizing:border-box}
+#show p{margin:0}
+#show .where{display:flex;flex-wrap:wrap;gap:0 1rem;font-size:.97rem;color:var(--pa-quiet)}
+#show .where a{color:var(--pa-teal);text-decoration:none}#show .where a:hover{text-decoration:underline}
+#show h1{margin:0;font:300 clamp(2rem,3.4vw,4rem)/1.02 var(--pa-serif);letter-spacing:-.04em;color:#fff;text-wrap:balance}
+#show h1:focus{outline:none}
+#show .row{display:flex;flex-wrap:wrap;gap:.6rem}
+#show .pa-btn{background-color:#000000c4}#show .pa-btn:not(.solid):hover{background-color:#1b1f20}
+#show .pa-btn.solid{min-width:7.5rem;justify-content:center;background-color:var(--pa-gold)}#show .pa-btn.solid:hover{background-color:#ffd29b}
+:is(#show,#panelHead) :focus-visible{outline:2.5px solid var(--pa-gold);outline-offset:3px}:where(#show) :where(:focus-visible){border-radius:.4rem}
+#overlay:focus-visible{outline:2.5px solid var(--pa-gold);outline-offset:-6px}
+#show-note{font-size:.9rem;line-height:calc(1.0625rem*1.55);color:var(--pa-quiet)}
+#show .last{position:relative;align-self:stretch}
+#show-note button{background:none;border:0;padding:.3rem;color:var(--pa-teal);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#show-meter{position:absolute;inset:calc(100% + .5rem) 0 auto;height:2px;background:#ffffff1c;overflow:hidden;opacity:0;transition:opacity .3s}#show-meter.on{opacity:1}
+#show-meter i{display:block;height:100%;background:var(--pa-gold);transform:scaleX(0);transform-origin:0 50%}
+.unnamed #show{visibility:hidden}.unnamed #show>:is(.row,.last){visibility:visible}
+/* What the colours mean */
+#show #legend{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.1rem;font-size:.93rem;line-height:1.4;color:var(--pa-text);interpolate-size:allow-keywords;transition:height .6s var(--pa-ease),margin .6s var(--pa-ease),opacity .6s}
+#show #legend:empty{display:none}.waiting #show #legend{height:0;margin-top:-1rem;opacity:0;overflow:hidden}
+#show #legend .key{display:inline-flex;align-items:center;gap:.5rem}
+#show #legend .key i{flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--c)}
+#show #legend .key.dash i{height:2px;width:.8rem;border-radius:1px}
+#show #legend .ramp{width:7rem;height:.35rem;border-radius:.2rem;background:var(--ramp)}
+
+.show #stage{position:fixed;inset:var(--pa-bar) 0 0 max(33vw,calc(var(--pa-page) + min(31vw,30rem) + 1rem));background:none}
+.show :is(#space,#overlay){-webkit-mask-image:linear-gradient(90deg,#0000,#000 1.4rem);mask-image:linear-gradient(90deg,#0000,#000 1.4rem)}
+.show.near :is(#space,#overlay){-webkit-mask-image:linear-gradient(90deg,#0000,#000 26%),linear-gradient(#0000,#000 5rem);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 26%),linear-gradient(#0000,#000 5rem);mask-composite:intersect}
+.show :is(#space,#overlay){transition:opacity .7s}
+.show.waiting :is(#space,#overlay){opacity:0;transition:opacity .15s}
+#poster{display:none}
+.show #poster:not([hidden]){display:block;position:fixed;z-index:2;left:66.5vw;top:52vh;translate:-50% -50%;height:min(56vh,33.333vw);width:auto;aspect-ratio:3/2;pointer-events:none;opacity:0;transition:opacity .55s .12s;filter:url(#pa-neutral-plate);-webkit-mask-image:radial-gradient(closest-side,#000 78%,#0000);mask-image:radial-gradient(closest-side,#000 78%,#0000)}
+.show.waiting #poster:not([hidden]){opacity:1;transition:opacity .2s}
+.show #inspect{right:1.4rem;bottom:1.4rem}
+@media (min-width:680px){#inspect>.close+*{padding-right:2.2rem}}      /* the first value ends before the cross */
+.fetching #poster:not([hidden]){display:block;position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;height:min(60%,33vw);width:auto;aspect-ratio:3/2;pointer-events:none;background:#000}
+.fetching :is(#space,#overlay){opacity:.12}
+
+@media (max-aspect-ratio:1/1){
+  #show{top:auto;left:0;right:0;width:auto;max-height:62svh;overflow:auto;padding:1.3rem var(--pa-page) calc(1.6rem + env(safe-area-inset-bottom));gap:.8rem;justify-content:flex-start;background:linear-gradient(#0000,#000000f2 1.6rem)}
+  #show h1{font-size:clamp(1.8rem,8vw,3.4rem)}
+  .show #stage{inset:var(--pa-bar) 0 calc(var(--words,42svh) - 1.4rem);}
+  .show :is(#space,#overlay){-webkit-mask-image:none;mask-image:none}
+  .show.near :is(#space,#overlay){-webkit-mask-image:linear-gradient(#0000,#000 4rem);-webkit-mask-composite:source-over;mask-image:linear-gradient(#0000,#000 4rem)}
+  .show #poster:not([hidden]){left:50vw;top:36.5vh;height:min(32vh,60vw)}
+  .show #inspect{inset:auto .8rem .8rem auto;max-height:min(15rem,72%)}
+}
+/* A small window that is wider than high has the words at its left, with a little more room for them. */
+@media (min-aspect-ratio:1/1) and (max-width:60em),(min-aspect-ratio:1/1) and (max-height:32.5em){
+  #show{width:min(43vw,24rem)}
+  .show #stage{left:max(40vw,calc(var(--pa-page) + min(43vw,24rem)))}
+  .show #poster:not([hidden]){left:70vw;height:min(56vh,34vw)}
+}
+@media (min-aspect-ratio:1/1) and (max-height:32.5em){
+  #show{top:var(--pa-bar);gap:.55rem;padding-bottom:1rem;overflow:auto;justify-content:safe center}
+  #show h1{font-size:1.7rem}#show .pa-btn{min-height:40px;padding:.4rem .9rem}.show:not(.waiting) #show-note{display:none}
+}
+@media (max-width:30em),(min-aspect-ratio:1/1) and (max-height:32.5em){#show-play span{display:none}#show :is(#show-back,#show-next,#show-play){min-width:46px;padding-inline:.7rem}}
+
+/* ---- The controls stand under the header of the site, in its letters and its black. The gold button leads back. */
+:root{--nav:3.6rem}
+.atlas:not(.show) #app{height:calc(100vh - var(--pa-bar));height:calc(100dvh - var(--pa-bar))}
+.atlas:not(.show)>.pa-bar{background:#000}.atlas>.pa-bar::after{content:none}
+#app header{background:#000;border-color:#ffffff1c}
+.brand{font:500 .97rem/1 var(--pa-sans);letter-spacing:0;min-width:0}
+#show-return{min-height:40px;padding:.4rem 1.05rem .4rem .8rem;gap:.4rem;font-size:.92rem;white-space:nowrap}
+#show-return svg{display:block;width:1.05rem;color:inherit}
+#show-return:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+.short,#app header #focus{display:none}
+#app nav{background:none}
+#app footer{background:#000}
+.eyebrow,.dirKicker{font:600 13px/1.3 var(--pa-sans);letter-spacing:0;text-transform:none}
+h1,h2{font-weight:300;letter-spacing:-.03em}
+.plain a{color:var(--pa-teal)}
+@media (min-width:2200px){#app header,#panel,#app footer,#hero,#how,#stage>#legend,#inspect,#camera,#views,dialog:is(#gallery,#atlasIndex,#drawer,#modal){zoom:1.18}}
+
+/* On a small screen the settings stand at one side, and on a phone in the lower half. The model stays in sight and follows every change. */
+#panelHead{display:none}#panel:focus{outline:none}
+@media (max-width:850px){
+  body.panelOpen #shade,body.panelOpen #app footer{display:none}
+  body.panelOpen #panel{position:relative;top:0;z-index:5;padding-top:0}
+  #panelHead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;margin:0 -14px 0 -20px;padding:.4rem 14px .4rem 20px;background:var(--pane);border-bottom:1px solid var(--line);color:#fff;font:500 1rem/1.3 var(--pa-sans)}
+  #panelHead b{font-weight:500}#panelHead .pa-btn{min-height:44px;padding:.4rem 1.1rem}
+  #maps .close{visibility:hidden;position:absolute}
+}
+@media (max-width:600px) and (max-aspect-ratio:1/1){
+  body.panelOpen #bodygrid{flex-direction:column-reverse}
+  body.panelOpen #panel{width:auto;height:54%;border:solid var(--line);border-width:1px 0 0}
+  body.panelOpen :is(#camera,#compass,#views){display:none}
+  body.panelOpen #legend{bottom:12px}
+  body.panelOpen #inspect{bottom:.7rem;max-height:62%}body.panelOpen #inspect.above{top:.7rem;bottom:auto;max-height:62%}
+}
+@media (max-width:1140px){.brand .long{display:none}.brand .short{display:inline}}
+@media (max-width:30em){#show-controls .long{display:none}#show-controls .short{display:inline}#show-return{padding:.4rem .8rem .4rem .55rem;gap:.25rem}}
+/* A low window has no room for two headers. The gold button leads back to the page with the other one. */
+@media (max-height:520px){.atlas:not(.show)>.pa-bar{display:none}.atlas:not(.show) #app{height:100vh;height:100dvh}}
+
+/* An iPhone zooms into the page when a field has letters below 16 px. */
+@media (pointer:coarse){:is(select,textarea,input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color])){font-size:16px!important}}

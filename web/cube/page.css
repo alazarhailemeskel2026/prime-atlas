@@ -1,0 +1,46 @@
+/* Prime Atlas · the prime cube. Everything shared is in ui/act.css and ui/result.css. */
+.act h1 em{font-style:normal;color:var(--pa-teal)}
+.result .open h1 span{margin-bottom:.1em}
+#lost{display:none}.no-data #lost{display:block;color:var(--pa-ember)}
+.no-data .act .live{display:none}
+
+/* ---- Fourteen places as switches, and the same row filled in one by one */
+.bits,.typed{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem;width:100%;max-width:31rem;list-style:none;font-variant-numeric:lining-nums tabular-nums}
+.bits button{display:grid;align-content:center;justify-items:center;gap:.12rem;min-height:3.15rem;padding:.2rem;border-radius:.6rem;border:1px solid #ffffff3d;background:#0008;color:#c4ced2;font:500 1.12rem/1 var(--pa-sans);cursor:pointer;-webkit-tap-highlight-color:#0000;transition:background .18s,border-color .18s,color .18s}
+.bits small,.typed small{font-size:.76rem;line-height:1.1;color:var(--pa-quiet)}
+.bits button:hover{border-color:#ffffff9c}
+.bits [aria-pressed=true]{background:var(--pa-teal);border-color:var(--pa-teal);color:#03211d;font-weight:700}
+.bits [aria-pressed=true] small{color:#0a4a42}
+.typed li{display:grid;justify-items:center;gap:.1rem;font:300 1.65rem/1.05 var(--pa-serif);color:#56646a}
+.typed li small{font-family:var(--pa-sans)}.typed .on{color:var(--pa-teal)}.typed .off{color:#dfe8ea}
+
+/* ---- The two endings */
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.6rem;width:100%;max-width:35rem}
+.ends section{border-top:2px solid var(--pa-teal);padding-top:.45rem;min-width:0}.ends section+section{border-color:var(--pa-gold)}
+.ends h3{display:flex;justify-content:space-between;align-items:center;font:600 .97rem/1.35 var(--pa-sans);color:var(--pa-teal)}.ends h3 small{padding:0 .45rem;border:1px solid #ffffff3d;border-radius:.4rem;font-size:.76rem;font-weight:400;color:var(--pa-quiet)}.ends h3 small[hidden]{display:none}.ends section+section h3{color:var(--pa-gold)}
+.ends dl{display:grid;gap:.05rem;font-variant-numeric:lining-nums tabular-nums}
+.ends dl div{display:flex;justify-content:space-between;align-items:baseline;gap:0 .6rem;white-space:nowrap}
+.ends dt{font-size:.92rem;color:var(--pa-quiet)}
+.ends dd{font-size:1rem;color:#fff}
+#f0{font-size:.88rem;color:var(--pa-quiet);min-height:1.4em}
+.views [aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.views .pa-btn{padding-inline:.95rem}
+#layer-row{width:100%;max-width:35rem;display:grid;gap:.1rem}#layer-row[hidden]{display:none}#layer-row span{font-size:.92rem;color:var(--pa-quiet)}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem}.after a{color:var(--pa-teal);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.after a:hover{text-decoration:underline}
+
+/* ---- One offset in both windows */
+.both{display:grid;gap:.1rem;width:100%;font-variant-numeric:lining-nums tabular-nums;font-size:1.06rem}
+.both .c{font-weight:500;overflow-wrap:anywhere;white-space:normal}.both .none{color:#a4b1b6}
+.scale{display:flex;justify-content:space-between;width:100%;font-size:.84rem;color:var(--pa-quiet);margin-top:-.5rem;font-variant-numeric:lining-nums tabular-nums}
+.tag.side0>span{translate:0 -170%;color:#fff}.tag.side0.under>span{translate:0 60%}
+
+#pattern{min-width:6.4rem}
+.tag.dark>span{padding:.1rem .5rem;border-radius:1rem;background:#000000b0}
+
+.prose button{padding:0;border:0;background:none;color:var(--pa-teal);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+@media (max-height:56.25em) and (min-aspect-ratio:1/1){.bits button{min-height:2.6rem}.views .pa-btn,.after .pa-btn{min-height:40px;padding-block:.35rem}}
+@media (max-height:47.5em) and (min-aspect-ratio:1/1){.bits button{min-height:2.35rem}}
+@media (max-aspect-ratio:1/1){.bits button{min-height:3.2rem}.bits,.typed{max-width:none}}
+/* Eighteen digits need the whole width of a phone */
+@media (max-width:40em){.ends{grid-template-columns:minmax(0,1fr);gap:.8rem}#f0{text-align:right;min-height:0}}
+[data-starts] .nb{display:inline-block;margin-right:1.2em}[data-starts] small{font-size:.72em;color:var(--pa-quiet)}@media (max-width:30em){[data-starts] .nb{white-space:normal}}

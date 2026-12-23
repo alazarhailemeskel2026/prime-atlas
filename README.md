@@ -1,6 +1,6 @@
 # Prime Atlas
 
-**Alazar Hailemeskel** · [allprimes.com](https://allprimes.com/) · [Research Engine](https://allprimes.com/engine/) · [Explore 939 prime patterns](https://allprimes.com/#prime-patterns) · [Open the 3D atlas](https://allprimes.com/atlas/#view=54)
+**Alazar Hailemeskel** · [allprimes.com](https://allprimes.com/) · [Research Engine](https://allprimes.com/engine/) · [Explore 939 prime patterns](https://allprimes.com/views/) · [Open the 3D atlas](https://allprimes.com/atlas/#view=54)
 
 I started Prime Atlas to see whether primes far apart on the number line could become neighbors on a map. This repository contains my research papers, proof files and interactive examples.
 
@@ -39,7 +39,7 @@ This answers the first question in [Question 9.3](https://arxiv.org/pdf/2610.028
 
 **How many vertices of a Boolean cube can lie on a real subspace?** For fixed dimension $k$, let $H_k$ collect every distinct count attainable in any ambient dimension $n \ge k$. I prove that $|H_k|/2^k$ tends to zero as $k$ grows. This proves [Groenland and Johnston’s Conjecture C](https://tomjohnston.co.uk/papers/intersection-sizes-of-linear-subspaces-with-the-hypercube.pdf#page=14) and answers the interval question that follows it.
 
-Above any fixed positive fraction of $2^k$, the number of distinct attainable counts grows at most polynomially in $k$. The [four-page paper](research/conjecture-c/Density.pdf) gives the direct geometric proof. [Rotate a plane through the cube](https://allprimes.com/conjecture-c/) or [compare exact upper-half counts](https://allprimes.com/conjecture-c/#counts) from Groenland and Johnston’s earlier theorem.
+Above any fixed positive fraction of $2^k$, the number of distinct attainable counts grows at most polynomially in $k$. The [four-page paper](research/conjecture-c/Density.pdf) gives the direct geometric proof. [Rotate a plane through the cube](https://allprimes.com/conjecture-c/) or [compare exact upper-half counts](https://allprimes.com/conjecture-c/#upper-half) from Groenland and Johnston’s earlier theorem.
 
 - [Formal statement](research/conjecture-c/lean/GJDensityIntervals.lean#L63) and [definition in real space](research/conjecture-c/lean/GJProjectionBridge.lean#L63)
 - [Rebuild instructions](research/conjecture-c/lean/VERIFY.md), [verification log](research/conjecture-c/lean/replay.log) and [downloadable proof files](https://allprimes.com/conjecture-c/Conjecture-C-proofs.zip)
@@ -142,13 +142,13 @@ python -B sieve.py
 
 ## One pattern, two futures
 
-Each of the 16,384 original patterns has two starting primes whose prime positions match through +89. At +90, one gives a prime and the other gives a composite. The [interactive cube](https://allprimes.com/cube/) shows all 32,768 examples. Choose **Replay split** to follow a pattern from the original map to both endings.
+Each of the 16,384 original patterns has two starting primes whose prime positions match through +89. At +90, one gives a prime and the other gives a composite. The [interactive cube](https://allprimes.com/cube/) shows all 32,768 examples. Scroll to see each pattern split, or flip a switch to choose another pattern.
 
 [Try pattern #148](https://allprimes.com/cube/#w=148) · [Read the construction and run the checks](research/windows-15/) · [Inspect the paired data](research/windows-15/pairs.tsv) · [Viewer source](web/cube/)
 
 ## Explore the map
 
-- [Browse all 939 interactive views by picture](https://allprimes.com/#prime-patterns) or [read the sources and credits](https://allprimes.com/credits.html).
+- [Browse all 939 interactive views by picture](https://allprimes.com/views/) or [read the sources and credits](https://allprimes.com/credits.html).
 - [Rotate the atlas](https://allprimes.com/atlas/#view=54) or [inspect all 4,096 census intervals](census/intervals.csv).
 - [Compare two prime neighborhoods](https://allprimes.com/Prime%20Atlas%20-%20Coordinates.html#space/first/shapes/mirror) and [explore the other studies](https://allprimes.com/#explore).
 - [Offline 3D viewer, 31 MB](https://github.com/alazarhailemeskel2026/prime-atlas/raw/main/downloads/Prime-Atlas.zip). Extract the archive and open `Prime Atlas.html`.
@@ -162,6 +162,6 @@ The [web directory](web/) contains the full site, including the 3D atlas, 939 pr
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,081 website files.
+Open [the local homepage](http://127.0.0.1:8000/). No build or additional downloads are required. The [website checksums](web/SHA256SUMS.txt) cover all 1,357 other files in the web directory, including the individual proof manifests.
 
 I welcome independent checks and references to earlier work. [Open a GitHub issue](https://github.com/alazarhailemeskel2026/prime-atlas/issues/new) with the relevant theorem, page or example.
